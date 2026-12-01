@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T02:35:24.767Z",
+ "generated": "2026-12-01T21:34:31.899Z",
  "count": 511,
  "trusts": [
   {
@@ -10417,16 +10417,10 @@
    "assetsEOY": 579455212
   },
   {
-   "ack": "20251015064610NAL0002022163001",
+   "ack": "20261121155419NAL0015612499001",
    "name": "REGAL CONSOLIDATED PROFIT SHARING TRUST",
-   "planYear": 2024,
-   "assetsEOY": 40161803,
-   "cct": [
-    {
-     "n": "GARTMORE MORLEY STABLE VALUE",
-     "v": 5795447
-    }
-   ]
+   "planYear": 2025,
+   "assetsEOY": 0
   },
   {
    "ack": "20261015105320NAL0008839984001",
@@ -12707,6 +12701,94 @@
     {
      "n": "PIMCO RAE US SM FD",
      "v": 8329612
+    }
+   ]
+  },
+  {
+   "ack": "20260915081324NAL0001421091001",
+   "name": "MASTER TRUST FOR THE VOYA 401(K) PLANS",
+   "planYear": 2025,
+   "assetsEOY": 3254470074,
+   "cct": [
+    {
+     "n": "NT COLLECTIVE S&P 500 INDEX FUND",
+     "v": 541984795
+    },
+    {
+     "n": "NT COLLECTIVE EX MT IDX DC NL",
+     "v": 48392109
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2025",
+     "v": 81671008
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2030",
+     "v": 79031158
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2035",
+     "v": 195008058
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2040",
+     "v": 97874570
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2045",
+     "v": 212214040
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2050",
+     "v": 97869780
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2055",
+     "v": 80259164
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2060",
+     "v": 33078610
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2065",
+     "v": 14731867
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION INCOME",
+     "v": 27552976
+    },
+    {
+     "n": "CAUSEWAY INTERNATIONAL VALUE EQUITY",
+     "v": 68685157
+    },
+    {
+     "n": "NT COLLECTIVE MSCI ACWI EX-US",
+     "v": 180119916
+    },
+    {
+     "n": "NT COLLECTIVE AGGREGATE BOND INDEX",
+     "v": 69757798
+    },
+    {
+     "n": "PRUDENTIAL CORE PLUS BOND FUND",
+     "v": 61423120
+    },
+    {
+     "n": "TCW METWEST TOTAL RETURN Z2",
+     "v": 182
+    },
+    {
+     "n": "BOSTON PARTNERS LARGE CAP VALUE",
+     "v": 115110952
+    },
+    {
+     "n": "TRWPR LARGE CAP GROWTH TRUST",
+     "v": 467473588
+    },
+    {
+     "n": "VOYA TARGET INDEX SOLUTION TR 2070",
+     "v": 284450
     }
    ]
   },
@@ -17947,94 +18029,6 @@
    ]
   },
   {
-   "ack": "20260915081324NAL0001421091001",
-   "name": "MASTER TRUST FOR THE VOYA 401(K) PLANS",
-   "planYear": 2025,
-   "assetsEOY": 3254470074,
-   "cct": [
-    {
-     "n": "NT COLLECTIVE S&P 500 INDEX FUND",
-     "v": 541984795
-    },
-    {
-     "n": "NT COLLECTIVE EX MT IDX DC NL",
-     "v": 48392109
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2025",
-     "v": 81671008
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2030",
-     "v": 79031158
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2035",
-     "v": 195008058
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2040",
-     "v": 97874570
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2045",
-     "v": 212214040
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2050",
-     "v": 97869780
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2055",
-     "v": 80259164
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2060",
-     "v": 33078610
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2065",
-     "v": 14731867
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION INCOME",
-     "v": 27552976
-    },
-    {
-     "n": "CAUSEWAY INTERNATIONAL VALUE EQUITY",
-     "v": 68685157
-    },
-    {
-     "n": "NT COLLECTIVE MSCI ACWI EX-US",
-     "v": 180119916
-    },
-    {
-     "n": "NT COLLECTIVE AGGREGATE BOND INDEX",
-     "v": 69757798
-    },
-    {
-     "n": "PRUDENTIAL CORE PLUS BOND FUND",
-     "v": 61423120
-    },
-    {
-     "n": "TCW METWEST TOTAL RETURN Z2",
-     "v": 182
-    },
-    {
-     "n": "BOSTON PARTNERS LARGE CAP VALUE",
-     "v": 115110952
-    },
-    {
-     "n": "TRWPR LARGE CAP GROWTH TRUST",
-     "v": 467473588
-    },
-    {
-     "n": "VOYA TARGET INDEX SOLUTION TR 2070",
-     "v": 284450
-    }
-   ]
-  },
-  {
    "ack": "20260812160118NAL0008767809001",
    "name": "TEXAS INSTRUMENTS INCORPORATED DEFINED CONTRIBUTION PLAN MASTER TRUST",
    "planYear": 2025,
@@ -18281,94 +18275,86 @@
    ]
   },
   {
-   "ack": "20260713094000NAL0002527971001",
+   "ack": "20261115205117NAL0007965811001",
    "name": "EMERSON ELECTRIC CO. DEFINED CONTRIBUTION PLANS MASTER TRUST",
-   "planYear": 2024,
-   "assetsEOY": 7358330009,
+   "planYear": 2025,
+   "assetsEOY": 7683024751,
    "cct": [
     {
-     "n": "CAPITAL GUARDIAN INTL. EQUITY FUND",
-     "v": 90587845
+     "n": "CAPITAL GROUP INTL. EQUITY TRUST",
+     "v": 94639867
     },
     {
-     "n": "CAPITAL GUARDIAN US EQUITY FUND",
-     "v": 189384454
+     "n": "CAPITAL GROUP US EQUITY TRUST",
+     "v": 189421058
     },
     {
      "n": "TARGET RETIREMENT 2070 TRUST SELECT",
-     "v": 6399024
+     "v": 13542169
+    },
+    {
+     "n": "VANGUARD INS TOT BOND MT IND TR",
+     "v": 142356352
     },
     {
      "n": "TARGET RETIREMENT 2020 TRUST SELECT",
-     "v": 245049903
+     "v": 220430330
     },
     {
      "n": "TARGET RETIREMENT 2025 TRUST SELECT",
-     "v": 402431063
+     "v": 361635594
     },
     {
      "n": "TARGET RETIREMENT 2030 TRUST SELECT",
-     "v": 584715277
+     "v": 587412133
     },
     {
      "n": "TARGET RETIREMENT 2035 TRUST SELECT",
-     "v": 410898211
+     "v": 448126968
     },
     {
      "n": "TARGET RETIREMENT 2040 TRUST SELECT",
-     "v": 450119243
+     "v": 497303093
     },
     {
      "n": "TARGET RETIREMENT 2045 TRUST SELECT",
-     "v": 374974591
+     "v": 422361769
     },
     {
      "n": "TARGET RETIREMENT 2050 TRUST SELECT",
-     "v": 341345446
+     "v": 397976095
     },
     {
      "n": "TARGET RETIREMENT 2055 TRUST SELECT",
-     "v": 214539868
+     "v": 258053359
     },
     {
      "n": "TARGET RETIREMENT 2060 TRUST SELECT",
-     "v": 108456952
+     "v": 133400928
     },
     {
      "n": "TARGET RETIREMENT INCOME TRUST SEL",
-     "v": 242477463
+     "v": 235914223
     },
     {
      "n": "LOOMIS SAYLES CORE PLUS FIXED INC",
-     "v": 93427647
+     "v": 86012318
     },
     {
      "n": "TARGET RETIREMENT 2065 TRUST SELECT",
-     "v": 36047924
+     "v": 52327796
     },
     {
-     "n": "VANGUARD INST TOT BOND MKT IND TR C",
-     "v": 145713867
+     "n": "VANGUARD INS TO INTL SK MT IND TR",
+     "v": 134184609
     },
     {
-     "n": "T ROWE PRICE STABLE VAL COM TR CL A",
-     "v": 779
+     "n": "VANGUARD INSTL EXT MKT IND TR",
+     "v": 163879785
     },
     {
-     "n": "GALLIARD MANAGED INCOME FUND; CLASS",
-     "v": 11988313
-    },
-    {
-     "n": "VANGUARD INSTITUTIONAL 500 IND TR C",
-     "v": 821384507
-    },
-    {
-     "n": "VANGUARD INSTL EXT MKT IND TR C",
-     "v": 161963379
-    },
-    {
-     "n": "VANGUARD INS TO INTL SK MT IND TR C",
-     "v": 107536997
+     "n": "VANGUARD INSTITUTIONAL 500 IND TR",
+     "v": 883791599
     }
    ]
   },
@@ -20111,6 +20097,12 @@
    ]
   },
   {
+   "ack": "20241013074008NAL0012336515001",
+   "name": "THE AGCO CORPORATION MASTER TRUST",
+   "planYear": 2023,
+   "assetsEOY": 27400372
+  },
+  {
    "ack": "20260827080529NAL0001350113001",
    "name": "CNA EMPLOYEES' HEALTH PLAN TRUST",
    "planYear": 2024,
@@ -20489,26 +20481,6 @@
    ]
   },
   {
-   "ack": "20261015221631NAL0010003218001",
-   "name": "THE SHERWIN-WILLIAMS COMPANY MASTER TRUST",
-   "planYear": 2025,
-   "assetsEOY": 166838586,
-   "cct": [
-    {
-     "n": "MSCI ACWI EX-US INDEX FUND",
-     "v": 13806760
-    },
-    {
-     "n": "COLLECTIVE FND TRST SHT TERM INV FD",
-     "v": 1611966
-    },
-    {
-     "n": "JPMCB CORE BOND FD",
-     "v": 12316696
-    }
-   ]
-  },
-  {
    "ack": "20260817113531NAL0019920402003",
    "name": "NORDSON CORPORATION MASTER RETIREMENT TRUST",
    "planYear": 2024,
@@ -20569,6 +20541,26 @@
    "name": "LESTER E COX MEDICAL CENTERS MASTER TRUST",
    "planYear": 2023,
    "assetsEOY": 56886
+  },
+  {
+   "ack": "20261015221631NAL0010003218001",
+   "name": "THE SHERWIN-WILLIAMS COMPANY MASTER TRUST",
+   "planYear": 2025,
+   "assetsEOY": 166838586,
+   "cct": [
+    {
+     "n": "MSCI ACWI EX-US INDEX FUND",
+     "v": 13806760
+    },
+    {
+     "n": "COLLECTIVE FND TRST SHT TERM INV FD",
+     "v": 1611966
+    },
+    {
+     "n": "JPMCB CORE BOND FD",
+     "v": 12316696
+    }
+   ]
   },
   {
    "ack": "20260914150433NAL0001580800001",
@@ -20899,98 +20891,6 @@
    ]
   },
   {
-   "ack": "20240926110300NAL0000331203001",
-   "name": "MARRIOTT INTERNATIONAL, INC. POOLED INVESTMENT TRUST FOR PARTICIPANT DIRECTED ACCOUNTS",
-   "planYear": 2023,
-   "assetsEOY": 10102194127,
-   "cct": [
-    {
-     "n": "COLTV SHORT TERM INVT FUND",
-     "v": 101616326
-    },
-    {
-     "n": "NT COLCTV S & P 500 INXFND DC NONLE",
-     "v": 559985848
-    },
-    {
-     "n": "TARGET RETIREMENT 2025 TRUST SELECT",
-     "v": 740056797
-    },
-    {
-     "n": "TARGET RETIREMENT 2035 TRUST SELECT",
-     "v": 804214385
-    },
-    {
-     "n": "TARGET RETIREMENT 2045 TRUST SELECT",
-     "v": 675576020
-    },
-    {
-     "n": "TARGET RETIREMENT 2055 TRUST SELECT",
-     "v": 305107327
-    },
-    {
-     "n": "TARGET RETIREMENT INCOME TRUST",
-     "v": 325388754
-    },
-    {
-     "n": "FIDELITY PYRAMIS EMERGING EQUITY",
-     "v": 28509219
-    },
-    {
-     "n": "NT COLLCTV S&P400 INDX FUND DC NL",
-     "v": 16223779
-    },
-    {
-     "n": "NT COLLCTV RUSSELL 2000 INDX FD DC",
-     "v": 11859228
-    },
-    {
-     "n": "ARROWSTREET INTERNATIONAL EQUITY EA",
-     "v": 108720672
-    },
-    {
-     "n": "TARGET RETIREMENT 2020 TRUST SELECT",
-     "v": 21762119
-    },
-    {
-     "n": "TARGET RETIREMENT 2030 TRUST SELECT",
-     "v": 122637091
-    },
-    {
-     "n": "TARGET RETIREMENT 2040 TRUST SELECT",
-     "v": 61365956
-    },
-    {
-     "n": "TARGET RETIREMENT 2050 TRUST SELECT",
-     "v": 56149659
-    },
-    {
-     "n": "TARGET RETIREMENT 2060 TRUST SELECT",
-     "v": 34632997
-    },
-    {
-     "n": "TARGET RETIREMENT 2065 TRUST SELECT",
-     "v": 30169832
-    },
-    {
-     "n": "FIDELITY CONTRAFUND COMMINGLED POOL",
-     "v": 530599971
-    },
-    {
-     "n": "NT COLLECTIVE MSCI INDEX FUND",
-     "v": 6135741
-    },
-    {
-     "n": "TARGET RETIREMENT 2070 TRUST SELECT",
-     "v": 5838691
-    },
-    {
-     "n": "FIDELITY BLUE CHIP GROWTH COMM POOL",
-     "v": 334957976
-    }
-   ]
-  },
-  {
    "ack": "20261015181145NAL0009977296001",
    "name": "EMERY OLEOCHEMICALS MASTER RETIREMENT TRUST",
    "planYear": 2025,
@@ -21275,6 +21175,98 @@
    ]
   },
   {
+   "ack": "20240926110300NAL0000331203001",
+   "name": "MARRIOTT INTERNATIONAL, INC. POOLED INVESTMENT TRUST FOR PARTICIPANT DIRECTED ACCOUNTS",
+   "planYear": 2023,
+   "assetsEOY": 10102194127,
+   "cct": [
+    {
+     "n": "COLTV SHORT TERM INVT FUND",
+     "v": 101616326
+    },
+    {
+     "n": "NT COLCTV S & P 500 INXFND DC NONLE",
+     "v": 559985848
+    },
+    {
+     "n": "TARGET RETIREMENT 2025 TRUST SELECT",
+     "v": 740056797
+    },
+    {
+     "n": "TARGET RETIREMENT 2035 TRUST SELECT",
+     "v": 804214385
+    },
+    {
+     "n": "TARGET RETIREMENT 2045 TRUST SELECT",
+     "v": 675576020
+    },
+    {
+     "n": "TARGET RETIREMENT 2055 TRUST SELECT",
+     "v": 305107327
+    },
+    {
+     "n": "TARGET RETIREMENT INCOME TRUST",
+     "v": 325388754
+    },
+    {
+     "n": "FIDELITY PYRAMIS EMERGING EQUITY",
+     "v": 28509219
+    },
+    {
+     "n": "NT COLLCTV S&P400 INDX FUND DC NL",
+     "v": 16223779
+    },
+    {
+     "n": "NT COLLCTV RUSSELL 2000 INDX FD DC",
+     "v": 11859228
+    },
+    {
+     "n": "ARROWSTREET INTERNATIONAL EQUITY EA",
+     "v": 108720672
+    },
+    {
+     "n": "TARGET RETIREMENT 2020 TRUST SELECT",
+     "v": 21762119
+    },
+    {
+     "n": "TARGET RETIREMENT 2030 TRUST SELECT",
+     "v": 122637091
+    },
+    {
+     "n": "TARGET RETIREMENT 2040 TRUST SELECT",
+     "v": 61365956
+    },
+    {
+     "n": "TARGET RETIREMENT 2050 TRUST SELECT",
+     "v": 56149659
+    },
+    {
+     "n": "TARGET RETIREMENT 2060 TRUST SELECT",
+     "v": 34632997
+    },
+    {
+     "n": "TARGET RETIREMENT 2065 TRUST SELECT",
+     "v": 30169832
+    },
+    {
+     "n": "FIDELITY CONTRAFUND COMMINGLED POOL",
+     "v": 530599971
+    },
+    {
+     "n": "NT COLLECTIVE MSCI INDEX FUND",
+     "v": 6135741
+    },
+    {
+     "n": "TARGET RETIREMENT 2070 TRUST SELECT",
+     "v": 5838691
+    },
+    {
+     "n": "FIDELITY BLUE CHIP GROWTH COMM POOL",
+     "v": 334957976
+    }
+   ]
+  },
+  {
    "ack": "20261015143049NAL0009606656001",
    "name": "KINDER MORGAN RETIREMENT PLAN MASTER TRUST",
    "planYear": 2025,
@@ -21343,12 +21335,6 @@
    "name": "ISO NEW ENGLAND INC. MASTER TRUST",
    "planYear": 2025,
    "assetsEOY": 199855911
-  },
-  {
-   "ack": "20241013074008NAL0012336515001",
-   "name": "THE AGCO CORPORATION MASTER TRUST",
-   "planYear": 2023,
-   "assetsEOY": 27400372
   },
   {
    "ack": "20250715113351NAL0001268147001",
@@ -21867,14 +21853,14 @@
    "assetsEOY": 7983072
   },
   {
-   "ack": "20251015092350NAL0004173553001",
+   "ack": "20261104101430NAL0012513185002",
    "name": "THE CHILDREN'S HOSPITAL OF PHILADELPHIA MASTER TRUST",
-   "planYear": 2024,
-   "assetsEOY": 1795032,
+   "planYear": 2025,
+   "assetsEOY": 1872913,
    "cct": [
     {
      "n": "NT COLTV GOVT ST INVT FD",
-     "v": 1681371
+     "v": 1811066
     }
    ]
   },
