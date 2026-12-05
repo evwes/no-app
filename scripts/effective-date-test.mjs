@@ -377,16 +377,89 @@ const resolveBaseline = (ref) => {
   console.log(`\neffective-date-test: 1 FAILED — baseline unreachable (shallow clone), judging half not run`);
   process.exit(1);
 };
-const v207 = (await import(materialiseAt(resolveBaseline(BASE_REF), "lib-4i.mjs", { label: "v207" }).entryPath)).extractPlanFeatures;
+/* THE DURABLE BASELINE IS A MUTATION, NOT A REF — built 2026-12-05, which is
+ * exactly the fix the comment above QUEUED, and the git pin survives as an
+ * opt-in rather than being deleted.
+ *
+ * The baseline this pass wants is "the same parser with this arm absent", and
+ * `lib-4i.mjs` reaches the arm through exactly ONE import of exactly TWO
+ * refusal predicates. Rewriting that single line inside a materialised HEAD
+ * tree gives the arm-absent parser with every other line held at HEAD, so no
+ * git history is consulted and the judging half can never again age out of a
+ * shallow clone.
+ *
+ * IT IS SHARPER THAN THE REF IN ONE DIRECTION AND WEAKER IN ANOTHER, and both
+ * halves have to be said or the pass over-claims. SHARPER: the ref baseline sat
+ * EIGHT versions behind HEAD, so an "unexplained difference" could have come
+ * from any of them and the pass could not say which — this one isolates the arm
+ * by construction. WEAKER: it can no longer notice a v209..v215 change that
+ * moved these same fields, because both sides now carry it. So the claim
+ * narrows honestly, from *"v208 matches v207 everywhere"* to *"this arm is the
+ * only thing that changes these fields, and only where it should"*, and
+ * `--vs <full-40-char-sha>` still runs the broader comparison wherever the
+ * depth exists.
+ *
+ * THE INERT-MUTATION TRAP IS THE WHOLE RISK, because a neutering that silently
+ * failed would make every "BYTE-IDENTICAL" below VACUOUSLY true — *a broken arm
+ * and an inert arm read the same zero*, which is the same hazard the ref
+ * baseline's own comment names about `HEAD~N`. Three things stop it: the anchor
+ * must appear EXACTLY ONCE or this throws, the materialised base must equal
+ * HEAD, and the catch-up members must be PUBLISHED by the baseline and WITHDRAWN
+ * by the shipped parser on real filing text (the control below). */
+const buildBaseline = async () => {
+  try { execFileSync("git", ["diff", "--quiet", "HEAD", "--", "scripts/lib-4i.mjs", "scripts/lib-effective-date.mjs"], { cwd: ROOT }); }
+  catch { throw new Error("BASELINE: lib-4i.mjs / lib-effective-date.mjs differ from HEAD — a materialised HEAD baseline would not be the code under test"); }
+  const IMPORT = 'import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";';
+  const STUB = 'import { planYearEnd } from "./lib-effective-date.mjs";\n'
+    + "const futureEffectiveGrant = () => null;   /* v207: no date test */\n"
+    + "const catchupMandateRefusal = () => false; /* v207: no mandate refusal */";
+  const dir = materialiseAt("HEAD", "lib-4i.mjs", { label: "arm-absent" }).dir;
+  const fp = path.join(dir, "lib-4i.mjs");
+  const src = readFileSync(fp, "utf8");
+  const n = src.split(IMPORT).length - 1;
+  if (n !== 1)
+    throw new Error(`BASELINE: the lib-effective-date import appears ${n} times in lib-4i.mjs, expected exactly 1 — ` +
+      `the arm moved and this neutering would price nothing`);
+  writeFileSync(fp, src.split(IMPORT).join(STUB));
+  return (await import(fp + "?arm=absent")).extractPlanFeatures;
+};
 const v208 = (await import(new URL("./lib-4i.mjs", import.meta.url).href)).extractPlanFeatures;
-{
+const v207 = has("--vs")
+  ? (await import(materialiseAt(resolveBaseline(BASE_REF), "lib-4i.mjs", { label: "v207" }).entryPath)).extractPlanFeatures
+  : await buildBaseline();
+if (has("--vs")) {
   /* THE BASELINE PIN: a ref that does not exist throws inside materialiseAt, so
    * this cannot silently become the working tree twice. Asserted by asking for
-   * the version constants. */
+   * the version constants. Only meaningful for the REF baseline — under the
+   * mutation baseline both sides ARE the same commit, so this check would
+   * compare 215 against 215 and fail for the wrong reason. */
   const m207 = await import(materialiseAt(BASE_REF, "lib-4i.mjs", { label: "v207b" }).entryPath);
   const m208 = await import(new URL("./lib-4i.mjs", import.meta.url).href);
   ok(`the two sides are DIFFERENT versions (${m207.PARSER_VERSION} vs ${m208.PARSER_VERSION})`,
     m207.PARSER_VERSION !== m208.PARSER_VERSION, `${m207.PARSER_VERSION} -> ${m208.PARSER_VERSION}`);
+}
+{
+  /* THE CONTROL THAT MAKES EVERY "BYTE-IDENTICAL" BELOW MEAN SOMETHING, and it
+   * runs under BOTH baselines. If the two sides agree on these, the baseline is
+   * not arm-absent and the whole pass is vacuous rather than passing.
+   * The catch-up members are the right probes for exactly one reason: the DATE
+   * test cannot reach them (no post-year date in the quote), so only the
+   * neutered `catchupMandateRefusal` can account for a difference — and that
+   * holds with no plan year, which is how the corpus loop calls both sides. */
+  const probes = Object.entries(MEMBERS).filter(([, m]) => m.withdrawn && m.arm === "roth");
+  let seen = 0, moved = 0;
+  for (const [id, m] of probes) {
+    const t = read(m.ack);
+    if (!t) continue;
+    seen++;
+    const base = v207(t, "", { pyb: "2025-01", pye: "" }) || {};
+    const ship = v208(t, "", { pyb: "2025-01", pye: "" }) || {};
+    if (!!base[m.arm] && !ship[m.arm]) moved++;
+    else console.log(`        ${id}: baseline ${!!base[m.arm]} shipped ${!!ship[m.arm]} — expected true/false`);
+  }
+  ok(`control: the baseline really is ARM-ABSENT — ${moved} of ${seen} cached catch-up members publish on it and are withdrawn by the shipped arm`,
+    seen > 0 && moved === seen,
+    `${moved}/${seen} cached — a zero, or any disagreement, means the neutering did nothing and every BYTE-IDENTICAL below is vacuous`);
 }
 const pop = await storePopulation();
 const cached = pop.filter((p) => read(p.ack));
