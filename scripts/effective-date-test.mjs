@@ -76,7 +76,7 @@ const SAMPLE = +one("--sample", 1500), SEED = +one("--seed", 20261122);
 const BASE_REF = one("--vs", "3c0a6d2d");          /* v207 */
 
 const fails = [];
-let MUTCOUNT = 0;
+let MUTCOUNT = 0, MUTUNJUDGED = 0;
 const ok = (label, cond, detail = "") => {
   console.log(`  ${cond ? "ok  " : "FAIL"}  ${label}${detail ? ` — ${detail}` : ""}`);
   if (!cond) fails.push(label);
@@ -576,8 +576,17 @@ console.log(`\n--- 7/7 mutations: each must break a NAMED member ---`);
    * against the real answer and not a remembered one */
   const shipped = {};
   for (const id of Object.keys(MEMBERS)) shipped[id] = flagOf(v208, id);
+  /* A MISSING MEMBER IS PRINTED, NOT CRASHED ON. `flagOf` returns `{miss:true}`
+   * with no `quote` for a filing this container has not cached, and this line
+   * used to read `.quote.slice` on it — a TypeError that was INVISIBLE for as
+   * long as section 6 exited first. Reviving the judging half is what exposed
+   * it, which is this record's *"a red gate early in a job is not one failure,
+   * it is a job that stopped — every later step is unverified rather than
+   * passing"*, met from the inside. */
   for (const id of Object.keys(MEMBERS))
-    console.log(`    shipped: ${id.padEnd(20)} ${MEMBERS[id].arm.padEnd(9)} ${shipped[id].flag ? "YES" : "no "}  ${JSON.stringify(shipped[id].quote.slice(0, 90))}`);
+    console.log(`    shipped: ${id.padEnd(20)} ${MEMBERS[id].arm.padEnd(9)} ` + (shipped[id].miss
+      ? "(filing not cached here — this member cannot be judged)"
+      : `${shipped[id].flag ? "YES" : "no "}  ${JSON.stringify(shipped[id].quote.slice(0, 90))}`));
 
   const MUTS = [
     ["drop the catch-up refusal from the PRIMARY roth arm (the whole 04:xxZ defect)",
@@ -646,6 +655,23 @@ console.log(`\n--- 7/7 mutations: each must break a NAMED member ---`);
         `Its population is priced by tax-flag-gate, not here.`);
       continue;
     }
+    /* UNJUDGED IS NOT DECORATIVE, AND THE DIFFERENCE IS THE WHOLE POINT. The
+     * `broke` loop above skips an uncached member, so a mutation whose named
+     * member is absent from THIS container's corpus would otherwise be reported
+     * as having "broken nothing" — a red that blames the predicate for a
+     * missing download. That is *a gate that fails for a reason that is NOT A
+     * LOSS*, which this record says teaches its reader to pass it flags.
+     * It does not FAIL either, because the corpus is a per-container cache and
+     * a habitually red gate gets ignored. It is counted and surfaced in the
+     * closing verdict instead, so the pass can never claim more than it
+     * judged. */
+    const unjudged = expect.filter((e) => shipped[e] && shipped[e].miss);
+    if (unjudged.length) {
+      MUTUNJUDGED++;
+      console.log(`    UNJUDGED: named member(s) ${unjudged.join("/")} are not cached here, so this mutation proves ` +
+        `nothing in this run — fetch those filings to judge it. NOT the same as a decorative control.`);
+      continue;
+    }
     const named = expect.filter((e) => broke.includes(e));
     if (named.length !== expect.length)
       fails.push(`mutation ${label}: expected to break ${expect.join("/")} and broke ${broke.join(", ") || "nothing"} — the control is decorative`);
@@ -658,4 +684,8 @@ if (fails.length) {
   process.exit(1);
 }
 console.log(`\nPASSED — the predicates are gated at their source, the arms are byte-identical where the date test is silent,` +
-  ` and ${MUTCOUNT} mutations each break a named member.`);
+  ` and ${MUTCOUNT - MUTUNJUDGED} of ${MUTCOUNT} mutations each break a named member` +
+  (MUTUNJUDGED
+    ? `. ${MUTUNJUDGED} could NOT be judged here because their named filings are absent from this container's corpus,` +
+      ` and prove nothing in this run — the verdict says so rather than counting them as passes.`
+    : `.`));
