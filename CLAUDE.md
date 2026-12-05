@@ -1617,9 +1617,40 @@ the publish gate applied before any reader figure, and an accuracy-log entry.
   arm does nothing"* — *a broken arm and an inert arm read the same zero*. The
   control demonstrates it: `--vs HEAD~1` gets past the new resolver (so it is
   not always-fail) and the test's OWN assertion catches the fake baseline at
-  `215 vs 215`. **QUEUED — the durable fix is a MUTATION, not a ref:** slice the
-  shipped predicate and neuter it, the way `lib-vestslice` does for the vesting
-  gate, so the judging half needs no git history. It needs its own controls.
+  `215 vs 215`. **SHIPPED 2026-12-05 — the durable fix is a MUTATION, not a ref, and the
+  judging half is ALIVE for the first time since it died.** `lib-4i` reaches the
+  arm through exactly ONE import of exactly TWO refusal predicates, so rewriting
+  that line inside a materialised HEAD tree gives the arm-absent parser with
+  every other line pinned at HEAD — no git history consulted, so it cannot age
+  out of a shallow clone again. Fully green: **1,510 filings, `afterTax` 0
+  differ, `roth` 0 unexplained, 8 catch-up quotes moved, and 8 of 8 mutations
+  each break a named member.** ***It is SHARPER in one direction and WEAKER in
+  another and both are written into the file:*** the ref baseline sat EIGHT
+  versions behind HEAD so an unexplained difference could have come from any of
+  them, while this isolates the arm — but it can no longer see a v209..v215
+  change that moved these same fields, so the claim narrows from "v208 matches
+  v207 everywhere" to "this arm is the only thing changing these fields, and
+  only where it should". `--vs <full-40-char-sha>` is KEPT for the broader
+  comparison, and the `PARSER_VERSION` assertion now runs only under it, because
+  under the mutation baseline both sides are one commit and it would compare 215
+  against 215. The inert-mutation trap has three controls that can each fail:
+  the anchor must appear exactly once, the base must equal HEAD, and the cached
+  catch-up members must be PUBLISHED by the baseline and WITHDRAWN by the
+  shipped arm (3/3). **CI still runs `--quick` only** — the judging half needs
+  the filing corpus, which CI has no copy of.
+  ***AND REVIVING IT IMMEDIATELY EXPOSED TWO DEFECTS SECTION 6 HAD BEEN
+  MASKING, which is this file's own "a red gate early in a job is not one
+  failure, it is a job that stopped" met inside its own suite.*** Section 7
+  crashed on `shipped[id].quote.slice` for an uncached member (`flagOf` returns
+  `{miss:true}` with no `quote`), certain to fire because 4 of 11 pinned members
+  were uncached here; and its verdict would then have read *"expected to break
+  aijj and broke nothing — the control is decorative"*, blaming the predicate
+  for a missing download. An uncached named member is now counted UNJUDGED,
+  named, and SUBTRACTED from the closing line so the pass cannot claim more
+  than it judged — it does not FAIL, because the corpus is a per-container
+  cache and *a habitually red gate teaches its reader to ignore it*. The four
+  filings were then fetched (`ensure(acks, {download:true})`, 4 of 4, no
+  failures), which is what took the mutations from 4 UNJUDGED to 8 of 8.
   ***AND THE HONEST PART: this entry had to be WRITTEN AFRESH because the note
   carrying the old diagnosis was swept into `docs/closed-classes.md` by the
   2026-11-24 registration trim, an hour before I went to work it.*** Two live
