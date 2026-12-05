@@ -97,7 +97,7 @@ const CLAIMS = [
   },
   {
     label: "universe plans",
-    pin: "plans / 119,907,098 participants / overall",
+    pin: "plans / 119,994,218 participants / overall",
     read: () => { const m = /\*\*([\d,]+) plans \/ [\d,]+ participants \/ overall/.exec(flat); return m && num(m[1]); },
     derive: () => trail.plans,
     note: "the trail's `plans`",

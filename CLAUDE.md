@@ -1268,11 +1268,17 @@ estimate: it refutes itself the moment a new import appears.
 
 **THE LEDGER IS THE QUEUE.** `node scripts/ledger-report.mjs` prints the one
 participant-weighted scalar and the addressable gap per field; it is DERIVED and
-must never be copied forward. Re-derived 2026-11-25 from the store run #902
-left on this branch plus the six-ack repair — **SETTLED, `pv` 215 at 99.7% of
-acks**, which clears the partial-store gate:
-**115,641 plans / 119,907,098 participants / overall 80.14%**, 80,838,951
+must never be copied forward. Re-derived 2026-12-05 after adopting main's ten
+days of ingest across the owner's pause — **`pv` 215**, which clears the
+partial-store gate:
+**115,775 plans / 119,994,218 participants / overall 80.26%**, 80,163,443
 participant-cells addressable, with addressable gaps below.
+***AND THE SCALAR ROSE 80.14 -> 80.26 WITH NO AGENT WORK AT ALL***, which is
+worth more than the 0.12 it moved: the eleven-day pause ran the pipeline and
+nothing else, so that rise is the DURABLE layer ingesting fresh filings — 134
+new plans and +577 `vesting` plans at a fixed parser version. *A metric this
+record treats as the agent layer's scoreboard also moves on data alone*, so a
+rise between two cycles is not evidence that a ship landed.
 **THE SCALAR CROSSED 80% ON v214**, and the history is the
 reason the number means anything: v208 withdrew a future-effective or
 catch-up-mandate Roth/after-tax yes from 865 plans, so `contributions` fell
@@ -1290,11 +1296,11 @@ alone.
 
 | field | shown | readers with no answer | owner agent |
 |---|---|---|---|
-| contributions (pre-tax / Roth / after-tax / brokerage) | 66.05% | **40.71M** | `tier-a-contributions` |
-| match | 70.89% | **18.52M** (13.63M withheld on purpose) | `tier-a-plan-terms` |
-| vesting | 80.34% | **8.99M** (12.73M withheld on purpose) | `tier-a-plan-terms` |
-| custodian / recordkeeper | 90.22% | **11.72M** — but **CLOSED**, see below | `tier-a-custodian` |
-| fund menu | 93.52% | **0.90M** (6.25M withheld on purpose) | `tier-a-lineup` |
+| contributions (pre-tax / Roth / after-tax / brokerage) | 66.3% | **40.50M** | `tier-a-contributions` |
+| match | 71.2% | **18.29M** (13.55M withheld on purpose) | `tier-a-plan-terms` |
+| vesting | 80.5% | **8.75M** (12.81M withheld on purpose) | `tier-a-plan-terms` |
+| custodian / recordkeeper | 90.2% | **11.74M** — but **CLOSED**, see below | `tier-a-custodian` |
+| fund menu | 93.5% | **0.89M** (6.34M withheld on purpose) | `tier-a-lineup` |
 
 ***CONTRIBUTIONS NOW LEADS BY 22.2M READERS, which is more than the next two
 fields combined*** — and its 40.71M is `partial`, not `absent`: 34.35M of it is
@@ -2002,7 +2008,10 @@ because most carry a refuted route that must not be rebuilt.
   consultant, advisor or broker as the recordkeeper, of which ~36 are
   unarguable (an accountant is never a recordkeeper). The fix needs no new
   source and moves up to ~2,200 published names.
-- **`overshoot` 366 -> 764 -> 679 -> 683 is a DOL refresh, not a regression**
+- **`overshoot` 366 -> 764 -> 679 -> 683 -> 675 is a DOL refresh, not a
+  regression** (675 read 2026-12-05 off main's ingest, with no parser change
+  between — which is the entry's own claim demonstrated once more, in the
+  downward direction this time)
   (764 attributed 2026-11-05 at `PARSER_VERSION` 204; v205's re-parse took it to
   679 / 762,169 readers, withdrawing junk rather than fixing the cause; **v206
   took it to 683 / 762,739 readers**, a +4 the v206 arm cannot have caused since
