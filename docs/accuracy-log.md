@@ -66928,3 +66928,58 @@ v211's gate imports it and parser LABELS would move. *A safety argument belongs
 to a MECHANISM, not to the file it happens to sit in.* **PREVENTION:** the
 fixture is verified rather than recorded, and earned its keep at once by failing
 BY NAME on a pin whose ack year I transcribed 2026 for 2025.
+
+## 2026-12-05 — THE DAILY REFRESH IS DURABLE AND ITS DELIVERY IS NOT: 11 DAYS OF HONESTLY-DATED STALE RETURNS
+
+**What was wrong.** For the eleven days of the owner's pause the live site served
+year-to-date returns frozen at **2026-11-24** while `data/fund-facts.json` on the
+dev branch was refreshed every morning, reaching **2026-12-04**. At the moment
+the pause lifted, **8,652 of 15,074 funds** held a figure on main staler than the
+one already sourced, dated and checker-validated on the branch, and 94 carried no
+`ytd` at all where the branch had one. FXAIX published **6.26%** where the
+branch's store said **7.74%**.
+
+**What it is NOT, and the distinction is the whole finding.** This is not a false
+claim. `app.js` requires `ytdAsOf` and renders every return as *"as of
+&lt;date&gt;"*, so a reader saw a true figure correctly dated 2026-11-24. The
+defect is DELIVERY LAG on a figure advertised as daily, which is a different and
+lesser thing than a wrong number — and the dated render is exactly what keeps it
+lesser. *A pipeline that labels its own staleness converts an accuracy defect
+into a freshness one.*
+
+**The cause, read off the workflow rather than inferred.**
+`.github/workflows/fund-facts.yml:61` checks out `ref:
+claude/wampo-401k-live-nx1t4o` and its final step commits to that same dev
+branch. So the refresh is DURABLE in the sense this record uses — a workflow that
+runs whether or not a session exists — but its path to a reader runs through a
+MIRROR, which only a session performs. The one dataset described as refreshed
+daily is therefore gated on the fragile layer, and nothing in the system says so
+when no session mirrors.
+
+**The change.** The pause-end reconcile took the branch's side on the fund-facts
+family against main's ten-days-newer plan stores — the resolution rule inverting
+per file class within a single merge — then regenerated `fund-facts.js` from the
+resolved JSON and re-stamped, moving one cache-buster
+(`65c24825 -> 2714a8dd`). Without that restamp the 8,652 refreshed figures would
+have landed in git and reached no reader, the failure this record already carries
+from 2026-11-06.
+
+**AND THE MEASUREMENT NEARLY REPORTED THE OPPOSITE.** Priced against MAIN, git's
+automatic line-merge of the pretty-printed JSON reads *"0 entries staler, 7,402
+fresher"* — a comfortable number that invites a commit. Priced against the
+BRANCH, the side that actually held the fresh data, the same mixture is **8,652
+staler and 0 fresher**. Nothing conflicted, so nothing announced it. *A merge of
+two parents must be priced against BOTH: a mixture can be worse than either, and
+the one-sided comparison is the flattering one.*
+
+**Prevention.** (1) The reconcile rule is now recorded as belonging to a
+measurement per file class, not to a file class remembered from the previous
+merge. (2) `fund-facts.js` is regenerated from the resolved JSON after any merge
+that touches it, never adopted from a side; `gen-fund-facts-asset.mjs --check`
+and `stamp-assets --check` are both in `site-test.yml` and both would have caught
+an un-regenerated asset. (3) UNBUILT, and the real fix: the refresh has no
+watcher on its own delivery. A staleness check keyed on the gap between
+`fund-facts.json`'s newest `ytdAsOf` and the copy served from `main` would have
+named this on day two — and it belongs on a SCHEDULE rather than in a gate, for
+the reason `sec-tickers.yml` already records: the watcher a gate cannot be is a
+schedule.
