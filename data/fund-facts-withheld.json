@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
   "VBTLX": {
-   "rows": 849,
-   "readers": 4412121,
-   "plans": 846,
+   "rows": 852,
+   "readers": 4596224,
+   "plans": 849,
    "sourceName": "Vanguard Total Bond Market Index Fund Admiral Shares",
    "filed": [
     {
@@ -23,7 +23,7 @@
   },
   "VSMAX": {
    "rows": 698,
-   "readers": 4230206,
+   "readers": 4296916,
    "plans": 695,
    "sourceName": "Vanguard Morningstar Small-Cap Index Fund Admiral Shares",
    "filed": [
@@ -33,33 +33,33 @@
      "name": "Vanguard Small-Cap Index Fund Institutional Shares"
     },
     {
-     "n": 58,
+     "n": 57,
      "cls": "inst",
      "name": "Vanguard Small Cap Index Instl"
     }
    ]
   },
   "VIMAX": {
-   "rows": 641,
-   "readers": 3869934,
-   "plans": 640,
+   "rows": 640,
+   "readers": 3869101,
+   "plans": 639,
    "sourceName": "Vanguard Morningstar Mid-Cap Index Fund Admiral Shares",
    "filed": [
     {
-     "n": 110,
+     "n": 108,
      "cls": "inst",
      "name": "Vanguard Mid-Cap Index Fund Institutional Shares"
     },
     {
-     "n": 42,
+     "n": 41,
      "cls": "inst",
-     "name": "Vanguard Mid Cap Index Instl"
+     "name": "VANGUARD MIDCAP INDEX INSTL"
     }
    ]
   },
   "VTIAX": {
    "rows": 520,
-   "readers": 2852143,
+   "readers": 2857228,
    "plans": 519,
    "sourceName": "Vanguard Total International Stock Index Fund Admiral Shares",
    "filed": [
@@ -77,30 +77,30 @@
   },
   "DODGX": {
    "rows": 426,
-   "readers": 2322600,
+   "readers": 2315432,
    "plans": 422,
    "sourceName": "Dodge & Cox Stock Fund Class I",
    "filed": [
     {
-     "n": 226,
+     "n": 225,
      "cls": "x",
      "name": "Dodge & Cox Stock Fund Class X"
     },
     {
-     "n": 51,
+     "n": 50,
      "cls": "x",
      "name": "Stock Fund Class X"
     }
    ]
   },
   "DODIX": {
-   "rows": 619,
-   "readers": 1597747,
-   "plans": 617,
+   "rows": 621,
+   "readers": 1599395,
+   "plans": 619,
    "sourceName": "Dodge & Cox Income Fund Class I",
    "filed": [
     {
-     "n": 254,
+     "n": 255,
      "cls": "x",
      "name": "Dodge & Cox Income Fund Class X"
     },
@@ -112,9 +112,9 @@
    ]
   },
   "VEXAX": {
-   "rows": 334,
-   "readers": 1513618,
-   "plans": 332,
+   "rows": 330,
+   "readers": 1501307,
+   "plans": 328,
    "sourceName": "Vanguard Extended Market Index Fund Admiral Shares",
    "filed": [
     {
@@ -130,13 +130,13 @@
    ]
   },
   "VTSAX": {
-   "rows": 232,
-   "readers": 998960,
-   "plans": 231,
+   "rows": 230,
+   "readers": 785743,
+   "plans": 229,
    "sourceName": "Vanguard Morningstar Total Stock Market Index Fund Admiral Shares",
    "filed": [
     {
-     "n": 35,
+     "n": 32,
      "cls": "inst",
      "name": "Vanguard Total Stock Market Index Fund Institutional Shares"
     },
@@ -148,13 +148,13 @@
    ]
   },
   "MEIKX": {
-   "rows": 492,
-   "readers": 647991,
-   "plans": 470,
+   "rows": 490,
+   "readers": 645161,
+   "plans": 468,
    "sourceName": "MFS Value Fund Class R6",
    "filed": [
     {
-     "n": 72,
+     "n": 75,
      "cls": "r3",
      "name": "MFS Value R3"
     },
@@ -185,7 +185,7 @@
   },
   "VWENX": {
    "rows": 77,
-   "readers": 346522,
+   "readers": 346532,
    "plans": 77,
    "sourceName": "Vanguard Wellington Fund Admiral Shares",
    "filed": [
@@ -202,9 +202,9 @@
    ]
   },
   "OAKIX": {
-   "rows": 167,
-   "readers": 275588,
-   "plans": 162,
+   "rows": 166,
+   "readers": 270395,
+   "plans": 161,
    "sourceName": "Oakmark International Fund Investor Class",
    "filed": [
     {
@@ -213,9 +213,27 @@
      "name": "Oakmark International R6"
     },
     {
-     "n": 14,
+     "n": 13,
      "cls": "inst",
      "name": "Oakmark International Institutional"
+    }
+   ]
+  },
+  "MWTIX": {
+   "rows": 37,
+   "readers": 206784,
+   "plans": 37,
+   "sourceName": "TCW MetWest Total Return Bond Fund Class I",
+   "filed": [
+    {
+     "n": 5,
+     "cls": "m",
+     "name": "TCW MetWest Total Return Bond Fund Class M"
+    },
+    {
+     "n": 4,
+     "cls": "m",
+     "name": "Metropolitan West Total Return Bond Fund Class M"
     }
    ]
   },
@@ -238,13 +256,13 @@
    ]
   },
   "WFSPX": {
-   "rows": 202,
-   "readers": 130147,
-   "plans": 199,
+   "rows": 204,
+   "readers": 130747,
+   "plans": 200,
    "sourceName": "iShares S&P 500 Index Fund Class K",
    "filed": [
     {
-     "n": 40,
+     "n": 41,
      "cls": "inst",
      "name": "iShares S&P 500 Index Instl"
     },
@@ -256,9 +274,9 @@
    ]
   },
   "OIEJX": {
-   "rows": 61,
-   "readers": 116702,
-   "plans": 61,
+   "rows": 60,
+   "readers": 116405,
+   "plans": 60,
    "sourceName": "JPMorgan Equity Income Fund Class R6",
    "filed": [
     {
@@ -275,7 +293,7 @@
   },
   "VWNAX": {
    "rows": 66,
-   "readers": 115685,
+   "readers": 115695,
    "plans": 66,
    "sourceName": "Vanguard Windsor II Fund Admiral Shares",
    "filed": [
@@ -293,7 +311,7 @@
   },
   "PTTRX": {
    "rows": 73,
-   "readers": 76179,
+   "readers": 75502,
    "plans": 73,
    "sourceName": "PIMCO Total Return Fund Institutional Class",
    "filed": [
@@ -310,9 +328,9 @@
    ]
   },
   "PIMIX": {
-   "rows": 40,
-   "readers": 55647,
-   "plans": 40,
+   "rows": 41,
+   "readers": 55864,
+   "plans": 41,
    "sourceName": "PIMCO Income Fund Institutional Class",
    "filed": [
     {
@@ -358,32 +376,14 @@
     }
    ]
   },
-  "MWTIX": {
-   "rows": 35,
-   "readers": 28502,
-   "plans": 35,
-   "sourceName": "TCW MetWest Total Return Bond Fund Class I",
-   "filed": [
-    {
-     "n": 5,
-     "cls": "m",
-     "name": "TCW MetWest Total Return Bond Fund Class M"
-    },
-    {
-     "n": 4,
-     "cls": "m",
-     "name": "Metropolitan West Total Return Bond Fund Class M"
-    }
-   ]
-  },
   "PBFKX": {
-   "rows": 28,
-   "readers": 26817,
-   "plans": 28,
+   "rows": 29,
+   "readers": 27044,
+   "plans": 29,
    "sourceName": "Victory Pioneer Bond Fund Class R6",
    "filed": [
     {
-     "n": 11,
+     "n": 12,
      "cls": "k",
      "name": "Pioneer Bond Fund Class K"
     },
@@ -408,9 +408,9 @@
    ]
   },
   "BCOIX": {
-   "rows": 27,
-   "readers": 19431,
-   "plans": 27,
+   "rows": 28,
+   "readers": 19582,
+   "plans": 28,
    "sourceName": "Baird Core Plus Bond Fund Institutional Class",
    "filed": [
     {
@@ -479,28 +479,10 @@
     }
    ]
   },
-  "HACAX": {
-   "rows": 15,
-   "readers": 15839,
-   "plans": 15,
-   "sourceName": "Harbor Capital Appreciation Fund Institutional Class",
-   "filed": [
-    {
-     "n": 5,
-     "cls": "investor",
-     "name": "Harbor Capital Appreciation Fund Investor Class"
-    },
-    {
-     "n": 2,
-     "cls": "r",
-     "name": "Harbor Capital Appreciation CL R"
-    }
-   ]
-  },
   "VPMAX": {
-   "rows": 34,
-   "readers": 15739,
-   "plans": 34,
+   "rows": 35,
+   "readers": 15884,
+   "plans": 35,
    "sourceName": "Vanguard PRIMECAP Fund Admiral Shares",
    "filed": [
     {
@@ -512,6 +494,24 @@
      "n": 5,
      "cls": "investor",
      "name": "PRIMECAP Fund Investor Shares"
+    }
+   ]
+  },
+  "HACAX": {
+   "rows": 14,
+   "readers": 15599,
+   "plans": 14,
+   "sourceName": "Harbor Capital Appreciation Fund Institutional Class",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "investor",
+     "name": "Harbor Capital Appreciation Fund Investor Class"
+    },
+    {
+     "n": 2,
+     "cls": "r",
+     "name": "Harbor Capital Appreciation CL R"
     }
    ]
   },
@@ -547,20 +547,20 @@
    ]
   },
   "VSIAX": {
-   "rows": 4,
-   "readers": 14222,
-   "plans": 4,
+   "rows": 3,
+   "readers": 13184,
+   "plans": 3,
    "sourceName": "Vanguard Morningstar Small-Cap Value Index Fund Admiral Shares",
    "filed": [
     {
      "n": 1,
-     "cls": "r6",
-     "name": "‘Vanguard Small Cap Value Index Admiral UGVVX JPMorgan Growth Advantage R6"
+     "cls": "inst",
+     "name": "Small Cap Value Index Admiral Fund i"
     },
     {
      "n": 1,
-     "cls": "inst",
-     "name": "Small Cap Value Index Admiral Fund i"
+     "cls": "z",
+     "name": "Vanguard Small Cap Value Index Admiral z"
     }
    ]
   },
@@ -730,9 +730,9 @@
    ]
   },
   "WFBIX": {
-   "rows": 10,
-   "readers": 8613,
-   "plans": 10,
+   "rows": 11,
+   "readers": 9336,
+   "plans": 11,
    "sourceName": "iShares U.S. Aggregate Bond Index Fund Class K",
    "filed": [
     {
@@ -1918,19 +1918,6 @@
      "n": 1,
      "cls": "r",
      "name": "American Funds Capital Income Builder® - Class R·6"
-    }
-   ]
-  },
-  "VTWAX": {
-   "rows": 1,
-   "readers": 326,
-   "plans": 1,
-   "sourceName": "Vanguard Total World Stock Index Fund Admiral Shares",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "Vanguard Total World Stock Index Admiral IWCMEX —— WCM Focused Emerging Markets Instl"
     }
    ]
   },
