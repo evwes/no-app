@@ -363,6 +363,18 @@ official Form 5500 instructions in `docs/form5500-instructions-2025.txt`
   reads exactly like "nothing needed refreshing". The job regenerates
   `fund-facts.js` and re-stamps in the same run: *without that a refreshed
   figure lands in git and no reader sees it.*
+  **AND IT COMMITS TO THE DEV BRANCH, SO THE REFRESH IS DURABLE AND ITS
+  DELIVERY IS NOT — WATCHED SINCE 2026-12-06.** `fund-facts.yml:61` checks out
+  `claude/wampo-401k-live-nx1t4o`; readers are served main, and only
+  `mirror.sh` moves a figure between them. That gap reached **10 days / 8,652
+  funds** behind over the owner's pause, with nothing FALSE published (every
+  figure renders "as of <date>"), so no accuracy gate and no coverage key could
+  see it. `scripts/fundfacts-delivery.mjs` +
+  `.github/workflows/fundfacts-delivery.yml` (daily 18:47 UTC, fails past 3
+  days) measure the lag, the PER-TICKER count behind it — a lag of 0 is
+  compatible with thousands behind, since one fresh entry sets the newest date —
+  and main's stamp against main's own asset. On a SCHEDULE, not a gate: *the
+  whole failure is that nothing pushed*, so there was no commit to gate.
 - **AN EMPLOYER-STOCK TICKER IS NOT A FUND, AND A WORK LIST BUILT FROM FILED
   NAMES WILL CONTAIN THEM.** `IBM`, `WMT` and `CVS` all reached a sourcing work
   list on 2026-11-13, every one because the HOLDING's name carries a
@@ -943,7 +955,7 @@ old-version tail. A second large `pv` cohort means a PARTIAL store
 harsher threshold because a 403 PRESERVES the stored entry and an extraction
 failure DESTROYS it.
 
-**THE HIGH BASELINE IS 6 — SO DERIVE IT FROM THE TRAIL'S `high` KEY AND NEVER
+**THE HIGH BASELINE IS 7 — SO DERIVE IT FROM THE TRAIL'S `high` KEY AND NEVER
 FROM THIS SENTENCE.** It has read 4, 7, 6, 13 and 12 inside a fortnight, and
 **the 13 and the 12 each appear on EXACTLY ONE LINE** — v206's and v207's CI
 merges, where `reparse-loss` findings are raised from a run artifact that exists
@@ -955,9 +967,17 @@ file per re-parse, each stale within hours, and site-test red on the dev branch
 every time it rebased onto a main whose data had moved. *A habitually red gate
 teaches its reader to ignore it*, which is the thing this check exists to
 prevent. The mode still FOLLOWS a real change, since the cron delivers every
-~4.4h. The 6 standing findings are **4 `contrib` + `lineup-overshoot` + `fair-value-note`**
-plus `fabricated-name`, with `audit-generic-names` sitting above its 230
-escalation threshold so that HIGH is STANDING rather than absent.
+~4.4h, **and it just did: 6 -> 7 on 2026-12-01, held for 13 consecutive lines,
+so this is a STANDING change and not the one-line CI excursion described
+below.** The 7 standing findings, read off the auto-managed issue rather than
+remembered: **4 `contrib` + `lineup-overshoot` + `fabricated-name` + a NEW
+`avg-balance`** — Integrated Finance And Accounting Solutions (510615428|001),
+$5.4M average on assets $5M over **ONE** participant-with-a-balance, which
+arrived with a DOL refresh during the owner's pause and is a question about the
+FILING's count rather than about our arithmetic. (The enumeration this replaced
+listed `fair-value-note` and summed to seven items under a baseline of six; no
+such finding is in the live issue. *A hand-written list of a derived number's
+parts goes stale the same way the number does.*)
 ***A hand-corrected number goes stale exactly as fast as the one it replaced***,
 which is why `scripts/record-check.mjs` derives this one and three others from
 the store on every frontend push — and why this paragraph was cut from 25 lines

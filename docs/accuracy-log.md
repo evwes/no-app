@@ -66977,9 +66977,55 @@ measurement per file class, not to a file class remembered from the previous
 merge. (2) `fund-facts.js` is regenerated from the resolved JSON after any merge
 that touches it, never adopted from a side; `gen-fund-facts-asset.mjs --check`
 and `stamp-assets --check` are both in `site-test.yml` and both would have caught
-an un-regenerated asset. (3) UNBUILT, and the real fix: the refresh has no
-watcher on its own delivery. A staleness check keyed on the gap between
-`fund-facts.json`'s newest `ytdAsOf` and the copy served from `main` would have
-named this on day two — and it belongs on a SCHEDULE rather than in a gate, for
-the reason `sec-tickers.yml` already records: the watcher a gate cannot be is a
-schedule.
+an un-regenerated asset. (3) **BUILT 2026-12-06** — `scripts/fundfacts-delivery.mjs`
+on a daily schedule (`.github/workflows/fundfacts-delivery.yml`, 18:47 UTC =
+13:47 ET, after both the 03:00 ET refresh and the 07:59 ET cycle that would
+normally mirror it), failing past a 3-day tolerance. On a SCHEDULE rather than
+in a gate for the reason `sec-tickers.yml` already records — *the watcher a gate
+cannot be is a schedule* — and deliberately NOT inside `fund-facts.yml`'s own
+job, where main is behind BY CONSTRUCTION the moment that job commits, which
+would make it red every morning and teach its reader to ignore it.
+
+**AND THE HEADLINE LAG IS THE FLATTERING HALF, SO IT MEASURES THREE THINGS.**
+One fresh entry sets the newest date, so a lag of 0 is compatible with thousands
+of entries behind: it also counts, PER TICKER, how many funds the dev branch has
+a newer `ytdAsOf` for than main's asset carries, and how many main serves with
+no YTD at all. Third, it checks main's `index.html` stamp against the sha256 of
+main's OWN `fund-facts.js` — a different failure, where the asset reaches main
+and a returning browser keeps its cached copy anyway. The two sides are read
+from DIFFERENT artifacts on purpose: `fresh` is the STORE, which is what the
+refresh writes, and `served` is the ASSET, which is what a browser downloads.
+Store-to-store would miss a regenerate that never happened; asset-to-asset would
+miss a sourced figure the generator dropped, which is the 2026-11-17 defect.
+
+**THE RETRO CONTROL IS WHAT MAKES IT CREDIBLE, AND IT REPRODUCES THIS ENTRY'S
+OWN FIGURES DIGIT FOR DIGIT FROM AN UNRELATED ROUTE.** Pointed at what main
+actually served through the pause against what the refresh actually had
+(`--served a0a4af8 --fresh 4f88ce4`): **LAG 10 days, 8,652 funds behind, 94
+served no YTD at all** — the same 8,652 and the same 94 measured by hand the day
+before by comparing git's line-merge against the branch, which is a different
+comparison of different artifacts. *A second instrument reproducing a recorded
+figure is stronger evidence than the original, because it cannot have been
+fitted to it.* Today it reads LAG 0 / 0 behind / stamp match.
+
+**ITS PASS IS A ZERO, WHICH IS EXACTLY WHEN A BROKEN COMPARISON LOOKS LIKE A
+HEALTHY DELIVERY**, so `--selftest` runs in the workflow ABOVE the measurement
+and shows the instrument both ways: identity reads 0, a 7-entry perturbation
+reads exactly 7, a stripped YTD reads `lost=1` (a harness that cannot express a
+loss has not measured one — this is the 94-funds case), swapping the sides reads
+`ahead` rather than `staler` so a mirror AHEAD of the refresh is not called a
+failure, and both a 1-entry asset and an asset with no `FUND_FACTS` literal
+THROW rather than reporting a clean delivery. 9 of 9 pass.
+
+**AND THE WORKFLOW'S FIRST DRAFT CARRIED A FALSE SAFETY CLAIM, CAUGHT BEFORE
+SHIPPING BY READING THE SIX CRONS ALREADY IN THIS REPO.** It was written as
+`CRON_TZ=America/New_York 47 13 * * *` under a comment saying the schedule
+therefore "cannot drift at a DST change". GitHub Actions cron is UTC-only;
+CRON_TZ is what the MCP Routines accept. The expression would at best be
+ignored and at worst never fire, under a comment asserting it was safe —
+*nothing executes a comment*, and this is the project's own
+`CRON_TZ`-vs-`et-schedule` boundary failing in the dangerous direction. Replaced
+with plain UTC plus the honest consequence written down, the way `fund-facts.yml`
+already does it: it becomes 14:47 ET after the 2026-03-08 transition, which
+costs a watcher with a three-DAY tolerance nothing, but is recorded because the
+next block copied from this one may not have that slack.

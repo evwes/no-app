@@ -1,0 +1,98 @@
+name: Fund-facts delivery watch
+
+# IS THE DAILY YTD REFRESH REACHING A READER?
+#
+# `fund-facts.yml` sources the day's figures at 03:00 ET, regenerates
+# `fund-facts.js`, re-stamps `index.html` — and commits all of it to the DEV
+# BRANCH (`fund-facts.yml:61`). Readers are served `main`. The only thing that
+# moves a sourced figure from one to the other is a session running
+# `scripts/mirror.sh`.
+#
+# On 2026-12-05 that gap was measured at TEN DAYS by as-of date: 8,652 funds'
+# YTD returns sat refreshed on the dev branch dated 2026-12-04 while every
+# visitor was served figures dated 2026-11-24, and 94 were served no YTD at
+# all. Nothing published was FALSE — `app.js` requires `ytdAsOf` and prints
+# "as of <date>" beside every figure — so no accuracy gate could see it and no
+# coverage key moved.
+#
+# WHY A SCHEDULE AND NOT A GATE, which is this project's own conclusion from
+# the ticker table three weeks earlier: a gate fires on a push, and the whole
+# failure is that NOTHING PUSHED. Through the owner's pause the refresh ran
+# every morning and the lag grew every morning with no commit to gate.
+# *The watcher a gate cannot be is a schedule.*
+#
+# AND NOT IN `fund-facts.yml`'s OWN JOB: the moment that job commits, main is
+# behind by construction, so the check would be red every single morning —
+# and a habitually red gate teaches its reader to ignore it.
+#
+# 13:47 ET is chosen, not arbitrary: it sits AFTER the 03:00 ET refresh and
+# after the 07:59 ET daily cycle that would normally mirror it, so a red run
+# means the mirror genuinely did not happen rather than that it has not
+# happened yet. The minute is off the hour and the half hour, and the hour is
+# outside 9 AM – noon Eastern, both for the reasons CLAUDE.md records about
+# cron de-prioritisation.
+#
+# AND IT IS PLAIN UTC, WHICH THE FIRST DRAFT OF THIS FILE GOT WRONG IN THE
+# DANGEROUS DIRECTION. It carried `CRON_TZ=America/New_York 47 13 * * *` under
+# a comment claiming the schedule therefore "cannot drift at a DST change".
+# GitHub Actions cron is UTC-only — CRON_TZ is a thing the MCP Routines accept,
+# not this — so the expression would at best be ignored and at worst never
+# fire, under a comment asserting it was safe. *Nothing executes a comment.*
+# Every other cron in this repo (six of them) is plain UTC, and `fund-facts.yml`
+# writes down the honest consequence rather than hiding it, so this does too:
+#
+#   `node scripts/et-schedule.mjs --check 18 47 13 47` reads
+#   "OK — that is the intended 13:47 Eastern" TODAY, under EST. After the
+#   2026-03-08 transition it becomes 14:47 Eastern and must be re-checked —
+#   a fixed UTC cron is right for eight months and silently an hour wrong for
+#   the rest. An hour of drift costs this watcher nothing, because its
+#   tolerance is three DAYS; it is written down because the next person to
+#   copy this block may not have that slack.
+
+on:
+  schedule:
+    - cron: "47 18 * * *"   # 13:47 Eastern under EST — see the note above
+  workflow_dispatch:
+    inputs:
+      max_lag:
+        description: "days of lag tolerated before the run fails"
+        required: false
+        default: "3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fundfacts-delivery
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # DEPTH 1 ON BOTH REFS. The check reads two blobs through `git show` and
+      # consults no history whatever, so the 13 minutes `fetch-depth: 0` cost
+      # `sec-tickers.yml` on a repo holding ~300 MB in `data/` buys nothing
+      # here. Both refs are fetched explicitly because the comparison IS
+      # main against the dev branch; a single-branch checkout measures nothing.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Fetch the dev branch tip as well
+        run: |
+          git fetch --depth=1 origin main claude/wampo-401k-live-nx1t4o
+          git rev-parse origin/main origin/claude/wampo-401k-live-nx1t4o
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # THE CONTROLS FIRST, AND THEY ARE NOT DECORATIVE HERE. A pass is a ZERO,
+      # which is exactly when a broken comparison is indistinguishable from a
+      # healthy delivery. The selftest shows the instrument both ways — a ref
+      # against itself reads 0, a perturbed copy reads the perturbation exactly
+      # — so an "ok" below means something.
+      - name: Controls — the watcher must be able to SEE a gap
+        run: node scripts/fundfacts-delivery.mjs --selftest
+      - name: Is the refresh reaching readers?
+        run: node scripts/fundfacts-delivery.mjs --max-lag "${{ inputs.max_lag || '3' }}"
