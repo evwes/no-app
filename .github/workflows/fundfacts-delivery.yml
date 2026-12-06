@@ -94,5 +94,10 @@ jobs:
       # — so an "ok" below means something.
       - name: Controls — the watcher must be able to SEE a gap
         run: node scripts/fundfacts-delivery.mjs --selftest
+      # `--max-age` keeps its default of 5, which the script derives from the
+      # source's own calendar: no figure is ever dated on a weekend, so an age
+      # of 2 on a Sunday and 3 on a Monday is correct BY CONSTRUCTION, and the
+      # slack above that covers one skipped refresh plus a holiday. That arm is
+      # the one that can see the REFRESH dying, which the lag cannot.
       - name: Is the refresh reaching readers?
         run: node scripts/fundfacts-delivery.mjs --max-lag "${{ inputs.max_lag || '3' }}"

@@ -35,7 +35,16 @@
  *      "0 staler, 7,402 fresher" against one parent and "8,652 staler, 94 YTDs
  *      lost" against the other. *A merge of two parents must be priced against
  *      BOTH*, and so must a delivery.
- *   3. STAMP — main's `index.html` cache-buster for `fund-facts.js` against the
+ *   3. AGE — how old the figures a READER is served actually are, against
+ *      today. **The lag is blind to the refresh dying**, which is the defect
+ *      this arm closes and which was found within a day of shipping the other
+ *      two: lag is dev-against-main, so if `fund-facts.yml` stopped running
+ *      altogether both sides would age together, the lag would read 0 forever
+ *      and this watcher would report "ok" indefinitely. *A check is a published
+ *      claim*, and "the refresh is reaching readers" was the wrong claim to
+ *      make from a differential alone. Lag names WHICH layer failed; age says
+ *      whether a reader is affected at all, and it catches both layers.
+ *   4. STAMP — main's `index.html` cache-buster for `fund-facts.js` against the
  *      sha256 of main's OWN `fund-facts.js`. A mismatch means main's asset was
  *      committed without a re-stamp, so a returning browser keeps the copy it
  *      already has and the figures reach nobody even though they are on main.
@@ -63,6 +72,25 @@ const arg = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] 
 const SERVED = arg("--served", "origin/main");
 const FRESH = arg("--fresh", "origin/claude/wampo-401k-live-nx1t4o");
 const MAX_LAG = Number(arg("--max-lag", "3"));
+
+/* THE AGE TOLERANCE IS DERIVED FROM THE SOURCE'S OWN CALENDAR, NOT CHOSEN.
+ * Measured over all 13,781 dated entries on 2026-12-06: **zero funds are ever
+ * dated on a Saturday or a Sunday** (Sat 0, Sun 0), because the figure is a
+ * trading-day close. So on a Sunday the newest possible date is already 2 days
+ * old and on a Monday morning, before that day's refresh lands, 3 — BY
+ * CONSTRUCTION, and a tolerance under 3 would be red every weekend with
+ * nothing wrong. *A habitually red gate teaches its reader to ignore it.*
+ *
+ * 3 is therefore the floor, not the tolerance. Two measured excursions sit on
+ * top of it: the refresh's own schedule is late and irregular in exactly the
+ * way CLAUDE.md records of this repo's crons — its last six runs fired at
+ * 16:52Z, 16:41Z, 09:56Z, 05:31Z, 20:55Z and 16:47Z against a configured
+ * 08:00Z, and 2026-12-01 was SKIPPED outright (a 32-hour gap) — and a holiday
+ * Monday adds one more. Hence 5. `--max-age` overrides it; the weekend floor
+ * is asserted in the selftest, so the justification is checked rather than
+ * remembered. */
+const MAX_AGE = Number(arg("--max-age", "5"));
+const TODAY = arg("--today", new Date().toISOString().slice(0, 10));
 
 const show = (ref, file) =>
   execFileSync("git", ["show", `${ref}:${file}`], { cwd: ROOT, maxBuffer: 1 << 29 }).toString();
@@ -183,6 +211,34 @@ function selftest() {
   try { parseAsset("const OTHER = {};", "synthetic"); } catch { threw2 = true; }
   say(threw2, "shape: an asset with no FUND_FACTS literal throws rather than reading 0 entries");
 
+  /* 6. THE AGE ARM MUST SEE WHAT THE LAG ARM CANNOT. Both sides aged equally
+   *    is the refresh having died: lag 0 (the comfortable reading) and a large
+   *    age. If this control ever prints lag != 0 the arm is redundant with the
+   *    one above and proves nothing new. */
+  const aged = new Map([...asset].map(([t, d]) => [t, d ? "2026-01-05" : d]));
+  const dead = compare(aged, new Map(aged));
+  const deadAge = dayGap("2026-06-05", newest(aged));
+  say(dead.lag === 0 && dead.staler === 0,
+    `refresh-died: both sides aged together reads lag ${dead.lag} / ${dead.staler} staler — the lag arm is BLIND to this`);
+  say(deadAge > MAX_AGE, `refresh-died: the AGE arm sees it at ${deadAge} days against a tolerance of ${MAX_AGE}`);
+
+  /* 7. THE TOLERANCE'S OWN JUSTIFICATION, asserted rather than remembered.
+   *    MAX_AGE rests on the measured fact that the source never dates a figure
+   *    on a weekend, which makes an age of 2 on a Sunday and 3 on a Monday
+   *    correct BY CONSTRUCTION. If that ever stops being true the comment
+   *    above is wrong and the number should be revisited. */
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  let weekend = 0, dated = 0;
+  for (const d of store.values()) {
+    if (!d) continue;
+    dated++;
+    const n = new Date(d + "T00:00:00Z").getUTCDay();
+    if (n === 0 || n === 6) weekend++;
+  }
+  say(dated >= FLOOR, `calendar: ${dated.toLocaleString()} dated entries to judge the weekend claim on`);
+  say(weekend === 0,
+    `calendar: ${weekend} of ${dated.toLocaleString()} figures are dated on a ${DOW[6]}/${DOW[0]} — 0 is what makes MAX_AGE=${MAX_AGE} a floor-plus-slack rather than a guess`);
+
   console.log(bad ? `\nselftest: ${bad} control(s) FAILED` : "\nselftest: all controls pass");
   return bad ? 1 : 0;
 }
@@ -203,7 +259,11 @@ try {
 
 console.log(`  served  ${SERVED}:fund-facts.js        ${r.served.toLocaleString()} funds, newest ytdAsOf ${r.sNew}`);
 console.log(`  fresh   ${FRESH}:data/fund-facts.json  ${r.fresh.toLocaleString()} funds, newest ytdAsOf ${r.fNew}`);
-console.log(`  LAG     ${r.lag} day(s)`);
+console.log(`  LAG     ${r.lag} day(s)   — dev branch ahead of what readers are served`);
+const servedAge = r.sNew ? dayGap(TODAY, r.sNew) : null;
+const freshAge = r.fNew ? dayGap(TODAY, r.fNew) : null;
+console.log(`  AGE     ${servedAge} day(s) — how old the figures a READER sees are, against ${TODAY}`
+  + (freshAge !== servedAge ? ` (the dev branch's own newest is ${freshAge} day(s) old)` : ""));
 console.log(`  behind  ${r.staler.toLocaleString()} funds have a newer ytdAsOf on the dev branch than readers are served`
   + (r.lost ? `, of which ${r.lost.toLocaleString()} are served NO ytd at all` : ""));
 if (r.ahead) console.log(`  ahead   ${r.ahead.toLocaleString()} funds are newer on main than on the dev branch (the refresh is behind, not the mirror)`);
@@ -212,10 +272,18 @@ console.log(`  stamp   index.html asks for fund-facts.js?v=${stamp.stamp}, the s
 const fail = [];
 if (r.lag == null) fail.push("neither side carries a ytdAsOf — nothing was measured");
 else if (r.lag > MAX_LAG) fail.push(`the mirror is ${r.lag} days behind the refresh (tolerance ${MAX_LAG})`);
+/* Reported SECOND but it is the stronger claim: a lag of 0 with a large age is
+ * the refresh itself having stopped, which the lag cannot see. */
+if (servedAge == null) fail.push("the served asset carries no ytdAsOf at all — nothing was measured");
+else if (servedAge > MAX_AGE) fail.push(
+  `readers are served figures ${servedAge} days old (tolerance ${MAX_AGE})`
+  + (r.lag === 0 ? " WITH A LAG OF 0, so the dev branch is no fresher — this is the REFRESH having stopped, not the mirror" : ""));
 if (!stamp.ok) fail.push("main's index.html stamp does not match main's own fund-facts.js, so a returning browser keeps the cached copy");
 
 if (!fail.length) {
-  console.log(`\nfundfacts-delivery: ok — the refresh is reaching readers within ${MAX_LAG} day(s)`);
+  /* BOTH tolerances are named, because an "ok" quoting one of two checks is
+   * the same partial claim this project keeps paying for elsewhere. */
+  console.log(`\nfundfacts-delivery: ok — lag ${r.lag}d within ${MAX_LAG}, served figures ${servedAge}d old within ${MAX_AGE}, stamp matches`);
   process.exit(0);
 }
 console.log("\nfundfacts-delivery: DELIVERY GAP");

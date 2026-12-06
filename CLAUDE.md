@@ -373,8 +373,17 @@ official Form 5500 instructions in `docs/form5500-instructions-2025.txt`
   `.github/workflows/fundfacts-delivery.yml` (daily 18:47 UTC, fails past 3
   days) measure the lag, the PER-TICKER count behind it — a lag of 0 is
   compatible with thousands behind, since one fresh entry sets the newest date —
-  and main's stamp against main's own asset. On a SCHEDULE, not a gate: *the
-  whole failure is that nothing pushed*, so there was no commit to gate.
+  main's stamp against main's own asset, and **the AGE of what a reader is
+  served against today**. That fourth arm closes a defect in the first three,
+  found within a day of shipping them: *the LAG IS BLIND TO THE REFRESH DYING*,
+  because it is dev-against-main, so if `fund-facts.yml` stopped running both
+  sides would age together and the watcher would report "ok" forever. Its
+  tolerance (5 days) is DERIVED — measured over all 13,781 dated entries, **no
+  figure is ever dated on a Saturday or Sunday**, so an age of 2 on a Sunday and
+  3 on a Monday is correct BY CONSTRUCTION and a tighter bound would be red
+  every weekend; the selftest asserts that weekend zero, so the number's
+  justification is checked rather than remembered. On a SCHEDULE, not a gate:
+  *the whole failure is that nothing pushed*, so there was no commit to gate.
 - **AN EMPLOYER-STOCK TICKER IS NOT A FUND, AND A WORK LIST BUILT FROM FILED
   NAMES WILL CONTAIN THEM.** `IBM`, `WMT` and `CVS` all reached a sourcing work
   list on 2026-11-13, every one because the HOLDING's name carries a

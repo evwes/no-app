@@ -67029,3 +67029,32 @@ with plain UTC plus the honest consequence written down, the way `fund-facts.yml
 already does it: it becomes 14:47 ET after the 2026-03-08 transition, which
 costs a watcher with a three-DAY tolerance nothing, but is recorded because the
 next block copied from this one may not have that slack.
+
+**AND THE REMEDY HAD THE SAME DEFECT ONE LAYER UP, FOUND WITHIN A DAY OF
+SHIPPING IT (2026-12-06, fixed the same hour).** The three arms above are all
+DIFFERENTIAL — dev against main — so **if `fund-facts.yml` stopped running
+altogether, both sides would age together, the lag would read 0 forever and the
+watcher would report "ok" indefinitely.** *A check is a published claim*, and
+"the refresh is reaching readers" was the wrong claim to make from a
+differential alone. Closed with a fourth arm that is ABSOLUTE: the age of what a
+reader is served, against today. Lag names WHICH layer failed; age says whether
+a reader is affected at all, and it is the only one of the four that can see
+either layer stop. Its control proves the blindness rather than asserting it —
+ageing both sides equally reads `lag 0 / 0 staler` while the age arm reads
+**151 days** — and if that control ever printed a non-zero lag the arm would be
+redundant with the one above it.
+
+**ITS TOLERANCE IS DERIVED FROM THE SOURCE'S OWN CALENDAR, WHICH IS THE PART
+WORTH KEEPING.** Measured over all 13,781 dated entries: **Sat 0, Sun 0** — the
+figure is a trading-day close, so the newest possible date is already 2 days old
+on a Sunday and 3 on a Monday morning BY CONSTRUCTION, and any bound under 3
+would be red every weekend with nothing wrong. So 3 is the FLOOR, not the
+tolerance; 5 adds one measured skipped refresh (2026-12-01 was missed outright,
+a 32-hour gap, and the last six runs fired at 16:52Z, 16:41Z, 09:56Z, 05:31Z,
+20:55Z and 16:47Z against a configured 08:00Z) plus a holiday Monday. **The
+selftest asserts the weekend zero**, so the number's justification is checked
+rather than remembered — the alternative is a comment, and nothing executes a
+comment. Live today: lag 0, age 2 (3 on a simulated Monday), stamp match, 13 of
+13 controls passing. The closing `ok` line was also rewritten to name BOTH
+tolerances, since an "ok" quoting one of two checks is the same partial claim
+this record keeps paying for elsewhere.
