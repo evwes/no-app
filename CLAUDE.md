@@ -930,10 +930,25 @@ project's own health metric, where the vocabulary contains the rule that states
 the count. **The tell that actually fired was `grep -c DELIVERED`**, at 12 with
 twelve settled registrations stacked in a section headed "next run" — cut to 5
 by moving v208–v213 out, −26,571 bytes. So: **`grep -cE '^- \*\*(SHIPPED|REFUTED|
-CLOSED)'` for the queue (single digits) and `grep -c DELIVERED` for the
-registration stack (keep the in-flight one and its BEFORE side, nothing older).**
+CLOSED)'` for the queue (single digits) and
+`grep -cE '^\*\*v[0-9]+ DELIVERED by run'` for the registration stack (keep the
+newest and its BEFORE side, nothing older).**
 *A metric stated as a grep must be read once against the file before it is
 trusted, because the file describes it.*
+**AND THE REPLACEMENT INHERITED THE DEFECT IT WAS WRITTEN TO FIX — measured
+2026-12-07, which is why the second grep above is MARKER-shaped and not the bare
+`grep -c DELIVERED` this paragraph used to prescribe.** That bare count read
+**9** against a real registration-block count of **2**, the prescribed state
+exactly. Of the nine: **two are the sentences describing the metric** (this
+paragraph), two are `| key | registered | DELIVERED |` TABLE HEADERS inside the
+blocks they are meant to count, two are the block headers themselves, and three
+are prose inside v207/v208 entries and the moved-registrations note. So the fix
+for `SHIPPED` — count the MARKER, not the word — was applied to the queue metric
+and NOT to the one invented in the same breath to replace it. *A correction is
+not a rule until it reaches every metric of its shape.* The cost would have been
+real rather than cosmetic: a cycle obeying the 9 would have trimmed the two
+blocks the rule tells it to KEEP, and the only thing that stopped it was reading
+the hits instead of the number.
 
 ### Store — DERIVE IT, and the commands are here instead of the numbers
 

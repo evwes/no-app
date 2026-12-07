@@ -67105,3 +67105,38 @@ script alone creates no site-test run. That is right rather than wrong —
 site-test has no test for it, because the script is schedule-only and runs its
 own controls in its own workflow, which is what `gate-coverage` green asserts.
 *Widening a filter for symmetry would add a trigger with nothing behind it.*
+
+## 2026-12-07 — A CORRECTION THAT DID NOT REACH EVERY METRIC OF ITS SHAPE
+
+**What was wrong.** CLAUDE.md's registration-stack health metric was stated as
+`grep -c DELIVERED`, a count keyed on a WORD. On a daily cycle with no ledger
+pick it read **9** against a real registration-block count of **2** — which is
+the prescribed state exactly (keep the newest block and its BEFORE side). A
+cycle that obeyed the number would have trimmed v214 and v215, the two blocks
+the rule itself says to keep, and the only thing that stopped it was reading the
+nine hits instead of the figure.
+
+**The hits, enumerated rather than estimated:** two are the sentences describing
+the metric; two are `| key | registered | DELIVERED |` TABLE HEADERS *inside the
+blocks they are meant to count*; two are the block headers themselves; three are
+prose inside the v207 and v208 entries and the moved-registrations note.
+
+**Why it matters more than the arithmetic.** This file already records exactly
+this defect for `grep -c SHIPPED` — *a count keyed on a VOCABULARY measures the
+vocabulary, met on the project's own health metric, where the vocabulary contains
+the rule that states the count* — and the fix adopted there was to count the
+MARKER (`^- \*\*(SHIPPED|REFUTED|CLOSED)`). **That fix was applied to the queue
+metric and NOT to the metric invented in the same breath to replace it.** So the
+replacement inherited the defect it was written to fix. *A correction is not a
+rule until it reaches every metric of its shape.*
+
+**The change.** The stated metric is now `grep -cE '^\*\*v[0-9]+ DELIVERED by
+run'`, marker-shaped like its sibling. It reads 2; the queue metric reads 7,
+single digits as prescribed; `record-check` green on all four pinned claims.
+
+**And the defect demonstrated itself on the way out:** adding the paragraph that
+documents it took the bare word count from **9 to 11**, because the explanation
+contains the word twice more. That is the same shape as the CI-skip token rule —
+*a token quoted as an example is indistinguishable from one meant as an
+instruction, wherever something downstream reads for it* — and it is the third
+member of that family on this record, after the token and the SHIPPED count.
