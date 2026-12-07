@@ -67080,3 +67080,28 @@ to subtract, so moving the cron earlier cannot fix it, and a tolerance in DAYS
 is insensitive to hours by construction. This is the same shape as the CRON_TZ
 error caught before shipping — twice in two days on one small workflow, both
 times a confident sentence about scheduling that the scheduler does not honour.
+
+**AND THE CLAIM "IT CREATES NO RUN" WAS WRONG, BY A MATCHING ERROR RATHER THAN A
+READING ERROR (2026-12-07).** Commit `b69df6b` carried the comment correction
+above plus a log entry, and I reported that site-test's `paths` filter would not
+fire on it, so the commit was left un-mirrored with that as part of the reason.
+**Site-test #427 ran on it as a `push` event and concluded success.** The cause
+is not a partial read — the whole block was extracted and its size asserted at 93
+entries, with `CLAUDE.md` as a positive control, exactly as this record
+prescribes. The defect is that the membership test was `probe in entries`, STRING
+EQUALITY, against a mechanism that matches by GLOB: the filter's one glob entry
+`.github/workflows/*.yml` matches `.github/workflows/fundfacts-delivery.yml`.
+*A complete read with the wrong matching semantics is the partial-read trap in a
+new costume.* It failed in the comfortable direction — a run existed where I
+claimed none, so the gate had its evidence and nothing was shipped unverified —
+and that is luck rather than method; the same error on a `build-data.yml` path
+question would have had me push to a filtered file believing it safe and cancel a
+run. The remedy is `fnmatch` plus printing WHICH entry matched, now in CLAUDE.md's
+method rules.
+
+**One real gap the correct test then exposed, and it is correctly a gap:**
+`scripts/fundfacts-delivery.mjs` matches NO entry, so a change to the watcher's
+script alone creates no site-test run. That is right rather than wrong —
+site-test has no test for it, because the script is schedule-only and runs its
+own controls in its own workflow, which is what `gate-coverage` green asserts.
+*Widening a filter for symmetry would add a trigger with nothing behind it.*

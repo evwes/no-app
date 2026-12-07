@@ -2323,6 +2323,17 @@ reason the queue was — it is re-read at the start of every turn.
   every later step is unverified rather than passing. **And a gate the file it
   guards cannot trigger is indistinguishable from no gate: the workflow's
   `paths` filter is a second place that can make one.**
+- **READING THE WHOLE `paths` BLOCK IS NOT ENOUGH — IT IS MATCHED BY GLOB, SO
+  TEST IT BY GLOB (2026-12-07).** This file already says to extract the whole
+  filter and assert its size, and that was done: 93 entries, with `CLAUDE.md` as
+  the positive control. The membership test was then `probe in entries` — STRING
+  EQUALITY — and it answered "no run will be created" for a commit touching
+  `.github/workflows/fundfacts-delivery.yml`, which site-test's single glob entry
+  `.github/workflows/*.yml` matches. Run #427 duly appeared on it as a `push`
+  event. *A complete read with the wrong matching semantics is the partial-read
+  trap in a new costume*, and it failed in the comfortable direction here (a run
+  existed where I claimed none, so the gate had its evidence) — which is luck,
+  not method. Use `fnmatch`, and print which entry matched.
 
 #### Repairs, names and claims
 
