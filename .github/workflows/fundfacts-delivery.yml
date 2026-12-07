@@ -32,6 +32,22 @@ name: Fund-facts delivery watch
 # outside 9 AM – noon Eastern, both for the reasons CLAUDE.md records about
 # cron de-prioritisation.
 #
+# AND THAT INTENT DOES NOT SURVIVE CONTACT WITH GITHUB'S SCHEDULER, measured on
+# the FIRST firing: run #1 fired at 00:42Z against a configured 18:47Z, about
+# six hours late, which is inside the 4–8h lateness CLAUDE.md records as making
+# a cron's stated start time "fiction". Six hours past 18:47Z is the NEXT DAY,
+# BEFORE that morning's refresh — so in practice this lands on the opposite side
+# of the refresh from the one the paragraph above reasons about, and the age it
+# reads is systematically a day older than intended.
+#
+# The tolerance absorbs it and that is the honest reason not to change the
+# number rather than a lucky escape: the worst legitimate case is a Monday
+# before the refresh, which run #1 WAS, and it read AGE 3 against a bound of 5.
+# Moving the cron earlier would not help, because the lateness is a range and
+# not an offset to subtract. *A comment asserting a timing property the
+# mechanism does not deliver is worse than no comment*, so the intent is kept
+# for the reasoning and the measurement is kept beside it.
+#
 # AND IT IS PLAIN UTC, WHICH THE FIRST DRAFT OF THIS FILE GOT WRONG IN THE
 # DANGEROUS DIRECTION. It carried `CRON_TZ=America/New_York 47 13 * * *` under
 # a comment claiming the schedule therefore "cannot drift at a DST change".

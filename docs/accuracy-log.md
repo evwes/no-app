@@ -67058,3 +67058,25 @@ comment. Live today: lag 0, age 2 (3 on a simulated Monday), stamp match, 13 of
 13 controls passing. The closing `ok` line was also rewritten to name BOTH
 tolerances, since an "ok" quoting one of two checks is the same partial claim
 this record keeps paying for elsewhere.
+
+**FIRST LIVE FIRING, 2026-12-07 — the watcher works and its SCHEDULING RATIONALE
+was false within a day.** Run #1 concluded success with all 13 controls executed
+**on the runner** rather than only locally, and the measurement read `LAG 0 /
+AGE 3 / stamp match`. AGE 3 is exactly the Monday-pre-refresh floor the
+tolerance was derived around — newest figure Friday 2026-12-04, no figure ever
+dated on a weekend — so the first firing landed on the worst legitimate case by
+chance and read 3 against a bound of 5.
+
+**But it fired at 00:42Z against a configured 18:47Z, about six hours late**,
+which is inside the 4–8h lateness this record already calls a cron's stated
+start time "fiction". Six hours past 18:47Z is the NEXT DAY and therefore BEFORE
+that morning's refresh — the opposite side of the refresh from the one the
+workflow's own comment reasons about, so the age it reads is systematically a
+day older than intended. *A comment asserting a timing property the mechanism
+does not deliver is worse than no comment*, so the comment now carries the
+measurement beside the intent. **No number changed, and the reason is the
+honest one rather than a lucky escape:** the lateness is a RANGE, not an offset
+to subtract, so moving the cron earlier cannot fix it, and a tolerance in DAYS
+is insensitive to hours by construction. This is the same shape as the CRON_TZ
+error caught before shipping — twice in two days on one small workflow, both
+times a confident sentence about scheduling that the scheduler does not honour.
