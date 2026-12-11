@@ -67179,3 +67179,14 @@ refusals each protected by one condition alone, the twin, the call site, and a
 mutation per refusal. Adding a pair fails the count until its names are read.
 **Open:** VBTIX, VSCIX, VMCIX, VTSNX, VIEIX and OANIX are unsourced, so 8.8M
 readers see a blank fee that six `fund-facts` entries would fill.
+
+## 2026-12-11 (09:4xZ) — the six corrected Institutional symbols are sourced; no blank fee remains
+
+Follow-on to the entry above. VBTIX, VSCIX, VMCIX, VTSNX, VIEIX (Vanguard's own
+profile/performance API, `YTD.regular`) and OANIX (Schwab page, net ratio dated
+by its prospectus line, detail-block YTD) were added by the `fund-facts` agent
+and pass the checker. Re-measured through `stated-class-diff --ref 58e52d7`:
+all 2,948 corrected rows / 9,088,213 readers now print the corrected class's
+own dated fee and YTD; 0 blank, 0 estimates. The estimate had been wrong in
+both directions: VBTIX 0.04 or 0.10 against a sourced 0.025, VTSNX 0.04 against
+0.06. 14 rows / 6,771 readers gain a fee where none printed.

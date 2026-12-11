@@ -295228,6 +295228,66 @@
    "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=PBLIX",
    "source": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=PBLIX",
    "note": "Ticker confirmed on the issuer's own page https://www.pimco.com/us/en/investments/mutual-fund/pimco-realpath-blend-2065-fund/inst-usd (title names PBLIX). ER = Net Expense Ratio, dated by the page's 'As of 2026-10-31 Prospectus'; YTD = the DETAIL block's daily figure dated by its own 'as of', never the month-end header figure. Registered mutual fund; not the RealPath Blend collective trust."
+  },
+  "VBTIX": {
+   "name": "Vanguard Total Bond Market Index Fund Institutional Shares",
+   "er": 0.025,
+   "erAsOf": "2026-04-28",
+   "erSource": "https://investor.vanguard.com/vmf/api/VBTIX/profile",
+   "ytd": -0.18,
+   "ytdAsOf": "2026-12-10",
+   "ytdSource": "https://investor.vanguard.com/vmf/api/VBTIX/performance",
+   "updated": "2026-12-11"
+  },
+  "VSCIX": {
+   "name": "Vanguard Morningstar Small-Cap Index Fund Institutional Shares",
+   "er": 0.03,
+   "erAsOf": "2026-04-28",
+   "erSource": "https://investor.vanguard.com/vmf/api/VSCIX/profile",
+   "ytd": 9.18,
+   "ytdAsOf": "2026-12-10",
+   "ytdSource": "https://investor.vanguard.com/vmf/api/VSCIX/performance",
+   "updated": "2026-12-11"
+  },
+  "VMCIX": {
+   "name": "Vanguard Morningstar Mid-Cap Index Fund Institutional Shares",
+   "er": 0.03,
+   "erAsOf": "2026-04-28",
+   "erSource": "https://investor.vanguard.com/vmf/api/VMCIX/profile",
+   "ytd": 9.47,
+   "ytdAsOf": "2026-12-10",
+   "ytdSource": "https://investor.vanguard.com/vmf/api/VMCIX/performance",
+   "updated": "2026-12-11"
+  },
+  "VTSNX": {
+   "name": "Vanguard Total International Stock Index Fund Institutional Shares",
+   "er": 0.06,
+   "erAsOf": "2026-02-27",
+   "erSource": "https://investor.vanguard.com/vmf/api/VTSNX/profile",
+   "ytd": 4.33,
+   "ytdAsOf": "2026-12-10",
+   "ytdSource": "https://investor.vanguard.com/vmf/api/VTSNX/performance",
+   "updated": "2026-12-11"
+  },
+  "VIEIX": {
+   "name": "Vanguard Extended Market Index Fund Institutional Shares",
+   "er": 0.04,
+   "erAsOf": "2026-04-28",
+   "erSource": "https://investor.vanguard.com/vmf/api/VIEIX/profile",
+   "ytd": 6.45,
+   "ytdAsOf": "2026-12-10",
+   "ytdSource": "https://investor.vanguard.com/vmf/api/VIEIX/performance",
+   "updated": "2026-12-11"
+  },
+  "OANIX": {
+   "name": "Oakmark International Fund Class Institutional",
+   "er": 0.82,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=OANIX",
+   "ytd": 2.99,
+   "ytdAsOf": "2026-12-10",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=OANIX",
+   "updated": "2026-12-11"
   }
  },
  "vehicles": {

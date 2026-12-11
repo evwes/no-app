@@ -5,7 +5,7 @@
  * for each lives in that JSON, by ticker. A figure here is SOURCED, not
  * estimated, which is the whole reason the page may print it without "est.".
  *
- * 15074 funds · 14968 with an expense ratio · 13781 with a YTD return · 13308 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
+ * 15080 funds · 14974 with an expense ratio · 13787 with a YTD return · 13308 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
  */
 const FUND_FACTS = {
  "AAA":{"er":0.19,"erAsOf":"2026-07-31","ytd":4.06,"ytdAsOf":"2026-11-13","r1y":4.81,"r3y":5.86,"r5y":4.88,"rAsOf":"2026-10-31","cls":"o"},
@@ -9502,6 +9502,7 @@ const FUND_FACTS = {
  "OAKMX":{"er":0.89,"erAsOf":"2026-06-30","ytd":9.07,"ytdAsOf":"2026-12-09","r1y":15.09,"r3y":15.9,"r5y":11.63,"r10y":13.09,"rAsOf":"2026-11-30","cls":"investor"},
  "OAKWX":{"er":1.11,"erAsOf":"2026-06-30","ytd":2.96,"ytdAsOf":"2026-12-09","r1y":6.16,"r3y":11.28,"r5y":5.39,"r10y":7.8,"rAsOf":"2026-11-30","cls":"investor"},
  "OALC":{"er":0.49,"erAsOf":"2025-12-29","r1y":14.43,"r3y":23.18,"rAsOf":"2026-10-31"},
+ "OANIX":{"er":0.82,"erAsOf":"2026-11-30","ytd":2.99,"ytdAsOf":"2026-12-10","cls":"inst"},
  "OARK":{"er":1,"erAsOf":"2026-02-27","ytd":-2.57,"ytdAsOf":"2026-11-13","r1y":-6.87,"r3y":20.04,"rAsOf":"2026-10-31"},
  "OASC":{"er":0.69,"erAsOf":"2025-11-12","r1y":21.17,"rAsOf":"2026-10-31"},
  "OAYBX":{"er":0.63,"erAsOf":"2026-06-30","ytd":8.41,"ytdAsOf":"2026-12-09","r1y":11.71,"r3y":11.77,"r5y":7.09,"r10y":8.65,"rAsOf":"2026-11-30","cls":"adv"},
@@ -14031,6 +14032,7 @@ const FUND_FACTS = {
  "VBND":{"er":0.41,"erAsOf":"2025-12-31","r1y":-0.09,"r3y":5.48,"r5y":0.04,"r10y":1.33,"rAsOf":"2026-10-31"},
  "VBPIX":{"er":0.59,"erAsOf":"2026-04-28","ytd":4.89,"ytdAsOf":"2026-12-09","r1y":3.31,"r3y":10.03,"r5y":-0.6,"rAsOf":"2026-11-30","cls":"investor"},
  "VBR":{"er":0.05,"erAsOf":"2026-04-28","ytd":17.9,"ytdAsOf":"2026-11-13","r1y":20.19,"r3y":19.51,"r5y":8.88,"r10y":10.78,"rAsOf":"2026-10-31"},
+ "VBTIX":{"er":0.025,"erAsOf":"2026-04-28","ytd":-0.18,"ytdAsOf":"2026-12-10","cls":"inst"},
  "VBTLX":{"er":0.04,"erAsOf":"2026-04-28","ytd":-0.42,"ytdAsOf":"2026-12-09","r1y":-0.59,"r3y":3.89,"r5y":-0.23,"r10y":1.71,"rAsOf":"2026-11-30","cls":"admiral"},
  "VCAAX":{"er":0.66,"erAsOf":"2026-10-31","ytd":2.13,"ytdAsOf":"2026-11-13"},
  "VCAIX":{"er":0.14,"erAsOf":"2026-03-27","ytd":-0.3,"ytdAsOf":"2026-12-09","r1y":0.41,"r3y":3.08,"r5y":1.11,"r10y":2.47,"rAsOf":"2026-11-30","cls":"investor"},
@@ -14178,6 +14180,7 @@ const FUND_FACTS = {
  "VIDGX":{"er":0.53,"erAsOf":"2026-02-28","ytd":4.69,"ytdAsOf":"2026-12-09","r1y":5.59,"r3y":7.61,"rAsOf":"2026-11-30","cls":"investor"},
  "VIDI":{"er":0.61,"erAsOf":"2025-12-31","r1y":22.23,"r3y":26.94,"r5y":12.69,"r10y":9.99,"rAsOf":"2026-10-31"},
  "VIDMX":{"er":1.08,"erAsOf":"2026-01-28","ytd":6.36,"ytdAsOf":"2026-12-09","r1y":7.35,"r3y":15.08,"r5y":6.03,"rAsOf":"2026-11-30","cls":"inst"},
+ "VIEIX":{"er":0.04,"erAsOf":"2026-04-28","ytd":6.45,"ytdAsOf":"2026-12-10","cls":"inst"},
  "VIESX":{"er":1.45,"erAsOf":"2026-01-28","ytd":2.75,"ytdAsOf":"2026-12-09","r1y":1.85,"r3y":8.78,"r5y":3.11,"r10y":8.64,"rAsOf":"2026-11-30","cls":"inst"},
  "VIG":{"er":0.04,"erAsOf":"2026-05-28","ytd":15.96,"ytdAsOf":"2026-11-13","r1y":16.02,"r3y":19.47,"r5y":10.57,"r10y":13.77,"rAsOf":"2026-10-31"},
  "VIGAX":{"er":0.05,"erAsOf":"2026-04-28","ytd":-1.2,"ytdAsOf":"2026-12-09","r1y":0.51,"r3y":18.62,"r5y":9.83,"r10y":16.99,"rAsOf":"2026-11-30","cls":"admiral"},
@@ -14234,6 +14237,7 @@ const FUND_FACTS = {
  "VMBS":{"er":0.03,"erAsOf":"2026-06-30","ytd":-1.32,"ytdAsOf":"2026-11-13","r1y":0.73,"r3y":6.46,"r5y":0.39,"r10y":1.2,"rAsOf":"2026-10-31"},
  "VMBSX":{"er":0.04,"erAsOf":"2026-06-30","ytd":-0.04,"ytdAsOf":"2026-12-09","r1y":0.09,"r3y":4.63,"r5y":0.38,"r10y":1.37,"rAsOf":"2026-11-30","cls":"admiral"},
  "VMCCX":{"er":1.95,"erAsOf":"2026-01-28","ytd":-0.7,"ytdAsOf":"2026-12-09","r1y":0.33,"r3y":3.71,"r5y":0.69,"r10y":9.15,"rAsOf":"2026-11-30","cls":"c"},
+ "VMCIX":{"er":0.03,"erAsOf":"2026-04-28","ytd":9.47,"ytdAsOf":"2026-12-10","cls":"inst"},
  "VMCPX":{"er":0.02,"erAsOf":"2026-04-28","ytd":14.02,"ytdAsOf":"2026-11-12","cls":"inst"},
  "VMFIX":{"er":0.74,"erAsOf":"2026-01-28","ytd":0.34,"ytdAsOf":"2026-12-09","r1y":0.79,"r3y":5.8,"r5y":2.75,"r10y":3.73,"rAsOf":"2026-11-30","cls":"inst"},
  "VMFXX":{"er":0.11,"erAsOf":"2026-11-30","ytd":3.37,"ytdAsOf":"2026-12-09"},
@@ -14315,6 +14319,7 @@ const FUND_FACTS = {
  "VSCAX":{"er":1.07,"erAsOf":"2026-08-28","ytd":18.41,"ytdAsOf":"2026-12-09","r1y":21.77,"r3y":23.8,"r5y":18.62,"r10y":14.96,"rAsOf":"2026-11-30","cls":"a"},
  "VSCCX":{"er":1.64,"erAsOf":"2026-11-01","ytd":14.64,"ytdAsOf":"2026-12-09","r1y":13.39,"r3y":12.73,"r5y":4.46,"r10y":11.33,"rAsOf":"2026-11-30","cls":"c"},
  "VSCGX":{"er":0.1,"erAsOf":"2026-02-27","ytd":3.29,"ytdAsOf":"2026-12-09","r1y":3.68,"r3y":9.34,"r5y":3.97,"r10y":5.96,"rAsOf":"2026-11-30"},
+ "VSCIX":{"er":0.03,"erAsOf":"2026-04-28","ytd":9.18,"ytdAsOf":"2026-12-10","cls":"inst"},
  "VSCOX":{"er":1.14,"erAsOf":"2026-11-01","ytd":15.2,"ytdAsOf":"2026-12-09","r1y":14.03,"r3y":13.32,"r5y":4.99,"r10y":11.89,"rAsOf":"2026-11-30","cls":"a"},
  "VSCPX":{"er":0.02,"erAsOf":"2026-04-28","ytd":14.15,"ytdAsOf":"2026-11-12","cls":"inst"},
  "VSCSX":{"er":0.06,"erAsOf":"2026-06-30","ytd":1.11,"ytdAsOf":"2026-12-09","r1y":1.44,"r3y":4.87,"r5y":2.56,"r10y":2.75,"rAsOf":"2026-11-30","cls":"admiral"},
@@ -14381,6 +14386,7 @@ const FUND_FACTS = {
  "VTPSX":{"er":0.05,"erAsOf":"2026-02-27","ytd":10.3,"ytdAsOf":"2026-11-12","cls":"inst"},
  "VTRIX":{"er":0.36,"erAsOf":"2026-11-30","ytd":12.15,"ytdAsOf":"2026-12-09","r1y":14.95,"r3y":15.61,"r5y":9.59,"r10y":9.02,"rAsOf":"2026-11-30"},
  "VTSAX":{"er":0.04,"erAsOf":"2026-04-28","ytd":7.69,"ytdAsOf":"2026-12-09","r1y":8.67,"r3y":18.38,"r5y":10.65,"r10y":14.05,"rAsOf":"2026-11-30","cls":"admiral"},
+ "VTSNX":{"er":0.06,"erAsOf":"2026-02-27","ytd":4.33,"ytdAsOf":"2026-12-10","cls":"inst"},
  "VTSPX":{"er":0.02,"erAsOf":"2026-02-02","ytd":1.42,"ytdAsOf":"2026-11-12","cls":"inst"},
  "VTTHX":{"er":0.08,"erAsOf":"2026-11-30","ytd":5.37,"ytdAsOf":"2026-12-09","r1y":6.25,"r3y":13.25,"r5y":6.84,"r10y":9.3,"rAsOf":"2026-11-30"},
  "VTTSX":{"er":0.08,"erAsOf":"2026-11-30","ytd":6.95,"ytdAsOf":"2026-12-09","r1y":8.33,"r3y":16.2,"r5y":8.93,"r10y":11.06,"rAsOf":"2026-11-30"},
