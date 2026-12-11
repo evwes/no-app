@@ -2043,6 +2043,15 @@ because most carry a refuted route that must not be rebuilt.
   inverse direction 0 of 3,169): filing states plain Institutional, page
   publishes a retail class. Recommendation on that slice: correct the symbol,
   WITHDRAW the fee.
+  **THAT SLICE SHIPPED 2026-12-11 (owner asked directly) as a READ LIST of
+  seven pairs — six Vanguard index funds Admiral -> Institutional, and
+  OAKIX -> OANIX: 2,948 rows / 1,681 plans / 9,088,213 readers.** 36 of the 43
+  registry pairs were read and are FALSE corrections (Nuveen's renamed R6,
+  Fidelity `Premier I`, a fund whose NAME contains "Institutional"), so *do not
+  widen `STATED_INST_FIX` from the registry*: a pair is added only after its
+  filed names are read. The estimate is withdrawn on all of them; 2,759 rows /
+  8.84M readers now show a blank fee that sourcing VBTIX, VSCIX, VMCIX, VTSNX,
+  VIEIX and OANIX would fill. `scripts/stated-class-{size,diff,test}.mjs`.
 - **The fee PRE-EMPTION** — a generic estimate published where the issuer cell
   supplies a house-specific one: 40,229 rows / 8,330 plans / **13.3M readers**.
   Errs both ways. A sharper sub-case needs no house judgment: one fund name cut

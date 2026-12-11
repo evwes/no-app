@@ -30,6 +30,11 @@ on:
             # the resolver's own gate, and fund-er.js is already in this list
             # above, so a change to either can fire it
             "scripts/vehicle-key-test.mjs",
+            # the stated-Institutional correction (owner decision #3): its
+            # predicate lives in lib-disclose.mjs and its twin in app.js, both
+            # already listed; the gate itself and its two instruments are new
+            "scripts/stated-class-test.mjs", "scripts/stated-class-size.mjs",
+            "scripts/stated-class-diff.mjs",
             "scripts/fund-facts-ingest.mjs",
             # the ISSUER-PAGE extractor and its tether. The tether's own
             # workflow (fund-facts.yml) is dispatch-only, so without these two
@@ -553,6 +558,13 @@ jobs:
       # measurement script CI never ran.
       - name: The vehicle resolver names the right vehicle
         run: node scripts/vehicle-key-test.mjs
+      # A FILING THAT STATES PLAIN INSTITUTIONAL MUST NOT PUBLISH THE ADMIRAL
+      # SYMBOL — and must not be "corrected" where it states Plus, Select,
+      # Premier, another class, or a different fund whose NAME contains the
+      # word. Twelve corrections, nine refusals each protected by one condition
+      # alone, the app.js twin and call site, and a mutation per refusal.
+      - name: A stated Institutional class publishes the Institutional symbol
+        run: node scripts/stated-class-test.mjs
       # THE FEE MUST COME FROM ITS OWN COLUMN, NOT FROM THE DAY'S QUOTE. The
       # issuer page puts every label first and every value after, so a
       # label-proximity read returns the price change: it gave FXAIX 0.37%

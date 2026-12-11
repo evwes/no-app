@@ -174,7 +174,10 @@ const caption = dis.slice(cps, cpe).replace(/^export /gm, "");
  * row would withhold. */
 const scs = dis.indexOf("export const SHARE_CLASS_ALIAS = ");
 if (scs < 0) throw new Error("gen-generic-twin: SHARE_CLASS_ALIAS moved in lib-disclose");
-const sce = dis.indexOf("\n}\n", dis.indexOf("export function shareClassToken(")) + 3;
+/* The slice now runs through `statedInstitutionalFix`, which sits directly
+ * below shareClassToken and calls it: one block, so the correction and the
+ * token it is keyed on cannot be regenerated apart. */
+const sce = dis.indexOf("\n}\n", dis.indexOf("export function statedInstitutionalFix(")) + 3;
 if (sce < 3) throw new Error("gen-generic-twin: shareClassToken moved in lib-disclose");
 if (sce <= scs) throw new Error("gen-generic-twin: share-class slice is inverted");
 const shareclass = dis.slice(scs, sce).replace(/^export /gm, "");

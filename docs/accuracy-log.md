@@ -67140,3 +67140,42 @@ contains the word twice more. That is the same shape as the CI-skip token rule �
 *a token quoted as an example is indistinguishable from one meant as an
 instruction, wherever something downstream reads for it* — and it is the third
 member of that family on this record, after the token and the SHIPPED count.
+
+## 2026-12-11 — a filing stating plain Institutional published the Admiral symbol and a fee priced for it
+
+**What was wrong.** `fund-er.js` reads `Vanguard Total Bond Market Index Inst` as
+the Admiral class, so the page ASSERTED VBTLX (no asterisk) and a pattern fee on
+rows whose filing names the Institutional class. Re-sized through production's
+`renderRow` (`scripts/stated-class-size.mjs`): 3,089 rows / 1,756 plans /
+9,272,426 readers across 43 registry pairs.
+
+**The change (owner decision #3 of 2026-11-05, asked for 2026-12-10).**
+`statedInstitutionalFix` in `lib-disclose.mjs`, sliced into `app.js`: the symbol
+becomes the Institutional class's and the pattern ESTIMATE is withdrawn. Measured
+by `scripts/stated-class-diff.mjs` (HEAD app.js against the working tree, every
+published+served row): **2,948 rows / 1,681 plans / 9,088,213 readers / $51.7B**
+change symbol; 0 asterisks, 0 shown types, 0 names move; 0 rows differ outside
+the seven pairs. Fee cell: 2,759 rows / 8,839,537 readers go BLANK; 175 rows /
+605,948 readers print VITSX's own SOURCED 0.03 (was an estimated 0.04 or 0.1)
+and gain its dated YTD, because the per-row class gate now agrees where it
+conflicted. Seeded uniform draw of 40, each with its filed TYPE: 40 of 40 right.
+
+**It is a READ LIST of seven pairs, not the registry rule, and reading is why.**
+36 of the 43 pairs are false or unlicensed: Nuveen Lifecycle Index rows PRINT
+the correct symbol (the house renamed Institutional to R6); Fidelity Freedom
+Index rows state `Premier I`; `Institutional US Government Money Market Premier
+Fund` has the word in the FUND's name; two Vanguard rows also say Admiral. Inside
+a good pair, `Vanguard Institutional Total Stock Market Index Fund` is a
+DIFFERENT FUND (VITNX) and is refused by position. 141 rows of the seven pairs
+are refused (other tier, other class, printed symbol, leading position, a filed
+type that is neither blank nor Mutual fund) and keep what they publish today.
+
+**Caught on the way.** The printed-symbol refusal `\b[a-z]{4}x\b` matched the
+word `index`, so the first build corrected almost nothing; the gate's must-keep
+fixtures failed by name before the differential finished.
+
+**Prevention.** `scripts/stated-class-test.mjs` in site-test: 12 corrections, 9
+refusals each protected by one condition alone, the twin, the call site, and a
+mutation per refusal. Adding a pair fails the count until its names are read.
+**Open:** VBTIX, VSCIX, VMCIX, VTSNX, VIEIX and OANIX are unsourced, so 8.8M
+readers see a blank fee that six `fund-facts` entries would fill.

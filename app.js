@@ -2848,6 +2848,59 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     return SHARE_CLASS_ALIAS[t] || t;
   }
 
+  /* THE FILING STATES PLAIN INSTITUTIONAL AND THE RESOLVER ANSWERED A RETAIL
+   * CLASS — owner decision #3 of 2026-11-05, asked for directly on 2026-12-10:
+   * CORRECT THE SYMBOL, WITHDRAW THE ESTIMATED FEE.
+   *
+   * `fund-er.js` reads `Vanguard Total Bond Market Index Inst` as the Admiral
+   * class and the page asserted VBTLX with no asterisk. Measured 2026-12-11 by
+   * scripts/stated-class-size.mjs through production's renderRow: 3,089 rows /
+   * 1,756 plans / 9,272,426 readers / $53.0B, 3,063 of them also publishing a
+   * fee priced for a class the filing does not name.
+   *
+   * IT IS A READ LIST OF SEVEN PAIRS AND NOT A REGISTRY RULE, and the reading is
+   * why. The registry-wide rule ("same series, unique bare-institutional class")
+   * found 43 pairs; these seven carry 3,027 of the rows and every one of the
+   * other 36 was read and is a FALSE correction or unlicensed:
+   *   - Nuveen Lifecycle Index (12 pairs): `TLXIX - TIAA-CREF Lifecycle Index
+   *     2045 Fund Inst` — the filer PRINTS the right symbol; the house renamed
+   *     its Institutional class "R6", and the registry's "Class I" is another.
+   *   - Fidelity Freedom Index (11 pairs): `Freedom Index 2045 Premier I` states
+   *     PREMIER, which is what the page already publishes.
+   *   - `Institutional US Government Money Market Premier Fund`: "Institutional"
+   *     is the FUND's name and the class stated is Premier.
+   *   - `Inst'l Shr Vanguard Value Index Fd Admiral Shr`: states Admiral.
+   * *A screen that finds its own conclusion in every member it reads has not been
+   * shown the members that would refute it* — the tail is where they were.
+   *
+   * THE REFUSALS, each one a read member of the seven pairs' own populations:
+   *   - another TIER of the class (Plus, Select, Premium, `+`) — the refusal the
+   *     first, wrong sizing of this class did not have;
+   *   - another CLASS or VEHICLE named beside it (Admiral, Investor, ETF, Trust);
+   *   - the word LEADING the fund's name: `Vanguard Institutional Total Stock
+   *     Market Index Fund` is a DIFFERENT FUND (VITNX), not a class of VTSAX's;
+   *   - a printed symbol in the name, which is the filer's own more precise claim;
+   *   - a filed TYPE that is neither blank nor `Mutual fund`: the type cell says
+   *     the row is something else, and *a witness that a row is damaged is not a
+   *     witness to which side the damage is on*.
+   * A refused row keeps exactly what it publishes today. */
+  const STATED_INST_FIX = { VBTLX: "VBTIX", VSMAX: "VSCIX", VIMAX: "VMCIX",
+    VTIAX: "VTSNX", VEXAX: "VIEIX", VTSAX: "VITSX", OAKIX: "OANIX" };
+  function statedInstitutionalFix(tk, name, type) {
+    const to = STATED_INST_FIX[String(tk || "").toUpperCase()];
+    if (!to) return null;
+    const t = String(type || "").trim();
+    if (t && !/^mutual fund$/i.test(t)) return null;
+    if (shareClassToken(name) !== "inst") return null;
+    const n = " " + String(name || "").toLowerCase().replace(/[‐-―]/g, "-") + " ";
+    if (/\bplus\b|\bpls\b|\bselect\b|\bsel\b|\+|\bprem(?:ier|ium)?\b/.test(n)) return null;
+    if (/\b(?:admiral|adm|investor|inv|signal|etf|retail|trust|cit|collective)\b/.test(n)) return null;
+    if (/\b(?!index\b)[a-z]{4}x\b/.test(n)) return null;
+    if (/\b(?:institutional|instl?|inst'l)\s+(?:total|index|extended|small|mid|developed)/.test(n)) return null;
+    if (!/\b(?:index|idx|indx|ind|international|intl|int'l)\b.*\b(?:institutional|instl?|instit|inst'l|i)\b/.test(n)) return null;
+    return to;
+  }
+
   window.__wampoShareClassToken = shareClassToken;  // read by the smoke test only
 
   /* A SCHEDULE H PARTICIPANT-DIRECTION CAPTION IS NOT A HOLDING — the rule,
@@ -4654,10 +4707,28 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       const stockSymbolOk = !stockRow || employerStockSymbolOk(f.name || "",
         f.iss || "", plan.sponsorName || "", plan.ticker || "",
         TICKER_NAME[plan.ticker] || "", sponsorTickerIndex());
-      const tk = loanRow ? null
+      const tkResolved = loanRow ? null
         : stockRow ? (stockSymbolOk ? (plan.ticker || null) : null)
         : (info ? info.tk : (f.tk || null));
       const star = !stockRow && info && info.comparable;
+      /* THE FILING STATES PLAIN INSTITUTIONAL AND THE RESOLVER ANSWERED A
+       * RETAIL CLASS — owner decision #3 (2026-11-05), shipped 2026-12-11:
+       * correct the symbol, withdraw the estimated fee. The rule, its seven
+       * read pairs and every refusal live in scripts/lib-disclose.mjs; this is
+       * the generated twin's call site.
+       *
+       * NEVER on a starred row (a comparable is already hedged and is its own
+       * decision), never on employer stock, and never where the filing PRINTS a
+       * symbol (`ftk`) — that is the filer's own claim and it already ran first.
+       *
+       * `classFixed` then withdraws the PATTERN ESTIMATE below, because that
+       * figure was priced off a name the table read as another class. A SOURCED
+       * figure for the corrected symbol still publishes through the per-row
+       * class gate further down, which now AGREES where it used to conflict:
+       * that is the institutional class's own dated fee, not a carried-over one. */
+      const classFixed = !star && !stockRow && !loanRow && info && !f.ftk
+        ? statedInstitutionalFix(tkResolved, f.name, f.type) : null;
+      const tk = classFixed || tkResolved;
       if (star) starred = true;
       /* ...and the fee a mistyped row may publish once that claim is withdrawn.
        * 9 of the flagged rows would otherwise newly print fund-er.js's generic
@@ -4844,6 +4915,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
          * it: it used to tell the reader to read the printed fee "as a
          * ceiling", and there is no longer a printed fee to read. */
         : star ? null
+        : classFixed ? null
         : info && info.er != null ? info.er
         : (noPublicPrice ? null : fundERRow(f));
       /* A SOURCED FEE OUTRANKS EVERY ESTIMATE ABOVE, and it is applied HERE
