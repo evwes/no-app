@@ -1,80 +1,8 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
-  "VBTLX": {
-   "rows": 852,
-   "readers": 4596224,
-   "plans": 849,
-   "sourceName": "Vanguard Total Bond Market Index Fund Admiral Shares",
-   "filed": [
-    {
-     "n": 85,
-     "cls": "inst",
-     "name": "Vanguard Ttl Bd Mkt Idx Inst"
-    },
-    {
-     "n": 82,
-     "cls": "inst",
-     "name": "Vanguard Total Bond Market Index Fund Institutional Shares"
-    }
-   ]
-  },
-  "VSMAX": {
-   "rows": 698,
-   "readers": 4296916,
-   "plans": 695,
-   "sourceName": "Vanguard Morningstar Small-Cap Index Fund Admiral Shares",
-   "filed": [
-    {
-     "n": 101,
-     "cls": "inst",
-     "name": "Vanguard Small-Cap Index Fund Institutional Shares"
-    },
-    {
-     "n": 57,
-     "cls": "inst",
-     "name": "Vanguard Small Cap Index Instl"
-    }
-   ]
-  },
-  "VIMAX": {
-   "rows": 640,
-   "readers": 3869101,
-   "plans": 639,
-   "sourceName": "Vanguard Morningstar Mid-Cap Index Fund Admiral Shares",
-   "filed": [
-    {
-     "n": 108,
-     "cls": "inst",
-     "name": "Vanguard Mid-Cap Index Fund Institutional Shares"
-    },
-    {
-     "n": 41,
-     "cls": "inst",
-     "name": "VANGUARD MIDCAP INDEX INSTL"
-    }
-   ]
-  },
-  "VTIAX": {
-   "rows": 520,
-   "readers": 2857228,
-   "plans": 519,
-   "sourceName": "Vanguard Total International Stock Index Fund Admiral Shares",
-   "filed": [
-    {
-     "n": 65,
-     "cls": "inst",
-     "name": "Vanguard Ttl Intl Stk Idx Inst"
-    },
-    {
-     "n": 51,
-     "cls": "inst",
-     "name": "Vanguard Total International Stock Index Fund Institutional Shares"
-    }
-   ]
-  },
   "DODGX": {
    "rows": 426,
    "readers": 2315432,
@@ -108,42 +36,6 @@
      "n": 83,
      "cls": "x",
      "name": "Dodge & Cox Income Fund - Cl X"
-    }
-   ]
-  },
-  "VEXAX": {
-   "rows": 330,
-   "readers": 1501307,
-   "plans": 328,
-   "sourceName": "Vanguard Extended Market Index Fund Admiral Shares",
-   "filed": [
-    {
-     "n": 53,
-     "cls": "inst",
-     "name": "Vanguard Extended Mkt Idx Inst"
-    },
-    {
-     "n": 31,
-     "cls": "inst",
-     "name": "Vanguard Extended Market Index Fund Institutional Shares"
-    }
-   ]
-  },
-  "VTSAX": {
-   "rows": 230,
-   "readers": 785743,
-   "plans": 229,
-   "sourceName": "Vanguard Morningstar Total Stock Market Index Fund Admiral Shares",
-   "filed": [
-    {
-     "n": 32,
-     "cls": "inst",
-     "name": "Vanguard Total Stock Market Index Fund Institutional Shares"
-    },
-    {
-     "n": 21,
-     "cls": "investor",
-     "name": "Vanguard Total Stock Market Index Fund Investor Shares"
     }
    ]
   },
@@ -201,10 +93,28 @@
     }
    ]
   },
+  "VBTLX": {
+   "rows": 100,
+   "readers": 253601,
+   "plans": 100,
+   "sourceName": "Vanguard Total Bond Market Index Fund Admiral Shares",
+   "filed": [
+    {
+     "n": 45,
+     "cls": "investor",
+     "name": "Vanguard Total Bond Market Index Fund Investor Shares"
+    },
+    {
+     "n": 12,
+     "cls": "investor",
+     "name": "Total Bond Market Index Fund Investor Shares"
+    }
+   ]
+  },
   "OAKIX": {
-   "rows": 166,
-   "readers": 270395,
-   "plans": 161,
+   "rows": 65,
+   "readers": 209225,
+   "plans": 62,
    "sourceName": "Oakmark International Fund Investor Class",
    "filed": [
     {
@@ -213,9 +123,9 @@
      "name": "Oakmark International R6"
     },
     {
-     "n": 13,
-     "cls": "inst",
-     "name": "Oakmark International Institutional"
+     "n": 7,
+     "cls": "r6",
+     "name": "OAKMARK INTL R6"
     }
    ]
   },
@@ -234,6 +144,78 @@
      "n": 4,
      "cls": "m",
      "name": "Metropolitan West Total Return Bond Fund Class M"
+    }
+   ]
+  },
+  "VTSAX": {
+   "rows": 55,
+   "readers": 179795,
+   "plans": 55,
+   "sourceName": "Vanguard Morningstar Total Stock Market Index Fund Admiral Shares",
+   "filed": [
+    {
+     "n": 21,
+     "cls": "investor",
+     "name": "Vanguard Total Stock Market Index Fund Investor Shares"
+    },
+    {
+     "n": 4,
+     "cls": "investor",
+     "name": "Total Stock Market Index Fund Investor Shares"
+    }
+   ]
+  },
+  "VIMAX": {
+   "rows": 90,
+   "readers": 178791,
+   "plans": 90,
+   "sourceName": "Vanguard Morningstar Mid-Cap Index Fund Admiral Shares",
+   "filed": [
+    {
+     "n": 36,
+     "cls": "investor",
+     "name": "Vanguard Mid-Cap Index Fund Investor Shares"
+    },
+    {
+     "n": 6,
+     "cls": "investor",
+     "name": "Mid-Cap Index Fund Investor Shares"
+    }
+   ]
+  },
+  "VSMAX": {
+   "rows": 109,
+   "readers": 169126,
+   "plans": 109,
+   "sourceName": "Vanguard Morningstar Small-Cap Index Fund Admiral Shares",
+   "filed": [
+    {
+     "n": 40,
+     "cls": "investor",
+     "name": "Vanguard Small-Cap Index Fund Investor Shares"
+    },
+    {
+     "n": 12,
+     "cls": "investor",
+     "name": "Small-Cap Index Fund Investor Shares"
+    }
+   ]
+  },
+  "VTIAX": {
+   "rows": 48,
+   "readers": 159238,
+   "plans": 48,
+   "sourceName": "Vanguard Total International Stock Index Fund Admiral Shares",
+   "filed": [
+    {
+     "n": 6,
+     "cls": "inst",
+     "name": "Institutional Shares Vanguard Total International Stock Index"
+    },
+    {
+     "n": 3,
+     "cls": "investor",
+     "name": "Vanguard Total International Stock Index Fund Investor Shares"
     }
    ]
   },
@@ -306,6 +288,24 @@
      "n": 10,
      "cls": "investor",
      "name": "Windsor II Fund Investor Shares"
+    }
+   ]
+  },
+  "VEXAX": {
+   "rows": 36,
+   "readers": 76751,
+   "plans": 36,
+   "sourceName": "Vanguard Extended Market Index Fund Admiral Shares",
+   "filed": [
+    {
+     "n": 15,
+     "cls": "investor",
+     "name": "Vanguard Extended Market Index Fund Investor Shares"
+    },
+    {
+     "n": 6,
+     "cls": "investor",
+     "name": "Extended Market Index Fund Investor Shares"
     }
    ]
   },
