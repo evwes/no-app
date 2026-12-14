@@ -7908,3 +7908,281 @@ band rather than carrying the judged number as the whole.*
 six degraded acks were **the identical set and reader count as v207's**, so that
 is no longer a jitter prediction but a standing defect — repaired in `8a31a74f`,
 cause still open, see the accuracy log for 2026-11-22 (09:xxZ).
+
+## Moved from CLAUDE.md 2026-12-14 ("Paid for and not yet rendered", all shipped/refuted/closed)
+
+
+- **THE DEAD GATE'S CAUSE IS NOW MEASURED, AND IT IS NEITHER OF THE TWO CAUSES
+  THIS FILE HAS RECORDED (2026-11-24).** `scripts/effective-date-test.mjs`'s
+  judging half has been dead for days. The first recorded cause was its fixture
+  list — refuted, it no longer happens. The second, written this morning, was
+  that `BASE_REF = "3c0a6d2d"` is *"not a valid object in this clone"*, which is
+  true and implies the wrong thing: it reads as a SHA orphaned by a rebase, and
+  the real cause is that **every session gets a SHALLOW clone.** `.git/shallow`
+  grafts history at `cee7951` with 105 commits, and ***`cee7951` IS the commit
+  that added `lib-effective-date.mjs`*** — so **no pre-v208 tree exists in a
+  fresh clone at all**, and the window slides forward daily. A pin does not get
+  orphaned here; it ages out. Two things follow that a rebase theory does not:
+  the pin is an **ABBREVIATION**, so `git fetch origin 3c0a6d2d` answers
+  *"couldn't find remote ref"* — a wanted object needs a full 40-char sha, so
+  deepening alone would not recover it; and `--deepen` is **not cheap enough to
+  try blind**, because `data/` is ~300 MB with a commit every few hours against
+  this session's fixed disk allowance.
+  **SHIPPED: the failure now NAMES ITSELF** rather than dying inside
+  `lib-refmod`'s `fetchAt` — *a red whose cause is already recorded is a red
+  nobody re-reads*, and here the recorded cause was WRONG, so every cycle that
+  named it passed on. CI's `--quick` path is untouched and still says in its own
+  closing line that it proves nothing. **The pin deliberately STAYS**: `HEAD~N`
+  would satisfy the version-difference assertion and carry the v208 arm on BOTH
+  sides, so the equivalence pass would report 0 differences and read as *"the
+  arm does nothing"* — *a broken arm and an inert arm read the same zero*. The
+  control demonstrates it: `--vs HEAD~1` gets past the new resolver (so it is
+  not always-fail) and the test's OWN assertion catches the fake baseline at
+  `215 vs 215`. **SHIPPED 2026-12-05 — the durable fix is a MUTATION, not a ref, and the
+  judging half is ALIVE for the first time since it died.** `lib-4i` reaches the
+  arm through exactly ONE import of exactly TWO refusal predicates, so rewriting
+  that line inside a materialised HEAD tree gives the arm-absent parser with
+  every other line pinned at HEAD — no git history consulted, so it cannot age
+  out of a shallow clone again. Fully green: **1,510 filings, `afterTax` 0
+  differ, `roth` 0 unexplained, 8 catch-up quotes moved, and 8 of 8 mutations
+  each break a named member.** ***It is SHARPER in one direction and WEAKER in
+  another and both are written into the file:*** the ref baseline sat EIGHT
+  versions behind HEAD so an unexplained difference could have come from any of
+  them, while this isolates the arm — but it can no longer see a v209..v215
+  change that moved these same fields, so the claim narrows from "v208 matches
+  v207 everywhere" to "this arm is the only thing changing these fields, and
+  only where it should". `--vs <full-40-char-sha>` is KEPT for the broader
+  comparison, and the `PARSER_VERSION` assertion now runs only under it, because
+  under the mutation baseline both sides are one commit and it would compare 215
+  against 215. The inert-mutation trap has three controls that can each fail:
+  the anchor must appear exactly once, the base must equal HEAD, and the cached
+  catch-up members must be PUBLISHED by the baseline and WITHDRAWN by the
+  shipped arm (3/3). **CI still runs `--quick` only** — the judging half needs
+  the filing corpus, which CI has no copy of.
+  ***AND REVIVING IT IMMEDIATELY EXPOSED TWO DEFECTS SECTION 6 HAD BEEN
+  MASKING, which is this file's own "a red gate early in a job is not one
+  failure, it is a job that stopped" met inside its own suite.*** Section 7
+  crashed on `shipped[id].quote.slice` for an uncached member (`flagOf` returns
+  `{miss:true}` with no `quote`), certain to fire because 4 of 11 pinned members
+  were uncached here; and its verdict would then have read *"expected to break
+  aijj and broke nothing — the control is decorative"*, blaming the predicate
+  for a missing download. An uncached named member is now counted UNJUDGED,
+  named, and SUBTRACTED from the closing line so the pass cannot claim more
+  than it judged — it does not FAIL, because the corpus is a per-container
+  cache and *a habitually red gate teaches its reader to ignore it*. The four
+  filings were then fetched (`ensure(acks, {download:true})`, 4 of 4, no
+  failures), which is what took the mutations from 4 UNJUDGED to 8 of 8.
+  ***AND THE HONEST PART: this entry had to be WRITTEN AFRESH because the note
+  carrying the old diagnosis was swept into `docs/closed-classes.md` by the
+  2026-11-24 registration trim, an hour before I went to work it.*** Two live
+  threads were lifted out of that region on purpose and this was a THIRD that
+  was missed — found by going to do the work, not by any check in the move. *A
+  verbatim move is safe for the record and not for the QUEUE: the only reliable
+  check is to grep the moved region for live markers and read each hit, which
+  was done and still missed this one because the note says "red gate" and not
+  "queued".*
+- **SHIPPED 2026-11-24 and MIRRORED as `15a1ac5` — LIVE: both standing
+  `ticker-conflict` findings, and only ONE of them was ours.** Owner asked
+  directly. **IBEW Local 4** (759 readers) published **PTTRX**, PIMCO Total
+  Return's INSTITUTIONAL class, on a row reading `PIMCO Total Return A (PTTAX)
+  236,653 il` — the 4i VALUE cell had glued onto the name, and
+  `resolveTrailingFiledTicker` is `$`-anchored, so the symbol the filing PRINTS
+  was invisible and the pattern table answered. Fixed MERGE-SIDE (`ftk` is
+  written by `merge-4i`), so **no `PARSER_VERSION` bump and no re-parse**: the
+  resolver retries once with a value-shaped tail stripped and asks the SHIPPED
+  body, leaving the corroboration literally unchanged. A wider regex was
+  rejected on measurement — dropping the `$` takes the FIRST of two
+  parentheticals in a welded row, which `audit-data`'s suppression B records.
+  Measured over all 1,789,712 rows: **14 gain an `ftk`, 0 change**; through
+  `lookupTicker`, **1 CORRECTION and 12 rows that published nothing gain a
+  symbol**, all 14 read against the registry's series name with the
+  2045/2050/2055/2060 vintages as the transposition check.
+  ***AND THE SECOND FINDING IS THE FILER'S ERROR, NOT OURS — do not "fix" it by
+  adopting the filed symbol.*** St. Jude (11,230 readers, $41.9M) files
+  `Vanguard Total Bond Market Index Fund Institutional (VBITX)`, and VBITX is
+  registered — SOURCED — to the **SHORT-TERM** Bond fund, so the filer
+  transposed VBTIX and the audit's own prescription would have published the
+  wrong FUND. The pipeline already knew: the two-funds test refused it, which is
+  why the row has no `ftk`. Stripping the parenthetical changes nothing either —
+  `lookupTicker` answers VBTLX with or without it — so the real defect is
+  `fund-er.js` reading a stated-**Institutional** name as **Admiral**, a member
+  of owner decision #3's pending ship (3,169 rows / 9.1M readers). Its exact
+  shape is **1 row in the whole store**. `audit-data`'s finding now NAMES WHICH
+  SIDE IS WRONG, because *a finding whose remedy is harmful is the same failure
+  wearing a true sentence.* Gated by `sec-tickers-test` section 4 assertions;
+  the regen moved **0 of 23,954 keys** and `sec-key-loss` THREW rather than
+  report that zero. `docs/accuracy-log.md` 2026-11-24 (18:xxZ).
+- **SHIPPED 2026-11-24, DISPLAY-ONLY — §411(d)(3) boilerplate published as a
+  plan's vesting schedule.** 15 plans / 9,186 readers read, as the whole answer
+  to "how does employer money vest", a sentence saying only what happens **if
+  the plan terminates** — universally true, so it says nothing about that plan,
+  and with no label above it the quote IS the answer. `terminationOnlyVesting`
+  in `lib-quote.mjs` qualifies it on BOTH surfaces. **A `terminat` arm in
+  `AV_TRIGGER` is the obvious route and is WRONG: that constant is exported and
+  `lib-4i` imports it for v211's scope gate**, so it would move parser LABELS —
+  a bump and a 1.5h re-parse for a display defect. The new predicate's
+  consumers are the two renderers, `slice-vq` and the gate, so **0 labels move
+  and no re-parse is owed**; `parser-gate` green at 104 confirms it. Gated by
+  `vesting-quote-test.mjs` section 4c (15 fixtures, a ceiling AND a floor, the
+  accel/termination precedence both ways, the composed gate asserted in BOTH
+  renderers, a mutation per condition load-bearing by name). Verified on the
+  ARTIFACT: regenerating 5,000 crawlable pages changed **exactly one file**.
+  **MIRRORED as `332d447` — LIVE**, every gate genuine and nothing overridden:
+  `mirror-gate: ok` (0 plans / 0 participants stop being served), **`sitetest-gate:
+  ok — site-test run #397 on this exact commit concluded success`**, `deploy-check:
+  DEPLOYED — pages run 1331 in 2.5 min`, pushed as a FAST-FORWARD.
+  **AND THE FINGERPRINT REDDENING WAS CONFIRMED A FALSE POSITIVE BY THE REGEN
+  ITSELF.** `sec-tickers-stamp-test` went red on `apppath-slice` because the vq
+  twin sits inside app.js's fingerprinted prologue (12->3293); regen #34 then
+  moved **0 keys — 23,954 before, 23,954 after, 0 removed / 0 added / 0
+  changed-value** — so the only real change was the code-hash stamp catching up,
+  and `sec-key-loss.mjs` THREW rather than print a zero it could not distinguish
+  from a broken comparison. *The conservative fingerprint cannot tell a display
+  predicate added to that region from a resolver change that would move thousands
+  of keys, so any display-only change touching the prologue pays a ~20-minute
+  regen to move nothing.* The regen also DISPATCHED site-test on its own head,
+  which is the recorded "the regen leaves the tip unverified" closure working —
+  that hand step is retired. `docs/accuracy-log.md` 2026-11-24 (12:xxZ).
+- **SHIPPED as v207, 2026-11-21 — "✓ Available" published on filings that say
+  "not permitted".** 76 plans / 175,656 published readers; the store held the
+  refutation ONE KEY AWAY (`afterTax: true` beside `afterTaxText: "After-tax
+  contributions are not permitted by the Plan."`), so the screen is store-side
+  and exact: `scripts/tax-flag-contradiction.mjs`, targets enumerated in
+  `data/fixtures/{aftertax,roth}-negation-targets.json`. **Eleven refusals, all
+  eighty-one candidates READ** — the first screen's largest member was a false
+  positive at 64,943 readers (*"does not accept a ROLLOVER of after-tax"*), and
+  *co-occurrence of a tax word and a negation is not governance*. Two refusals
+  point the other way (a loan FROM after-tax money presupposes it), one is
+  directional (a clause that affirms then carves out is ambiguous, and
+  *ambiguity must not withdraw*). Also `Roth` inside `Non-Roth` is not Roth —
+  BMO, 29,119 readers, UNSUPPORTED rather than contradicted. Gated by
+  `scripts/tax-flag-gate.mjs`, whose `--selftest` proves the pin three ways and
+  then shows an over-wide mutant losing 370 of 1,027 flags / 9,235,260 readers.
+  Pre-registered `aftertax` 4,349 -> 4,306 (-43), `roth` 44,624 -> 44,551 (-73),
+  nothing else moving, scalar DOWN. **The gate REFUSED the ship once**, naming 41
+  withdrawals to read; five were wrong and all five sat on SUPERSEDED or UNSERVED
+  entries, so no enumeration of what readers see could have found them — *a
+  predicate is judged over the whole population it runs on.* The sharpest of the
+  four refusals it earned: *"Except for Roth contributions, the Plan does not
+  allow for after-tax contributions"* must withdraw after-tax and KEEP Roth, so
+  one sentence is right for one arm and wrong for the other.
+  **DELIVERED AND MIRRORED:** run #875 landed the registration EXACTLY
+  (`aftertax` 4,349 -> 4,306, `roth` 44,624 -> 44,551, `pv` 207, scalar
+  79.29 -> 79.25, `contributions_shown` 67.14 -> 66.96); mirrored `13a445fb` as
+  a fast-forward, pages run 1309 success. **The run ALSO degraded six unrelated
+  acks** (7 plans / 6,145 readers), repaired in `1fd0e2c1` — see the re-roll
+  entry in the gotchas, whose OCR framing that finding refutes.
+  `docs/accuracy-log.md` 2026-11-21.
+- **SHIPPED as v208 and DELIVERED by run #881, 2026-11-22 — the
+  future-effective amendment AND the catch-up mandate, which are ONE repair: a
+  first-match arm with no date test.** 865 plans / **1,004,136 readers** lose a
+  "✓ Available" they should never have had. The roth arm became a skipping
+  candidate loop, the after-tax arms (already loops) gained the question, and
+  `scripts/lib-effective-date.mjs` holds the predicates the sizer's `--selftest`
+  gates. Delivered figures are in the block above; evidence, the four
+  reading-found refusals and the measured `requir\w+` REFUSAL are in
+  `docs/accuracy-log.md` 2026-11-22. The sizing below is kept because it is the record of what was
+  measured BEFORE the repair, and one of its numbers is now known to have been
+  optimistic — the 554-plan `latent` recovery is really **299 quote moves**,
+  since the refusal applies to EVERY candidate and a latent second cause is
+  usually the same provision repeated. *A `latent` verdict never meant the yes
+  was correct, which that entry said in words and not in its number.*
+- **REFUTED 2026-11-22, AND RECORDED SO IT IS NOT "FIXED" LATER: the v206 arm's
+  `ROLL_IN` / `NOT_IN` / Roth-IRA vetoes must NOT be ported to the primary roth
+  arm.** 4,895 plans / **7,696,157 readers** publish a roth quote that trips one
+  of them, which reads like a fourth instance of *a guard in one arm is not a
+  guard on the class* — and the top fifteen were READ and refute it: Starbucks
+  (314,112) *"credited with their contributions (pre-tax, Roth, and/or
+  rollover)"*, Ulta (79,798), Abbott, LabCorp, Cox, Novant all STATE Roth
+  contributions and merely name a rollover beside them. The vetoes belong to the
+  v206 arm's weaker standard, which infers from mere ADJACENCY; the primary arm
+  already requires a contribution word near "roth". *A guard right for one arm
+  is not right for its neighbour.* Residue worth a number: 321 plans / 829,642
+  readers whose quote carries NO money-going-IN word at all (Delta, State Farm,
+  GM — withdrawal and vesting sentences that PRESUPPOSE Roth), which is a
+  quote-QUALITY question and not a flag defect.
+- **A FUTURE-EFFECTIVE AMENDMENT READ AS A CURRENT FEATURE — SIZED 2026-11-20 at
+  ~780-1,260 plans / ~1.5-1.6M readers, NINE TIMES the negation class. REPAIRED
+  AS v208 (see directly above); this entry is now the PRE-repair measurement.**
+  After-tax is
+  exact over all 4,349: **114 plans / 213,306 readers** where a subsequent-events
+  or plan-amendment section is the SOLE cause and its effective date falls after
+  the plan-year end; roth is sampled at 668-1,147 plans / ~1.36M.
+  **RE-DERIVED 2026-11-21 OVER THE POST-v207 STORE (4,306 after-tax yeses /
+  19.50M readers) AND THE AFTER-TAX FIGURE REPRODUCES EXACTLY: 114 / 213,306**,
+  as the measured 0 overlap with the negation class predicted. 78 of the 114 are
+  dated from the quote's OWN sentence and 36 from a NEIGHBOUR in the section;
+  39 plans / 81,018 readers are in-year and must NOT be withdrawn.
+  **AND 114 IS A FLOOR, NOT A CEILING.** The `CAUSAL + only the evaluation date`
+  bucket (9 plans / 10,402 readers, held OUT of the headline) contains **three
+  real defects the date extractor cannot see**: Simpson Manufacturing (3,516),
+  Ultra Clean (2,666) and Arcturus (226) each file *"On January 1, 2026, the
+  Company amended the Plan to allow after-tax…"* — the amendment date carried by
+  **"On ⟨date⟩, the Plan was amended"** rather than "effective ⟨date⟩", so `eff`
+  parses empty and the bucket's own name is wrong for them. *A fix for one
+  phrasing of a class is not a fix for the class*, met again, and here it costs
+  the SIZING rather than the repair.
+  **A WARNING ABOUT READING THIS SIZER'S OUTPUT, paid for the same night:** I
+  read nine members, found six that must not be withdrawn, and reported the
+  headline as a contaminated upper bound. All nine were from the QUARANTINE
+  buckets the script already excludes — evaluation-date-only and in-year — so
+  the contamination claim was about the bins, not the count. ***Check which
+  bucket a member came from before pricing it against the headline.***
+  `scripts/subsequent-events-size.mjs` separates cause from coincidence by
+  blanking the section length-preservingly and re-asking, so CAUSAL and LATENT
+  are distinguished rather than assumed. **Two things the fix must not do, both
+  measured:** it must be DATE-driven, not section-driven — a blanket
+  "ignore subsequent-events" veto destroys **39 plans / 81,018 readers** whose
+  amendment was effective INSIDE the reported year; and it must not withdraw the
+  LATENT population (~90 plans / 634K readers) whose yes stands on other
+  evidence. **Headings are enumerated over 1,137 filings, not guessed**, and the
+  trap is that Schedule R's printed `Part III   Amendments` appears in ALL 1,137,
+  so keying on `amend` sections the blank form; likewise the evaluation date
+  every such note carries is always after year end, so "a future date in the
+  section" fires almost everywhere — a clean, meaningless rate.
+  **AND ONE CLAIM HERE WAS REFUTED BY MEASUREMENT 2026-11-21:** this entry said
+  Cortech's roth flag is doubly caused, so a negation veto alone would leave the
+  headline case wrong. Its stored `rothText` IS the denial sentence, so v207's
+  veto fixes it. The double causation is real as an isolated experiment and
+  irrelevant to the shipped parser, because the arm that won kept the denial and
+  the subsequent-events sentence never became the quote. *An experiment on a
+  fragment is not an experiment on the path.* Overlap with the negation class is
+  2 roth plans / 20,993 readers and 0 after-tax.
+
+- **SHIPPED 2026-11-17 — the TRAILING return curve (1Y / 3Y / 5Y / 10Y) now
+  renders**, 490,980 rows / 742M reader-slots gaining a cell, 0 lost, 0 moved,
+  mirrored in `4ee89a12`. *This entry read "the RENDER does not exist" for a
+  day after it existed* — the third time a sentence in this block outlived its
+  truth, so derive the counts with `node -e` over `data/fund-facts.json` and the
+  render's state from `app.js`, never from here.
+  **THE DEFECT IT FOUND IS THE ONE WORTH KEEPING**: `gen-fund-facts-asset.mjs`
+  copied `er` and `ytd` into the asset and DROPPED the curve, so thousands of
+  sourced, dated, checker-validated figures never reached the file every visitor
+  downloads. That is one layer EARLIER than the YTD defect of 2026-11-06 (which
+  was `app.js` ignoring `sf.ytd`) and invisible to the same inspection. ***A
+  stored field is not a published one, and neither is a CHECKED one.***
+  The basis is the claim and is stated four times (header title, per-figure
+  tooltip, note under the table, and a visible sub-line) because ten years at
+  10%/yr is +159% cumulative against +10.00% annualised — a "10Y" column read as
+  cumulative is wrong by 2.6x. `scripts/trailing-render-test.mjs` gates it; four
+  mutations fail by name. **NOT on the crawlable `p/` pages** — their table is
+  Fund | Value with no resolver, so this is interactive-surface-only; porting it
+  is 3,637 of 5,000 pages / 36.0M readers and an OWNER decision.
+  The lesson that still stands: *the largest plans hold collective trusts, so
+  the lever is more sourced TICKERS, not more sourced returns* — Walmart fills
+  1 of 42 rows at 0.0% of value.
+- **CLOSED, BY MEASURING IT: the Schedule A CARRIER is worth 194,379 readers,
+  not 9.45M.** This entry read "9.45M readers / 44,149 plans have no custodian
+  answer where this names one" and ranked second among the paid-for items.
+  Measured 2026-11-06 over all three dataset years against the committed store:
+  **647 plans / 194,379 participants**, 49x smaller and below the reader floor,
+  because **30,238 of the 30,885 carrier-naming plans already publish a
+  recordkeeper**. The 9.45M was plans with no custodian answer *at all*, never
+  intersected with "Schedule A names one". The correction route is small too:
+  25 plans / 18,180 readers publish an ACCOUNTANT as recordkeeper (11 with an
+  identifiable carrier), and the 1,046 consultant/advisor plans are **not
+  established as wrong** — a TPA can be the recordkeeper while an insurer is
+  the annuity carrier, so the two fields differing witnesses nothing. *Do not
+  reopen this without a new measurement.* `docs/accuracy-log.md` 2026-11-06.
+
+
