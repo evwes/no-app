@@ -3359,6 +3359,12 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
         || pooledVehicleRow(f.nameRaw, f.type || "");
       const sec = SEC_TICKERS[(f.iss || "") + "\u0000" + (f.nameRaw || f.name || "")];
       if (!vehiclePooled && typeof sec === "string" && sec) return { tk: sec, comparable: false };
+      /* A COMPARABLE: the registry finds the fund and the filing states no share
+       * class. Owner decision #2 (2026-11-05), shipped 2026-12-14: the symbol
+       * with its asterisk, and NO fee — `star` already blanks the fee cell. */
+      const secC = typeof SEC_COMPARABLES === "object" && SEC_COMPARABLES
+        ? SEC_COMPARABLES[(f.iss || "") + "\u0000" + (f.nameRaw || f.name || "")] : null;
+      if (!vehiclePooled && typeof secC === "string" && secC) return { tk: secC, comparable: true };
     }
     return null;
   }
