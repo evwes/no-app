@@ -1,0 +1,100 @@
+name: Deliver fund facts to readers
+
+# DELIVERY WITHOUT A SESSION (2026-12-14). The daily fund-facts refresh commits
+# to the dev branch; readers are served main. Until now only a session running
+# scripts/mirror.sh moved a refreshed figure across, so when the session was
+# down for two and a half days (2026-12-12..14) every reader's year-to-date
+# figures froze, and nothing failed.
+#
+# This job moves main forward ONLY when it is safe without judgement:
+#   1. site-test concluded success on the dev branch's EXACT tip;
+#   2. every path main lacks is a fund-facts file (the list below). Code, the
+#      parser, the stores — anything else — still needs a session and
+#      scripts/mirror.sh, and this job says so and stops;
+#   3. the push to main is a FAST-FORWARD, never forced, so it cannot discard
+#      a commit main has.
+# If main has moved (a scheduled pipeline run committed data there) and the
+# two sides touch DISJOINT files, it merges main into the dev branch first and
+# asks site-test for a verdict on that merge; the next green run delivers it.
+
+on:
+  workflow_run:
+    workflows: ["Site smoke test"]
+    types: [completed]
+    branches: [claude/wampo-401k-live-nx1t4o]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fundfacts-deliver
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DEV: claude/wampo-401k-live-nx1t4o
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/wampo-401k-live-nx1t4o
+          fetch-depth: 200
+      - name: Decide
+        id: decide
+        run: |
+          set -euo pipefail
+          git fetch -q --depth=200 origin main "$DEV"
+          DEVTIP=$(git rev-parse "origin/$DEV")
+          MAINTIP=$(git rev-parse origin/main)
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "${{ github.event.workflow_run.head_sha }}" != "$DEVTIP" ]; then
+            echo "site-test was green on ${{ github.event.workflow_run.head_sha }}, but the dev tip is now $DEVTIP: nothing to do"
+            exit 0
+          fi
+          if [ "$DEVTIP" = "$MAINTIP" ] || git merge-base --is-ancestor "$DEVTIP" "$MAINTIP"; then
+            echo "main already has everything: nothing to do"; exit 0
+          fi
+          # site-test must be green on this exact tip (also checked for a manual dispatch)
+          concl=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/site-test.yml/runs?head_sha=$DEVTIP&per_page=1" \
+            | python3 -c 'import sys,json;r=json.load(sys.stdin)["workflow_runs"];print(r[0]["conclusion"] if r else "none")')
+          if [ "$concl" != "success" ]; then echo "site-test on $DEVTIP: $concl: not delivering"; exit 0; fi
+          ALLOW='^(data/fund-facts\.json|data/fund-facts-withheld\.json|data/fund-worklist\.json|fund-facts\.js|index\.html)$'
+          BASE=$(git merge-base "$DEVTIP" "$MAINTIP")
+          DEVSIDE=$(git diff --name-only "$BASE" "$DEVTIP")
+          echo "dev side since merge-base:"; echo "$DEVSIDE"
+          if echo "$DEVSIDE" | grep -Ev "$ALLOW" | grep -q .; then
+            echo "main lacks files OTHER than fund facts: this needs a session and scripts/mirror.sh"; exit 0
+          fi
+          if git merge-base --is-ancestor "$MAINTIP" "$DEVTIP"; then
+            echo "action=forward" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          MAINSIDE=$(git diff --name-only "$BASE" "$MAINTIP")
+          if [ -n "$(comm -12 <(echo "$DEVSIDE" | sort) <(echo "$MAINSIDE" | sort))" ]; then
+            echo "both sides touched the same files: needs a session"; exit 0
+          fi
+          echo "action=merge" >> "$GITHUB_OUTPUT"
+      - name: Fast-forward main
+        if: steps.decide.outputs.action == 'forward'
+        run: |
+          git push origin "origin/$DEV:refs/heads/main"
+          echo "delivered $(git rev-parse --short origin/$DEV) to main"
+      - name: Merge main in (disjoint files) and ask for a verdict
+        if: steps.decide.outputs.action == 'merge'
+        run: |
+          set -euo pipefail
+          git config user.name "wampo-data-bot"
+          git config user.email "noreply@anthropic.com"
+          git checkout -q -B "$DEV" "origin/$DEV"
+          git merge -q --no-ff -m "Merge main's pipeline data into the dev branch (disjoint files)" origin/main
+          git push -q origin "HEAD:$DEV"
+          code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/site-test.yml/dispatches" \
+            -d "{\"ref\":\"$DEV\"}")
+          echo "site-test dispatch: HTTP $code"; [ "$code" = "204" ]

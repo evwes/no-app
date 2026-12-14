@@ -39,6 +39,8 @@ on:
 
 permissions:
   contents: write
+  # to request a site-test verdict on the commit it pushes (see the last step)
+  actions: write
 
 concurrency:
   group: fund-facts
@@ -197,6 +199,7 @@ jobs:
       - name: Validate
         run: node scripts/fund-facts-check.mjs
       - name: Commit to the dev branch
+        id: commit
         run: |
           git config user.name "wampo-data-bot"
           git config user.email "noreply@anthropic.com"
@@ -204,7 +207,26 @@ jobs:
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -qm "Update fund facts and the sourcing worklist [skip ci]"
           for i in 1 2 3 4; do
-            git pull -q --rebase origin claude/wampo-401k-live-nx1t4o && git push -q origin HEAD:claude/wampo-401k-live-nx1t4o && exit 0
+            git pull -q --rebase origin claude/wampo-401k-live-nx1t4o && git push -q origin HEAD:claude/wampo-401k-live-nx1t4o && { echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; }
             sleep $((i * 5))
           done
           exit 1
+
+      # DELIVERY WITHOUT A SESSION (2026-12-14). This commit carries the CI-skip
+      # token, so it creates no site-test run, and until now a session had to
+      # request one by hand and then mirror. When the session was down for two
+      # and a half days, readers' figures froze. So the verdict is requested
+      # here, and `fundfacts-deliver.yml` fast-forwards main once it is green.
+      - name: Ask site-test for a verdict on it
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/site-test.yml/dispatches" \
+            -d '{"ref":"claude/wampo-401k-live-nx1t4o"}')
+          echo "site-test dispatch: HTTP ${code}"
+          [ "${code}" = "204" ]
