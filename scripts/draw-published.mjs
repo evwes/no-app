@@ -296,7 +296,7 @@ for (const p of picks) {
     const pct = sum ? (+fd.value || 0) / sum * 100 : 0;
     const flags = Object.entries(v.flags || {}).filter(([, x]) => x).map(([k]) => k).join(",");
     console.log(`${String(i).padStart(2)} ${pct.toFixed(1).padStart(5)}% $${String(Math.round(+fd.value || 0).toLocaleString()).padStart(14)}  `
-      + `tk ${((v.star ? "~" : " ") + String(v.tk || "-")).padEnd(7)} er ${String(v.er ?? "-").padEnd(6)} type ${cut(v.shownType, 24).padEnd(26)}`);
+      + `tk ${((v.star ? "~" : " ") + String(v.tk || "-")).padEnd(7)} er ${(String(v.erShown ?? "-") + (v.erSourced ? "✓" : "")).padEnd(7)} type ${cut(v.shownType, 24).padEnd(26)}`);
     console.log(`        iss ${cut(fd.iss, 34).padEnd(36)} shown ${cut(v.name || nm, 56)}`);
     if (flags) console.log(`        flags ${flags}`);
   });

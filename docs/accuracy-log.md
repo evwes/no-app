@@ -67190,3 +67190,18 @@ all 2,948 corrected rows / 9,088,213 readers now print the corrected class's
 own dated fee and YTD; 0 blank, 0 estimates. The estimate had been wrong in
 both directions: VBTIX 0.04 or 0.10 against a sourced 0.025, VTSNX 0.04 against
 0.06. 14 rows / 6,771 readers gain a fee where none printed.
+
+## 2026-12-14 — "Contrafund K6" published as FCNTX with retail Contrafund's sourced 0.74%
+
+**Wrong.** `fund-er.js` mapped `/fidelity contrafund/i` -> FCNTX on the comment
+"K/K6 share the strategy". K6 is a separate registered fund (FLCNX, its sole
+class, sourced at 0.45%). Drury Hotels (20261007134153NAL0029310512001) prints
+FLCNX on its own holdings detail; the page showed FCNTX, unhedged, 0.74% "as of
+2026-11-30". The Black Hills shape again: sourcing FCNTX made the mis-resolved
+row more wrong. Found by the weekly integrity draw, seed 20261212.
+**Change.** An exact `/contrafund k6/i` -> FLCNX arm ahead of the general one.
+Differential over all 4,015 Contrafund rows: 717 move FCNTX -> FLCNX, every one
+a K6 name; 0 other symbols move. Those rows now show K6's own sourced fee.
+**Prevention.** `draw-published.mjs` printed `v.er` (the pattern estimate)
+rather than `v.erShown` (what the page prints); the 0.45 it showed looked right
+and hid the defect. It now prints `erShown` with a ✓ when sourced.

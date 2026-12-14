@@ -906,6 +906,10 @@ const FUND_TICKER = [
   [/fidelity (us|u\.s\.) bond index/i, "FXNAX"],
   [/fidelity infl.*(protected|pr).*(bond|bd).*(index|idx)/i, "FIPDX"],
   // Fidelity active (name = one fund; class suffixes K/K6 share the strategy)
+  // Contrafund K6 is a SEPARATE registered fund (FLCNX, its sole class), not a
+  // class of Contrafund: mapping it to FCNTX published retail Contrafund's
+  // sourced 0.74% on K6 rows (0.45%). Found by the 2026-12-14 integrity draw.
+  [/contrafund k6/i, "FLCNX"],
   [/fidelity contrafund/i, "FCNTX"],
   [/fidelity growth company/i, "FDGRX"],
   [/fidelity blue chip growth/i, "FBGRX"],
