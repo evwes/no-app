@@ -5021,6 +5021,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * mark beside a FEE, and a row with only a curve carries no check mark.
        * *A guard and the claim it licenses are one change.* */
       let erSourced = null, ytdSourced = null, retSourced = null, vehicleCls = null, retVehicleCls = null;
+      let vehicleSchd = false;   // the unit class was read off Schedule D, not the 4i name
       if (!star && tk && typeof FUND_FACTS === "object" && FUND_FACTS) {
         const sf = FUND_FACTS[String(tk).toUpperCase()];
         const filedCls = sf && sf.cls ? shareClassToken(f && f.name) : null;
@@ -5072,7 +5073,18 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
         /* the TYPE cell travels too: it is the filer's own statement that the
          * vehicle is pooled, and it is what licenses reading a bare trailing
          * class token as a UNIT class on a name that omits the word "Trust". */
-        const vkey = vehicleKeyFor(f.nameRaw || f.name, f.iss, f.type);
+        let vkey = vehicleKeyFor(f.nameRaw || f.name, f.iss, f.type);
+        /* SCHEDULE D NAMES THE CLASS 4i LEAVES OUT (2026-12-14). Merge stamps
+         * `sdc` only where one Schedule D collective trust carries this row's
+         * exact dollar value and its vintage and product line agree (Simmons
+         * Foods: `Retirement 2020 Fund` = `TRP RETIRE 2020 H`, $3,645,188).
+         * The letter is appended and the SAME resolver asked again, so every
+         * house, family and class-published gate still runs; it is tried only
+         * where the 4i name alone resolves no published class. */
+        if (!(vkey && FUND_VEHICLES[vkey]) && f.sdc) {
+          const sk = vehicleKeyFor((f.nameRaw || f.name) + " Class " + f.sdc, f.iss, f.type);
+          if (sk && FUND_VEHICLES[sk]) { vkey = sk; vehicleSchd = true; }
+        }
         const vf = vkey ? FUND_VEHICLES[vkey] : null;
         if (vf) {
           if (vf.er != null) { erSourced = vf; vehicleCls = vf.cls || null; }
@@ -5227,7 +5239,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
            * "0.0375" — a cell disagreeing with its own receipt. Trailing zeros
            * are trimmed so 0.075 reads "0.075" and 0.26 reads "0.26". */
           : bandShown ? `<span class="er-band" title="${esc(bandShown.cls.join(", "))} of this trust publish ${bandShown.erLo === bandShown.erHi ? "" : "fees from "}${bandShown.erLo}%${bandShown.erLo === bandShown.erHi ? "" : ` to ${bandShown.erHi}%`}, as of ${esc(bandShown.erAsOf)}. This filing names the trust but not which unit class the plan holds, so its own fee is one of these and we cannot say which.">${bandShown.erLo === bandShown.erHi ? pctExact(bandShown.erLo) + "%" : pctExact(bandShown.erLo) + "–" + pctExact(bandShown.erHi) + "%"}</span>`
-          : "—"}${erSourced ? `<span class="er-sourced" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own published expense ratio, as of ${esc(erSourced.erAsOf)} — the class this filing names, not the comparable fund marked *` : `Sourced figure, as of ${esc(erSourced.erAsOf)} — not an estimate`}">✓</span>` : ""}</td>
+          : "—"}${erSourced ? `<span class="er-sourced" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own published expense ratio, as of ${esc(erSourced.erAsOf)} — the class this filing names${vehicleSchd ? ` (on its Schedule D, as ${esc(f.sdn || "")}, at this row's exact dollar value)` : ""}, not the comparable fund marked *` : `Sourced figure, as of ${esc(erSourced.erAsOf)} — not an estimate`}">✓</span>` : ""}</td>
         <!-- THE SIGN CARRIES THE MEANING, the colour only reinforces it: a
              reader who cannot distinguish the two colours still reads +12.73%
              and −2.85%, which is why the sign is printed explicitly rather
@@ -5237,7 +5249,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
              here -- this comment sits inside a template literal and one ends
              the literal; node --check caught it, for the second time. -->
         ${tab !== "menu" ? "" : `<td class="num">${ytdSourced
-          ? `<span class="${ytdSourced.ytd < 0 ? "ret-dn" : "ret-up"}" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own year-to-date total return as of ${esc(isoDay(ytdSourced.ytdAsOf))} — the class this filing names, not the comparable fund marked *` : `Year-to-date total return as of ${esc(isoDay(ytdSourced.ytdAsOf))}, read from the fund's own published figure`}">`
+          ? `<span class="${ytdSourced.ytd < 0 ? "ret-dn" : "ret-up"}" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own year-to-date total return as of ${esc(isoDay(ytdSourced.ytdAsOf))} — the class this filing names${vehicleSchd ? ` (on its Schedule D)` : ""}, not the comparable fund marked *` : `Year-to-date total return as of ${esc(isoDay(ytdSourced.ytdAsOf))}, read from the fund's own published figure`}">`
             + (ytdSourced.ytd < 0 ? "−" : "+") + Math.abs(ytdSourced.ytd).toFixed(2) + "%</span>"
           : bandShown && bandShown.ytdLo != null
           ? `<span class="${bandShown.ytdHi < 0 ? "ret-dn" : "ret-up"}" title="${bandShown.ytdN} unit classes of this trust published year-to-date returns ${bandShown.ytdLo >= 0 ? "" : "of "}${bandShown.ytdLo}% to ${bandShown.ytdHi}% as of ${esc(isoDay(bandShown.ytdAsOf))}. The filing names the trust but not the class, so the plan holds one of these.">`

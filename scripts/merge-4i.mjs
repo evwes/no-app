@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 import { indexFlags, JUNK_NAME_RE, AGG_DISCLOSURE, GENERIC_TYPE_NAME, PARSER_VERSION } from "./lib-4i.mjs";
 import { isGenericTypeName } from "./lib-4i.mjs";
-import { hasNoFundIdentity } from "./lib-disclose.mjs";
+import { hasNoFundIdentity, schdClassFor } from "./lib-disclose.mjs";
 
 const SHARDS = 64;
 const shardOf = (ack) => {
@@ -166,6 +166,43 @@ try {
     console.log(`Schedule D collective-trust typing: ${rowsTyped} holdings retyped across ${plansTyped} plans`);
   }
 } catch (e) { console.warn("CIT typing skipped: " + e.message); }
+
+/* SCHEDULE D NAMES THE UNIT CLASS THAT 4i LEAVES OUT (2026-12-14).
+ * Owner-sent: Simmons Foods files `Retirement 2020 Fund` (Collective trust,
+ * T. Rowe Price) at $3,645,188 and Schedule D lists `TRP RETIRE 2020 H` at
+ * $3,645,188 on the same return. `schdClassFor` returns the letter only when
+ * the dollar match is unique on both sides and vintage and product line agree;
+ * the row then carries `sdc` (the class) and `sdn` (the Schedule D name). The
+ * PAGE decides whether that class has a published figure — this licenses no
+ * price. Stale stamps are cleared first so a later filing can withdraw one.
+ * Plan acks read plans-all's `cctCls`; trust acks read mtias.json's `cct`. */
+try {
+  const pa = JSON.parse(readFileSync("plans-all.json", "utf8"));
+  const ai = pa.fields.indexOf("ack"), ci = pa.fields.indexOf("cctCls");
+  const byAck = new Map();
+  if (ci !== -1) for (const r of pa.plans) if (Array.isArray(r[ci]) && r[ci].length) byAck.set(r[ai], r[ci].map(([v, n]) => ({ v, n })));
+  try {
+    for (const t of JSON.parse(readFileSync("mtias.json", "utf8")).trusts || [])
+      if (Array.isArray(t.cct) && t.cct.length && !byAck.has(t.ack)) byAck.set(t.ack, t.cct);
+  } catch { /* no trusts file locally */ }
+  let rowsStamped = 0, menus = 0;
+  for (let i = 0; i < SHARDS; i++) {
+    for (const [ack, e] of Object.entries(buckets[i])) {
+      if (!e.funds) continue;
+      for (const f of e.funds) if (f.sdc) { delete f.sdc; delete f.sdn; }
+      const cct = byAck.get(ack);
+      if (!cct) continue;
+      let hit = 0;
+      for (const f of e.funds) {
+        const j = schdClassFor(f, e.funds, cct);
+        if (!j.cls) continue;
+        f.sdc = j.cls; f.sdn = j.schd; hit++;
+      }
+      if (hit) { menus++; rowsStamped += hit; }
+    }
+  }
+  console.log(`Schedule D unit class: ${rowsStamped} rows stamped across ${menus} menus (${byAck.size} acks carry class-stating names${ci === -1 ? "; plans-all has no cctCls column yet" : ""})`);
+} catch (e) { console.warn("Schedule D class join skipped: " + e.message); }
 
 // junk-name demotion: a stored entry whose fund names carry form/statement
 // vocabulary must not STAY confident just because its PDF became

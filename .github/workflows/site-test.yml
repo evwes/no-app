@@ -35,6 +35,9 @@ on:
             # already listed; the gate itself and its two instruments are new
             "scripts/stated-class-test.mjs", "scripts/stated-class-size.mjs",
             "scripts/stated-class-diff.mjs",
+            # the Schedule D unit-class join: predicate in lib-disclose and the
+            # call site in app.js are listed; the gate and its sizer are new
+            "scripts/schd-join-test.mjs", "scripts/schd-join-size.mjs",
             "scripts/fund-facts-ingest.mjs",
             # the ISSUER-PAGE extractor and its tether. The tether's own
             # workflow (fund-facts.yml) is dispatch-only, so without these two
@@ -565,6 +568,11 @@ jobs:
       # alone, the app.js twin and call site, and a mutation per refusal.
       - name: A stated Institutional class publishes the Institutional symbol
         run: node scripts/stated-class-test.mjs
+      # SCHEDULE D NAMES THE UNIT CLASS 4i LEAVES OUT (owner-sent, Simmons
+      # Foods). The join refuses each shape reading found wrong, and the page
+      # prices a stamped row only through the existing vehicle resolver.
+      - name: A Schedule D unit class prices only an unambiguous match
+        run: node scripts/schd-join-test.mjs
       # THE FEE MUST COME FROM ITS OWN COLUMN, NOT FROM THE DAY'S QUOTE. The
       # issuer page puts every label first and every value after, so a
       # label-proximity read returns the price change: it gave FXAIX 0.37%

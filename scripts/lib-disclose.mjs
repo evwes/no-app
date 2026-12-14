@@ -5731,3 +5731,62 @@ export function statedInstitutionalFix(tk, name, type) {
   if (!/\b(?:index|idx|indx|ind|international|intl|int'l)\b.*\b(?:institutional|instl?|instit|inst'l|i)\b/.test(n)) return null;
   return to;
 }
+
+/* SCHEDULE D NAMES THE UNIT CLASS THAT LINE 4i LEAVES OUT (2026-12-14).
+ *
+ * Owner-sent: Simmons Foods files `Retirement 2020 Fund` (typed Collective
+ * trust, T. Rowe Price) on 4i at $3,645,188, and its Schedule D Part I lists
+ * `TRP RETIRE 2020 H` at $3,645,188 — the same return, the same dollar. The
+ * class is FILED; it was read at prep (`scanSchD`'s `cctNamed`) and never
+ * joined to the row.
+ *
+ * This answers only WHICH LETTER, and only when the join is unambiguous:
+ *   - exactly one code-C Schedule D entry carries the row's value, to the dollar
+ *   - exactly one menu row carries that value (when the menu is passed)
+ *   - the Schedule D name ENDS in a short class token
+ *   - the two names state the SAME set of four-digit vintages
+ *   - the row's own name states no class already (a stated class outranks)
+ * It licenses nothing by itself: the caller appends the letter and asks the
+ * existing vehicle resolver, whose house, family and class-published gates all
+ * still run. A letter that resolves no published class publishes nothing. */
+const SCHD_CLASS_TAIL = /\s(?:CLASS\s+|CL\s+)?([A-Z]\d{0,2}|[A-Z]{2}\d?|I{1,3}|IV)$/;
+const SCHD_NOT_CLASS = new Set(["TR", "FD", "CL", "MS", "US", "LP", "CO", "SA", "IN", "OF", "TO", "FX", "EQ", "SM", "LG", "MD", "BD", "GR", "VL", "IX", "ID", "IDX", "CT2"]);
+/* The PRODUCT LINE must agree as well as the vintage. Found by reading the
+ * first sample: GS1 files `T. Rowe Price Retirement 2020` on 4i and Schedule D
+ * names `TRP RET BLEND 2020 A` at the same dollar — the letter is the Blend
+ * line's, and appending it to the plain name priced the wrong trust. Each line
+ * word must appear in BOTH names or in neither. */
+const SCHD_LINE_WORDS = [["blend", /\bbl(?:e)?nd\b/i], ["balanced", /\bbal(?:anced)?\b/i],
+  ["income", /\binc(?:ome)?\b/i], ["index", /\b(?:index(?:ed)?|idx|indx)\b/i],
+  ["active", /\bactive\b/i], ["hybrid", /\bhybrid\b/i], ["plus", /\bplus\b|\bpls\b/i]];
+const linesOf = (s) => SCHD_LINE_WORDS.filter(([, re]) => re.test(String(s || ""))).map(([w]) => w).join(",");
+/* Prep keeps only the Schedule D names this join could ever use, so the
+ * pipeline file does not carry 600,000 names to answer 2,400 rows. */
+export function schdClassTail(name) {
+  const m = String(name || "").toUpperCase().replace(/\s+/g, " ").trim().match(SCHD_CLASS_TAIL);
+  return m && !SCHD_NOT_CLASS.has(m[1]) ? m[1] : null;
+}
+const vintagesOf = (s) => [...new Set(String(s || "").match(/\b(?:19|20)\d{2}\b/g) || [])].sort().join(",");
+export function schdClassFor(f, funds, cct) {
+  if (!Array.isArray(cct) || !cct.length) return { why: "no Schedule D collective trusts" };
+  const v = Math.round(+f.value || 0);
+  /* A dollar-exact match is the whole witness, and a small number is not one:
+   * the first sizing matched a $1 balanced-fund row to a $1 Schedule D entry. */
+  if (!(v >= 10000)) return { why: "value under $10,000 (too small to witness a match)" };
+  const hits = cct.filter((c) => c && +c.v === v);
+  if (!hits.length) return { why: "no Schedule D value match" };
+  if (hits.length > 1) return { why: "value matches several Schedule D entries" };
+  if (Array.isArray(funds) && funds.filter((g) => Math.round(+g.value || 0) === v).length !== 1) return { why: "value repeats on the menu" };
+  const n = String(hits[0].n || "").toUpperCase().replace(/\s+/g, " ").trim();
+  const m = n.match(SCHD_CLASS_TAIL);
+  if (!m || SCHD_NOT_CLASS.has(m[1])) return { why: "Schedule D name ends in no class token" };
+  const own = String(f.nameRaw || f.name || "");
+  if (vintagesOf(n) !== vintagesOf(own)) return { why: "vintages disagree" };
+  if (linesOf(n) !== linesOf(own)) return { why: "product line words disagree" };
+  if (shareClassToken(own)) return { why: "row already states a class" };
+  /* `Select` / `Selct` names a different product line where the house says so,
+   * and the resolver's own Select refusal reads the ISSUER cell, not the name:
+   * the first sizing appended a letter to `TRP RET BLEND SELCT TRST 2060`. */
+  if (/\bsel(?:e)?ct\b/i.test(n + " " + own)) return { why: "Select line named" };
+  return { cls: m[1], schd: hits[0].n };
+}

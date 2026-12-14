@@ -184,6 +184,7 @@ ${rowBlock}
        * that reads both. This is what a BEFORE side made of an older app.js
        * costs, and it is the point of having one. */
       vehicleCls: (typeof vehicleCls === "undefined" ? null : vehicleCls),
+      vehicleSchd: (typeof vehicleSchd === "undefined" ? false : vehicleSchd),
       /* typeof for the same reason as vehicleCls: a BEFORE side built from an
        * app.js predating the band does not declare it, and a bare reference is
        * a ReferenceError. An instrument that omits this field cannot see a
@@ -222,7 +223,9 @@ ${rowBlock}
    * (name, type): calling it with ONE argument is a fault this record carries
    * twice, once in audit-data's own ticker metrics. */
   globalThis.__fns = { lookupTicker, fundERRow, fundERFiled, issuerPricedER,
-    cleanFiledName, fundER, fundTickerInfo };
+    cleanFiledName, fundER, fundTickerInfo,
+    vehicleKeyFor: (typeof vehicleKeyFor === "function" ? vehicleKeyFor : null),
+    FUND_VEHICLES: (typeof FUND_VEHICLES === "object" ? FUND_VEHICLES : null) };
 })();
 `;
   return { src, appPath };

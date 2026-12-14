@@ -67205,3 +67205,27 @@ a K6 name; 0 other symbols move. Those rows now show K6's own sourced fee.
 **Prevention.** `draw-published.mjs` printed `v.er` (the pattern estimate)
 rather than `v.erShown` (what the page prints); the 0.45 it showed looked right
 and hid the defect. It now prints `erShown` with a ✓ when sourced.
+
+## 2026-12-14 — Schedule D named the unit class and the page never read it (owner-sent, Simmons Foods)
+
+**What was wrong.** Simmons Foods (750995574|002) files its T. Rowe Price
+target-date trusts on 4i as bare `Retirement 2020 Fund`, typed Collective trust,
+so the page showed a band or a blank. Its own Schedule D Part I lists
+`TRP RETIRE 2020 H` at **$3,645,188 — the 4i row's value to the dollar**. Prep
+read those names (`scanSchD`'s `cctNamed`) and used only the dollar value.
+**The change.** Prep writes class-stating Schedule D names (>= $10,000) to
+plans-all `cctCls`; merge stamps `sdc`/`sdn` on a row via `schdClassFor`
+(lib-disclose) when one Schedule D entry and one menu row share the value and
+vintage and product line agree; the page appends the letter and asks the SAME
+vehicle resolver, so every house/family/class-published gate still runs.
+**Sized through production renderRow over the DOL 2023-25 extracts:** 2,406
+rows / 240 menus / **998,920 readers** gain the class's own sourced figure (588
+were a band, 0 an estimate); T. Rowe 988,612, Schwab 10,308. Trust-served menus
+(via mtias `cct`) are stamped too and are NOT in that figure.
+**Found by reading the sample, not the count:** GS1's `Retirement 2020` matched
+`TRP RET BLEND 2020 A` — the Blend line's letter on the plain trust — so line
+words (blend/balanced/income/index/active/hybrid/plus) must agree; a `$1` row
+matched a `$1` entry, so the floor is $10,000; `RET BLEND SELCT` is refused.
+**Prevention.** `schd-join-test` (site-test) pins Simmons and fails by name on
+each refusal, every one load-bearing under mutation; `schd-join-size.mjs`
+re-derives the figure and throws if the Simmons pin stops resolving.

@@ -111,6 +111,7 @@ function colIndex(header, candidates, regex) {
  * one-off applier (apply-sponsor-tickers.mjs) runs the same code instead of a
  * copy that can drift away from it. */
 import { norm, companies, curatedTickers, matchCurated } from "./match-curated.mjs";
+import { schdClassTail } from "./lib-disclose.mjs";
 
 /* Second pass, added 2026-08-24. companies.json is a hand-built list of ~130
  * large employers, so every other sponsor shipped with no ticker at all and
@@ -1044,6 +1045,18 @@ for (const p of universe) {
   if (s && s.size) p.cctVals = [...s].join(" ");
 }
 console.log(`plans carrying Schedule D collective-trust values: ${universe.filter((p) => p.cctVals).length}`);
+/* SCHEDULE D NAMES THE UNIT CLASS 4i LEAVES OUT (2026-12-14, owner-sent:
+ * Simmons Foods' `Retirement 2020 Fund` at $3,645,188 is Schedule D's
+ * `TRP RETIRE 2020 H` at $3,645,188). Merge joins these to rows by exact value
+ * (`schdClassFor` in lib-disclose); only names ending in a class token and
+ * worth >= $10,000 travel, which is all the join can use. */
+for (const p of universe) {
+  const named = schDNamed.get(p.ack);
+  if (!named) continue;
+  const keep = named.filter((c) => c.v >= 10000 && schdClassTail(c.n)).map((c) => [c.v, c.n]);
+  if (keep.length) p.cctCls = keep;
+}
+console.log(`plans carrying class-stating Schedule D names: ${universe.filter((p) => p.cctCls).length}`);
 // prefer trusts whose own filing already parsed to a confident lineup
 let parsedOk = {};
 try { parsedOk = JSON.parse(readFileSync("lineups-status.json", "utf8")).plans; } catch { /* first run */ }
@@ -1227,7 +1240,7 @@ function titleCase(s) {
 const FIELDS = ["ein", "pn", "sponsorName", "planName", "city", "state", "zip", "businessCode",
   "planYear", "participants", "activeParticipants", "assetsBOY", "assetsEOY",
   "contribEmployer", "contribParticipant", "rollovers", "adminExpenses",
-  "filedDate", "recordkeeper", "ticker", "ack", "codes", "pyb", "partBalances", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "benefitsPaid", "mtiaAck", "sf", "shr", "pye", "feeSal", "cctVals", "partEOY", "mtiaName", "alias", "activeBOY"];
+  "filedDate", "recordkeeper", "ticker", "ack", "codes", "pyb", "partBalances", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "benefitsPaid", "mtiaAck", "sf", "shr", "pye", "feeSal", "cctVals", "partEOY", "mtiaName", "alias", "activeBOY", "cctCls"];
 
 // pye is stored only for IRREGULAR plan years (short first/final years) —
 // blank means the year ends at the natural 12-month boundary, which keeps
@@ -1256,7 +1269,7 @@ for (const p of universe) {
     p.partBalances || 0, h.feeProf || 0, h.feeAdmin || 0, h.feeInvMgmt || 0, h.feeOther || 0, h.benefitsPaid || 0,
     p.mtiaAck || "", p.sf || 0, schR.get(p.ack) || "", irregularYearEnd(p),
     h.feeSalaries || 0, p.cctVals || "", p.partEOY || 0, p.mtiaName || "", p.alias || "",
-    p.activeBOY || 0,
+    p.activeBOY || 0, p.cctCls || "",
   ]);
 }
 rowsOut.sort((a, b) => b[12] - a[12]); // by assets desc
