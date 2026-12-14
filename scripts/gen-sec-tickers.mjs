@@ -68,6 +68,7 @@ import { buildIndex, resolveHolding, norm, decodeEntities, assertRegistrantHouse
 import { buildAfIndex, assertAfFamily, buildFidIndex, buildVgIndex, buildJhIndex,
   assertFamily, afAbbrevAsk, afToks, houseRun } from "./lib-af-abbrev.mjs";
 import { codeFingerprint, codeLine, assetFingerprint } from "./lib-sec-fingerprint.mjs";
+import { shareClassToken } from "./lib-disclose.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const argv = process.argv.slice(2);
@@ -1707,7 +1708,7 @@ const table = new Map();                 // key -> ticker  (ASSERTED only)
  * marker as a symbol. They pass the SAME registrant-attestation guard the
  * asserted half passes — a comparable is still a claim about which fund. */
 const compTable = new Map();             // key -> ticker  (COMPARABLE)
-let compUnattested = 0;
+let compUnattested = 0, compClassStated = 0;
 const conflicts = [];
 let rows = 0, already = 0, ftkHeld = 0, gainExact = 0, gainComp = 0, blank = 0;
 let unattested = 0, unattestedPpl = 0;
@@ -1817,6 +1818,12 @@ for (let s = 0; s < 64; s++) {
       sec = bareClassPromote(sec);
       if (sec.comparable) {
         if (!attestedAnySpelling(sec.ticker, f.nameRaw, f.iss || "")) { compUnattested++; continue; }
+        /* ONLY WHERE THE FILING STATES NO CLASS — the owner's decision covers
+         * exactly that. Measured on the first regen (2026-12-14): 11,943 of
+         * 49,214 comparable keys DID state a class ("Pioneer Fundamental Growth
+         * Fund K" -> PIGFX, Class A) and would have shown another class's symbol
+         * under the asterisk. Those stay blank. */
+        if (shareClassToken(f.nameRaw) || shareClassToken(f.name)) { compClassStated++; continue; }
         const cprev = compTable.get(key);
         if (cprev !== undefined && cprev !== sec.ticker) conflicts.push([key, cprev, sec.ticker]);
         compTable.set(key, sec.ticker);
@@ -2161,7 +2168,8 @@ ${body}
 };
 /* COMPARABLES — the registry finds the fund, the filing states no class. The
  * page renders these with the asterisk and NO expense ratio (owner decision #2,
- * 2026-11-05). ${compTable.size.toLocaleString()} keys; ${compUnattested.toLocaleString()} rows refused by the registrant-attestation guard. */
+ * 2026-11-05). ${compTable.size.toLocaleString()} keys; ${compUnattested.toLocaleString()} rows refused by the registrant-attestation guard,
+ * ${compClassStated.toLocaleString()} rows refused because the filed name states a share class. */
 const SEC_COMPARABLES = {
 ${compBody}
 };
