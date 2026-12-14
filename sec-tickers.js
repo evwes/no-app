@@ -16,8 +16,8 @@
  * spelling absent from this table resolves to nothing, which is the honest
  * status quo and never a wrong symbol.
  *
- * 23,965 keys, covering 88,516 published rows across 23,451 plans
- * reaching 29,704,080 participants. Swaps 0, losses 0: a key is written only
+ * 23,954 keys, covering 88,484 published rows across 23,449 plans
+ * reaching 29,703,043 participants. Swaps 0, losses 0: a key is written only
  * where the page's chain returns nothing AND the row carries no `f.tk`.
  */
 const SEC_TICKERS = {
@@ -16416,11 +16416,8 @@ const SEC_TICKERS = {
 "Fidelity Investments\u0000Class R6 Mid Cap Index Fund":"FSMDX",
 "Fidelity Investments\u0000Conservative Income Bond Fund":"FCNVX",
 "Fidelity Investments\u0000Contra Fund K6":"FLCNX",
-"Fidelity Investments\u0000ContraFund K6":"FLCNX",
 "Fidelity Investments\u0000Contrafund - Class K":"FCNKX",
 "Fidelity Investments\u0000Contrafund Class K":"FCNKX",
-"Fidelity Investments\u0000Contrafund K6":"FLCNX",
-"Fidelity Investments\u0000Contrafund K6 Fund":"FLCNX",
 "Fidelity Investments\u0000Contrafund – Class K":"FCNKX",
 "Fidelity Investments\u0000Convertible Securities Fund":"FCVSX",
 "Fidelity Investments\u0000Defense and Aerospace Portfolio Fund":"FSDAX",
@@ -18132,7 +18129,6 @@ const SEC_TICKERS = {
 "Fidelity Investments\u0000Multi-Asset Index Fund":"FFNOX",
 "Fidelity Investments\u0000Mutual Fund - 500 Index Adv Fund":"FXAIX",
 "Fidelity Investments\u0000Mutual Fund - 500 Index Fund":"FXAIX",
-"Fidelity Investments\u0000Mutual Fund - Contrafund K6":"FLCNX",
 "Fidelity Investments\u0000Mutual Fund - Extended Market Index Fund":"FSMAX",
 "Fidelity Investments\u0000Mutual Fund - Fidelity Freedom 2030 K":"FSNQX",
 "Fidelity Investments\u0000Mutual Fund - Fidelity Freedom 2035 K":"FSNUX",
@@ -18383,7 +18379,6 @@ const SEC_TICKERS = {
 "Fidelity Investments Inc.\u0000US Bond Index":"FXNAX",
 "Fidelity Investments Institutional\u0000500 Index Adv Fund- Premium Class":"FXAIX",
 "Fidelity Investments Institutional\u0000AF New Perspect R6":"RNPGX",
-"Fidelity Investments Institutional\u0000Contrafund K6":"FLCNX",
 "Fidelity Investments Institutional\u0000FID FOCUSED STOCK":"FTQGX",
 "Fidelity Investments Institutional\u0000FID FREEDOM 2025 K":"FSNPX",
 "Fidelity Investments Institutional\u0000FID FREEDOM 2030 K":"FSNQX",
@@ -18607,7 +18602,6 @@ const SEC_TICKERS = {
 "Fidelity Management & Research\u0000500 Index Fund":"FXAIX",
 "Fidelity Management & Research\u0000Advisor Equity Growth Fund - Class Z":"FZAFX",
 "Fidelity Management & Research\u0000Advisor Technology Fund - Class Z":"FIKHX",
-"Fidelity Management & Research\u0000Contrafund K6":"FLCNX",
 "Fidelity Management & Research\u0000Diversified International K6":"FKIDX",
 "Fidelity Management & Research\u0000Emerging Markets Index Fund":"FPADX",
 "Fidelity Management & Research\u0000Extended Market Index":"FSMAX",
@@ -18851,8 +18845,6 @@ const SEC_TICKERS = {
 "Fidelity Management Trust Co.\u0000AF BALANCED R6 S":"RLBGX",
 "Fidelity Management Trust Co.\u0000Balanced Fund Class K6":"FBKFX",
 "Fidelity Management Trust Co.\u0000Baron Small Cap":"BSCFX",
-"Fidelity Management Trust Co.\u0000Contrafund Class K6":"FLCNX",
-"Fidelity Management Trust Co.\u0000Contrafund K6":"FLCNX",
 "Fidelity Management Trust Co.\u0000Extended Market Index Fund":"FSMAX",
 "Fidelity Management Trust Co.\u0000FID FDM IDX 2015 IPR":"FIWFX",
 "Fidelity Management Trust Co.\u0000FID FDM IDX 2020 IPR":"FIWTX",
@@ -19082,8 +19074,6 @@ const SEC_TICKERS = {
 "Fidelity Management Trust Company\u0000Capital and Income Fund –":"FAGIX",
 "Fidelity Management Trust Company\u0000Contra Fund - Class K":"FCNKX",
 "Fidelity Management Trust Company\u0000Contrafund - Class K6":"FLCNX",
-"Fidelity Management Trust Company\u0000Contrafund Class K6":"FLCNX",
-"Fidelity Management Trust Company\u0000Contrafund K6":"FLCNX",
 "Fidelity Management Trust Company\u0000Contrafund – Class K6 –":"FLCNX",
 "Fidelity Management Trust Company\u0000Diversified International Fund - Class K":"FDIKX",
 "Fidelity Management Trust Company\u0000Diversified International K6 Fund –":"FKIDX",
@@ -19900,7 +19890,6 @@ const SEC_TICKERS = {
 "Fidelity Management Trust Company, Inc.\u0000Fidelity Short-Term Bond Fund":"FSHBX",
 "Fidelity Management Trust Company, Inc.\u0000Fidelity Small Cap Value Fund":"FCPVX",
 "Fidelity Management Trust Compnny\u0000Asset Manager 60% Fund Class Z":"FIQAX",
-"Fidelity Management Trust Fund\u0000Contrafund K6":"FLCNX",
 "Fidelity Management and Research\u0000500 Index Fund":"FXAIX",
 "Fidelity Management and Research\u0000Emerging Markets Index Fund":"FPADX",
 "Fidelity Management and Research\u0000International Index Fund":"FSPSX",
@@ -60032,4 +60021,4 @@ const SEC_TICKERS_PIN = {"key":"\u0000(*) Fidelity Freedom 2070","tk":"FRBDX"};
  * was not regenerated, so every key that change would add is silently
  * withheld — which is how 66 gain rows / 9,224 participants accumulated
  * unreported across five ships on 2026-10-11. */
-const SEC_TICKERS_CODE = "sha256:d75640de61ace9e2e327e17b278ff2a81e6c67d7293e0638cd2a5ab0c6695690";
+const SEC_TICKERS_CODE = "sha256:314a42defee5d197abd519a1ed8635b817ee43357b74f2492b7972b1e219c74a";
