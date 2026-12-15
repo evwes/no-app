@@ -363,6 +363,14 @@ official Form 5500 instructions in `docs/form5500-instructions-2025.txt`
   reads exactly like "nothing needed refreshing". The job regenerates
   `fund-facts.js` and re-stamps in the same run: *without that a refreshed
   figure lands in git and no reader sees it.*
+  **AND IT NOW SOURCES BY SYMBOL TOO (2026-12-15).** The worklist ranks filed
+  NAMES, so 2,880+ tickers the page ASSERTS were never sourced and entries
+  sourced once never refreshed (4,686 YTDs sat at 2026-11-13).
+  `scripts/fund-ticker-gaps.mjs` lists asserted (non-asterisked) tickers with
+  no entry, then those whose YTD is > 3 days old, oldest first, and the job
+  sources ~900 a day via `fund-facts-issuer.mjs --tickers-file`, BEFORE the
+  class screen. First run: 652 tickers, +38,400 rows with a sourced fee and
+  YTD. Symbol-sourced entries take the REGISTRY's fund + class name.
   **AND IT COMMITS TO THE DEV BRANCH, SO THE REFRESH IS DURABLE AND ITS
   DELIVERY IS NOT — WATCHED SINCE 2026-12-06.** `fund-facts.yml:61` checks out
   `claude/wampo-401k-live-nx1t4o`; readers are served main, and only
@@ -1761,10 +1769,13 @@ Each moves millions of published cells. Sizes are as last measured; **re-derive
 before acting**, and read the full entry in `docs/closed-classes.md` first,
 because most carry a refuted route that must not be rebuilt.
 
-- **The COMPARABLE half of the SEC matcher** — 188,846 rows / 35,353 plans /
-  **49.1M readers** would gain an asterisked comparable where the page shows
-  nothing today. The asserted half shipped. A comparable is still a published
-  claim, which is why the volume makes it a decision and not a cleanup.
+- **The COMPARABLE half of the SEC matcher — SHIPPED 2026-12-14 (decision #2)
+  and GUARDED 2026-12-15.** Reading the live table found a class stated
+  mid-name reaching another class's symbol, descriptor-only registry series
+  (American Century's `EMERGING MARKETS FUND`) absorbing other houses' funds,
+  and AF's Growth PORTFOLIO taking `Growth Fund`. `lib-comparable-guard.mjs`
+  (a fingerprint input) withdrew 8,589 rows / 6.51M readers; 143,096 rows /
+  35.59M readers remain, 0 of 50 read wrong. `comparable-guard-test` pins it.
 - **A filing stating a share class where the page publishes a DIFFERENT class's
   symbol AND ITS FEE** — 5,929 rows / 4,837 plans / **11.1M readers** / $44.9B.
   Errs in BOTH directions, so no blanket correction. Its largest sub-class is
@@ -1781,6 +1792,10 @@ because most carry a refuted route that must not be rebuilt.
   filed names are read. The estimate is withdrawn on all of them, and all six
   target tickers were sourced the same day, so every corrected row prints its
   own class's dated fee and YTD. `scripts/stated-class-{size,diff,test}.mjs`.
+  **A SECOND ONE-DIRECTIONAL SLICE SHIPPED 2026-12-15: Dodge & Cox Class X**
+  (`STATED_X_FIX`, six pairs) — 3,653 rows / 9.54M readers stated Class X and
+  showed DODGX/DODIX/DODFX with Class I's fee and YTD; inverse 0 rows. All
+  corrected rows print the X class's own sourced figure. `stated-class-diff --x`.
 - **The fee PRE-EMPTION** — a generic estimate published where the issuer cell
   supplies a house-specific one: 40,229 rows / 8,330 plans / **13.3M readers**.
   Errs both ways. A sharper sub-case needs no house judgment: one fund name cut
