@@ -175,6 +175,22 @@ jobs:
       - name: Fetch (vehicles — the collective trusts)
         if: inputs.mode == 'fetch' || github.event_name == 'schedule'
         run: node scripts/fund-vehicles-refresh.mjs
+      # TICKERS THE PAGE ALREADY ASSERTS AND NOTHING HAS SOURCED (2026-12-15).
+      # The worklist above is ranked by filed NAME, so a ticker reached through
+      # hundreds of low-ranked spellings never enters it: measured 2,880 such
+      # tickers / 54,233 rows / 50.3M reader-slots with an asserted symbol and
+      # no sourced figure. These are sourced by SYMBOL, in reader order, ~700 a
+      # day. It decides no fund's identity -- the page's own resolver already
+      # asserts each symbol -- and it runs BEFORE the class screen, so a new
+      # figure is withheld wherever the filing states another class.
+      # Its own cap, and continue-on-error, so it can never stop the commit.
+      - name: Fetch (asserted tickers with no sourced figure)
+        if: inputs.mode == 'fetch' || github.event_name == 'schedule'
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          node scripts/fund-ticker-gaps.mjs "$RUNNER_TEMP/gaps.json"
+          node scripts/fund-facts-issuer.mjs --tickers-file "$RUNNER_TEMP/gaps.json" --limit 700
       # AND THE BROWSER MUST ACTUALLY SEE IT. data/fund-facts.json is the source
       # of truth; fund-facts.js is what the page loads, and index.html carries a
       # content-hash cache-buster. Without the regenerate-and-restamp a refreshed

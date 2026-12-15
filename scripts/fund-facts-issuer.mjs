@@ -74,6 +74,14 @@ const UA = "wampo-fund-facts/1.0 (+https://github.com/evwes/no-app)";
  * our pattern table says 0.39 and 0.45 -- a 2x gap on a flagship fund is worth
  * one probe before 41,453 published cells move. */
 const ONLY = (() => {
+  /* --tickers-file <gaps.json> [--limit N]: the asserted-ticker gap list that
+   * `fund-ticker-gaps.mjs` writes, in reader order, capped by --limit. */
+  const fi = argv.indexOf("--tickers-file");
+  if (fi >= 0) {
+    const j = JSON.parse(readFileSync(argv[fi + 1], "utf8"));
+    const tks = (j.tickers || []).map((g) => String(g.tk || "").toUpperCase()).filter((t) => /^[A-Z]{4,5}$/.test(t));
+    return tks.slice(0, LIMIT);
+  }
   const i = argv.indexOf("--tickers");
   if (i < 0) return null;
   return argv.slice(i + 1).filter((a) => !a.startsWith("--")).map((t) => t.toUpperCase());
