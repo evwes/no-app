@@ -88,6 +88,18 @@ const ONLY = (() => {
 })();
 
 const reg = loadRegistry(path.join(ROOT, "sec-funds.json"));
+/* A SYMBOL-SOURCED ENTRY NEEDS A REAL NAME. `--tickers` used to store the
+ * placeholder "(--tickers DOXGX)" as the entry's name, which the daily
+ * asserted-ticker step (2026-12-15) would have written into hundreds of
+ * entries a night. The registry's own fund and class name is the name. */
+const REG_NAME = new Map();
+for (const r of JSON.parse(readFileSync(path.join(ROOT, "sec-funds.json"), "utf8")).funds || []) {
+  if (!Array.isArray(r) || !r[1]) continue;
+  const T = String(r[1]).toUpperCase(); if (REG_NAME.has(T)) continue;
+  const fund = String(r[0] || "").split("::").pop().trim(), cls = String(r[3] || "").trim();
+  REG_NAME.set(T, cls && !cls.toLowerCase().includes(fund.toLowerCase()) && !fund.toLowerCase().includes(cls.toLowerCase()) ? `${fund} — ${cls}` : (cls.length > fund.length ? cls : fund));
+}
+const registryName = (tk) => REG_NAME.get(String(tk).toUpperCase()) || null;
 const work = JSON.parse(readFileSync(path.join(ROOT, "data", "fund-worklist.json"), "utf8")).work;
 const factsPath = path.join(ROOT, "data", "fund-facts.json");
 const facts = existsSync(factsPath) ? JSON.parse(readFileSync(factsPath, "utf8")) : { funds: {}, vehicles: {} };
@@ -295,7 +307,7 @@ const misses = [];
 const unsettled = [];   // tickers whose page gave a same-day figure before the close
 
 const QUEUE = ONLY
-  ? ONLY.map((tk) => ({ name: `(--tickers ${tk})`, readers: 0, _tk: tk }))
+  ? ONLY.map((tk) => ({ name: registryName(tk) || `(--tickers ${tk})`, readers: 0, _tk: tk }))
   : work.slice(0, LIMIT);
 for (const w of QUEUE) {
   rep.names++;

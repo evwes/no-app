@@ -2886,8 +2886,31 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
    * A refused row keeps exactly what it publishes today. */
   const STATED_INST_FIX = { VBTLX: "VBTIX", VSMAX: "VSCIX", VIMAX: "VMCIX",
     VTIAX: "VTSNX", VEXAX: "VIEIX", VTSAX: "VITSX", OAKIX: "OANIX" };
+  /* DODGE & COX CLASS X (2026-12-15). Same rule, second one-directional slice:
+   * the page asserted the Class I symbol on 3,663 rows / 3,154 menus / 9.55M
+   * readers whose filing states Class X (`Dodge & Cox Income X`, `Stock Fund
+   * Class X`, `STOCK X MUTUAL FUND SHARES`), and the inverse occurs on 0 rows.
+   * The registry carries exactly one Class X ticker per fund, so the pair is a
+   * read list, not an inference. `shareClassToken` does not read a bare `X`, so
+   * the statement is read here, and any OTHER stated class refuses. */
+  const STATED_X_FIX = { DODGX: "DOXGX", DODIX: "DOXIX", DODFX: "DOXFX",
+    DODBX: "DOXBX", DODWX: "DOXWX", DODLX: "DOXLX" };
+  function statesClassX(name) {
+    const t = shareClassToken(name);
+    if (t && t !== "x") return false;
+    const n = " " + String(name || "").toLowerCase().replace(/[‐-―]/g, "-").replace(/\s+/g, " ").trim() + " ";
+    return /\b(?:class|cl\.?)\s*x\b/.test(n)
+      || /\sx\s+(?:fund|funds|shares?|mutual)\b/.test(n)
+      || /\sx $/.test(n);
+  }
   function statedInstitutionalFix(tk, name, type) {
-    const to = STATED_INST_FIX[String(tk || "").toUpperCase()];
+    const T = String(tk || "").toUpperCase();
+    if (STATED_X_FIX[T]) {
+      const ty = String(type || "").trim();
+      if (ty && !/^mutual fund$/i.test(ty)) return null;    // a pooled vehicle is not the registered class
+      return statesClassX(name) ? STATED_X_FIX[T] : null;
+    }
+    const to = STATED_INST_FIX[T];
     if (!to) return null;
     const t = String(type || "").trim();
     if (t && !/^mutual fund$/i.test(t)) return null;

@@ -67255,3 +67255,21 @@ read refused `JPMorgan Investor Conservative Growth`. 50 kept rows read: 0 wrong
 **Prevention.** `comparable-guard-test` (site-test) pins 11 refusals and 11
 keeps read off the live table; each of 7 mutations fails it by name. The guard
 is a fingerprint input, so changing it reddens the stamp until a regen.
+
+## 2026-12-15 — Dodge & Cox Class X filings published the Class I symbol, fee and YTD
+
+**What was wrong.** On 3,653 rows / 3,145 plans / **9.54M readers** ($33.1B) the
+filing states Class X (`Dodge & Cox Income X`, `Stock Fund Class X`, `STOCK X
+MUTUAL FUND SHARES`) and the page asserted the Class I symbol (DODIX / DODGX /
+DODFX) with Class I's estimated fee, and on 2,505 of them Class I's SOURCED
+YTD. `shareClassToken` does not read a bare `X`, so the class gate never saw
+the statement. The inverse (an I filing shown the X symbol) occurs on 0 rows.
+**The change.** Owner decision #3's rule — correct the symbol, withdraw the
+fee — on a second one-directional slice: `STATED_X_FIX` (six read pairs, each
+the registry's only Class X ticker for the fund) inside `statedInstitutionalFix`,
+with `statesClassX` reading the statement and refusing any other stated class
+or a pooled vehicle. The DOX* tickers are sourced through `fund-facts`.
+**Verified** by `stated-class-diff --x` (HEAD vs tree over every published
+row): only the read pairs move, 0 asterisks / types / names moved, 0 estimates
+survive. **Prevention:** five X corrections, three refusals and an `xtype`
+mutation in `stated-class-test`.

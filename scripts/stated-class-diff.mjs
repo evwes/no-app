@@ -29,19 +29,25 @@ import { fileURLToPath } from "node:url";
 import { buildRenderer } from "./apppath.mjs";
 import { loadPlans } from "./lib-schema.mjs";
 import { servedLineup } from "./lib-ledger.mjs";
-import { STATED_INST_FIX } from "./lib-disclose.mjs";
+import { STATED_INST_FIX, STATED_X_FIX } from "./lib-disclose.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const REF = arg("--ref", "HEAD");
+/* --x: the Dodge & Cox Class X slice (2026-12-15). Its marker and its
+ * narrowing are its own: the X correction fires only on a name carrying a
+ * standalone X, which the Institutional narrowing below would skip entirely. */
+const MODE_X = process.argv.includes("--x");
+const MARKER = MODE_X ? "STATED_X_FIX" : "statedInstitutionalFix";
+const NARROW = MODE_X ? /\bx\b/i : /inst|\bi\b|\|/i;
 const tmp = mkdtempSync(path.join(os.tmpdir(), "statedcls-"));
 const headApp = path.join(tmp, "app.js");
 writeFileSync(headApp, execFileSync("git", ["show", `${REF}:app.js`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }));
 
 /* A BEFORE THAT IS SECRETLY THE AFTER READS AS A CLEAN ZERO. */
-if (readFileSync(headApp, "utf8").includes("statedInstitutionalFix"))
+if (readFileSync(headApp, "utf8").includes(MARKER))
   throw new Error(`control FAILED: ${REF}:app.js already carries the correction — pass --ref <the commit before it>`);
-if (!readFileSync(path.join(ROOT, "app.js"), "utf8").includes("statedInstitutionalFix"))
+if (!readFileSync(path.join(ROOT, "app.js"), "utf8").includes(MARKER))
   throw new Error("control FAILED: the working tree's app.js does not carry the correction");
 let threw = false;
 try { buildRenderer({ appjs: path.join(tmp, "no-such-file.js") }); } catch { threw = true; }
@@ -93,7 +99,7 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`).sort()) {
        * cleaning repairs INTO an I. A row with none of the three renders
        * through expressions that are textually identical on both sides. */
       rows++;
-      if (!/inst|\bi\b|\|/i.test(nameRaw)) { skipped++; continue; }
+      if (!NARROW.test(nameRaw)) { skipped++; continue; }
       const fB = { ...raw, nameRaw, name: BEFORE.clean(nameRaw) };
       const fA = { ...raw, nameRaw, name: AFTER.clean(nameRaw) };
       if (fB.name !== fA.name) memb++;
@@ -108,7 +114,7 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`).sort()) {
       }
       if (!v.diff) { same++; continue; }
       const rec = { ack, sponsor: lead.sponsorName, ppl, nameRaw, type: String(raw.type || ""), iss: String(raw.iss || ""), value: +raw.value || 0, b: v.b, a: v.a };
-      const pairOk = v.b && v.a && v.b.tk && v.a.tk && STATED_INST_FIX[String(v.b.tk).toUpperCase()] === v.a.tk;
+      const pairOk = v.b && v.a && v.b.tk && v.a.tk && (STATED_INST_FIX[String(v.b.tk).toUpperCase()] === v.a.tk || STATED_X_FIX[String(v.b.tk).toUpperCase()] === v.a.tk);
       if (pairOk) CHANGED.push(rec); else otherDiff.push(rec);
     }
   }

@@ -295288,6 +295288,71 @@
    "ytdAsOf": "2026-12-10",
    "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=OANIX",
    "updated": "2026-12-11"
+  },
+  "DOXGX": {
+   "name": "Dodge & Cox Stock Fund Class X",
+   "updated": "2026-12-15",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.41,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXGX",
+   "ytd": 6.74,
+   "ytdAsOf": "2026-12-11",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXGX"
+  },
+  "DOXIX": {
+   "name": "Dodge & Cox Income Fund Class X",
+   "updated": "2026-12-15",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.33,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXIX",
+   "ytd": -0.52,
+   "ytdAsOf": "2026-12-11",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXIX"
+  },
+  "DOXFX": {
+   "name": "Dodge & Cox International Stock Fund Class X",
+   "updated": "2026-12-15",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.51,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXFX",
+   "ytd": 5.35,
+   "ytdAsOf": "2026-12-11",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXFX"
+  },
+  "DOXWX": {
+   "name": "Dodge & Cox Global Stock Fund Class X",
+   "updated": "2026-12-15",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.52,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXWX",
+   "ytd": 8.22,
+   "ytdAsOf": "2026-12-11",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXWX"
+  },
+  "DOXLX": {
+   "name": "Dodge & Cox Global Bond Fund Class X",
+   "updated": "2026-12-15",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.37,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXLX",
+   "ytd": 0.49,
+   "ytdAsOf": "2026-12-11",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DOXLX"
   }
  },
  "vehicles": {
@@ -311580,5 +311645,5 @@
    "note": "Total Fees and Expenses per the fund's fact sheet (operating/administrative fee cap 0.0125 + management 0.0175); cross-checked to the sheet's Per $1000 line."
   }
  },
- "generated": "2026-12-13"
+ "generated": "2026-12-15"
 }

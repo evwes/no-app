@@ -5,7 +5,7 @@
  * for each lives in that JSON, by ticker. A figure here is SOURCED, not
  * estimated, which is the whole reason the page may print it without "est.".
  *
- * 15080 funds · 14974 with an expense ratio · 13787 with a YTD return · 13308 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
+ * 15085 funds · 14979 with an expense ratio · 13792 with a YTD return · 13308 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
  */
 const FUND_FACTS = {
  "AAA":{"er":0.19,"erAsOf":"2026-07-31","ytd":4.06,"ytdAsOf":"2026-11-13","r1y":4.81,"r3y":5.86,"r5y":4.88,"rAsOf":"2026-10-31","cls":"o"},
@@ -2958,6 +2958,11 @@ const FUND_FACTS = {
  "DOL":{"er":0.48,"erAsOf":"2026-08-01","ytd":14.42,"ytdAsOf":"2026-11-13","r1y":20.36,"r3y":22.39,"r5y":12.68,"r10y":9.49,"rAsOf":"2026-10-31"},
  "DOMIX":{"er":1.29,"erAsOf":"2026-11-30","ytd":4.23,"ytdAsOf":"2026-12-10","r1y":9.88,"r3y":17.1,"r5y":8.77,"r10y":7.83,"rAsOf":"2026-11-30","cls":"investor"},
  "DON":{"er":0.38,"erAsOf":"2026-08-01","ytd":15.07,"ytdAsOf":"2026-11-13","r1y":16.28,"r3y":16.14,"r5y":8.49,"r10y":9.59,"rAsOf":"2026-10-31"},
+ "DOXFX":{"er":0.51,"erAsOf":"2026-11-30","ytd":5.35,"ytdAsOf":"2026-12-11","cls":"x"},
+ "DOXGX":{"er":0.41,"erAsOf":"2026-11-30","ytd":6.74,"ytdAsOf":"2026-12-11","cls":"x"},
+ "DOXIX":{"er":0.33,"erAsOf":"2026-11-30","ytd":-0.52,"ytdAsOf":"2026-12-11","cls":"x"},
+ "DOXLX":{"er":0.37,"erAsOf":"2026-11-30","ytd":0.49,"ytdAsOf":"2026-12-11","cls":"x"},
+ "DOXWX":{"er":0.52,"erAsOf":"2026-11-30","ytd":8.22,"ytdAsOf":"2026-12-11","cls":"x"},
  "DPCFX":{"er":1.42,"erAsOf":"2026-02-27","ytd":-1.39,"ytdAsOf":"2026-12-10","r1y":-1.58,"r3y":3.45,"r5y":-0.83,"r10y":1.44,"rAsOf":"2026-11-30","cls":"c"},
  "DPDFX":{"er":0.67,"erAsOf":"2026-02-27","ytd":-0.9,"ytdAsOf":"2026-12-10","r1y":-1.03,"r3y":4.17,"r5y":-0.12,"r10y":2.18,"rAsOf":"2026-11-30","cls":"a"},
  "DPFAX":{"er":1.76,"erAsOf":"2026-01-28","ytd":2.26,"ytdAsOf":"2026-12-10","r1y":1.6,"r3y":3.57,"r5y":-0.04,"r10y":2.5,"rAsOf":"2026-11-30","cls":"a"},

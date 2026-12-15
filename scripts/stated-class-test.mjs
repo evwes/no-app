@@ -35,6 +35,12 @@ const KEEP = [
   ["VTSAX", "Vanguard Total Stock Market Index Fund Institutional Shares", "Mutual fund", "VITSX"],
   ["OAKIX", "Oakmark International Fund Class Institutional", "Mutual fund", "OANIX"],
   ["OAKIX", "Oakmark Intl Inst", "", "OANIX"],
+  // Dodge & Cox Class X (2026-12-15), spellings read off the store
+  ["DODIX", "Dodge & Cox Income X", "Mutual fund", "DOXIX"],
+  ["DODGX", "Dodge & Cox Stock Fund Class X", "Mutual fund", "DOXGX"],
+  ["DODGX", "DODGE & COX STOCK X MUTUAL FUND SHARES", "Mutual fund", "DOXGX"],
+  ["DODFX", "Dodge & Cox Intl Stock X Fund", "", "DOXFX"],
+  ["DODIX", "Dodge & Cox Income Fund - Cl X", "Mutual fund", "DOXIX"],
 ];
 /* each refused by exactly ONE condition, named */
 const REFUSE = [
@@ -49,6 +55,10 @@ const REFUSE = [
    * token test is its ONLY protection: the class the name states is R6 */
   ["noclass", "VBTLX", "Vanguard Total Bond Market Index Inst Class R6", "Mutual fund"],
   ["pair",    "VFIAX", "Vanguard 500 Index Inst", "Mutual fund"],
+  // Class X: a pooled vehicle, an unstated class, and a stated Class I all keep the I symbol
+  ["xtype",   "DODGX", "Dodge & Cox Stock Fund Class X", "Pooled separate account"],
+  ["xstated", "DODGX", "Dodge & Cox Stock Fund", "Mutual fund"],
+  ["xstated", "DODIX", "Dodge & Cox Income Fund Class I", "Mutual fund"],
 ];
 
 console.log("1. fixtures");
@@ -87,6 +97,7 @@ const MUT = [
   ["anchor",  `if (!/\\b(?:index|idx|indx|ind|international|intl|int'l)\\b.*\\b(?:institutional|instl?|instit|inst'l|i)\\b/.test(n)) return null;`],
   ["type",    `if (t && !/^mutual fund$/i.test(t)) return null;`],
   ["noclass", `if (shareClassToken(name) !== "inst") return null;`],
+  ["xtype",   `if (ty && !/^mutual fund$/i.test(ty)) return null;`],
 ];
 for (const [why, line] of MUT) {
   if (libFn.split(line).length !== 2) { fail(`mutation "${why}": its line occurs ${libFn.split(line).length - 1} times in the predicate, expected 1`); continue; }
