@@ -20,6 +20,8 @@
  * its figure: that withholding is the class gate refusing a filing that states
  * a different class, and re-sourcing the same symbol cannot change it.
  *
+ * Order: never-sourced tickers by reader-slots, then stale ones oldest first.
+ *
  * Run: node scripts/fund-ticker-gaps.mjs <out.json>
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -37,6 +39,21 @@ const FF = JSON.parse(readFileSync(`${ROOT}/data/fund-facts.json`, "utf8"));
 const have = new Set(Object.keys(FF.funds || FF));
 if (have.size < 1000) throw new Error(`fund-facts.json read ${have.size} entries — a failed read, not a small file`);
 
+/* AND THE ONES SOURCED ONCE AND NEVER AGAIN. A ticker that enters the store
+ * through this list leaves it, and the daily job refreshes only the worklist's
+ * top 1,000 names and Fidelity's own funds — measured 2026-12-15, 4,686 ticker
+ * entries still carried a YTD dated 2026-11-13. So an asserted ticker whose
+ * YTD is more than STALE_DAYS old (or absent) is listed too, AFTER every
+ * never-sourced ticker, oldest first: the cap then spends what is left of the
+ * day's budget rotating through the stalest figures. */
+const STALE_DAYS = 3;
+const today = new Date();
+const staleAsOf = (tk) => {
+  const e = (FF.funds || FF)[tk] || {};
+  if (!e.ytdAsOf) return "none";
+  const age = (today - new Date(e.ytdAsOf + "T00:00:00Z")) / 86400000;
+  return age > STALE_DAYS ? e.ytdAsOf : null;
+};
 const R = buildRenderer({ appjs: path.join(ROOT, "app.js") });
 const d = loadPlans();
 R.setPlans(d.rows.map((r) => ({ sponsorName: d.get(r, "sponsorName"), ticker: d.get(r, "ticker") })));
@@ -66,13 +83,19 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`)) {
       const ck = [raw.iss, raw.name, raw.type, raw.ftk, raw.stk, raw.tk, raw.sdc, stockish ? m[0].sponsorName : ""].join("\u0000");
       let r = CACHE.get(ck);
       if (r === undefined) { r = R.renderRow(m[0], { ...raw, nameRaw: raw.name, name: R.clean(String(raw.name || "")) }, "menu", total) || null; CACHE.set(ck, r); }
-      if (!r || !r.tk || r.star || have.has(r.tk)) continue;
+      if (!r || !r.tk || r.star) continue;
       if (!/^[A-Z]{4,5}$/.test(r.tk)) continue;     // a symbol, not a CUSIP or a stock fragment
-      const g = GAP.get(r.tk) || { tk: r.tk, rows: 0, slots: 0, ex: r.name };
+      const stale = have.has(r.tk) ? staleAsOf(r.tk) : null;
+      if (have.has(r.tk) && !stale) continue;
+      const g = GAP.get(r.tk) || { tk: r.tk, rows: 0, slots: 0, ex: r.name, stale };
       g.rows++; g.slots += ppl; GAP.set(r.tk, g);
     }
   }
 }
-const list = [...GAP.values()].sort((a, b) => b.slots - a.slots);
+const missing = [...GAP.values()].filter((g) => !g.stale).sort((a, b) => b.slots - a.slots);
+const stale = [...GAP.values()].filter((g) => g.stale)
+  .sort((a, b) => (a.stale === "none" ? "" : a.stale).localeCompare(b.stale === "none" ? "" : b.stale) || b.slots - a.slots);
+const list = [...missing, ...stale];
 writeFileSync(out, JSON.stringify({ generated: new Date().toISOString(), rowsWalked: rows, tickers: list }, null, 0));
-console.log(`fund-ticker-gaps: ${list.length} asserted tickers with no fund-facts entry, ${list.reduce((a, g) => a + g.rows, 0)} rows / ${list.reduce((a, g) => a + g.slots, 0).toLocaleString()} reader-slots (walked ${rows} rows)`);
+const tot = (xs) => `${xs.length} tickers / ${xs.reduce((a, g) => a + g.rows, 0)} rows / ${xs.reduce((a, g) => a + g.slots, 0).toLocaleString()} reader-slots`;
+console.log(`fund-ticker-gaps: never sourced ${tot(missing)}; stale YTD (> ${STALE_DAYS} days) ${tot(stale)} (walked ${rows} rows)`);
