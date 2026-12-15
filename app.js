@@ -2886,6 +2886,22 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
    * A refused row keeps exactly what it publishes today. */
   const STATED_INST_FIX = { VBTLX: "VBTIX", VSMAX: "VSCIX", VIMAX: "VMCIX",
     VTIAX: "VTSNX", VEXAX: "VIEIX", VTSAX: "VITSX", OAKIX: "OANIX" };
+  /* A ROW WHOSE NAME IS ONLY THE TRUSTEE (2026-12-15). `Fidelity Management
+   * Trust Company`, `Putnam Fiduciary Trust Company`, `SEI Trust Company`: the
+   * schedule of assets names WHO holds the money and not WHAT it is. Measured
+   * over published rows with a unique exact-dollar Schedule D match: 267 such
+   * rows, each named on Schedule D (`FID CONTRA POOL CL F` at $814,504,929).
+   * The test is the WHOLE name: anything after the corporate style
+   * (`... Trust Company Stable Value Fund`, `... Trust Co Small Cap Growth S`)
+   * already names a fund and is refused — the first sizing admitted those and
+   * would have renamed a stable value fund to a contract number. Sliced into
+   * app.js with the share-class block. */
+  function isTrusteeOnlyName(name) {
+    const n = String(name || "").replace(/\s+/g, " ").trim();
+    return /^(the\s+)?[\w.&,' -]{0,40}?\b(trust|bank)\s+(company|co\.?|n\.?a\.?)(,?\s*(llc|inc\.?|n\.?a\.?|fsb))?\.?$/i.test(n)
+      || /^collective (investment )?trust( fund)?s?$|^common (collective )?trust( fund)?$/i.test(n);
+  }
+
   /* DODGE & COX CLASS X (2026-12-15). Same rule, second one-directional slice:
    * the page asserted the Class I symbol on 3,663 rows / 3,154 menus / 9.55M
    * readers whose filing states Class X (`Dodge & Cox Income X`, `Stock Fund
@@ -5219,6 +5235,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
          * says. The VALUE stays printed and keeps counting toward the menu
          * total, as a loan row's does. */
         : forfeitAcctRow ? "Plan forfeiture or expense account — not a menu choice"
+        : namelessRow && f.sdName && (f.value || 0) >= 10000 ? (f.sdCode === "P" ? "Pooled separate account" : "Collective trust")
         : namelessRow ? "Filing names no specific fund"
         : annuityRow ? "Annuity contract"
         : contractRow ? "Investment contract"
@@ -5231,11 +5248,18 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * the plan, it is an artefact of our own parse. Saying `Participant
        * loans` states what the filing's row IS; the value and the percentage
        * are untouched, so the money stays accounted for exactly as before. */
-      const shownName = descLoanRow ? "Participant loans" : f.name;
+      /* SCHEDULE D NAMES WHAT THE SCHEDULE OF ASSETS DID NOT (2026-12-15).
+       * Merge stamps `sdName` on a row only where one Schedule D line carries
+       * its exact dollar figure; this shows it only where the row names no
+       * fund or only its trustee. The ticker and fee resolvers never see it,
+       * so it can name the holding without pricing it. */
+      const sdNamed = !!(f.sdName && !descLoanRow && !loanRow && !dateHeaderRow && !forfeitAcctRow
+        && (namelessRow || isTrusteeOnlyName(f.name)));
+      const shownName = descLoanRow ? "Participant loans" : sdNamed ? f.sdName : f.name;
       if (retVehicleCls) retVehicleAny = true;
       return `
       <tr${brokRow || subtotalRow || loanRow ? ` class="row-brokerage"` : ""}>
-        <td class="fund-name-col"><div class="fund-name">${f.iss && !descLoanRow && !isNonIssuerCell(f.iss.replace(/\*+/g, "")) ? `<span class="fund-issuer">${esc(f.iss.replace(/\*+/g, "").trim())} · </span>` : ""}${esc(shownName)}</div>${tk ? `<div class="fund-ticker">${esc(tk)}${star ? "*" : ""}</div>` : ""}</td>
+        <td class="fund-name-col"><div class="fund-name">${f.iss && !descLoanRow && !isNonIssuerCell(f.iss.replace(/\*+/g, "")) ? `<span class="fund-issuer">${esc(f.iss.replace(/\*+/g, "").trim())} · </span>` : ""}${sdNamed ? `<span title="Named on the plan's Schedule D, which lists this holding at the same dollar amount; the schedule of assets gives only &quot;${esc(f.name)}&quot;">${esc(shownName)}</span>` : esc(shownName)}</div>${tk ? `<div class="fund-ticker">${esc(tk)}${star ? "*" : ""}</div>` : ""}</td>
         <td class="fund-type">${esc(shownType)}</td>
         <td class="num">${erShown != null
           ? erShown.toFixed(erShown < 0.1 ? 3 : 2) + "%"

@@ -126,8 +126,13 @@ export function composeSource(opts = {}) {
   /* (3) THE PER-ROW BLOCK, verbatim: every cell the page computes for one
    * holding, ending at `shownName`. The `return` template that follows is the
    * only thing not taken, and the cells it interpolates are all named here. */
+  /* The block ends at `shownName`, whose line changed on 2026-12-15 (the
+   * Schedule D name join), so either spelling ends it: a BEFORE side built
+   * from an older app.js must still slice. */
+  const SHOWN_NEW = '      const shownName = descLoanRow ? "Participant loans" : sdNamed ? f.sdName : f.name;';
+  const SHOWN_OLD = '      const shownName = descLoanRow ? "Participant loans" : f.name;';
   const rowBlock = cut(app, "      // a holding Schedule D reports as a collective trust is NOT the",
-    '      const shownName = descLoanRow ? "Participant loans" : f.name;', "row block");
+    app.includes(SHOWN_NEW) ? SHOWN_NEW : SHOWN_OLD, "row block");
 
   const src = `
 ${fundEr}
@@ -184,6 +189,7 @@ ${rowBlock}
        * that reads both. This is what a BEFORE side made of an older app.js
        * costs, and it is the point of having one. */
       vehicleCls: (typeof vehicleCls === "undefined" ? null : vehicleCls),
+      sdNamed: (typeof sdNamed === "undefined" ? false : sdNamed),
       vehicleSchd: (typeof vehicleSchd === "undefined" ? false : vehicleSchd),
       /* typeof for the same reason as vehicleCls: a BEFORE side built from an
        * app.js predating the band does not declare it, and a bare reference is

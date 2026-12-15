@@ -67301,3 +67301,24 @@ started by a session's push, which hid this.
 only fund-facts files), so a quiet run is a no-op.
 **Prevention.** `fundfacts-delivery.yml` already fails past 3 days of lag;
 this closes the cause rather than relying on that alarm.
+
+## 2026-12-15 (19:xxZ) — fund rows naming only the trustee, or nothing, now carry Schedule D's name
+
+**What was wrong.** 427 published rows on 314 menus (**1,581,078 readers**)
+named no fund: `Fidelity Management Trust Company` at $814,504,929,
+`Common/Collective Trust 10,541,597 a`, `(continued)`. The same filing's
+Schedule D lists the holding by name at the identical dollar figure
+(`FID CONTRA POOL CL F`, `TARGET DATE 2050 COMMINGLED POOL`,
+`VFTC RETIREMENT SAVINGS TRUST III`). Prep read Schedule D and kept names
+only for master-trust menus.
+**The change.** Prep writes `data/schd/NN.json` (each filing's named C/P
+lines); merge stamps `sdName`/`sdCode` via `schdNameFor` on one exact-dollar
+match ≥ $10,000; the page shows it only where its own verdict says the row
+names no fund or only its trustee (`isTrusteeOnlyName`, sliced from
+lib-disclose), with a tooltip quoting the filed text. Ticker and fee
+resolvers never see the name.
+**Found by reading the first sizing:** a looser trustee test renamed
+`… Trust Company Stable Value Fund` to a contract number. The test is now the
+whole name.
+**Verified** by `schd-name-diff` (HEAD vs tree): only name and type moved.
+**Prevention:** `schd-rowname-test` (site-test).

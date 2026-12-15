@@ -40,6 +40,8 @@ on:
             "scripts/schd-join-test.mjs", "scripts/schd-join-size.mjs",
             # the comparable guard: which SEC comparables name the wrong class/fund
             "scripts/lib-comparable-guard.mjs", "scripts/comparable-guard-test.mjs",
+            # the Schedule D row-name join: its gate and its differential
+            "scripts/schd-rowname-test.mjs", "scripts/schd-name-diff.mjs",
             "scripts/fund-facts-ingest.mjs",
             # the ISSUER-PAGE extractor and its tether. The tether's own
             # workflow (fund-facts.yml) is dispatch-only, so without these two
@@ -580,6 +582,11 @@ jobs:
       # the symbol's, a descriptor-only registry series, AF's Growth Portfolio.
       - name: A comparable symbol is refused where it names another class or fund
         run: node scripts/comparable-guard-test.mjs
+      # SCHEDULE D NAMES A ROW THE SCHEDULE OF ASSETS LEFT UNNAMED (2026-12-15):
+      # one exact-dollar match, shown only where the row names no fund or only
+      # its trustee, and never fed to the ticker or fee resolvers.
+      - name: A Schedule D name appears only on a row that names no fund
+        run: node scripts/schd-rowname-test.mjs
       # THE FEE MUST COME FROM ITS OWN COLUMN, NOT FROM THE DAY'S QUOTE. The
       # issuer page puts every label first and every value after, so a
       # label-proximity read returns the price change: it gave FXAIX 0.37%

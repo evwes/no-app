@@ -5717,6 +5717,22 @@ export function shareClassToken(name) {
  * A refused row keeps exactly what it publishes today. */
 export const STATED_INST_FIX = { VBTLX: "VBTIX", VSMAX: "VSCIX", VIMAX: "VMCIX",
   VTIAX: "VTSNX", VEXAX: "VIEIX", VTSAX: "VITSX", OAKIX: "OANIX" };
+/* A ROW WHOSE NAME IS ONLY THE TRUSTEE (2026-12-15). `Fidelity Management
+ * Trust Company`, `Putnam Fiduciary Trust Company`, `SEI Trust Company`: the
+ * schedule of assets names WHO holds the money and not WHAT it is. Measured
+ * over published rows with a unique exact-dollar Schedule D match: 267 such
+ * rows, each named on Schedule D (`FID CONTRA POOL CL F` at $814,504,929).
+ * The test is the WHOLE name: anything after the corporate style
+ * (`... Trust Company Stable Value Fund`, `... Trust Co Small Cap Growth S`)
+ * already names a fund and is refused — the first sizing admitted those and
+ * would have renamed a stable value fund to a contract number. Sliced into
+ * app.js with the share-class block. */
+export function isTrusteeOnlyName(name) {
+  const n = String(name || "").replace(/\s+/g, " ").trim();
+  return /^(the\s+)?[\w.&,' -]{0,40}?\b(trust|bank)\s+(company|co\.?|n\.?a\.?)(,?\s*(llc|inc\.?|n\.?a\.?|fsb))?\.?$/i.test(n)
+    || /^collective (investment )?trust( fund)?s?$|^common (collective )?trust( fund)?$/i.test(n);
+}
+
 /* DODGE & COX CLASS X (2026-12-15). Same rule, second one-directional slice:
  * the page asserted the Class I symbol on 3,663 rows / 3,154 menus / 9.55M
  * readers whose filing states Class X (`Dodge & Cox Income X`, `Stock Fund
@@ -5812,4 +5828,20 @@ export function schdClassFor(f, funds, cct) {
    * the first sizing appended a letter to `TRP RET BLEND SELCT TRST 2060`. */
   if (/\bsel(?:e)?ct\b/i.test(n + " " + own)) return { why: "Select line named" };
   return { cls: m[1], schd: hits[0].n };
+}
+
+/* THE SCHEDULE D NAME FOR A ROW THAT NAMES NO FUND (2026-12-15), merge-side.
+ * `sd` is the filing's [[value, name, code]] from data/schd. Returns the name
+ * and code only on a join with no ambiguity: one Schedule D line and one menu
+ * row at the same dollar figure, at least $10,000. It does NOT judge whether
+ * the row needs a name — the page does, with its own nameless / trustee-only
+ * verdicts — so stamping a row that already names a fund publishes nothing. */
+export function schdNameFor(f, funds, sd) {
+  if (!Array.isArray(sd) || !sd.length) return null;
+  const v = Math.round(+f.value || 0);
+  if (!(v >= 10000)) return null;
+  const hits = sd.filter((x) => Array.isArray(x) && Math.round(+x[0] || 0) === v && x[1]);
+  if (hits.length !== 1) return null;
+  if (Array.isArray(funds) && funds.filter((g) => Math.round(+g.value || 0) === v).length !== 1) return null;
+  return { name: String(hits[0][1]).replace(/\s+/g, " ").trim(), code: hits[0][2] === "P" ? "P" : "C" };
 }

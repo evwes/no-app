@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 import { indexFlags, JUNK_NAME_RE, AGG_DISCLOSURE, GENERIC_TYPE_NAME, PARSER_VERSION } from "./lib-4i.mjs";
 import { isGenericTypeName } from "./lib-4i.mjs";
-import { hasNoFundIdentity, schdClassFor } from "./lib-disclose.mjs";
+import { hasNoFundIdentity, schdClassFor, schdNameFor } from "./lib-disclose.mjs";
 
 const SHARDS = 64;
 const shardOf = (ack) => {
@@ -203,6 +203,38 @@ try {
   }
   console.log(`Schedule D unit class: ${rowsStamped} rows stamped across ${menus} menus (${byAck.size} acks carry class-stating names${ci === -1 ? "; plans-all has no cctCls column yet" : ""})`);
 } catch (e) { console.warn("Schedule D class join skipped: " + e.message); }
+
+/* SCHEDULE D NAMES A ROW THAT NAMES NO FUND (2026-12-15). `data/schd` (prep)
+ * carries each filing's named trust and pooled-account lines. Where exactly
+ * one of them and exactly one menu row share a dollar figure, the row carries
+ * `sdName` / `sdCode`. The PAGE shows the name only where its own checks say
+ * the row names no fund or only its trustee (`Fidelity Management Trust
+ * Company` -> `FID CONTRA POOL CL F`), so a stamp on a named row is inert.
+ * Stale stamps are cleared first so a later filing can withdraw one. */
+try {
+  const SD = new Map();
+  for (const fn of readdirSync("data/schd")) {
+    if (!/^\d+\.json$/.test(fn)) continue;
+    for (const [k, v] of Object.entries(JSON.parse(readFileSync(`data/schd/${fn}`, "utf8")))) SD.set(k, v);
+  }
+  let stamped = 0, menus = 0;
+  for (let i = 0; i < SHARDS; i++) {
+    for (const [ack, e] of Object.entries(buckets[i])) {
+      if (!e.funds) continue;
+      for (const f of e.funds) if (f.sdName) { delete f.sdName; delete f.sdCode; }
+      const sd = SD.get(ack);
+      if (!sd) continue;
+      let hit = 0;
+      for (const f of e.funds) {
+        const j = schdNameFor(f, e.funds, sd);
+        if (!j) continue;
+        f.sdName = j.name; f.sdCode = j.code; hit++;
+      }
+      if (hit) { menus++; stamped += hit; }
+    }
+  }
+  console.log(`Schedule D names: ${stamped} rows carry a value-matched Schedule D name across ${menus} menus (${SD.size} filings in data/schd)`);
+} catch (e) { console.warn("Schedule D name join skipped: " + e.message); }
 
 // junk-name demotion: a stored entry whose fund names carry form/statement
 // vocabulary must not STAY confident just because its PDF became

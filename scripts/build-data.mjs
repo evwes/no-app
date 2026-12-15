@@ -452,12 +452,26 @@ async function scanSchD(csv, year, wantedAcks) {
    * Schedule D menu is the TRUST's holdings, not a plan's own 4i slice, so
    * publishing it is a separate claim that needs its own labelled wording. */
   const cctNamed = new Map(); // ack -> [{n, v}] collective trusts, named
+  /* EVERY trust (C) and pooled-separate-account (P) line, named and valued,
+   * for `data/schd` (2026-12-15): the join that names a 4i row which names no
+   * fund, and the fund list for a plan whose own 4i is unreadable. Kept apart
+   * from `cctNamed` so the master-trust menus that read that map do not move. */
+  const schdAll = new Map(); // ack -> [[v, n, code]]
   let n = 0, cctRows = 0;
   for await (const r of rows) {
     n++;
     const ack = r[col.ack];
     if (!wantedAcks.has(ack)) continue;
     const code = col.type === -1 ? "" : String(r[col.type]).trim().toUpperCase();
+    if ((code === "C" || code === "P") && col.name !== -1) {
+      const nm = String(r[col.name] || "").replace(/\s+/g, " ").trim();
+      if (nm) {
+        const v = col.value === -1 ? 0 : Math.round(Number(String(r[col.value]).replace(/[^0-9.-]/g, "")) || 0);
+        if (!schdAll.has(ack)) schdAll.set(ack, []);
+        const a = schdAll.get(ack);
+        if (a.length < 80) a.push([v, nm, code]);
+      }
+    }
     if (code === "C" && col.value !== -1) {
       const v = Math.round(Number(String(r[col.value]).replace(/[^0-9.-]/g, "")) || 0);
       if (v > 0) {
@@ -487,7 +501,7 @@ async function scanSchD(csv, year, wantedAcks) {
   console.log(`SCH_D rows: ${n}, plans with MTIA links: ${out.size}, collective-trust rows: ${cctRows} across ${cct.size} plans` +
     (col.value === -1 ? "  ⚠ no dollar-value column resolved — CIT typing disabled" : ""));
   console.log(`SCH_D collective-trust NAMES: ${col.name === -1 ? "NOT FOUND — the name column did not resolve and every list will be empty" : "resolved at index " + col.name + " (" + H[col.name] + ")"}; ${cctNamed.size} acks carry at least one named collective trust`);
-  return { mtia: out, cct, cctNamed };
+  return { mtia: out, cct, cctNamed, schdAll };
 }
 
 /* ---------- pass 3: schedule C (recordkeeper) ---------- */
@@ -1021,6 +1035,7 @@ console.log(`MTIA filings: ${mtiaFilings.length}, unique trusts: ${mtiaByKey.siz
 const schD = new Map();
 const schDCct = new Map(); // plan ack -> Set of Schedule D collective-trust values
 const schDNamed = new Map(); // ack (plan OR TRUST) -> [{n, v}] named collective trusts
+const schDAll = new Map(); // ack (plan OR TRUST) -> [[v, n, code]] every C/P line, for data/schd
 /* THE TRUST'S OWN SCHEDULE D WAS NEVER SCANNED, which is the other half of
  * the PSEG finding and the larger one. `wantedAcks` was built from `universe`
  * alone, and an MTIA filing `continue`s out of the plan loop at ~line 208, so
@@ -1033,7 +1048,8 @@ for (const year of YEARS) {
   if (!acks.size) continue;
   try {
     const csv = unzip(await download(year, `F_SCH_D_PART1_${year}_Latest.zip`));
-    const { mtia, cct, cctNamed } = await scanSchD(csv, year, acks);
+    const { mtia, cct, cctNamed, schdAll } = await scanSchD(csv, year, acks);
+    for (const [k, v] of schdAll) schDAll.set(k, v);
     for (const [k, v] of mtia) schD.set(k, v);
     for (const [k, v] of cct) schDCct.set(k, v);
     for (const [k, v] of cctNamed) schDNamed.set(k, v);
@@ -1230,6 +1246,30 @@ for (const p of unlinkable.sort((a, b) => ((schH.get(b.ack) || {}).assetsEOY || 
   }
   console.log(`wrote data/fees shards: ${plansWithFees} plans and ${trustsWithFees} master trusts `
     + `with a provider fee table, Sch A entry or Sch C item-1 discloser`);
+}
+
+/* SCHEDULE D, NAMED AND VALUED, PER FILING (2026-12-15) — `data/schd/NN.json`,
+ * keyed by ack with the same hash as data/lineups and data/fees, each entry
+ * [[value, name, code]] with code C (collective trust) or P (pooled separate
+ * account). Read by merge to name a schedule-of-assets row that names no fund
+ * (one exact-dollar match), and by the page for a plan with no readable list of
+ * holdings. A name is what the filing states; whether its DOLLAR figure is shown
+ * is decided at the reader, against the plan's own assets. */
+{
+  const SD_SHARDS = 64;
+  const shardOf = (ack) => { let h = 0; for (const c of ack) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % SD_SHARDS; };
+  const buckets = Array.from({ length: SD_SHARDS }, () => ({}));
+  const want = new Set([...universe.filter((p) => !p.sf).map((p) => p.ack), ...usedMtias.keys()]);
+  let acks = 0, lines = 0;
+  for (const ack of want) {
+    const rows = schDAll.get(ack);
+    if (!rows || !rows.length) continue;
+    buckets[shardOf(ack)][ack] = rows;
+    acks++; lines += rows.length;
+  }
+  mkdirSync("data/schd", { recursive: true });
+  for (let i = 0; i < SD_SHARDS; i++) writeFileSync(`data/schd/${String(i).padStart(2, "0")}.json`, JSON.stringify(buckets[i]));
+  console.log(`wrote data/schd shards: ${acks} filings / ${lines} named collective-trust and pooled-account lines`);
 }
 
 function titleCase(s) {
