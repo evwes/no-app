@@ -67336,3 +67336,20 @@ the `git add` list.
 **Prevention.** The next run's merge log must print `Schedule D names: N rows`
 with N near 427 published rows; a stamped-row count of 0 is a failure, not a
 quiet day. *A new prep output is three workflow edits, not one.*
+
+## 2026-12-15 (23:xxZ) — a plan with no fund list now shows the funds its own Schedule D names
+
+**What was wrong.** ~290 full-form plans / ~440K participants (UPS 125,164,
+Pacific Maritime 19,810) showed no fund list — schedule of assets unreadable,
+held back, or filed in aggregate — while their own Schedule D names the
+collective trusts and pooled accounts they hold (UPS: 31, 81.6% of assets).
+**The change.** `planScheduleDMenu` (lib-disclose, sliced with the trust list)
+reads `data/schd`; the page fetches it on demand and shows the list where no
+other fund list is shown, never for $0-at-year-end plans or short forms. Owner
+rule: names always; amounts only when every line is within the plan's assets
+and the total within 102% of them, otherwise names only with a sentence saying
+why. The paragraph states that Schedule D carries only those two vehicle kinds,
+so the list is not the whole menu, and keeps the aggregate filer's attribution.
+**Found by rendering:** UPS was suppressed by a curated `data.js` list that
+this branch never shows. **Prevention:** fixtures in `schd-rowname-test`;
+smoke-test's aggregate-filer check caught a dropped attribution sentence.

@@ -2761,6 +2761,35 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     return { rows, total, trustAssets: assets > 0 ? assets : 0, share };
   }
 
+  /* THE PLAN'S OWN SCHEDULE D, FOR A PLAN WITH NO FUND LIST (2026-12-15).
+   * `lines` is the filing's [[value, name, code]] from data/schd. Schedule D
+   * lists only COLLECTIVE TRUSTS (C) and POOLED SEPARATE ACCOUNTS (P): mutual
+   * funds, stock and other holdings never appear on it, so this is a partial
+   * list and the page says so. Owner rule: the NAME is the point; an amount is
+   * shown only if it can be trusted — every line within the plan's year-end
+   * assets and the total within 2% of them — otherwise names only.
+   * Measured on 2026-12-15: ~290 full-form plans / ~440K participants with no
+   * published fund list and at least three named lines; 1,463 further plans with
+   * $0 at year end are refused (they no longer hold these funds). */
+  function planScheduleDMenu(lines, planAssets, hasOwnMenu, zeroEOY) {
+    if (hasOwnMenu || zeroEOY) return null;
+    const assets = Number(planAssets || 0);
+    if (!(assets > 0)) return null;
+    const rows = [];
+    for (const x of Array.isArray(lines) ? lines : []) {
+      if (!Array.isArray(x)) continue;
+      const name = String(x[1] || "").replace(/\s+/g, " ").trim();
+      if (!name) continue;
+      const v = Number(x[0] || 0);
+      rows.push({ name, value: v > 0 ? v : 0, pooled: x[2] === "P" });
+    }
+    if (rows.length < TRUST_MENU_MIN_FUNDS) return null;
+    const total = rows.reduce((a, r) => a + r.value, 0);
+    const amountsOk = total > 0 && total <= assets * 1.02 && rows.every((r) => r.value <= assets);
+    rows.sort((a, b) => (amountsOk ? b.value - a.value : 0) || a.name.localeCompare(b.name));
+    return { rows, amountsOk, total: amountsOk ? total : 0, share: amountsOk ? Math.min(1, total / assets) : null };
+  }
+
   window.__wampoTrustScheduleDMenu = trustScheduleDMenu;  // read by the smoke test only
   const LOAN_ACCT_CAPTION =
     /^(?:(?:other|international|emerging\s+markets)\s+)*[a-z][a-z .,'()-]{2,40}?\s*-\s*(?:USD|EUR|GBP|CAD|JPY|CHF|AUD|SEK|DKK|NOK)\b/i;
@@ -3577,6 +3606,25 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     render();
   }
 
+  /* The plan's own Schedule D lines (data/schd, keyed by the filing's ack),
+   * for a plan whose schedule of assets gave no fund list (2026-12-15). Built
+   * like ensureFees: a missing shard leaves the section hidden. */
+  const schdShardCache = new Map();
+  async function ensureSchd(plan) {
+    if (!plan || !plan.feeKey || plan.isSF || plan.schdLines !== undefined || plan.schdLoading) return;
+    plan.schdLoading = true;
+    try {
+      const sid = String(shardOf(plan.feeKey, 64)).padStart(2, "0");
+      if (!schdShardCache.has(sid)) {
+        schdShardCache.set(sid, fetch(`data/schd/${sid}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)));
+      }
+      const shard = await schdShardCache.get(sid);
+      plan.schdLines = shard ? shard[plan.feeKey] || null : null;
+    } catch { plan.schdLines = undefined; }
+    plan.schdLoading = false;
+    render();
+  }
+
   /* Per-plan filing detail (financial lines, dates, codes, acks) lives in
    * data/plans shards keyed "EIN|PN" — fetched on expand, then the lineup
    * and fee fetches chain off the acks it carries. */
@@ -3691,6 +3739,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
 
   async function ensureLineup(plan) {
     ensureFees(plan); // independent on-demand fetch; self-guarded, re-renders on arrival
+    ensureSchd(plan); // the plan's own Schedule D, read only where no fund list exists
     if (!plan || (!plan.lineupKey && !plan.trustKey && !plan.featKey) || plan.filedLineup ||
         plan.lineupLoading || plan.lineupTried || !state.shardCount) return;
     plan.lineupLoading = true;
@@ -5564,6 +5613,41 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
             <td class="fund-name-col">${esc(f.name)}</td>
             <td>${f.value > 0 ? money(f.value / 1e6) : "—"}</td>
             <td>${trustMenu.trustAssets > 0 && f.value > 0 ? (f.value / trustMenu.trustAssets * 100).toFixed(1) + "%" : "—"}</td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>`;
+      }
+      /* THE PLAN'S OWN SCHEDULE D, where its schedule of assets gave no fund
+       * list (2026-12-15). Names always; amounts only where every line fits
+       * within the plan's year-end assets and the total within 2% of them.
+       * Schedule D carries collective trusts and pooled accounts only, so the
+       * paragraph says what is NOT on it. */
+      const planSd = (menu && menu.length) || !plan.detailLoaded || plan.isSF ? null
+        : planScheduleDMenu(plan.schdLines, plan.assetsExact ? plan.assetsB * 1e9 : 0,
+          /* inside this branch a curated `plan.funds` is NOT shown (`filedFact`
+           * overrides it), so it must not count as the plan's own list: UPS
+           * (125,164 participants) has one and lost its 31 Schedule D funds */
+          !!(plan.funds && plan.funds.length) && !filedFact, !!plan.zeroEOY);
+      if (planSd) {
+        const shareTxt = planSd.share == null ? null : (planSd.share * 100).toFixed(1) + "%";
+        return `
+      <div class="section-label">FUNDS NAMED ON SCHEDULE D</div>
+      <p class="max-benefit">${plan.filedAggregate
+        ? "This plan's schedule of assets reports its investments <strong>in aggregate</strong> rather than fund by fund — that's how the plan filed, not a gap in our reading of it"
+        : "This plan's schedule of assets gives no fund-by-fund list we can show"}, but its filing also
+      reports the plan's <strong>collective trusts and pooled separate accounts on Schedule&nbsp;D</strong>, and those
+      are the funds below. <strong>Schedule D lists only those two kinds of fund</strong> — mutual funds, company stock
+      and other holdings are not on it, so this is not the whole menu.${planSd.amountsOk
+        ? (shareTxt ? ` Together they account for <strong>${shareTxt}</strong> of the plan's year-end assets.` : "")
+        : ` The dollar amounts filed for these lines do not reconcile with the plan's own year-end assets, so they are not shown.`}</p>
+      <div class="fund-scroll">
+        <table class="fund-table">
+          <thead><tr><th class="fund-name-col">Fund (as filed on Schedule D)</th><th>Type</th>${planSd.amountsOk ? "<th>Plan's interest</th><th>% of plan</th>" : ""}</tr></thead>
+          <tbody>${planSd.rows.map((f) => `<tr>
+            <td class="fund-name-col">${esc(f.name)}</td>
+            <td class="fund-type">${f.pooled ? "Pooled separate account" : "Collective trust"}</td>${planSd.amountsOk ? `
+            <td>${f.value > 0 ? money(f.value / 1e6) : "—"}</td>
+            <td>${f.value > 0 ? (f.value / (plan.assetsB * 1e9) * 100).toFixed(1) + "%" : "—"}</td>` : ""}
           </tr>`).join("")}</tbody>
         </table>
       </div>`;

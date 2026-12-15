@@ -319,7 +319,9 @@ const empstock = dis.slice(ess, ese).replace(/^export /gm, "");
  * copy would mis-state how much of a trust the list accounts for. */
 const tms = dis.indexOf("export const TRUST_MENU_MIN_FUNDS =");
 if (tms < 0) throw new Error("gen-generic-twin: TRUST_MENU_MIN_FUNDS moved in lib-disclose");
-const tme = dis.indexOf("\n}\n", dis.indexOf("export function trustScheduleDMenu(")) + 3;
+/* through `planScheduleDMenu` (2026-12-15), which sits directly below and
+ * reuses TRUST_MENU_MIN_FUNDS: one block, so the two lists cannot drift */
+const tme = dis.indexOf("\n}\n", dis.indexOf("export function planScheduleDMenu(")) + 3;
 if (tme < 3) throw new Error("gen-generic-twin: trustScheduleDMenu moved in lib-disclose");
 const trustmenu = dis.slice(tms, tme).replace(/^export /gm, "");
 

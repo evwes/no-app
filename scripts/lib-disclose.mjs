@@ -5634,6 +5634,35 @@ export function trustScheduleDMenu(trust, hasOwnMenu, zeroEOY) {
   return { rows, total, trustAssets: assets > 0 ? assets : 0, share };
 }
 
+/* THE PLAN'S OWN SCHEDULE D, FOR A PLAN WITH NO FUND LIST (2026-12-15).
+ * `lines` is the filing's [[value, name, code]] from data/schd. Schedule D
+ * lists only COLLECTIVE TRUSTS (C) and POOLED SEPARATE ACCOUNTS (P): mutual
+ * funds, stock and other holdings never appear on it, so this is a partial
+ * list and the page says so. Owner rule: the NAME is the point; an amount is
+ * shown only if it can be trusted — every line within the plan's year-end
+ * assets and the total within 2% of them — otherwise names only.
+ * Measured on 2026-12-15: ~290 full-form plans / ~440K participants with no
+ * published fund list and at least three named lines; 1,463 further plans with
+ * $0 at year end are refused (they no longer hold these funds). */
+export function planScheduleDMenu(lines, planAssets, hasOwnMenu, zeroEOY) {
+  if (hasOwnMenu || zeroEOY) return null;
+  const assets = Number(planAssets || 0);
+  if (!(assets > 0)) return null;
+  const rows = [];
+  for (const x of Array.isArray(lines) ? lines : []) {
+    if (!Array.isArray(x)) continue;
+    const name = String(x[1] || "").replace(/\s+/g, " ").trim();
+    if (!name) continue;
+    const v = Number(x[0] || 0);
+    rows.push({ name, value: v > 0 ? v : 0, pooled: x[2] === "P" });
+  }
+  if (rows.length < TRUST_MENU_MIN_FUNDS) return null;
+  const total = rows.reduce((a, r) => a + r.value, 0);
+  const amountsOk = total > 0 && total <= assets * 1.02 && rows.every((r) => r.value <= assets);
+  rows.sort((a, b) => (amountsOk ? b.value - a.value : 0) || a.name.localeCompare(b.name));
+  return { rows, amountsOk, total: amountsOk ? total : 0, share: amountsOk ? Math.min(1, total / assets) : null };
+}
+
 /* ---- THE SHARE CLASS A NAME STATES ------------------------------------- *
  *
  * WHAT THIS IS FOR. A sourced fee or return is published against a TICKER, and
