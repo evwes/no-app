@@ -67322,3 +67322,17 @@ resolvers never see the name.
 whole name.
 **Verified** by `schd-name-diff` (HEAD vs tree): only name and type moved.
 **Prevention:** `schd-rowname-test` (site-test).
+
+## 2026-12-15 (21:xxZ) — the Schedule D name join shipped inert: its shards never left the prep job
+
+**What was wrong.** Run #969 succeeded and committed 0 `data/schd` shards and 0
+stamped rows: prep wrote `data/schd/`, but `build-data.yml` hands prep's output
+to the merge job by an explicit path list (`data-inputs` artifact), restores it
+across the merge job's reset loop by name, and commits by name, and
+`data/schd` was in none of the three. Merge's join then read no directory and
+skipped with a warning while the run reported success.
+**The change.** `data/schd/` added to the artifact, the reset-loop restore and
+the `git add` list.
+**Prevention.** The next run's merge log must print `Schedule D names: N rows`
+with N near 427 published rows; a stamped-row count of 0 is a failure, not a
+quiet day. *A new prep output is three workflow edits, not one.*

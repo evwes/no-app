@@ -165,6 +165,7 @@ jobs:
             data/lineups/
             data/fees/
             data/plans/
+            data/schd/
           include-hidden-files: false
 
   parse:
@@ -302,6 +303,7 @@ jobs:
           cp fee-percentiles.json /tmp/ 2>/dev/null || true
           rm -rf /tmp/plansdetail && cp -r data/plans /tmp/plansdetail 2>/dev/null || true
           rm -rf /tmp/fees && cp -r data/fees /tmp/fees 2>/dev/null || true
+          rm -rf /tmp/schd && cp -r data/schd /tmp/schd 2>/dev/null || true
           for attempt in 1 2 3 4 5; do
             git fetch origin "${GITHUB_REF_NAME}"
             git reset --hard "origin/${GITHUB_REF_NAME}"
@@ -309,6 +311,7 @@ jobs:
             cp /tmp/fee-percentiles.json . 2>/dev/null || true
             if [ -d /tmp/plansdetail ]; then rm -rf data/plans && cp -r /tmp/plansdetail data/plans; fi
             if [ -d /tmp/fees ]; then rm -rf data/fees && cp -r /tmp/fees data/fees; fi
+            if [ -d /tmp/schd ]; then rm -rf data/schd && cp -r /tmp/schd data/schd; fi
             node scripts/merge-4i.mjs
             node scripts/audit-data.mjs || true
             # PUBLISH GATE (owner directive): a run whose REPARSE VERDICT
@@ -339,7 +342,7 @@ jobs:
             # `|| true`: a ledger failure must never stop the pipeline
             # committing filings -- it is a REPORT, not a gate.
             node scripts/ledger-trail.mjs || true
-            git add plans-all.json plans-list.json plans-index.json mtias.json fee-percentiles.json lineups-status.json lineups-index.json data/lineups data/fees data/plans docs/coverage-history.jsonl docs/ledger-history.jsonl p sitemap.xml robots.txt map-points.json
+            git add plans-all.json plans-list.json plans-index.json mtias.json fee-percentiles.json lineups-status.json lineups-index.json data/lineups data/fees data/plans data/schd docs/coverage-history.jsonl docs/ledger-history.jsonl p sitemap.xml robots.txt map-points.json
             if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
             git commit -m "Update filed plan data (Form 5500 + Schedule H 4i lineups)"
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
