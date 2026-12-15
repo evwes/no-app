@@ -110,6 +110,7 @@ const EXPECTED_INPUTS = [
   "scripts/lib-ledger.mjs",
   "scripts/lib-schema.mjs",
   "scripts/apppath.mjs",
+  "scripts/lib-comparable-guard.mjs",
 ];
 {
   const a = JSON.stringify([...CODE_INPUTS].sort()), b = JSON.stringify([...EXPECTED_INPUTS].sort());

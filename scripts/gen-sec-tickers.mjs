@@ -68,6 +68,7 @@ import { buildIndex, resolveHolding, norm, decodeEntities, assertRegistrantHouse
 import { buildAfIndex, assertAfFamily, buildFidIndex, buildVgIndex, buildJhIndex,
   assertFamily, afAbbrevAsk, afToks, houseRun } from "./lib-af-abbrev.mjs";
 import { codeFingerprint, codeLine, assetFingerprint } from "./lib-sec-fingerprint.mjs";
+import { comparableRefusal } from "./lib-comparable-guard.mjs";
 import { shareClassToken } from "./lib-disclose.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
@@ -237,6 +238,10 @@ const pooledRow = globalThis.pooledRow;
  * on no evidence. Where the registrant says nothing distinctive there is
  * nothing to contradict. */
 const regRows = JSON.parse(readFileSync(`${ROOT}/sec-funds.json`, "utf8")).funds;
+/* ticker -> registry row, for the comparable guard (lib-comparable-guard.mjs),
+ * which reads the registry's own "REGISTRANT :: Fund" and class name. */
+const REG_BY_TK = new Map();
+for (const r of regRows) if (Array.isArray(r) && r[1] && !REG_BY_TK.has(String(r[1]).toUpperCase())) REG_BY_TK.set(String(r[1]).toUpperCase(), r);
 const entitiesByTicker = new Map();
 for (const r of regRows) {
   const t = r[1];
@@ -1709,6 +1714,7 @@ const table = new Map();                 // key -> ticker  (ASSERTED only)
  * asserted half passes — a comparable is still a claim about which fund. */
 const compTable = new Map();             // key -> ticker  (COMPARABLE)
 let compUnattested = 0, compClassStated = 0;
+const compGuarded = {};               // reason -> rows refused by lib-comparable-guard
 const conflicts = [];
 let rows = 0, already = 0, ftkHeld = 0, gainExact = 0, gainComp = 0, blank = 0;
 let unattested = 0, unattestedPpl = 0;
@@ -1824,6 +1830,16 @@ for (let s = 0; s < 64; s++) {
          * Fund K" -> PIGFX, Class A) and would have shown another class's symbol
          * under the asterisk. Those stay blank. */
         if (shareClassToken(f.nameRaw) || shareClassToken(f.name)) { compClassStated++; continue; }
+        /* AND WHERE THE COMPARABLE NAMES THE WRONG THING (2026-12-15): a class
+         * stated anywhere in the name that differs from the symbol's class, a
+         * descriptor-only registry series the filing never attributes to its
+         * registrant (DFA/BlackRock emerging markets -> American Century's
+         * `EMERGING MARKETS FUND`), and American Funds' Growth / Growth-and-
+         * Income PORTFOLIO taking a filed `Growth Fund`. Measured on the live
+         * table: 8,589 rows / 6.51M readers, read by hand. */
+        const regRow = REG_BY_TK.get(String(sec.ticker).toUpperCase()) || [];
+        const cgr = comparableRefusal(f.nameRaw || f.name || "", f.iss || "", regRow[0], regRow[3]);
+        if (cgr) { compGuarded[cgr] = (compGuarded[cgr] || 0) + 1; continue; }
         const cprev = compTable.get(key);
         if (cprev !== undefined && cprev !== sec.ticker) conflicts.push([key, cprev, sec.ticker]);
         compTable.set(key, sec.ticker);
@@ -2169,7 +2185,8 @@ ${body}
 /* COMPARABLES — the registry finds the fund, the filing states no class. The
  * page renders these with the asterisk and NO expense ratio (owner decision #2,
  * 2026-11-05). ${compTable.size.toLocaleString()} keys; ${compUnattested.toLocaleString()} rows refused by the registrant-attestation guard,
- * ${compClassStated.toLocaleString()} rows refused because the filed name states a share class. */
+ * ${compClassStated.toLocaleString()} rows refused because the filed name states a share class,
+ * ${Object.entries(compGuarded).map(([k, v]) => v.toLocaleString() + " " + k).join(", ") || "0"} rows refused by lib-comparable-guard. */
 const SEC_COMPARABLES = {
 ${compBody}
 };

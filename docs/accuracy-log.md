@@ -67229,3 +67229,29 @@ matched a `$1` entry, so the floor is $10,000; `RET BLEND SELCT` is refused.
 **Prevention.** `schd-join-test` (site-test) pins Simmons and fails by name on
 each refusal, every one load-bearing under mutation; `schd-join-size.mjs`
 re-derives the figure and throws if the Simmons pin stops resolving.
+
+## 2026-12-15 — the live comparable table named the wrong class on 3,779 keys and the wrong FUND on 470
+
+**What was wrong.** Owner decision #2 ships an asterisked comparable symbol (no
+fee) where the filing states no class. Read after it went live (36,027 keys,
+151,693 rows / 37.97M readers): the generator's class refusal asked
+`shareClassToken`, which reads a class only at the END of a name, so
+`Fidelity Freedom 2040 Z Fund`, `DFA Emerging Markets I Fund`, `FID VALUE K ¹`
+and `Freedom Index 2065 Premium` reached another class's symbol. Worse, a
+registry series named only by DESCRIPTION — American Century's `EMERGING
+MARKETS FUND`, GuideStone's `Emerging Markets Equity Fund` — absorbed DFA,
+BlackRock, Brandes, Driehaus, JPMorgan, Putnam and Vanguard funds, and
+`American Funds Growth Fund` (AGTHX) reached GWPAX, the Growth PORTFOLIO.
+**The change.** `lib-comparable-guard.mjs`, called by `gen-sec-tickers`:
+refuse a stated class (read from the name's RESIDUE beyond the registry fund
+name, with Fidelity Advisor/Select as brands) that differs from the symbol's;
+refuse a descriptor-led series unless the filing names the registrant; refuse
+AF's Growth / Growth-and-Income Portfolio without "portfolio". Priced through
+production renderRow: **8,589 rows / 4,865 menus / 6.51M readers withdrawn**
+(class 7,101 / descriptor 1,089 / AF 399), 143,104 rows kept.
+**Found by reading, twice:** a broader descriptor rule refused Nuveen under
+TIAA-CREF and PGIM under Prudential (legacy registrants); a whole-name class
+read refused `JPMorgan Investor Conservative Growth`. 50 kept rows read: 0 wrong.
+**Prevention.** `comparable-guard-test` (site-test) pins 11 refusals and 11
+keeps read off the live table; each of 7 mutations fails it by name. The guard
+is a fingerprint input, so changing it reddens the stamp until a regen.

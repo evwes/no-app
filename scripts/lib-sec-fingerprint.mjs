@@ -66,6 +66,7 @@ const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
  *                          rows are "published + served" and get a key
  *   lib-schema.mjs         `loadPlans` — the row population itself
  *   apppath.mjs            the slice markers: if they move, the surface moves
+ *   lib-comparable-guard.mjs  which comparables are refused as the wrong class or fund
  */
 export const CODE_INPUTS = [
   "scripts/match-sec-tickers.mjs",
@@ -74,6 +75,7 @@ export const CODE_INPUTS = [
   "scripts/lib-ledger.mjs",
   "scripts/lib-schema.mjs",
   "scripts/apppath.mjs",
+  "scripts/lib-comparable-guard.mjs",
 ];
 
 /* the marker the asset carries, and the expression that reads it back. Both
