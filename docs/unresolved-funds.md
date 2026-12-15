@@ -1,15 +1,15 @@
-# Unresolved funds — 2026-12-06
+# Unresolved funds — 2026-12-15
 
 Of **1,781,545** fund rows wampo publishes, the resolver finds a ticker for
-**824,937** and nothing for **956,608**. Those group into
-**451,634** distinct name families — one per (filed name, issuer cell, filed type).
+**968,202** and nothing for **813,343**. Those group into
+**414,216** distinct name families — one per (filed name, issuer cell, filed type).
 
 | bucket | families | rows | plans reached | readers | $ held | what it means |
 |---|---:|---:|---:|---:|---:|---|
-| **A — needs your guidance** | **277,702** | 621,439 | **57,228** | **96,554,013** | $1,787,676,849,672 | looks like a registered fund; a ticker probably exists and we cannot find it |
-| B — no ticker by nature | 166,054 | 312,505 | 44,518 | 88,821,584 | $2,547,435,147,553 | collective trust, separate account, guaranteed option. A blank is correct — **do not spend time here** |
-| C — not a fund | 1,882 | 10,795 | 9,897 | 40,504,545 | $538,279,427,199 | loans, employer stock, aggregates, captions |
-| D — a single security | 5,996 | 11,869 | 8,433 | 27,327,520 | $245,367,822,247 | one Treasury, agency or corporate issue in a managed sleeve. No fund ticker exists — **do not spend time here** |
+| **A — needs your guidance** | **240,934** | 479,612 | **56,184** | **94,900,460** | $1,528,676,952,332 | looks like a registered fund; a ticker probably exists and we cannot find it |
+| B — no ticker by nature | 165,684 | 311,746 | 44,345 | 88,714,244 | $2,546,661,905,461 | collective trust, separate account, guaranteed option. A blank is correct — **do not spend time here** |
+| C — not a fund | 1,745 | 10,380 | 9,556 | 40,276,750 | $538,016,917,992 | loans, employer stock, aggregates, captions |
+| D — a single security | 5,853 | 11,605 | 8,253 | 27,145,377 | $245,026,964,216 | one Treasury, agency or corporate issue in a managed sleeve. No fund ticker exists — **do not spend time here** |
 
 Readers are plan-deduplicated inside a bucket. A plan can appear in several
 buckets, so the four do not sum to the universe and are not meant to.
@@ -19,7 +19,7 @@ buckets, so the four do not sum to the universe and are not meant to.
 That is a real answer, not a stalled one, and these two figures are how you
 tell the difference:
 
-- **Store rebuilt:** `2026-12-06T09:01:57.786Z` — **under a day old**
+- **Store rebuilt:** `2026-12-14T23:15:22.229Z` — **under a day old**
   The pipeline downloads the DOL extracts and rebuilds the plan file every
   run, so a recent stamp means it ran; a stale one means it did not.
 - **Universe:** **115,775** plans, unchanged since **2026-12-01**.
@@ -28,7 +28,7 @@ tell the difference:
 
 A fresh stamp with an unmoved count is a quiet period. A stale stamp, or a
 count that moves while these buckets do not, is a defect worth reporting.
-(Trail consulted: 721 merge lines.)
+(Trail consulted: 746 merge lines.)
 
 The fee and the page's own type column were read by rendering the top
 **2,500** families through the real page code. Below that the family is
@@ -50,7 +50,6 @@ they lead the list regardless of size.
 | 631,277 | 235 | `EuroPacific Growth Fund` | `American Funds` | Mutual fund | 0.46 | $501,393,252 |
 | 627,867 | 233 | `FID EXTD MKT IDX` | — | Mutual fund | 0.1 | $1,761,826,284 |
 | 498,055 | 8 | `Vanguard Short-Term Inflation-Protected Sec. Idx Fund: Inst'l Sh` | — | Mutual fund | 0.1 | $221,395,574 |
-| 487,738 | 650 | `American Funds New World Fund` | — | Mutual fund | 0.57 | $404,532,501 |
 | 483,431 | 3 | `MFO LIFEPATH INDEX RETIREMENT FUND F` | — | — | 0.1 | $2,811,835,555 |
 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2030 FUND F` | — | — | 0.09 | $1,690,818,622 |
 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2035 FUND F` | — | — | 0.09 | $1,453,283,807 |
@@ -71,8 +70,9 @@ they lead the list regardless of size.
 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2030 NL ` | — | Mutual fund | 0.1 | $465,588,663 |
 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2065 NL ` | — | Mutual fund | 0.1 | $346,595,659 |
 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2070 NL ` | — | Mutual fund | 0.1 | $53,170,818 |
-| 468,972 | 476 | `PIMCO Income Fund` | — | Mutual fund | 0.51 | $519,539,275 |
 | 468,817 | 1 | `MFO BLACKROCK US DEBT INDEX F` | — | — | 0.03 | $1,469,018,249 |
+| 468,817 | 1 | `MFO T. ROWE PRICE CASH RESERVES TRUST-Z` | — | — | 0.2 | $13,087,234 |
+| 412,863 | 65 | `DFA EMRG MKT CORE EQ` | — | Mutual fund | 0.3 | $180,415,819 |
 
 ## A — the worklist, by readers affected
 
@@ -110,124 +110,124 @@ they lead the list regardless of size.
 | 30 | 498,055 | 8 | `Vanguard Short-Term Inflation-Protected Sec. Idx Fund: Inst'l Sh` | — | Mutual fund | 0.1 | $221,395,574 | Fedex Corporation (621721435|004) |
 | 31 | 496,577 | 228 | `CREF Inflation-Linked Bond R2` | — | — | — | $337,723,787 | Wake Forest University (510190238|002) |
 | 32 | 488,582 | 232 | `CREF Global Equities R2` | — | — | — | $1,502,261,851 | Wake Forest University (510190238|002) |
-| 33 | 487,738 | 650 | `American Funds New World Fund` | — | Mutual fund | 0.57 | $404,532,501 | Sephora Usa Inc. (943322407|001) |
-| 34 | 483,630 | 110 | `AMERICAN EUPAC FUND` | — | Mutual fund | — | $725,790,184 | Kelly Services, Inc (381510762|004) |
-| 35 | 483,431 | 3 | `MFO LIFEPATH INDEX RETIREMENT FUND F` | — | — | 0.1 | $2,811,835,555 | The Home Depot, Inc. (953261426|001) |
-| 36 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2030 FUND F` | — | — | 0.09 | $1,690,818,622 | The Home Depot, Inc. (953261426|001) |
-| 37 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2035 FUND F` | — | — | 0.09 | $1,453,283,807 | The Home Depot, Inc. (953261426|001) |
-| 38 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2045 FUND F` | — | — | 0.09 | $1,319,457,881 | The Home Depot, Inc. (953261426|001) |
-| 39 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2040 FUND F` | — | — | 0.09 | $1,269,727,680 | The Home Depot, Inc. (953261426|001) |
-| 40 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2050 FUND F` | — | — | 0.09 | $1,177,209,133 | The Home Depot, Inc. (953261426|001) |
-| 41 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2055 FUND F` | — | — | 0.09 | $919,505,857 | The Home Depot, Inc. (953261426|001) |
-| 42 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2060 FUND F` | — | — | 0.09 | $539,798,041 | The Home Depot, Inc. (953261426|001) |
-| 43 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2065 FUN D F` | — | — | 0.09 | $105,189,330 | The Home Depot, Inc. (953261426|001) |
-| 44 | 480,051 | 2 | `MFO EQUITY INDEX FUND F` | — | — | 0.06 | $3,819,159,498 | The Home Depot, Inc. (953261426|001) |
-| 45 | 475,791 | 228 | `CREF Growth R2` | — | — | — | $1,977,608,612 | Wake Forest University (510190238|002) |
-| 46 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2050 NL ` | — | Mutual fund | 0.1 | $1,135,354,171 | Target Corporation (410215170|002) |
-| 47 | 473,741 | 1 | `SSGA TARGET CORPORATION COMMON STOCK FUND` | — | Company stock | — | $985,615,987 | Target Corporation (410215170|002) |
-| 48 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2055 NL ` | — | Mutual fund | 0.1 | $978,298,825 | Target Corporation (410215170|002) |
-| 49 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2045 NL ` | — | Mutual fund | 0.1 | $915,480,783 | Target Corporation (410215170|002) |
-| 50 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2040 NL ` | — | Mutual fund | 0.1 | $671,692,177 | Target Corporation (410215170|002) |
-| 51 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2060 NL ` | — | Mutual fund | 0.1 | $646,064,498 | Target Corporation (410215170|002) |
-| 52 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX RETIREME` | — | Mutual fund | 0.1 | $585,617,581 | Target Corporation (410215170|002) |
-| 53 | 473,741 | 1 | `BlackRock Institutional Trust Company, . EM NON LENDABLE FUND F` | — | Mutual fund | — | $569,597,713 | Target Corporation (410215170|002) |
-| 54 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2035 NL ` | — | Mutual fund | 0.1 | $566,934,953 | Target Corporation (410215170|002) |
-| 55 | 473,741 | 1 | `State Street Bank & Trust Company STATE STR BK + TR CO INVT FDS` | — | Mutual fund | — | $550,338,613 | Target Corporation (410215170|002) |
-| 56 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2030 NL ` | — | Mutual fund | 0.1 | $465,588,663 | Target Corporation (410215170|002) |
-| 57 | 473,741 | 1 | `STATE STR BK TR CO INVT` | — | Mutual fund | — | $358,173,084 | Target Corporation (410215170|002) |
-| 58 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2065 NL ` | — | Mutual fund | 0.1 | $346,595,659 | Target Corporation (410215170|002) |
-| 59 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2070 NL ` | — | Mutual fund | 0.1 | $53,170,818 | Target Corporation (410215170|002) |
-| 60 | 473,741 | 1 | `SSGA SHORT TERM INVESTMENT FUND` | `Cash & Cash Equivalents 46,384` | Cash / short-term | — | $46,384,959 | Target Corporation (410215170|002) |
-| 61 | 469,474 | 2 | `MFO DODGE & COX FDS STOCK FUND X` | — | — | — | $770,316,163 | The Home Depot, Inc. (953261426|001) |
-| 62 | 469,339 | 3 | `BlackRock Multi-Asset Income Portfolio; Institutional Shares` | — | Mutual fund | — | $35,923,297 | Fedex Corporation (621721435|004) |
-| 63 | 468,972 | 476 | `PIMCO Income Fund` | — | Mutual fund | 0.51 | $519,539,275 | Unifi Aviation, Llc (582198841|001) |
-| 64 | 468,817 | 1 | `HOME DEPOT INC COM` | — | — | — | $1,483,803,933 | The Home Depot, Inc. (953261426|001) |
-| 65 | 468,817 | 1 | `MFO BLACKROCK US DEBT INDEX F` | — | — | 0.03 | $1,469,018,249 | The Home Depot, Inc. (953261426|001) |
-| 66 | 468,817 | 1 | `Other United States - USD &&&CHARLES SCHWAB SDA` | — | — | — | $454,815,768 | The Home Depot, Inc. (953261426|001) |
-| 67 | 468,817 | 1 | `Denmark - USD #REORG/ASCENDIS PHARMA MANDATORY EXCHANGE ASCENDIS` | — | — | — | $37,060,259 | The Home Depot, Inc. (953261426|001) |
-| 68 | 468,817 | 1 | `MFO T. ROWE PRICE CASH RESERVES TRUST-Z` | — | — | 0.2 | $13,087,234 | The Home Depot, Inc. (953261426|001) |
-| 69 | 468,817 | 1 | `United States - USD &&&HD SUPPLY LOAN ASSET` | — | Participant loans — not a menu choice | — | $12,551,395 | The Home Depot, Inc. (953261426|001) |
-| 70 | 468,817 | 1 | `MFO RESERVE INVT FDS INC T ROWE PRICE GOVT RESERVE FD` | — | — | — | $10,686,423 | The Home Depot, Inc. (953261426|001) |
-| 71 | 468,817 | 1 | `PACKAGING CORP AMER COM ISIN` | — | — | — | $8,742,089 | The Home Depot, Inc. (953261426|001) |
-| 72 | 468,817 | 1 | `GENEDX HOLDINGS CORP CL A NEW` | — | — | — | $5,877,411 | The Home Depot, Inc. (953261426|001) |
-| 73 | 464,473 | 430 | `Vanguard Growth Index Fund` | — | Mutual fund | 0.05 | $3,303,718,409 | Cognizant Technology S (133924155|001) |
-| 74 | 457,067 | 64 | `Fidelity Investments` | — | Mutual fund | — | $680,061,520 | Commonspirit Health (470617373|002) |
-| 75 | 453,657 | 2 | `Self-managed accounts` | — | Brokerage window | — | $822,849,933 | Board Of Trustees Of T (951732075|003) |
-| 76 | 451,730 | 1 | `Government Short Term Investment Fund` | — | Cash / short-term | — | $461,857,314 | Board Of Trustees Of T (951732075|003) |
-| 77 | 451,730 | 1 | `2025.04030 BOARD OF TRUSTEES OF THE` | — | — | — | $20,396,691 | Board Of Trustees Of T (951732075|003) |
-| 78 | 448,082 | 255 | `Vanguard International Growth Fund` | — | Mutual fund | 0.26 | $744,688,535 | Ernst & Young U.S. Llp (346565596|112) |
-| 79 | 445,899 | 417 | `TIAA Traditional Non Benefit Responsive` | — | — | — | $5,356,720,478 | Wake Forest University (510190238|002) |
-| 80 | 441,894 | 13 | `PENDING SETTLEMENT FUND` | — | — | — | $718,584 | Kelly Services, Inc (381510762|004) |
-| 81 | 428,861 | 421 | `Securities and investment advisory services are offered through ` | — | Mutual fund | — | $1,848,400 | Wellspan Health (222517863|005) |
-| 82 | 423,356 | 50 | `Mid Cap Growth Fund` | — | — | — | $22,347,253 | Express Services, Inc. (840909680|003) |
-| 83 | 421,696 | 96 | `CREF Growth` | — | Mutual fund | — | $820,281,498 | The Mount Sinai Hospit (131624096|005) |
-| 84 | 418,788 | 221 | `Vanguard Inflation-Protected Securities Fund` | — | Mutual fund | — | $414,674,863 | Indiana University Hea (351955872|005) |
-| 85 | 412,863 | 65 | `DFA EMRG MKT CORE EQ` | — | Mutual fund | 0.3 | $180,415,819 | Public Partnerships Ll (043468852|001) |
-| 86 | 408,733 | 363 | `JPMorgan Large Cap Growth Fund` | — | Mutual fund | 0.44 | $1,794,311,722 | Hcl America Inc (770205035|001) |
-| 87 | 406,493 | 170 | `CREF Responsible Balanced R2` | — | — | — | $837,896,894 | Wake Forest University (510190238|002) |
-| 88 | 402,959 | 107 | `Victory Sycamore Established Value` | — | Mutual fund | 0.55 | $276,586,848 | Upmc (251423657|335) |
-| 89 | 394,855 | 1 | `Assets Participation interest in HCA Inc. Master Retirement Trus` | — | — | — | $21,406,890,948 | Hca Inc. (752497104|004) |
-| 90 | 394,855 | 1 | `Securities lending cash collateral` | — | — | — | $403,015,980 | Hca Inc. (752497104|004) |
-| 91 | 391,070 | 19 | `Short-Term Bond Index Fund` | `Vanguard` | — | 0.06 | $16,447,062 | Express Services, Inc. (840909680|003) |
-| 92 | 390,494 | 286 | `Vanguard Equity Income Fund` | — | Mutual fund | 0.17 | $1,328,341,353 | Rocket Limited Partner (320628590|005) |
-| 93 | 389,616 | 13 | `INTERNATIONAL FLAVORS & FRAGRA` | — | — | — | $23,090,281 | Marriott International (522055918|004) |
-| 94 | 386,487 | 10 | `FABRINET` | — | — | — | $31,967,514 | Microsoft Corporation (911144442|001) |
-| 95 | 385,466 | 82 | `CREF Global Equities` | — | Mutual fund | — | $611,832,013 | The Mount Sinai Hospit (131624096|005) |
-| 96 | 383,063 | 11 | `Retirement Conservative Fund` | `BOKF, NA` | — | — | $3,279,063 | Express Services, Inc. (840909680|003) |
-| 97 | 382,874 | 159 | `American Funds EuroPacific Growth` | — | Mutual fund | 0.46 | $625,332,843 | T-Mobile Usa, Inc. (911983600|001) |
-| 98 | 381,443 | 10 | `Retirement 2030 Fund` | `BOKF, NA` | — | — | $26,131,746 | Express Services, Inc. (840909680|003) |
-| 99 | 381,443 | 10 | `Retirement 2060 Fund` | `BOKF, NA` | — | — | $17,336,295 | Express Services, Inc. (840909680|003) |
-| 100 | 381,443 | 10 | `Retirement 2020 Fund` | `BOKF, NA` | — | — | $9,969,024 | Express Services, Inc. (840909680|003) |
-| 101 | 381,443 | 10 | `Retirement 2070 Fund` | `BOKF, NA` | — | — | $1,713,479 | Express Services, Inc. (840909680|003) |
-| 102 | 381,138 | 9 | `Retirement 2050 Fund` | `BOKF, NA` | — | — | $34,488,085 | Express Services, Inc. (840909680|003) |
-| 103 | 380,918 | 6 | `Genesis Fund` | `Neuberger Berman` | — | — | $3,243,825 | Express Services, Inc. (840909680|003) |
-| 104 | 380,801 | 22 | `New World Fund Inc` | `American Funds` | Mutual fund | 0.57 | $24,142,978 | Futureplan Fiduciary S (823719843|334) |
-| 105 | 380,659 | 9 | `Retirement 2040 Fund` | `BOKF, NA` | — | — | $35,556,988 | Express Services, Inc. (840909680|003) |
-| 106 | 379,925 | 1 | `Vanguard Emerging Markets Index Fund` | — | Mutual fund | 0.1 | $826,086,925 | Cvs Health Corporation (050494040|017) |
-| 107 | 379,925 | 1 | `Vanguard FTSE Social Index Fund` | `Socially Responsible Fund` | Mutual fund | 0.12 | $224,853,465 | Cvs Health Corporation (050494040|017) |
-| 108 | 379,925 | 1 | `Vanguard Inflation-Protected Securities Fund` | `Inflation-Protected Bond Fund` | Mutual fund | — | $120,289,057 | Cvs Health Corporation (050494040|017) |
-| 109 | 378,289 | 163 | `CREF S&P 500 Index R2` | — | — | 0.03 | $964,776,972 | Wake Forest University (510190238|002) |
-| 110 | 376,800 | 1 | `Large Cap Growth Fund` | `Winslow` | — | — | $231,440 | Express Services, Inc. (840909680|003) |
-| 111 | 375,398 | 27 | `Capital World Bond Fund` | `American Funds` | Mutual fund | — | $5,904,737 | Futureplan Fiduciary S (823719843|334) |
-| 112 | 373,834 | 81 | `NATIONAL FINANCIAL SERVICES` | — | — | — | $285,408,927 | Wellstar Health System (581649541|002) |
-| 113 | 370,546 | 54 | `Balanced Index Fund` | `Vanguard` | Mutual fund | 0.1 | $555,257,313 | Adp Totalsource Group, (592452823|001) |
-| 114 | 370,476 | 404 | `American Funds New Perspective Fund` | — | Mutual fund | 0.4 | $598,561,476 | Molina Healthcare, Inc (134204626|001) |
-| 115 | 368,776 | 61 | `C&S REAL ESTATE Z` | — | Mutual fund | — | $31,528,006 | Public Partnerships Ll (043468852|001) |
-| 116 | 367,060 | 78 | `CREF Inflation-Linked Bond` | — | Mutual fund | — | $127,448,393 | The Mount Sinai Hospit (131624096|005) |
-| 117 | 366,968 | 47 | `CREF Core Bond` | — | Mutual fund | — | $114,780,477 | The Mount Sinai Hospit (131624096|005) |
-| 118 | 365,623 | 64 | `J H ENTERPRISE N` | — | Mutual fund | — | $194,080,606 | Public Partnerships Ll (043468852|001) |
-| 119 | 362,829 | 424 | `Putnam Large Cap Value R6` | — | Mutual fund | — | $512,537,323 | Yale-New Haven Hospita (060646652|004) |
-| 120 | 362,554 | 3 | `UGI CORP NEW` | — | — | — | $5,732,808 | Walgreen Co. (361924025|001) |
-| 121 | 360,648 | 377 | `Voya Fixed Account` | — | — | — | $638,999,272 | Novant Health, Inc. (561376950|003) |
-| 122 | 358,495 | 382 | `American Funds 2030 Target Date Retirement Fund` | — | Mutual fund | 0.32 | $1,062,349,388 | Barrett Business Servi (520812977|001) |
-| 123 | 358,033 | 50 | `EXTERNAL FUND` | — | — | — | $336,879,837 | Comcast Corporation (270000798|001) |
-| 124 | 356,536 | 9 | `GE HEALTHCARE TECHNOLOGIES INC WI` | — | — | — | $30,275,685 | Marriott International (522055918|004) |
-| 125 | 355,448 | 24 | `Washington Mutual` | `American Funds` | Mutual fund | 0.26 | $684,010,203 | Adp Totalsource Group, (592452823|001) |
-| 126 | 355,330 | 8 | `VANG TOT BD MK IS PL` | — | Mutual fund | 0.04 | $347,540,715 | Providence Health & Se (510216586|010) |
-| 127 | 354,820 | 208 | `Dodge & Cox` | — | Mutual fund | — | $1,649,764,629 | Hyatt Corporation (941649123|005) |
-| 128 | 354,027 | 379 | `American Funds 2040 Target Date Retirement Fund` | — | Mutual fund | 0.32 | $1,212,774,287 | Barrett Business Servi (520812977|001) |
-| 129 | 353,303 | 381 | `American Funds 2050 Target Date Retirement Fund` | — | Mutual fund | 0.32 | $1,110,156,090 | Barrett Business Servi (520812977|001) |
-| 130 | 351,373 | 109 | `OTHER ASSETS` | `SELF-DIRECT ACCT` | — | — | $2,848,105,784 | Accenture Llp (720542904|102) |
-| 131 | 350,175 | 374 | `American Funds 2035 Target Date Retirement Fund` | — | Mutual fund | 0.32 | $1,198,203,181 | Barrett Business Servi (520812977|001) |
-| 132 | 345,921 | 369 | `American Funds 2045 Target Date Retirement Fund` | — | Mutual fund | 0.32 | $1,097,241,145 | Barrett Business Servi (520812977|001) |
-| 133 | 345,617 | 341 | `Vanguard Real Estate Index Fund` | — | Mutual fund | 0.13 | $414,339,434 | The Charles Schwab Cor (943025021|002) |
-| 134 | 344,592 | 296 | `Janus Henderson Enterprise N` | — | Mutual fund | 0.7 | $382,869,965 | Centene Corporation (391864073|001) |
-| 135 | 344,056 | 258 | `PGIM High Yield Fund` | — | Mutual fund | — | $77,942,383 | Principal Life Insuran (420127290|334) |
-| 136 | 342,955 | 363 | `American Funds 2055 Target Date Retirement Fund` | — | Mutual fund | 0.32 | $828,385,849 | Barrett Business Servi (520812977|001) |
-| 137 | 342,425 | 51 | `FIDELITY FUND` | — | — | — | $572,196,276 | Comcast Corporation (270000798|001) |
-| 138 | 341,995 | 363 | `American Funds 2060 Target Date Retirement Fund` | — | Mutual fund | 0.32 | $504,273,121 | Barrett Business Servi (520812977|001) |
-| 139 | 341,493 | 369 | `Vanguard Value Index Fund` | — | Mutual fund | 0.05 | $781,661,574 | Heartland Dental, Llc (010854205|001) |
-| 140 | 341,096 | 287 | `Fidelity Freedom Index 2040 Fund` | — | Mutual fund | 0.12 | $2,182,894,150 | Stanford Health Care (946174066|002) |
-| 141 | 341,073 | 287 | `Fidelity Freedom Index 2045 Fund` | — | Mutual fund | 0.12 | $2,296,094,281 | Stanford Health Care (946174066|002) |
-| 142 | 340,424 | 282 | `Fidelity Freedom Index 2055 Fund` | — | Mutual fund | 0.12 | $1,730,730,846 | Stanford Health Care (946174066|002) |
-| 143 | 340,288 | 285 | `Fidelity Freedom Index 2035 Fund` | — | Mutual fund | 0.12 | $1,871,562,772 | Stanford Health Care (946174066|002) |
-| 144 | 339,714 | 291 | `Fidelity Freedom Index 2050 Fund` | — | Mutual fund | 0.12 | $2,443,776,220 | Stanford Health Care (946174066|002) |
-| 145 | 339,248 | 1 | `Mid Cap Fund` | `T. Rowe Price` | Mutual fund | — | $205,298,516 | Adp Totalsource Group, (592452823|001) |
-| 146 | 339,248 | 1 | `Blackrock Money Market Fund` | — | Cash / short-term | 0.2 | $31,314,708 | Adp Totalsource Group, (592452823|001) |
-| 147 | 338,403 | 281 | `Fidelity Freedom Index 2060 Fund` | — | Mutual fund | 0.12 | $953,596,499 | Stanford Health Care (946174066|002) |
-| 148 | 337,999 | 284 | `Fidelity Freedom Index 2030 Fund` | — | Mutual fund | 0.12 | $1,493,466,308 | Stanford Health Care (946174066|002) |
-| 149 | 335,797 | 271 | `Fidelity Freedom Index 2025 Fund` | — | Mutual fund | 0.12 | $837,402,487 | Stanford Health Care (946174066|002) |
-| 150 | 335,293 | 367 | `TIAA Real Estate` | — | — | — | $665,645,576 | Wake Forest University (510190238|002) |
+| 33 | 483,630 | 110 | `AMERICAN EUPAC FUND` | — | Mutual fund | — | $725,790,184 | Kelly Services, Inc (381510762|004) |
+| 34 | 483,431 | 3 | `MFO LIFEPATH INDEX RETIREMENT FUND F` | — | — | 0.1 | $2,811,835,555 | The Home Depot, Inc. (953261426|001) |
+| 35 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2030 FUND F` | — | — | 0.09 | $1,690,818,622 | The Home Depot, Inc. (953261426|001) |
+| 36 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2035 FUND F` | — | — | 0.09 | $1,453,283,807 | The Home Depot, Inc. (953261426|001) |
+| 37 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2045 FUND F` | — | — | 0.09 | $1,319,457,881 | The Home Depot, Inc. (953261426|001) |
+| 38 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2040 FUND F` | — | — | 0.09 | $1,269,727,680 | The Home Depot, Inc. (953261426|001) |
+| 39 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2050 FUND F` | — | — | 0.09 | $1,177,209,133 | The Home Depot, Inc. (953261426|001) |
+| 40 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2055 FUND F` | — | — | 0.09 | $919,505,857 | The Home Depot, Inc. (953261426|001) |
+| 41 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2060 FUND F` | — | — | 0.09 | $539,798,041 | The Home Depot, Inc. (953261426|001) |
+| 42 | 483,431 | 3 | `MFO BLACKROCK LIFEPATH INDEX 2065 FUN D F` | — | — | 0.09 | $105,189,330 | The Home Depot, Inc. (953261426|001) |
+| 43 | 480,051 | 2 | `MFO EQUITY INDEX FUND F` | — | — | 0.06 | $3,819,159,498 | The Home Depot, Inc. (953261426|001) |
+| 44 | 475,791 | 228 | `CREF Growth R2` | — | — | — | $1,977,608,612 | Wake Forest University (510190238|002) |
+| 45 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2050 NL ` | — | Mutual fund | 0.1 | $1,135,354,171 | Target Corporation (410215170|002) |
+| 46 | 473,741 | 1 | `SSGA TARGET CORPORATION COMMON STOCK FUND` | — | Company stock | — | $985,615,987 | Target Corporation (410215170|002) |
+| 47 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2055 NL ` | — | Mutual fund | 0.1 | $978,298,825 | Target Corporation (410215170|002) |
+| 48 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2045 NL ` | — | Mutual fund | 0.1 | $915,480,783 | Target Corporation (410215170|002) |
+| 49 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2040 NL ` | — | Mutual fund | 0.1 | $671,692,177 | Target Corporation (410215170|002) |
+| 50 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2060 NL ` | — | Mutual fund | 0.1 | $646,064,498 | Target Corporation (410215170|002) |
+| 51 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX RETIREME` | — | Mutual fund | 0.1 | $585,617,581 | Target Corporation (410215170|002) |
+| 52 | 473,741 | 1 | `BlackRock Institutional Trust Company, . EM NON LENDABLE FUND F` | — | Mutual fund | — | $569,597,713 | Target Corporation (410215170|002) |
+| 53 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2035 NL ` | — | Mutual fund | 0.1 | $566,934,953 | Target Corporation (410215170|002) |
+| 54 | 473,741 | 1 | `State Street Bank & Trust Company STATE STR BK + TR CO INVT FDS` | — | Mutual fund | — | $550,338,613 | Target Corporation (410215170|002) |
+| 55 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2030 NL ` | — | Mutual fund | 0.1 | $465,588,663 | Target Corporation (410215170|002) |
+| 56 | 473,741 | 1 | `STATE STR BK TR CO INVT` | — | Mutual fund | — | $358,173,084 | Target Corporation (410215170|002) |
+| 57 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2065 NL ` | — | Mutual fund | 0.1 | $346,595,659 | Target Corporation (410215170|002) |
+| 58 | 473,741 | 1 | `BlackRock Institutional Trust Company, . LIFEPATH INDEX 2070 NL ` | — | Mutual fund | 0.1 | $53,170,818 | Target Corporation (410215170|002) |
+| 59 | 473,741 | 1 | `SSGA SHORT TERM INVESTMENT FUND` | `Cash & Cash Equivalents 46,384` | Cash / short-term | — | $46,384,959 | Target Corporation (410215170|002) |
+| 60 | 469,474 | 2 | `MFO DODGE & COX FDS STOCK FUND X` | — | — | — | $770,316,163 | The Home Depot, Inc. (953261426|001) |
+| 61 | 469,339 | 3 | `BlackRock Multi-Asset Income Portfolio; Institutional Shares` | — | Mutual fund | — | $35,923,297 | Fedex Corporation (621721435|004) |
+| 62 | 468,817 | 1 | `HOME DEPOT INC COM` | — | — | — | $1,483,803,933 | The Home Depot, Inc. (953261426|001) |
+| 63 | 468,817 | 1 | `MFO BLACKROCK US DEBT INDEX F` | — | — | 0.03 | $1,469,018,249 | The Home Depot, Inc. (953261426|001) |
+| 64 | 468,817 | 1 | `Other United States - USD &&&CHARLES SCHWAB SDA` | — | — | — | $454,815,768 | The Home Depot, Inc. (953261426|001) |
+| 65 | 468,817 | 1 | `Denmark - USD #REORG/ASCENDIS PHARMA MANDATORY EXCHANGE ASCENDIS` | — | — | — | $37,060,259 | The Home Depot, Inc. (953261426|001) |
+| 66 | 468,817 | 1 | `MFO T. ROWE PRICE CASH RESERVES TRUST-Z` | — | — | 0.2 | $13,087,234 | The Home Depot, Inc. (953261426|001) |
+| 67 | 468,817 | 1 | `United States - USD &&&HD SUPPLY LOAN ASSET` | — | Participant loans — not a menu choice | — | $12,551,395 | The Home Depot, Inc. (953261426|001) |
+| 68 | 468,817 | 1 | `MFO RESERVE INVT FDS INC T ROWE PRICE GOVT RESERVE FD` | — | — | — | $10,686,423 | The Home Depot, Inc. (953261426|001) |
+| 69 | 468,817 | 1 | `PACKAGING CORP AMER COM ISIN` | — | — | — | $8,742,089 | The Home Depot, Inc. (953261426|001) |
+| 70 | 468,817 | 1 | `GENEDX HOLDINGS CORP CL A NEW` | — | — | — | $5,877,411 | The Home Depot, Inc. (953261426|001) |
+| 71 | 457,067 | 64 | `Fidelity Investments` | — | Mutual fund | — | $680,061,520 | Commonspirit Health (470617373|002) |
+| 72 | 453,657 | 2 | `Self-managed accounts` | — | Brokerage window | — | $822,849,933 | Board Of Trustees Of T (951732075|003) |
+| 73 | 451,730 | 1 | `Government Short Term Investment Fund` | — | Cash / short-term | — | $461,857,314 | Board Of Trustees Of T (951732075|003) |
+| 74 | 451,730 | 1 | `2025.04030 BOARD OF TRUSTEES OF THE` | — | — | — | $20,396,691 | Board Of Trustees Of T (951732075|003) |
+| 75 | 445,899 | 417 | `TIAA Traditional Non Benefit Responsive` | — | — | — | $5,356,720,478 | Wake Forest University (510190238|002) |
+| 76 | 441,894 | 13 | `PENDING SETTLEMENT FUND` | — | — | — | $718,584 | Kelly Services, Inc (381510762|004) |
+| 77 | 428,861 | 421 | `Securities and investment advisory services are offered through ` | — | Mutual fund | — | $1,848,400 | Wellspan Health (222517863|005) |
+| 78 | 423,356 | 50 | `Mid Cap Growth Fund` | — | — | — | $22,347,253 | Express Services, Inc. (840909680|003) |
+| 79 | 421,696 | 96 | `CREF Growth` | — | Mutual fund | — | $820,281,498 | The Mount Sinai Hospit (131624096|005) |
+| 80 | 412,863 | 65 | `DFA EMRG MKT CORE EQ` | — | Mutual fund | 0.3 | $180,415,819 | Public Partnerships Ll (043468852|001) |
+| 81 | 406,493 | 170 | `CREF Responsible Balanced R2` | — | — | — | $837,896,894 | Wake Forest University (510190238|002) |
+| 82 | 394,855 | 1 | `Assets Participation interest in HCA Inc. Master Retirement Trus` | — | — | — | $21,406,890,948 | Hca Inc. (752497104|004) |
+| 83 | 394,855 | 1 | `Securities lending cash collateral` | — | — | — | $403,015,980 | Hca Inc. (752497104|004) |
+| 84 | 389,616 | 13 | `INTERNATIONAL FLAVORS & FRAGRA` | — | — | — | $23,090,281 | Marriott International (522055918|004) |
+| 85 | 386,487 | 10 | `FABRINET` | — | — | — | $31,967,514 | Microsoft Corporation (911144442|001) |
+| 86 | 385,466 | 82 | `CREF Global Equities` | — | Mutual fund | — | $611,832,013 | The Mount Sinai Hospit (131624096|005) |
+| 87 | 383,063 | 11 | `Retirement Conservative Fund` | `BOKF, NA` | — | — | $3,279,063 | Express Services, Inc. (840909680|003) |
+| 88 | 382,874 | 159 | `American Funds EuroPacific Growth` | — | Mutual fund | 0.46 | $625,332,843 | T-Mobile Usa, Inc. (911983600|001) |
+| 89 | 381,443 | 10 | `Retirement 2030 Fund` | `BOKF, NA` | — | — | $26,131,746 | Express Services, Inc. (840909680|003) |
+| 90 | 381,443 | 10 | `Retirement 2060 Fund` | `BOKF, NA` | — | — | $17,336,295 | Express Services, Inc. (840909680|003) |
+| 91 | 381,443 | 10 | `Retirement 2020 Fund` | `BOKF, NA` | — | — | $9,969,024 | Express Services, Inc. (840909680|003) |
+| 92 | 381,443 | 10 | `Retirement 2070 Fund` | `BOKF, NA` | — | — | $1,713,479 | Express Services, Inc. (840909680|003) |
+| 93 | 381,138 | 9 | `Retirement 2050 Fund` | `BOKF, NA` | — | — | $34,488,085 | Express Services, Inc. (840909680|003) |
+| 94 | 380,659 | 9 | `Retirement 2040 Fund` | `BOKF, NA` | — | — | $35,556,988 | Express Services, Inc. (840909680|003) |
+| 95 | 379,925 | 1 | `Vanguard Emerging Markets Index Fund` | — | Mutual fund | 0.1 | $826,086,925 | Cvs Health Corporation (050494040|017) |
+| 96 | 378,289 | 163 | `CREF S&P 500 Index R2` | — | — | 0.03 | $964,776,972 | Wake Forest University (510190238|002) |
+| 97 | 376,800 | 1 | `Large Cap Growth Fund` | `Winslow` | — | — | $231,440 | Express Services, Inc. (840909680|003) |
+| 98 | 373,834 | 81 | `NATIONAL FINANCIAL SERVICES` | — | — | — | $285,408,927 | Wellstar Health System (581649541|002) |
+| 99 | 368,776 | 61 | `C&S REAL ESTATE Z` | — | Mutual fund | — | $31,528,006 | Public Partnerships Ll (043468852|001) |
+| 100 | 367,060 | 78 | `CREF Inflation-Linked Bond` | — | Mutual fund | — | $127,448,393 | The Mount Sinai Hospit (131624096|005) |
+| 101 | 366,968 | 47 | `CREF Core Bond` | — | Mutual fund | — | $114,780,477 | The Mount Sinai Hospit (131624096|005) |
+| 102 | 365,623 | 64 | `J H ENTERPRISE N` | — | Mutual fund | — | $194,080,606 | Public Partnerships Ll (043468852|001) |
+| 103 | 362,829 | 424 | `Putnam Large Cap Value R6` | — | Mutual fund | — | $512,537,323 | Yale-New Haven Hospita (060646652|004) |
+| 104 | 362,554 | 3 | `UGI CORP NEW` | — | — | — | $5,732,808 | Walgreen Co. (361924025|001) |
+| 105 | 360,648 | 377 | `Voya Fixed Account` | — | — | — | $638,999,272 | Novant Health, Inc. (561376950|003) |
+| 106 | 358,033 | 50 | `EXTERNAL FUND` | — | — | — | $336,879,837 | Comcast Corporation (270000798|001) |
+| 107 | 356,536 | 9 | `GE HEALTHCARE TECHNOLOGIES INC WI` | — | — | — | $30,275,685 | Marriott International (522055918|004) |
+| 108 | 355,448 | 24 | `Washington Mutual` | `American Funds` | Mutual fund | 0.26 | $684,010,203 | Adp Totalsource Group, (592452823|001) |
+| 109 | 355,330 | 8 | `VANG TOT BD MK IS PL` | — | Mutual fund | 0.04 | $347,540,715 | Providence Health & Se (510216586|010) |
+| 110 | 354,820 | 208 | `Dodge & Cox` | — | Mutual fund | — | $1,649,764,629 | Hyatt Corporation (941649123|005) |
+| 111 | 351,373 | 109 | `OTHER ASSETS` | `SELF-DIRECT ACCT` | — | — | $2,848,105,784 | Accenture Llp (720542904|102) |
+| 112 | 344,592 | 296 | `Janus Henderson Enterprise N` | — | Mutual fund | 0.7 | $382,869,965 | Centene Corporation (391864073|001) |
+| 113 | 342,425 | 51 | `FIDELITY FUND` | — | — | — | $572,196,276 | Comcast Corporation (270000798|001) |
+| 114 | 339,248 | 1 | `Mid Cap Fund` | `T. Rowe Price` | Mutual fund | — | $205,298,516 | Adp Totalsource Group, (592452823|001) |
+| 115 | 339,248 | 1 | `Blackrock Money Market Fund` | — | Cash / short-term | 0.2 | $31,314,708 | Adp Totalsource Group, (592452823|001) |
+| 116 | 335,293 | 367 | `TIAA Real Estate` | — | — | — | $665,645,576 | Wake Forest University (510190238|002) |
+| 117 | 335,200 | 132 | `Income Fund Institutional Class` | — | Mutual fund | — | $162,025,753 | Google Llc (770493581|001) |
+| 118 | 333,879 | 78 | `VICTORY S EST VAL R6` | — | Mutual fund | — | $93,419,254 | Public Partnerships Ll (043468852|001) |
+| 119 | 329,400 | 434 | `Voya Gv Mny Mkt F A (Hld Acct)` | — | Mutual fund | — | $19,063,949 | Waste Connections, Inc (680400286|001) |
+| 120 | 326,660 | 8 | `THE CIGNA GROUP` | — | — | — | $96,713,695 | The Boeing Co. And Con (910425694|002) |
+| 121 | 321,986 | 1 | `Galliard Intermediate Core Fund L` | `Galliard Capital Management, L` | — | 0.35 | $149,293,000 | The Tjx Companies, Inc (042207613|004) |
+| 122 | 321,986 | 1 | `Galliard Short Core Fund F` | `Galliard Capital Management, L` | — | 0.35 | $93,811,000 | The Tjx Companies, Inc (042207613|004) |
+| 123 | 321,688 | 151 | `CREF Money Market` | — | Cash / short-term | 0.2 | $225,462,603 | Mclaren Health Care Co (382397643|002) |
+| 124 | 321,005 | 3 | `Paychex Retirement Services` | — | — | — | $9,825,537 | Trinet Hr Iii, Inc. (481304650|334) |
+| 125 | 319,556 | 624 | `Participant's Loan Account` | — | Participant loans — not a menu choice | — | $157,781,576 | Greystar Management Se (363858273|001) |
+| 126 | 318,196 | 9 | `CHARTER COMMUNICATIONS INC A` | — | — | — | $33,869,991 | Marriott International (522055918|004) |
+| 127 | 316,750 | 7 | `Dodge and Cox Income Fund Class X` | — | Mutual fund | — | $97,287,159 | Starbucks Corporation (911325671|001) |
+| 128 | 314,360 | 8 | `CIGNA GROUP (THE)` | — | — | — | $36,517,517 | Marriott International (522055918|004) |
+| 129 | 313,007 | 6 | `Participant-directed brokerage accounts` | `Vanguard Brokerage Option Fund` | Brokerage window | — | $306,807,012 | Kaiser Foundation Heal (941340523|025) |
+| 130 | 312,611 | 148 | `CREF Total Global Stock R2` | — | — | — | $4,308,190,300 | Wake Forest University (510190238|002) |
+| 131 | 310,091 | 247 | `TIAA Traditional Benefit Responsive 2` | — | — | — | $1,053,671,911 | Wake Forest University (510190238|002) |
+| 132 | 309,250 | 278 | `TIAA Traditional Non Benefit Responsive 2` | — | — | — | $758,837,343 | Wake Forest University (510190238|002) |
+| 133 | 304,597 | 26 | `CREF Money Market R3` | — | Cash / short-term | 0.2 | $235,887,434 | Nyu Langone Hospitals (133971298|005) |
+| 134 | 302,272 | 10 | `VAN REAL EST IDX IS` | — | Mutual fund | 0.13 | $75,673,354 | Mayo Clinic (416011702|002) |
+| 135 | 301,188 | 1 | `FIDELITY GOV'T PORTFOLIO INST SHARES FUND` | — | — | — | $371,501,604 | Jpmorgan Chase Bank, N (134994650|002) |
+| 136 | 301,188 | 1 | `BLCKRCK DEVELOPED REAL` | — | — | — | $245,819,323 | Jpmorgan Chase Bank, N (134994650|002) |
+| 137 | 301,188 | 1 | `REPURCHASE AGREEMENT` | — | — | — | $49,500,000 | Jpmorgan Chase Bank, N (134994650|002) |
+| 138 | 301,188 | 1 | `PIMCO FDS PAC INVT MGMT OPEN-END FUND` | — | — | — | $19,869,443 | Jpmorgan Chase Bank, N (134994650|002) |
+| 139 | 301,188 | 1 | `FLT MONTHLY _` | `VASA TRUST 2021-VASA` | — | — | $1,379,904 | Jpmorgan Chase Bank, N (134994650|002) |
+| 140 | 301,188 | 1 | `SEASONED LOANS STRUCTURED TRANSACTION` | — | — | — | $699,844 | Jpmorgan Chase Bank, N (134994650|002) |
+| 141 | 301,188 | 1 | `FLT MONTHLY _` | `PRPM 2024-NQM1 TRUST` | — | — | $518,576 | Jpmorgan Chase Bank, N (134994650|002) |
+| 142 | 301,188 | 1 | `2019-C49 WELLS FARGO COMMERCIAL MORTGAGE TRUST = 2/15/2053 500,0` | — | — | 0.45 | $468,893 | Jpmorgan Chase Bank, N (134994650|002) |
+| 143 | 301,188 | 1 | `FLT MONTHLY _` | `TOWD POINT MORTGAGE TRUST 2018` | — | — | $312,264 | Jpmorgan Chase Bank, N (134994650|002) |
+| 144 | 301,188 | 1 | `WELLS FARGO COMMERCIAL MORTGAGE TRUST ~— 3/15/2052 300,000 + 4.0` | — | — | 0.45 | $298,436 | Jpmorgan Chase Bank, N (134994650|002) |
+| 145 | 301,188 | 1 | `FLT MONTHLY _` | `RALI SERIES 2005-QA13 TRUST` | — | — | $253,183 | Jpmorgan Chase Bank, N (134994650|002) |
+| 146 | 301,188 | 1 | `FLT MONTHLY _` | `TOWD POINT MORTGAGE TRUST 2019` | — | — | $219,696 | Jpmorgan Chase Bank, N (134994650|002) |
+| 147 | 301,188 | 1 | `FLT MONTHLY _` | `TOWD POINT MORTGAGE TRUST 2019` | — | — | $216,583 | Jpmorgan Chase Bank, N (134994650|002) |
+| 148 | 301,188 | 1 | `FLT MONTHLY _` | `TOWD POINT MORTGAGE TRUST 2017` | — | — | $198,042 | Jpmorgan Chase Bank, N (134994650|002) |
+| 149 | 301,188 | 1 | `FLT MONTHLY _` | `TOWD POINT MORTGAGE TRUST 2019` | — | — | $144,714 | Jpmorgan Chase Bank, N (134994650|002) |
+| 150 | 301,188 | 1 | `FLT MONTHLY _` | `TOWD POINT MORTGAGE TRUST 2019` | — | — | $135,364 | Jpmorgan Chase Bank, N (134994650|002) |
 
 ## What would help most
 
