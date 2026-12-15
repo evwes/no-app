@@ -1,44 +1,8 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-15",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
-  "DODGX": {
-   "rows": 426,
-   "readers": 2315432,
-   "plans": 422,
-   "sourceName": "Dodge & Cox Stock Fund Class I",
-   "filed": [
-    {
-     "n": 225,
-     "cls": "x",
-     "name": "Dodge & Cox Stock Fund Class X"
-    },
-    {
-     "n": 50,
-     "cls": "x",
-     "name": "Stock Fund Class X"
-    }
-   ]
-  },
-  "DODIX": {
-   "rows": 621,
-   "readers": 1599395,
-   "plans": 619,
-   "sourceName": "Dodge & Cox Income Fund Class I",
-   "filed": [
-    {
-     "n": 255,
-     "cls": "x",
-     "name": "Dodge & Cox Income Fund Class X"
-    },
-    {
-     "n": 83,
-     "cls": "x",
-     "name": "Dodge & Cox Income Fund - Cl X"
-    }
-   ]
-  },
   "MEIKX": {
    "rows": 490,
    "readers": 645161,
@@ -54,24 +18,6 @@
      "n": 44,
      "cls": "r4",
      "name": "MFS Value Fund Class R4"
-    }
-   ]
-  },
-  "DODFX": {
-   "rows": 144,
-   "readers": 399235,
-   "plans": 144,
-   "sourceName": "Dodge & Cox International Stock Fund Class I",
-   "filed": [
-    {
-     "n": 57,
-     "cls": "x",
-     "name": "Dodge & Cox International Stock Fund Class X"
-    },
-    {
-     "n": 23,
-     "cls": "x",
-     "name": "International Stock Fund Class X"
     }
    ]
   },
@@ -327,6 +273,24 @@
     }
    ]
   },
+  "STRKX": {
+   "rows": 75,
+   "readers": 57733,
+   "plans": 75,
+   "sourceName": "Pioneer Strategic Income Fund: Class K",
+   "filed": [
+    {
+     "n": 38,
+     "cls": "r6",
+     "name": "Victory Pioneer Strategic Income R6"
+    },
+    {
+     "n": 14,
+     "cls": "r6",
+     "name": "Victory Pioneer Strategic Income Fund Class R6"
+    }
+   ]
+  },
   "PIMIX": {
    "rows": 41,
    "readers": 55864,
@@ -358,6 +322,24 @@
     }
    ]
   },
+  "DODIX": {
+   "rows": 26,
+   "readers": 43730,
+   "plans": 26,
+   "sourceName": "Dodge & Cox Income Fund Class I",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "admiral",
+     "name": "Fund Admiral Shares Dodge & Cox Income Fund"
+    },
+    {
+     "n": 2,
+     "cls": "investor",
+     "name": "Dodge & Cox Income Investor"
+    }
+   ]
+  },
   "MVCKX": {
    "rows": 2,
    "readers": 43478,
@@ -373,6 +355,50 @@
      "n": 1,
      "cls": "r5",
      "name": "MVCKX - MFS Mid Cap Value Fund Cl R5"
+    }
+   ]
+  },
+  "RGWGX": {
+   "rows": 2,
+   "readers": 40248,
+   "plans": 2,
+   "sourceName": "American Funds Growth Portfolio — Class R-6",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "r",
+     "name": "RGWGX - American Funds Growth Portfolio Class R"
+    }
+   ]
+  },
+  "RINGX": {
+   "rows": 2,
+   "readers": 40248,
+   "plans": 2,
+   "sourceName": "American Funds Conservative Growth and Income Portfolio — Class R-6",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "inst",
+     "name": "RINGX - American Funds Conservative Growth and I"
+    }
+   ]
+  },
+  "PFGKX": {
+   "rows": 33,
+   "readers": 35858,
+   "plans": 33,
+   "sourceName": "Pioneer Fundamental Growth Fund: Class K",
+   "filed": [
+    {
+     "n": 21,
+     "cls": "r6",
+     "name": "Victory Pioneer Fundamental Growth R6"
+    },
+    {
+     "n": 3,
+     "cls": "r6",
+     "name": "Victory Pioneer Fundamental Growth Fund Class R6"
     }
    ]
   },
@@ -407,6 +433,37 @@
     }
    ]
   },
+  "DODGX": {
+   "rows": 9,
+   "readers": 20887,
+   "plans": 9,
+   "sourceName": "Dodge & Cox Stock Fund Class I",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "k",
+     "name": "Class K Dodge & Cox Stock Fund Class"
+    },
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Dodge & Cox Stock Fund #k"
+    }
+   ]
+  },
+  "CBDYX": {
+   "rows": 1,
+   "readers": 20301,
+   "plans": 1,
+   "sourceName": "Columbia Balanced Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "y",
+     "name": "CBDYX - Columbia Balanced Y"
+    }
+   ]
+  },
   "BCOIX": {
    "rows": 28,
    "readers": 19582,
@@ -425,6 +482,24 @@
     }
    ]
   },
+  "NWKDX": {
+   "rows": 8,
+   "readers": 18678,
+   "plans": 8,
+   "sourceName": "Nationwide Geneva Small Cap Growth Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Geneva Small Cap Growth Fund Instl"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Geneva Small Cap Growth Institutional"
+    }
+   ]
+  },
   "TRLGX": {
    "rows": 9,
    "readers": 18163,
@@ -440,6 +515,24 @@
      "n": 1,
      "cls": "t",
      "name": "Investor Class T. Rowe Price Large Cap Growth"
+    }
+   ]
+  },
+  "DODFX": {
+   "rows": 8,
+   "readers": 17999,
+   "plans": 8,
+   "sourceName": "Dodge & Cox International Stock Fund Class I",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Fund Class K Dodge & Cox International"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Date Fund Class R6 Dodge & Cox International"
     }
    ]
   },
@@ -881,6 +974,19 @@
     }
    ]
   },
+  "NRMGX": {
+   "rows": 2,
+   "readers": 5615,
+   "plans": 2,
+   "sourceName": "Neuberger Mid Cap Growth Fund — Class R6",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "a",
+     "name": "NRMGX - Neuberger Berman Mid Cap Growth Fund Cla"
+    }
+   ]
+  },
   "CSRIX": {
    "rows": 4,
    "readers": 5414,
@@ -999,6 +1105,19 @@
      "n": 1,
      "cls": "af",
      "name": "Pimco Rae Us Small Instl Class Af"
+    }
+   ]
+  },
+  "FLCNX": {
+   "rows": 1,
+   "readers": 2777,
+   "plans": 1,
+   "sourceName": "Fidelity Contrafund K6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Fidelity Contrafund K6"
     }
    ]
   },
@@ -1404,6 +1523,19 @@
     }
    ]
   },
+  "RGAEX": {
+   "rows": 1,
+   "readers": 1244,
+   "plans": 1,
+   "sourceName": "GROWTH FUND OF AMERICA — Class R-4",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "an",
+     "name": "Funds Growth Fund of America; R-4 Class an"
+    }
+   ]
+  },
   "FFLEX": {
    "rows": 3,
    "readers": 1226,
@@ -1610,6 +1742,19 @@
     }
    ]
   },
+  "GSIYX": {
+   "rows": 1,
+   "readers": 1044,
+   "plans": 1,
+   "sourceName": "Goldman Sachs GQG Partners International Opportunities Fund — Class R6 Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "GQG Partners International Opportunities Fund Class R 6"
+    }
+   ]
+  },
   "VAIPX": {
    "rows": 1,
    "readers": 1003,
@@ -1651,6 +1796,19 @@
      "n": 1,
      "cls": "inst",
      "name": "Freedom Index 2015 Premier I"
+    }
+   ]
+  },
+  "IGRFX": {
+   "rows": 1,
+   "readers": 949,
+   "plans": 1,
+   "sourceName": "Nomura Mid Cap Growth Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r1",
+     "name": "Class R1 Nomura Mid Cap Growth R6"
     }
    ]
   },
@@ -1713,6 +1871,19 @@
      "n": 1,
      "cls": "inst",
      "name": "Mid-Cap Value Index Admiral i"
+    }
+   ]
+  },
+  "GVMXX": {
+   "rows": 2,
+   "readers": 807,
+   "plans": 2,
+   "sourceName": "State Street Institutional U.S. Government Money Market Fund — Premier Class",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "inst",
+     "name": "Institutional US Government Money Market Premier Fund"
     }
    ]
   },
@@ -1851,6 +2022,19 @@
     }
    ]
   },
+  "JAKIX": {
+   "rows": 1,
+   "readers": 424,
+   "plans": 1,
+   "sourceName": "JPMorgan SmartRetirement 2060 Fund — CLASS R5",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "SmartRetirement 2060 Fund Class R 5"
+    }
+   ]
+  },
   "JCPUX": {
    "rows": 1,
    "readers": 402,
@@ -1861,6 +2045,32 @@
      "n": 1,
      "cls": "z",
      "name": "Class Z JPMorgan Core Plus Bond Fund; Class R6"
+    }
+   ]
+  },
+  "VCMDX": {
+   "rows": 1,
+   "readers": 396,
+   "plans": 1,
+   "sourceName": "Vanguard Commodity Strategy Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Portfolio Institutional Class Vanguard Commodity Strategy Fund"
+    }
+   ]
+  },
+  "RBAIX": {
+   "rows": 1,
+   "readers": 391,
+   "plans": 1,
+   "sourceName": "T. Rowe Price Balanced Fund, Inc. — T. Rowe Price Balanced Fund-I Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 T. Rowe Price Balanced Fund - I"
     }
    ]
   },
@@ -1892,6 +2102,19 @@
      "n": 1,
      "cls": "inst",
      "name": "Freedom 2055 K6 i"
+    }
+   ]
+  },
+  "TRAIX": {
+   "rows": 1,
+   "readers": 351,
+   "plans": 1,
+   "sourceName": "T. Rowe Price Capital Appreciation Fund-I Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "as",
+     "name": "T. Rowe Price Capital Appreciation Fund - I Clas"
     }
    ]
   },
@@ -2165,6 +2388,19 @@
     }
    ]
   },
+  "PCMSX": {
+   "rows": 1,
+   "readers": 209,
+   "plans": 1,
+   "sourceName": "MidCap Value Fund I — Class R-6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "Principal Midcap Value Fund I Class R~-6"
+    }
+   ]
+  },
   "TROIX": {
    "rows": 1,
    "readers": 207,
@@ -2175,6 +2411,45 @@
      "n": 1,
      "cls": "r6",
      "name": "Class R6 T. Rowe Price Overseas Stock Fund - Class I"
+    }
+   ]
+  },
+  "RNWFX": {
+   "rows": 1,
+   "readers": 205,
+   "plans": 1,
+   "sourceName": "NEW WORLD FUND INC — Class R-5",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "American Funds New World Fund Class R- 5"
+    }
+   ]
+  },
+  "MAALX": {
+   "rows": 1,
+   "readers": 205,
+   "plans": 1,
+   "sourceName": "MFS Aggressive Growth Allocation Fund — R4",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "MFS Aggressive Growth Allocation Fund class R 4"
+    }
+   ]
+  },
+  "SSBIX": {
+   "rows": 1,
+   "readers": 186,
+   "plans": 1,
+   "sourceName": "State Street Balanced Index Fund — Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 State Street Balanced Index Fund"
     }
    ]
   },
@@ -2360,6 +2635,19 @@
     }
    ]
   },
+  "PNAIX": {
+   "rows": 1,
+   "readers": 156,
+   "plans": 1,
+   "sourceName": "T. Rowe Price All-Cap Opportunities Fund-I Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "ll",
+     "name": "T. Rowe Price All-Cap Opportunities Fund; I Class ll"
+    }
+   ]
+  },
   "JMVYX": {
    "rows": 1,
    "readers": 143,
@@ -2370,6 +2658,19 @@
      "n": 1,
      "cls": "inst",
      "name": "Class I JPMorgan Mid Cap Value Fund Class R6"
+    }
+   ]
+  },
+  "DFIEX": {
+   "rows": 1,
+   "readers": 141,
+   "plans": 1,
+   "sourceName": "International Core Equity 2 Portfolio — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Index Fund Admiral Shares DFA International Core Equity 2"
     }
    ]
   },
@@ -2386,6 +2687,19 @@
     }
    ]
   },
+  "DGSIX": {
+   "rows": 1,
+   "readers": 133,
+   "plans": 1,
+   "sourceName": "GLOBAL ALLOCATION 60/40 PORTFOLIO - INSTITUTIONAL CLASS",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Shares DFA Global Allocation 60/40"
+    }
+   ]
+  },
   "RERGX": {
    "rows": 1,
    "readers": 132,
@@ -2396,6 +2710,19 @@
      "n": 1,
      "cls": "r5",
      "name": "R5 American Funds EuroPacific Gr R6"
+    }
+   ]
+  },
+  "FIJRX": {
+   "rows": 1,
+   "readers": 130,
+   "plans": 1,
+   "sourceName": "Fidelity Advisor Freedom 2050 Fund — Class Z",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Fidelity Advisor Freedom 2050 Fund Z i"
     }
    ]
   },
