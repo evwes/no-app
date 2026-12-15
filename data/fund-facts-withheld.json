@@ -639,6 +639,24 @@
     }
    ]
   },
+  "PCBKX": {
+   "rows": 15,
+   "readers": 13953,
+   "plans": 14,
+   "sourceName": "Pioneer Balanced ESG Fund: Class K",
+   "filed": [
+    {
+     "n": 11,
+     "cls": "r6",
+     "name": "Victory Pioneer Balanced R6"
+    },
+    {
+     "n": 2,
+     "cls": "r6",
+     "name": "Victory Pioneer Balanced Fund Class R6"
+    }
+   ]
+  },
   "VSIAX": {
    "rows": 3,
    "readers": 13184,
@@ -961,6 +979,24 @@
     }
    ]
   },
+  "PSMKX": {
+   "rows": 7,
+   "readers": 7186,
+   "plans": 7,
+   "sourceName": "Pioneer Select Mid Cap Growth Fund: Class K",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "r6",
+     "name": "Victory Pioneer Select Mid Cap Growth R6"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Victory Pioneer Select Mid Cap Growth R6 Fund"
+    }
+   ]
+  },
   "HLMVX": {
    "rows": 2,
    "readers": 5952,
@@ -1041,6 +1077,24 @@
     }
    ]
   },
+  "PMFKX": {
+   "rows": 3,
+   "readers": 3872,
+   "plans": 3,
+   "sourceName": "Pioneer Multi-Asset Income Fund: Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Victory Pioneer Multi-Asset Income Fund Class R6"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Multi-Asset Income Fund Class R6"
+    }
+   ]
+  },
   "FIWTX": {
    "rows": 3,
    "readers": 3523,
@@ -1077,6 +1131,24 @@
     }
    ]
   },
+  "PIOKX": {
+   "rows": 4,
+   "readers": 3329,
+   "plans": 4,
+   "sourceName": "Pioneer Fund: Class K",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "r6",
+     "name": "Victory Pioneer R6 Fund"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Pioneer Fund Class R6"
+    }
+   ]
+  },
   "JMGMX": {
    "rows": 1,
    "readers": 3115,
@@ -1105,6 +1177,24 @@
      "n": 1,
      "cls": "af",
      "name": "Pimco Rae Us Small Instl Class Af"
+    }
+   ]
+  },
+  "NWXPX": {
+   "rows": 2,
+   "readers": 2919,
+   "plans": 2,
+   "sourceName": "Nationwide International Index Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "International Index Instl"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide International Index Fund - Institutional Class"
     }
    ]
   },
@@ -1312,6 +1402,24 @@
     }
    ]
   },
+  "PEQKX": {
+   "rows": 5,
+   "readers": 1452,
+   "plans": 5,
+   "sourceName": "Pioneer Equity Income Fund: Class K",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "r6",
+     "name": "Victory Pioneer Equity Income R6"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Victory Pioneer Equity Income Fund - Class R6"
+    }
+   ]
+  },
   "FFOPX": {
    "rows": 3,
    "readers": 1354,
@@ -1340,6 +1448,24 @@
      "n": 1,
      "cls": "t",
      "name": "Equity Fund I Class T. Rowe Price Small-Cap Value Fund I"
+    }
+   ]
+  },
+  "PIEKX": {
+   "rows": 5,
+   "readers": 1317,
+   "plans": 5,
+   "sourceName": "Pioneer International Equity Fund: Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Intl Equity R6"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Victory Pioneer International Equity Fund R6"
     }
    ]
   },
@@ -2144,6 +2270,19 @@
     }
    ]
   },
+  "GIXIX": {
+   "rows": 1,
+   "readers": 328,
+   "plans": 1,
+   "sourceName": "Nationwide International Index Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide International Index Instl(GIXIX)"
+    }
+   ]
+  },
   "VBIAX": {
    "rows": 2,
    "readers": 301,
@@ -2320,6 +2459,19 @@
      "n": 1,
      "cls": "admiral",
      "name": "Admiral Share DFA Real Estate Securities Portfolio"
+    }
+   ]
+  },
+  "IJGXX": {
+   "rows": 1,
+   "readers": 234,
+   "plans": 1,
+   "sourceName": "JPMorgan U.S. Government Money Market Fund — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "u",
+     "name": "Institutional Class U.S. Government Money Market Fund Institutional Shares"
     }
    ]
   },
@@ -2619,6 +2771,19 @@
      "n": 1,
      "cls": "r",
      "name": "American Funds 2015 Target Date Retirement Class R 6"
+    }
+   ]
+  },
+  "RGPCX": {
+   "rows": 1,
+   "readers": 175,
+   "plans": 1,
+   "sourceName": "American Funds Growth Portfolio — Class R-3",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "American Funds Growth Portfolio Class R 3"
     }
    ]
   },
