@@ -182,7 +182,13 @@ const DATE_ANY = /(?:as\s+of\s*)?(\d{2}\/\d{2}\/\d{4})|(\d{4}-\d{2}-\d{2})|([A-Z
 /* An index fund's expense ratio is basis points, not tens of percent. The bound
  * is loose on purpose -- some retail classes really do charge over 2% -- and it
  * exists to catch a column shift rather than to judge a fee. */
-const ER_MAX = 5;
+/* AND IT MUST NOT BE LOOSER THAN THE CHECKER'S (2026-12-15). This read 5
+ * while `fund-facts-check.mjs` refuses anything over 3, so the first nightly
+ * run of the asserted-ticker step wrote QDSRX at 3.09% and PGOVX at 3.725%
+ * (fees that fold in short-sale or interest expense), the checker refused
+ * both, and the job committed NOTHING: ~900 good figures lost to two. A figure
+ * the checker will refuse must be refused HERE, where it costs one ticker. */
+const ER_MAX = 3;
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 function isoDate(m) {

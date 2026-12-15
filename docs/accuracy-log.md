@@ -67273,3 +67273,16 @@ or a pooled vehicle. The DOX* tickers are sourced through `fund-facts`.
 row): only the read pairs move, 0 asterisks / types / names moved, 0 estimates
 survive. **Prevention:** five X corrections, three refusals and an `xtype`
 mutation in `stated-class-test`.
+
+## 2026-12-15 (13:0xZ) — two fees over 3% made the whole nightly sourcing run commit nothing
+
+**What was wrong.** Run #46, the first scheduled run of the asserted-ticker step,
+sourced ~900 tickers and then failed `fund-facts-check`: QDSRX 3.09% and PGOVX
+3.725% (fees that fold in short-sale or interest expense) exceed the checker's
+0..3 bound. The extractor's own bound was `ER_MAX = 5`, so it wrote what the
+checker refuses, and one refusal fails the commit — nothing landed.
+**The change.** `ER_MAX = 3`, the checker's bound: a fee the checker would refuse
+is refused at extraction, costing that one ticker, not the run.
+**Prevention.** `fund-facts-extract-test` reads both bounds from the two files
+and fails by name if the extractor's exceeds the checker's (negative control:
+restoring 5 reddens it).

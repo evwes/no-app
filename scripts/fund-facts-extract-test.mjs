@@ -189,5 +189,17 @@ const sane = extract(CASES[0].text, "x");
 if (sane.er == null) { bad++; console.log("MISMATCH the valid case is being refused — every must-refuse case above is worthless"); }
 else console.log("ok   the valid case still passes, so the refusals mean something");
 
+/* THE EXTRACTOR'S FEE BOUND MUST NOT EXCEED THE CHECKER'S (2026-12-15): at 5
+ * against 3, two fees over 3% were written, refused by the checker, and the
+ * nightly job committed nothing. Read both numbers from the files themselves. */
+{
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const iss = readFileSync(path.join(here, "fund-facts-issuer.mjs"), "utf8").match(/const ER_MAX = ([\d.]+);/);
+  const chk = readFileSync(path.join(here, "fund-facts-check.mjs"), "utf8").match(/f\.er >= 0 && f\.er <= ([\d.]+)\)/);
+  if (!iss || !chk) { bad++; console.log("MISMATCH could not read ER_MAX or the checker's bound — the tether cannot see them"); }
+  else if (+iss[1] > +chk[1]) { bad++; console.log(`MISMATCH extractor ER_MAX ${iss[1]} exceeds the checker's ${chk[1]} — a figure the checker refuses would be written and fail the commit`); }
+  else console.log(`ok   extractor fee bound ${iss[1]} <= checker's ${chk[1]}`);
+}
+
 console.log(bad ? `fund-facts-extract-test: ${bad} case(s) wrong` : "fund-facts-extract-test: OK — the fee is read from its own column, not from the day's quote");
 process.exit(bad ? 1 : 0);
