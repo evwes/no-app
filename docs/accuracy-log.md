@@ -67286,3 +67286,18 @@ is refused at extraction, costing that one ticker, not the run.
 **Prevention.** `fund-facts-extract-test` reads both bounds from the two files
 and fails by name if the extractor's exceeds the checker's (negative control:
 restoring 5 reddens it).
+
+## 2026-12-15 (14:3xZ) — the session-less fund-facts delivery chain never fired on its own path
+
+**What was wrong.** `fundfacts-deliver.yml` starts on `workflow_run` of the site
+test. The nightly fund-facts job dispatches that site test with the WORKFLOW
+TOKEN, and GitHub starts no `workflow_run` workflow from a run the workflow
+token created. So run #47's figures passed site-test #458 and stayed on the dev
+branch: readers were a refresh behind until a hand dispatch delivered
+`f25e846a` (Pages #1420). Every earlier delivery had followed a site test
+started by a session's push, which hid this.
+**The change.** A `41 */3 * * *` schedule on the delivery workflow. Its
+`Decide` step is idempotent (green site test on the exact dev tip, dev side
+only fund-facts files), so a quiet run is a no-op.
+**Prevention.** `fundfacts-delivery.yml` already fails past 3 days of lag;
+this closes the cause rather than relying on that alarm.

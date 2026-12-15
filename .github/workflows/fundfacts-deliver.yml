@@ -23,6 +23,17 @@ on:
     types: [completed]
     branches: [claude/wampo-401k-live-nx1t4o]
   workflow_dispatch:
+  # A SCHEDULE TOO, BECAUSE THE CHAIN ABOVE NEVER FIRES ON THE UNATTENDED PATH
+  # (measured 2026-12-15). GitHub does not start a `workflow_run` workflow from
+  # a run that the workflow token itself created, and the nightly fund-facts job
+  # dispatches its site-test with exactly that token -- so run #47's green
+  # site-test (#458) started no delivery and main sat a refresh behind until a
+  # hand dispatch. Every earlier delivery had followed a site-test started by a
+  # SESSION's push, which hid it. `Decide` is idempotent -- it acts only on a
+  # green site-test on the exact dev tip whose dev side is fund-facts files --
+  # so running it every three hours costs a no-op when there is nothing to do.
+  schedule:
+    - cron: "41 */3 * * *"
 
 permissions:
   contents: write
@@ -34,7 +45,7 @@ concurrency:
 
 jobs:
   deliver:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
