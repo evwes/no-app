@@ -94,12 +94,18 @@ for (const [label, entry, wantExit, wantWarn] of CASES) {
 /* POSITIVE CONTROL ON THE SUITE ITSELF: the live file must still pass, or the
  * widening broke something that is already published. */
 try {
-  execFileSync("node", [CHECK], { encoding: "utf8", cwd: ROOT });
+  execFileSync("node", [CHECK], { encoding: "utf8", cwd: ROOT, maxBuffer: 1 << 28 });
   console.log("  ok    the committed data/fund-facts.json still passes");
 } catch (e) {
   bad++;
   console.log("  FAIL  the committed data/fund-facts.json no longer passes");
-  console.log(`        ${String(e.stdout || e.message).trim().slice(0, 200)}`);
+  /* Print WHY, not the head of the warnings: a run of WARN lines hid the
+   * exit reason on 2026-12-16 (site-test on 2d531dd4, same fund file that
+   * passed three hours earlier). */
+  const fl = String(e.stdout || "").split("\n").filter((l) => /^FAIL|failures/.test(l));
+  console.log(`        status=${e.status} signal=${e.signal} code=${e.code || ""}`);
+  console.log(`        ${fl.slice(0, 5).join(" | ").slice(0, 600) || String(e.message).slice(0, 300)}`);
+  if (e.stderr) console.log(`        stderr: ${String(e.stderr).trim().slice(-300)}`);
 }
 
 console.log(bad ? `\nfund-facts-returns-test: ${bad} FAILURE(S)` : `\nfund-facts-returns-test: ${CASES.length + 1} checks, all pass`);
