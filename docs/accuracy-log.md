@@ -67513,3 +67513,28 @@ a factual percentile). Not built (needs a server): audit logging of user/IP/
 timestamp/version. **Prevention:** smoke-test asserts the gate shows, blocks
 until ticked, is remembered, and never covers terms/privacy; browser suites
 pre-accept via scripts/lib-tos.mjs, which READS the version from gate.js.
+
+## 2026-12-16 — SEC-first fund figures: the extractor, two defects in the SEC's own data, and ticker links
+**Owner directive:** N-CSR / N-PORT first, Schwab/Vanguard/Fidelity to confirm,
+a link to the source so a reader can check. `scripts/sec_fund_source.py` reads
+the SEC's bulk data with HTTP range requests (a 462 MB N-PORT zip yields its
+two small tables in a few MB): 27,415 tickers, prospectus fee for 26,718
+classes, N-PORT monthly returns for 25,138, calendar YTD for 24,246, in 26 s.
+**N-CSR has NO SEC bulk data set** (its expense ratio lives in each filing's
+iXBRL), so the fee comes from the prospectus Risk/Return data sets — also the
+issuer's SEC filing, and the figure Schwab and others display.
+**Two defects in the SEC data, both caught before anything was published:**
+(1) the bulk data set ROUNDS a fee to four decimals of the ratio — FXAIX is
+filed at dcml 6 as 0.000150 and stored as 0.0001, i.e. 0.01% for a 0.015% fund;
+a fee is therefore EXACT only where the filer's dcml <= 4 (13,324 of 26,718),
+and the extractor flags it. (2) filers tag a percentage as a ratio — UFOD
+"0.99" read as 99%, HYP 85%, AFVZX 75% — so a plausibility bound must refuse.
+**Agreement:** where exact, the SEC fee equals the published figure on 7,823
+of 7,916 tickers (98.8%). **Freshness:** N-PORT public returns end at each
+fund's last public quarter — through 2026-05/06/07 today — against 10,773 YTDs
+dated within a week from Schwab/Vanguard; precedence is an OWNER question.
+**Shipped now:** a registered (non-asterisked) ticker links to its SEC EDGAR
+class page (EDGAR resolves a ticker directly: VFIAX -> C000007774). Comparable
+(*) tickers are NOT linked — that page describes a different vehicle.
+**Not yet:** the extractor is unscheduled — the SEC refuses a User-Agent without
+a contact email (403), and none is to be invented or borrowed.

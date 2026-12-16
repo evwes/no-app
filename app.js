@@ -5308,7 +5308,15 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       if (retVehicleCls) retVehicleAny = true;
       return `
       <tr${brokRow || subtotalRow || loanRow ? ` class="row-brokerage"` : ""}>
-        <td class="fund-name-col"><div class="fund-name">${f.iss && !descLoanRow && !isNonIssuerCell(f.iss.replace(/\*+/g, "")) ? `<span class="fund-issuer">${esc(f.iss.replace(/\*+/g, "").trim())} · </span>` : ""}${sdNamed ? `<span title="Named on the plan's Schedule D, which lists this holding at the same dollar amount; the schedule of assets gives only &quot;${esc(f.name)}&quot;">${esc(shownName)}</span>` : esc(shownName)}</div>${tk ? `<div class="fund-ticker">${esc(tk)}${star ? "*" : ""}</div>` : ""}</td>
+        <td class="fund-name-col"><div class="fund-name">${f.iss && !descLoanRow && !isNonIssuerCell(f.iss.replace(/\*+/g, "")) ? `<span class="fund-issuer">${esc(f.iss.replace(/\*+/g, "").trim())} · </span>` : ""}${sdNamed ? `<span title="Named on the plan's Schedule D, which lists this holding at the same dollar amount; the schedule of assets gives only &quot;${esc(f.name)}&quot;">${esc(shownName)}</span>` : esc(shownName)}</div>${tk ? (star
+          ? `<div class="fund-ticker">${esc(tk)}*</div>`
+          /* A REGISTERED TICKER LINKS TO ITS SEC PAGE (owner directive
+           * 2026-12-16): EDGAR resolves a mutual-fund or ETF ticker straight
+           * to that share class's page and its filings (VFIAX -> C000007774),
+           * so a reader can check every figure at the source. An asterisked
+           * comparable is NOT linked: that page describes a different vehicle
+           * than the one the plan holds. */
+          : `<div class="fund-ticker"><a class="tk-link" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(tk)}&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener" title="${esc(tk)} on SEC EDGAR — this share class's filings, prospectus and reports">${esc(tk)}</a></div>`) : ""}</td>
         <td class="fund-type">${esc(shownType)}</td>
         <td class="num">${erShown != null
           ? erShown.toFixed(erShown < 0.1 ? 3 : 2) + "%"
