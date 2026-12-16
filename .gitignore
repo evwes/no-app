@@ -32,3 +32,6 @@ results-*.json
 # been rebuilt twice after exactly that, and promoting it is QUEUED rather than
 # done here: scripts/** is a build-data trigger path and a run is in flight.
 scratchpad/
+
+# Python bytecode caches (scripts/sec_fund_source.py when imported)
+__pycache__/
