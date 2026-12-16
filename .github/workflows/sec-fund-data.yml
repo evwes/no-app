@@ -7,10 +7,10 @@ name: SEC fund data (prospectus fees, N-PORT returns)
 # by hand after a release to pick it up sooner.
 #
 # THE SEC REQUIRES A CONTACT EMAIL IN THE USER-AGENT and answers 403 without
-# one (measured 2026-12-16). It is read from the repository VARIABLE
-# SEC_USER_AGENT (Settings -> Secrets and variables -> Actions -> Variables),
+# one (measured 2026-12-16). It is read from the repository SECRET (masked in the public run logs; a variable is printed in plain text)
+# SEC_USER_AGENT (Settings -> Secrets and variables -> Actions -> Secrets),
 # e.g. "wampo-research contact@example.org". No address is written in this
-# repository, and the job stops with a clear message while the variable is
+# repository, and the job stops with a clear message while the secret is
 # unset rather than sending an invented one.
 
 on:
@@ -33,10 +33,10 @@ jobs:
     steps:
       - name: Require the SEC contact
         env:
-          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           if [ -z "$SEC_USER_AGENT" ]; then
-            echo "::error::Set the repository variable SEC_USER_AGENT (a project name and a contact email). The SEC refuses requests without one."
+            echo "::error::Set the repository secret SEC_USER_AGENT (a project name and a contact email). The SEC refuses requests without one."
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -48,7 +48,7 @@ jobs:
           node-version: 20
       - name: Read the SEC data sets (range requests; a few MB)
         env:
-          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python3 -I scripts/sec_fund_source.py
       - name: Promote SEC figures into fund-facts.json (exact fees only; disagreements held)
         run: node scripts/fund-facts-sec.mjs
