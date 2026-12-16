@@ -146,7 +146,7 @@ def main():
         t = zip_tables(url, ["sub.tsv", "num.tsv"])
         sub = {s["adsh"]: s for s in t["sub.tsv"]}
         for n in t["num.tsv"]:
-            if n.get("tag") not in ("NetExpensesOverAssets", "ExpensesOverAssets"):
+            if n.get("tag") not in ("NetExpensesOverAssets", "ExpensesOverAssets", "FeeWaiverOrReimbursementOverAssets"):
                 continue
             c = n.get("class")
             if not c or c not in classes:
@@ -164,6 +164,11 @@ def main():
                 continue
             if prev and filed and filed.isoformat() > prev:
                 rec.clear()
+            if n["tag"] == "FeeWaiverOrReimbursementOverAssets":
+                rec["filed"] = filed.isoformat() if filed else rec.get("filed")
+                if abs(v) > 0:
+                    rec["waiver"] = True
+                continue
             key = "net" if n["tag"] == "NetExpensesOverAssets" else "gross"
             rec[key] = pct
             # THE BULK DATA SET ROUNDS TO FOUR DECIMALS OF THE RATIO (0.01 point).
@@ -214,11 +219,15 @@ def main():
     out = {}
     for c, meta in classes.items():
         e = {"classId": c, "seriesId": meta["seriesId"], "cik": meta["cik"], "classUrl": class_url(c)}
-        if c in fees and fees[c].get("net", fees[c].get("gross")) is not None:
-            fe = fees[c]
-            use = "net" if "net" in fe else "gross"
-            e["fee"] = {"net": fe[use], "gross": fe.get("gross"), "exact": bool(fe.get(use + "Exact")), "asOf": fe["asOf"],
-                        "filed": fe["filed"], "form": fe["form"], "url": fe["url"]}
+        fe = fees.get(c)
+        if fe and fe.get("net", fe.get("gross")) is not None:
+            # A WAIVER TAGGED WITHOUT A NET LINE: the gross figure is not what the
+            # fund charges (JIDVX read 1.42% gross against 0.73% published), and
+            # subtracting the waiver here would be a derived fee. Refused.
+            if "net" in fe or not fe.get("waiver"):
+                use = "net" if "net" in fe else "gross"
+                e["fee"] = {"net": fe[use], "gross": fe.get("gross"), "exact": bool(fe.get(use + "Exact")),
+                            "asOf": fe["asOf"], "filed": fe["filed"], "form": fe["form"], "url": fe["url"]}
         ms = months.get(c)
         if ms:
             last = max(ms)

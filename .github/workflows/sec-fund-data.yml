@@ -1,0 +1,95 @@
+name: SEC fund data (prospectus fees, N-PORT returns)
+
+# Owner directive 2026-12-16: the SEC's own filings are the FIRST source for a
+# registered fund's expense ratio and return, and the page always shows the SEC
+# figure. The prospectus Risk/Return data sets publish monthly and the N-PORT
+# data sets quarterly, so a monthly run picks up each new release; dispatch it
+# by hand after a release to pick it up sooner.
+#
+# THE SEC REQUIRES A CONTACT EMAIL IN THE USER-AGENT and answers 403 without
+# one (measured 2026-12-16). It is read from the repository VARIABLE
+# SEC_USER_AGENT (Settings -> Secrets and variables -> Actions -> Variables),
+# e.g. "wampo-research contact@example.org". No address is written in this
+# repository, and the job stops with a clear message while the variable is
+# unset rather than sending an invented one.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 11 7 * *"   # the 7th of each month, 06:37 Eastern (EST)
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fund-facts          # shares the nightly refresh's group: both write data/fund-facts.json
+  cancel-in-progress: false
+
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require the SEC contact
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::error::Set the repository variable SEC_USER_AGENT (a project name and a contact email). The SEC refuses requests without one."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/wampo-401k-live-nx1t4o
+          fetch-depth: 50
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read the SEC data sets (range requests; a few MB)
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python3 -I scripts/sec_fund_source.py
+      - name: Promote SEC figures into fund-facts.json (exact fees only; disagreements held)
+        run: node scripts/fund-facts-sec.mjs
+      - name: Validate
+        run: node scripts/fund-facts-check.mjs
+      - name: Regenerate the browser asset and re-stamp
+        run: |
+          node scripts/gen-fund-facts-asset.mjs
+          node scripts/stamp-assets.mjs
+          node scripts/stamp-assets.mjs --check
+      - name: Keep the raw extract for audit (20 MB, not committed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-fund-data
+          path: data/sec-fund-data.json
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Commit to the dev branch
+        id: commit
+        run: |
+          git config user.name "wampo-data-bot"
+          git config user.email "noreply@anthropic.com"
+          git add data/sec-fee-review.json data/fund-facts.json fund-facts.js index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -qm "Update SEC fund data (prospectus fees, N-PORT returns) [skip ci]"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin claude/wampo-401k-live-nx1t4o && git push -q origin HEAD:claude/wampo-401k-live-nx1t4o && { echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; }
+            sleep $((i * 5))
+          done
+          exit 1
+      - name: Ask site-test for a verdict on it
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/site-test.yml/dispatches" \
+            -d '{"ref":"claude/wampo-401k-live-nx1t4o"}')
+          echo "site-test dispatch: HTTP ${code}"
+          [ "${code}" = "204" ]

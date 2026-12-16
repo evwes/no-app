@@ -35,3 +35,6 @@ scratchpad/
 
 # Python bytecode caches (scripts/sec_fund_source.py when imported)
 __pycache__/
+
+# raw SEC extract: 20 MB, pipeline-internal (promoted figures live in data/fund-facts.json)
+data/sec-fund-data.json

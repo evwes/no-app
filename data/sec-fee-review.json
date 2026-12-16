@@ -1,0 +1,204 @@
+{
+ "generated": "2026-12-16",
+ "why": "an exact SEC prospectus fee disagreeing with the published figure by more than 0.05 points — held, not promoted; read both receipts",
+ "held": [
+  {
+   "ticker": "BTCFX",
+   "sec": 1.18,
+   "secAsOf": "2025-11-25",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1039803/000119312525297644/0001193125-25-297644-index.htm",
+   "published": 1.06,
+   "publishedAsOf": "2026-11-28",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/74318X653"
+  },
+  {
+   "ticker": "RMBTX",
+   "sec": 1.23,
+   "secAsOf": "2026-04-28",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/30126/000089418926013360/0000894189-26-013360-index.htm",
+   "published": 0.98,
+   "publishedAsOf": "2026-05-01",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/74968B860"
+  },
+  {
+   "ticker": "JHANX",
+   "sec": 0.78,
+   "secAsOf": "2025-12-23",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1331971/000119312525330250/0001193125-25-330250-index.htm",
+   "published": 0.72,
+   "publishedAsOf": "2026-01-01",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/47806K102"
+  },
+  {
+   "ticker": "ISCGX",
+   "sec": 1.1,
+   "secAsOf": "2026-02-27",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/787623/000119312526082604/0001193125-26-082604-index.htm",
+   "published": 1.03,
+   "publishedAsOf": "2026-03-01",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/89355J664"
+  },
+  {
+   "ticker": "PKBIX",
+   "sec": 1.27,
+   "secAsOf": "2026-02-27",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/885709/000119312526081272/0001193125-26-081272-index.htm",
+   "published": 0.67,
+   "publishedAsOf": "2026-02-28",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/70432R200"
+  },
+  {
+   "ticker": "PKCBX",
+   "sec": 1.52,
+   "secAsOf": "2026-02-27",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/885709/000119312526081272/0001193125-26-081272-index.htm",
+   "published": 0.92,
+   "publishedAsOf": "2026-02-28",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/70432R101"
+  },
+  {
+   "ticker": "CBUDX",
+   "sec": 0.92,
+   "secAsOf": "2026-01-27",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1141819/000089418926001962/0000894189-26-001962-index.htm",
+   "published": 0.84,
+   "publishedAsOf": "2026-01-28",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/89834G828"
+  },
+  {
+   "ticker": "PYUSX",
+   "sec": 0.6,
+   "secAsOf": "2026-02-27",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/885709/000119312526081272/0001193125-26-081272-index.htm",
+   "published": 0.43,
+   "publishedAsOf": "2026-02-28",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/704329796"
+  },
+  {
+   "ticker": "UFOX",
+   "sec": 0.69,
+   "secAsOf": "2026-06-30",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1540305/000089418926020770/0000894189-26-020770-index.htm",
+   "published": 0.3,
+   "publishedAsOf": "2026-06-29",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/26922A289"
+  },
+  {
+   "ticker": "FYX",
+   "sec": 0,
+   "secAsOf": "2026-11-30",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1383496/000144554626008998/0001445546-26-008998-index.htm",
+   "published": 0.58,
+   "publishedAsOf": "2025-12-01",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/33734Y109"
+  },
+  {
+   "ticker": "GSWO",
+   "sec": 0.15,
+   "secAsOf": "2025-12-29",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1479026/000119312525334307/0001193125-25-334307-index.htm",
+   "published": 0.25,
+   "publishedAsOf": "2025-12-29",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/38149W739"
+  },
+  {
+   "ticker": "SPMD",
+   "sec": 0.03,
+   "secAsOf": "2026-11-03",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1064642/000119312526445162/0001193125-26-445162-index.htm",
+   "published": 0.15,
+   "publishedAsOf": "2026-10-30",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/78464A847"
+  },
+  {
+   "ticker": "HYBL",
+   "sec": 0.55,
+   "secAsOf": "2026-11-12",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1516212/000119312526458518/0001193125-26-458518-index.htm",
+   "published": 0.7,
+   "publishedAsOf": "2026-10-31",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/78470P846"
+  },
+  {
+   "ticker": "HYLS",
+   "sec": 0.69,
+   "secAsOf": "2026-02-27",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1517936/000144554626001606/0001445546-26-001606-index.htm",
+   "published": 0.78,
+   "publishedAsOf": "2026-03-02",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/33738D408"
+  },
+  {
+   "ticker": "DEED",
+   "sec": 0.76,
+   "secAsOf": "2025-12-29",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1667919/000144554625008544/0001445546-25-008544-index.htm",
+   "published": 0.66,
+   "publishedAsOf": "2026-01-02",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/33740U109"
+  },
+  {
+   "ticker": "LDSF",
+   "sec": 0.87,
+   "secAsOf": "2025-12-29",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1667919/000144554625008544/0001445546-25-008544-index.htm",
+   "published": 0.77,
+   "publishedAsOf": "2026-01-02",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/33740F870"
+  },
+  {
+   "ticker": "NTRL",
+   "sec": 1.03,
+   "secAsOf": "2026-11-30",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1424212/000144554626009002/0001445546-26-009002-index.htm",
+   "published": 0.95,
+   "publishedAsOf": "2026-06-22",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/33740J203"
+  },
+  {
+   "ticker": "AGGM",
+   "sec": 0.2,
+   "secAsOf": "2026-06-18",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526275730/0001193125-26-275730-index.htm",
+   "published": 0.03,
+   "publishedAsOf": "2026-06-29",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/464288596"
+  },
+  {
+   "ticker": "PLTD",
+   "sec": 1.5,
+   "secAsOf": "2026-04-30",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626000874/0001771146-26-000874-index.htm",
+   "published": 0.98,
+   "publishedAsOf": "2026-02-27",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/25461A429"
+  },
+  {
+   "ticker": "PSAI",
+   "sec": 0.49,
+   "secAsOf": "2026-05-05",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1616668/000089418926014430/0000894189-26-014430-index.htm",
+   "published": 0.6,
+   "publishedAsOf": "2026-03-10",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/69374H162"
+  },
+  {
+   "ticker": "CEPI",
+   "sec": 0.65,
+   "secAsOf": "2026-11-16",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002290/0001771146-26-002290-index.htm",
+   "published": 0.85,
+   "publishedAsOf": "2026-02-28",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/26923N439"
+  },
+  {
+   "ticker": "WSGE",
+   "sec": 0.73,
+   "secAsOf": "2026-11-18",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026005063/0001592900-26-005063-index.htm",
+   "published": 0.8,
+   "publishedAsOf": "2025-09-24",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/02072Q374"
+  }
+ ]
+}

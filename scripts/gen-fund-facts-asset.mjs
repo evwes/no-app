@@ -205,6 +205,12 @@ for (const [tk, f] of Object.entries(funds)) {
   if (f.ytd != null && typeof f.ytd === "number" && isDate(f.ytdAsOf) && f.ytdAsOf <= today) {
     e.ytd = f.ytd; e.ytdAsOf = f.ytdAsOf;
   }
+  /* WHICH FIGURES CAME FROM AN SEC FILING (2026-12-16), so the page can say so:
+   * an N-PORT YTD runs through a month-end months ago by construction, and a
+   * reader must be told it is the SEC's figure through that date. */
+  const fromSec = (u) => /^https:\/\/www\.sec\.gov\//.test(String(u || ""));
+  if (e.ytd != null && fromSec(f.ytdSource)) e.ytdSec = 1;
+  if (e.er != null && fromSec(f.erSource)) e.erSec = 1;
   Object.assign(e, trailingOut(tk, f) || {});
   /* THE SKIP TEST ASKS WHETHER THE ENTRY CARRIES ANYTHING USABLE, not whether
    * it carries a fee or a YTD. It used to name those two, which would have

@@ -366,6 +366,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 20px 48px; }
 .fund-name { font-weight: 600; font-family: "Instrument Sans", sans-serif; font-size: 13.5px; }
 .fund-ticker { font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.04em; }
 .fund-ticker .tk-link { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
+.ret-asof { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
 .fund-ticker .tk-link:hover { color: var(--text-primary); text-decoration-style: solid; }
 /* the check mark beside a SOURCED expense ratio -- read from a named page on a
    stated date, not estimated from the fund's name. Muted and small on purpose:

@@ -67538,3 +67538,11 @@ class page (EDGAR resolves a ticker directly: VFIAX -> C000007774). Comparable
 (*) tickers are NOT linked — that page describes a different vehicle.
 **Not yet:** the extractor is unscheduled — the SEC refuses a User-Agent without
 a contact email (403), and none is to be invented or borrowed.
+
+## 2026-12-16 — SEC figures take precedence: N-PORT YTD and exact prospectus fees
+
+- **What was wrong:** returns and fees came from Schwab/issuer pages even where the SEC's own data sets carry the figure; the owner directed SEC-first, and chose "Always show SEC figure" over a fresher daily YTD.
+- **Change:** `scripts/fund-facts-sec.mjs` promotes `sec_fund_source.py`'s extract into existing fund-facts entries — YTD compounded from N-PORT monthly total returns (only when every month is present) on 15,170 tickers; net prospectus expense ratio from the Risk/Return data set on 7,885, only where the stored value is EXACT (`dcml` ≤ 4: the set rounds the ratio to 4 decimals, so FXAIX 0.015% is stored 0.0001 and is refused — 7,895 refused this way). 22 disagreements > 0.05 against a non-SEC figure are HELD in `data/sec-fee-review.json`, not published. Gross-only fees are refused where a waiver is tagged (JIDVX). Units bound 0–3% caught UFOD at 99.
+- **Display:** the return cell prints "SEC thru <date>" under the figure; tooltips name N-PORT / the prospectus. `mayReplace` never lets a non-SEC figure overwrite an SEC one, so the daily Schwab refresh cannot undo this.
+- **Prevention:** `.github/workflows/sec-fund-data.yml` re-runs monthly (needs repo variable `SEC_USER_AGENT`, a contact email — SEC returns 403 without one). The 20 MB raw extract is gitignored and kept as a 90-day run artifact.
+- Exact SEC fees agreed with the published figure on 7,823 of 7,916 (98.8%).

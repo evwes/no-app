@@ -121,6 +121,10 @@ function parseStore(src, label) {
   if (!funds || typeof funds !== "object") throw new Error(`${label}: data/fund-facts.json has no \`funds\` object — the schema moved`);
   const out = new Map();
   for (const [t, e] of Object.entries(funds)) out.set(t, e && e.ytdAsOf ? e.ytdAsOf : null);
+  /* SEC N-PORT YTDs run through a month-end months ago BY CONSTRUCTION and
+   * replace fresher figures on purpose (owner decision 2026-12-16), so a dev
+   * date OLDER than main's is not "the refresh is behind" for these */
+  out.sec = new Set(Object.entries(funds).filter(([, e]) => e && /sec\.gov/.test(String(e.ytdSource || ""))).map(([t]) => t));
   if (out.size < FLOOR) throw new Error(`${label}: ${out.size} fund entries in data/fund-facts.json, under the ${FLOOR} floor`);
   return out;
 }
@@ -137,15 +141,15 @@ const dayGap = (a, b) => Math.round((Date.parse(a + "T00:00:00Z") - Date.parse(b
  * entered the asset at all. */
 function compare(servedMap, freshMap) {
   const sNew = newest(servedMap), fNew = newest(freshMap);
-  let staler = 0, lost = 0, ahead = 0;
+  let staler = 0, lost = 0, ahead = 0, secOlder = 0;
   for (const [t, fd] of freshMap) {
     const sd = servedMap.get(t);
     if (sd === undefined) { if (fd) staler++; continue; }   // not in the asset at all
     if (fd && !sd) { staler++; lost++; continue; }
     if (fd && sd && fd > sd) staler++;
-    else if (sd && fd && sd > fd) ahead++;
+    else if (sd && fd && sd > fd) { if (freshMap.sec && freshMap.sec.has(t)) secOlder++; else ahead++; }
   }
-  return { sNew, fNew, lag: sNew && fNew ? dayGap(fNew, sNew) : null, staler, lost, ahead, served: servedMap.size, fresh: freshMap.size };
+  return { sNew, fNew, lag: sNew && fNew ? dayGap(fNew, sNew) : null, staler, lost, ahead, secOlder, served: servedMap.size, fresh: freshMap.size };
 }
 
 function stampOk(ref) {
@@ -266,6 +270,7 @@ console.log(`  AGE     ${servedAge} day(s) — how old the figures a READER sees
   + (freshAge !== servedAge ? ` (the dev branch's own newest is ${freshAge} day(s) old)` : ""));
 console.log(`  behind  ${r.staler.toLocaleString()} funds have a newer ytdAsOf on the dev branch than readers are served`
   + (r.lost ? `, of which ${r.lost.toLocaleString()} are served NO ytd at all` : ""));
+if (r.secOlder) console.log(`  sec     ${r.secOlder.toLocaleString()} funds now show the SEC's N-PORT YTD, older than the figure it replaces by construction (owner decision 2026-12-16)`);
 if (r.ahead) console.log(`  ahead   ${r.ahead.toLocaleString()} funds are newer on main than on the dev branch (the refresh is behind, not the mirror)`);
 console.log(`  stamp   index.html asks for fund-facts.js?v=${stamp.stamp}, the served asset hashes to ${stamp.want} — ${stamp.ok ? "match" : "MISMATCH"}`);
 

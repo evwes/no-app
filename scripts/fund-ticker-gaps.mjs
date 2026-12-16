@@ -51,6 +51,10 @@ const today = new Date();
 const staleAsOf = (tk) => {
   const e = (FF.funds || FF)[tk] || {};
   if (!e.ytdAsOf) return "none";
+  /* an SEC N-PORT YTD is months old by construction and outranks every other
+   * source (owner directive 2026-12-16), so it is never "stale" here: the
+   * nightly Schwab pass could not replace it, and would only spend its budget */
+  if (/sec\.gov/i.test(String(e.ytdSource || ""))) return null;
   const age = (today - new Date(e.ytdAsOf + "T00:00:00Z")) / 86400000;
   return age > STALE_DAYS ? e.ytdAsOf : null;
 };

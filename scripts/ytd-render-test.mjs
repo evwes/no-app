@@ -189,7 +189,10 @@ try {
 
     /* EVERY printed figure must be a signed percentage. A bare number, a NaN or
      * an unsigned one is a different claim from the one the note explains. */
-    const malformed = filled.filter((r) => !/^[+−]\d+\.\d\d%$/.test(r[i]));
+    /* an SEC N-PORT figure carries its month-end on a second line (2026-12-16):
+     * "+10.19% SEC thru 30 Jun 2026" — the date is part of the claim, so it is
+     * checked, not stripped: it must be a real day-month-year */
+    const malformed = filled.filter((r) => !/^[+−]\d+\.\d\d%(\s*SEC thru \d{1,2} [A-Z][a-z]{2} \d{4})?$/.test(r[i]));
     if (malformed.length) fail(`${s.label}: ${malformed.length} return cell(s) are not a signed 2dp percentage, e.g. "${malformed[0][i]}"`);
     else if (filled.length) ok(`${s.label}: every figure is a signed 2dp percentage (e.g. ${filled[0][i]})`);
 

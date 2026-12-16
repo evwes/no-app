@@ -119,6 +119,13 @@ export function mayReplace(oldAsOf, oldSrc, newAsOf, newSrc) {
   if (!oldAsOf) return true;
   if (!newAsOf) return false;
   const host = (u) => { try { return new URL(u).host; } catch { return String(u || ""); } };
+  /* THE SEC FIGURE OUTRANKS EVERY OTHER SOURCE (owner directive 2026-12-16:
+   * "always show SEC figure"). An N-PORT YTD is months older than a daily one
+   * BY CONSTRUCTION, so "newer replaces" would undo the decision every night.
+   * Only a newer SEC figure may replace an SEC figure. */
+  const isSec = (u) => /(^|\.)sec\.gov$/i.test(host(u));
+  if (isSec(oldSrc) && !isSec(newSrc)) return false;
+  if (isSec(newSrc) && !isSec(oldSrc)) return true;
   /* SAME SOURCE STILL MAY NOT GO BACKWARDS. The first version returned true
    * unconditionally here, which let a REPLAY of older saved pages overwrite a
    * fresher figure from the same host with a staler one — a regression with a
@@ -163,6 +170,10 @@ if (IS_MAIN && process.argv.includes("--selftest")) {
       mayReplace("2026-11-13", "https://a.com/x", "2026-11-12", "https://a.com/y") === false],
     ["other source, EQUAL date, refused", mayReplace("2026-11-13", "https://a.com/x", "2026-11-13", "https://b.com/y") === false],
     ["other source, OLDER date, refused", mayReplace("2026-11-13", "https://a.com/x", "2026-11-12", "https://b.com/y") === false],
+    ["SEC figure is NOT replaced by a newer non-SEC one", mayReplace("2026-06-30", "https://www.sec.gov/Archives/x", "2026-12-15", "https://www.schwab.wallst.com/y") === false],
+    ["SEC figure replaces an older-or-newer non-SEC one", mayReplace("2026-12-15", "https://www.schwab.wallst.com/y", "2026-06-30", "https://www.sec.gov/Archives/x") === true],
+    ["a newer SEC figure replaces an SEC figure", mayReplace("2026-06-30", "https://www.sec.gov/a", "2026-09-30", "https://www.sec.gov/b") === true],
+    ["an older SEC figure does not", mayReplace("2026-09-30", "https://www.sec.gov/a", "2026-06-30", "https://www.sec.gov/b") === false],
     ["other source, NEWER date, allowed", mayReplace("2026-11-13", "https://a.com/x", "2026-11-14", "https://b.com/y") === true],
     ["no stored date, allowed", mayReplace(null, null, "2026-11-13", "https://b.com/y") === true],
   ];
