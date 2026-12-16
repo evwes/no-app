@@ -2464,9 +2464,28 @@ const VG_IDX_LINE = [
   ["institutional-total-stock-market-index", /^(?=.*\b(?:stock|stk)\b)(?=.*\b(?:total|ttl|tot)\b)/i],
 ];
 // eslint-disable-next-line no-unused-vars
-function vanguardIndexVehicleParts(n, house) {
+/* A BARE TRAILING UNIT LETTER, read only where the FILER'S OWN TYPE CELL says
+ * the vehicle is pooled (2026-12-16). Lennar's 4i files `VANG INST 500 IDX D`
+ * and `VG IS EXT MKT IDX D` under "Collective Trusts", and its Schedule D names
+ * the same strings as CCTs — the `Unit` word is simply abbreviated away, so
+ * the sourced Unit D figures sat unread beside a dash. Gated on the type cell
+ * for the reason the T. Rowe arm is: a bare letter on a row typed as a mutual
+ * fund is a share-class question, not a unit class. */
+/* Three refusals, each READ off the 72 distinct names the bare letter newly
+ * reached: a LOWERCASE letter is a footnote marker (`Vanguard 500 Index Fund
+ * Adm a`, `…Ret Opt a`, `…VIF Total Bond Market Index Portfolio a`), an
+ * insurer's SEPARATE ACCOUNT wraps some other vehicle and is not the trust,
+ * and a REGISTERED share-class word (`Institutional Plus Shares B`) says the
+ * row is a mutual fund whatever the type cell says. */
+const VG_IDX_CLASS_TAIL = /\s([A-D])\s*$/;
+const VG_IDX_TAIL_TYPE_REFUSED = /separate account/i;
+const VG_IDX_TAIL_NAME_REFUSED = /\b(?:shares|plus|admiral|adm|investor|inv|etf|portfolio|ret opt)\b/i;
+function vanguardIndexVehicleParts(n, house, type) {
   if (!VG_TRUST_FAMILY.test(house)) return null;
-  const cls = n.match(VG_IDX_UNIT_CLASS);
+  const t = String(type || "");
+  const cls = n.match(VG_IDX_UNIT_CLASS)
+    || (VEHICLE_TYPE_IS_TRUST.test(t) && !VG_IDX_TAIL_TYPE_REFUSED.test(t)
+        && !VG_IDX_TAIL_NAME_REFUSED.test(n) ? n.match(VG_IDX_CLASS_TAIL) : null);
   if (!cls) return null;                       /* only a STATED unit class */
   if (!VG_IDX_INDEX_WORD.test(n)) return null;
   const line = VG_IDX_LINE.find(([, re]) => re.test(n));
@@ -2785,7 +2804,7 @@ function vehicleParts(name, iss, type) {
    * a branch unreachable by construction, which this record rates worse than an
    * inert one. Asking it last also means it cannot move an answer any older arm
    * already gives. */
-  const idx = vanguardIndexVehicleParts(n, house);
+  const idx = vanguardIndexVehicleParts(n, house, type);
   if (idx && idx.key) return idx;
   /* Northern Trust is asked AFTER every older arm, keyed-answer-first like the
    * rest, so it cannot move an answer any of them already gives. Unlike the

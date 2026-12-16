@@ -121,6 +121,20 @@ const CASES = [
    * published. Every spelling below is live; `Unit Class C`, `UNIT B`,
    * `Unit D Fund` and the OCR-split `M arket` are each a filed shape. */
   ["Vanguard Institutional 500 Index Trust Unit D", "", "vanguard::institutional-500-index-trust-unit-d"],
+  /* A BARE TRAILING UNIT LETTER, licensed only by a pooled TYPE cell
+   * (2026-12-16). Lennar files both below under "Collective Trusts" and names
+   * them as CCTs on Schedule D. Each refusal is a READ member of the 72 names
+   * the bare letter first reached: lowercase = footnote marker, separate
+   * account = an insurer's wrapper, registered class word = a mutual fund. */
+  ["VANG INST 500 IDX D", "Vanguard", "vanguard::institutional-500-index-trust-unit-d", "Collective trust"],
+  ["VG IS EXT MKT IDX D", "Vanguard", "vanguard::institutional-extended-market-index-trust-unit-d", "Collective trust"],
+  ["VANGUARD TOTAL BOND MRKT IDX C", "", "vanguard::institutional-total-bond-market-index-trust-unit-c", "Collective trust"],
+  ["VANG INST 500 IDX D", "Vanguard", null, "Mutual fund"],
+  ["VANG INST 500 IDX D", "Vanguard", null, ""],
+  ["Vanguard 500 Index Fund Adm a", "Voya Retirement Insurance & Annuity", null, "Pooled separate account"],
+  ["Vanguard Total Stock Market Index Ret Opt A", "Transamerica", null, "Pooled separate account"],
+  ["Vanguard Total Bond Market Index Fund Institutional Plus Shares B", "", null, "Collective trust"],
+  ["VANGUARD INSTITUTIONAL 500 INDEX TRUST a", "VANGUARD FIDUCIARY TRUST COMPANY", null, "Collective trust"],
   ["VANGUARD INST 500 IDX UNIT B", "", "vanguard::institutional-500-index-trust-unit-b"],
   ["Institutional 500 Index Trust Unit Class C", "Vanguard", "vanguard::institutional-500-index-trust-unit-c"],
   ["Vanguard Institutional 500 Index Unit D", "", "vanguard::institutional-500-index-trust-unit-d"],
@@ -356,9 +370,22 @@ const MUTATIONS = [
   /* ---- THE INDEX-TRUST ARM'S OWN CONDITIONS (2026-11-18), one case each where
    * the condition named is the ONLY protection. */
   ["index arm needs a stated UNIT class", (t) => t.replace(
-    "  const cls = n.match(VG_IDX_UNIT_CLASS);\n  if (!cls) return null;                       /* only a STATED unit class */",
-    '  const cls = n.match(VG_IDX_UNIT_CLASS) || ["", "a"];'),
+    "  const cls = n.match(VG_IDX_UNIT_CLASS)\n",
+    '  const cls = ["", "a"] || n.match(VG_IDX_UNIT_CLASS)\n'),
     "Vanguard Institutional 500 Index Trust", null],
+  /* each refusal of the BARE trailing letter, alone (2026-12-16) */
+  ["bare letter needs a pooled type cell", (t) => t.replace(
+    "(VEHICLE_TYPE_IS_TRUST.test(t) && !VG_IDX_TAIL_TYPE_REFUSED", "(true && !VG_IDX_TAIL_TYPE_REFUSED"),
+    "VANG INST 500 IDX D", null, "Vanguard", "Mutual fund"],
+  ["bare letter refuses a separate account", (t) => t.replace(
+    "const VG_IDX_TAIL_TYPE_REFUSED = /separate account/i;", "const VG_IDX_TAIL_TYPE_REFUSED = /^$x/;"),
+    "Vanguard Inst 500 Idx Tr A", null, "", "Pooled separate account"],
+  ["bare letter refuses a registered class word", (t) => t.replace(
+    "const VG_IDX_TAIL_NAME_REFUSED = /", "const VG_IDX_TAIL_NAME_REFUSED = /^$x/; const VG_IDX_UNUSED = /"),
+    "Vanguard Total Bond Market Index Fund Institutional Plus Shares B", null, "", "Collective trust"],
+  ["bare letter must be UPPERCASE", (t) => t.replace(
+    "const VG_IDX_CLASS_TAIL = /\\s([A-D])\\s*$/;", "const VG_IDX_CLASS_TAIL = /\\s([A-D])\\s*$/i;"),
+    "VANGUARD INSTITUTIONAL 500 INDEX TRUST a", null, "VANGUARD FIDUCIARY TRUST COMPANY", "Collective trust"],
   /* the bond line's `total` conjunct, which is what refuses a bare Bond Index
    * — and it is the ONLY thing refusing it, since every other condition passes */
   ["index bond line needs TOTAL", (t) => t.replace(
@@ -434,8 +461,8 @@ for (const [label, n] of [["schwab other-house", "VGD TARGET RET INCOME GROWTH I
  * answered null, and the mutation "passed" while proving nothing. *A control
  * that cannot fail is decorative*, and a mutation whose case the shipped code
  * does not cover cannot fail. */
-for (const [label, mutate, name, want] of MUTATIONS) {
-  const base = vk(name, "");
+for (const [label, mutate, name, want, mIss = "", mType] of MUTATIONS) {
+  const base = vk(name, mIss, mType);
   if (base !== want) {
     fail(`mutation "${label}" is VACUOUS: the shipped resolver answers ${base === null ? "no key" : base} for ${JSON.stringify(name)}, not the ${want === null ? "no key" : want} this case is written against`);
     continue;
@@ -444,7 +471,7 @@ for (const [label, mutate, name, want] of MUTATIONS) {
   if (m === src) { fail(`mutation "${label}" did not change the source — it is malformed`); continue; }
   let mvk;
   try { mvk = load(m); } catch (e) { fail(`mutation "${label}" would not load: ${e.message}`); continue; }
-  if (mvk(name, "") === want) fail(`mutation "${label}" still answers ${want} for ${JSON.stringify(name)} — the condition protects nothing`);
+  if (mvk(name, mIss, mType) === want) fail(`mutation "${label}" still answers ${want} for ${JSON.stringify(name)} — the condition protects nothing`);
 }
 if (!bad) ok(`${MUTATIONS.length} single-protection mutations, each with a case where it is the only protection`);
 

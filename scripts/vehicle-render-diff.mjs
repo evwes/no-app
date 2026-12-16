@@ -34,7 +34,7 @@ const tmp = mkdtempSync(path.join(os.tmpdir(), "vehdiff-"));
  * printed a perfect zero, which is the failure shape this record names: a
  * BEFORE that is silently the AFTER reads as a clean no-difference. */
 const head = (f) => { const t = path.join(tmp, f);
-  writeFileSync(t, execFileSync("git", ["show", `HEAD:${f}`], { cwd: ROOT, encoding: "utf8" })); return t; };
+  writeFileSync(t, execFileSync("git", ["show", `HEAD:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 })); return t; };
 const headApp = head("app.js");
 const headFunder = head("fund-er.js");
 const headFacts = head("fund-facts.js");
@@ -103,7 +103,11 @@ const vkOf = (file) => { const c = { console: { log() {}, warn() {}, error() {} 
   vm.runInContext(readFileSync(file, "utf8") + "\nglobalThis.__vk = typeof vehicleKeyFor === 'function' ? vehicleKeyFor : () => null;", c);
   return c.__vk; };
 const vkBefore = vkOf(headFunder), vkAfter = vkOf(path.join(ROOT, "fund-er.js"));
-const CAN_MOVE = (iss, n) => !!(vkBefore(n, iss) || vkAfter(n, iss));
+/* THE TYPE CELL IS PART OF THE ARGUMENT (2026-12-16). Two arms read a bare
+ * trailing class letter only where the filer typed the row as pooled, so a
+ * narrowing that omits `type` is blind to them and printed "0 moved" for a
+ * change that moves Lennar's $158.6M row. */
+const CAN_MOVE = (iss, n, t) => !!(vkBefore(n, iss, t) || vkAfter(n, iss, t));
 
 const VB = new Map(), VA = new Map();
 let rows = 0, considered = 0, memB = 0, memA = 0;
@@ -124,7 +128,7 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`).sort()) {
     for (const raw of e.funds) {
       rows++;
       const nameRaw = String(raw.name || ""), iss = String(raw.iss || "").trim();
-      if (!CAN_MOVE(iss, nameRaw)) continue;
+      if (!CAN_MOVE(iss, nameRaw, String(raw.type || ""))) continue;
       considered++;
       const key = `${iss}\u0000${nameRaw}\u0000${String(raw.type || "")}`;
       let rB = VB.get(key), rA = VA.get(key);

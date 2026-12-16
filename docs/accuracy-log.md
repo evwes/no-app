@@ -67371,3 +67371,26 @@ state a 20/40/60/80/100 table; Lennar's loan program unextracted; Waste
 Management's asset-category totals published as a fund list.
 **Prevention.** Both precision checks shown to fire: a wrong golden value and
 a wrong-sentence quote anchor each turn the run red as a NEW failure.
+
+## 2026-12-16 — Vanguard index-trust unit classes written as a bare trailing letter
+**Wrong.** Owner screenshot of Lennar: `VANG INST 500 IDX D` ($158.6M) and
+`VG IS EXT MKT IDX D` showed a dash while Vanguard's own Unit D figures
+(0.012%, 0.03%, dated, `class-published`) sat in fund-facts. The index-trust
+arm read a class only when spelled `Unit D`; the filing abbreviates the word
+away. Filing types both "Collective Trusts" and Schedule D names them as CCTs.
+**Change.** `vanguardIndexVehicleParts` now also reads a bare trailing
+UPPERCASE A-D when the filer's TYPE cell says pooled, refusing separate
+accounts and names carrying a registered class word. Each refusal is a READ
+member of the 72 distinct names the bare letter first reached (lowercase `a`
+footnotes on Voya/Transamerica/Mutual of America wrappers; `Institutional Plus
+Shares B`). Differential through both renderers: **131 rows / 54 plans /
+837,716 readers / $32.7B gain a sourced fee + YTD; 0 fees changed, 0 tickers,
+0 asterisks, 0 types, row membership identical.** 67 remaining names all read.
+**Harness defect found on the way.** `vehicle-render-diff`'s narrowing called
+the resolver WITHOUT the type cell, so it printed "0 moved" for this change —
+*a narrowing must pass every argument the resolver reads*. Also its `git show`
+hit the 1 MB default buffer once fund-facts.js outgrew it.
+**Still blank, correctly:** classless rows (`VG IS TOT BD MKT IDX`) — no unit
+class stated, and this arm builds no band; and `Mid-Cap Growth Index Fund`
+(no share class stated, so VMGIX* is a comparable and carries no fee).
+**Prevention.** 9 fixtures + 4 single-protection mutations in vehicle-key-test.
