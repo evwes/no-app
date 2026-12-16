@@ -63,6 +63,8 @@ const FIXTURE = [
   ...R("American Funds Core Plus Bond Fund", "American Funds Core Plus Bond Fund",
     [["CPBFX", "Class R-6"], ["CPBHX", "Class R-2E"]]),
   ...R("AMCAP FUND", "AMCAP FUND", [["RAFGX", "Class R-6"], ["RAFHX", "Class R-2E"]]),
+  /* registered under its NEW name only, as the live registry carries it */
+  ...R("EUPAC FUND", "EUPAC Fund", [["RERGX", "Class R-6"], ["REREX", "Class R-4"], ["RERCX", "Class R-3"], ["REEBX", "Class R-2E"]]),
   /* FOREIGN: no Capital Group class ladder, so not in the family */
   ...R("VANGUARD INDEX FUNDS", "Vanguard 500 Index Fund", [["VFIAX", "Admiral Shares"]]),
   ...R("MFS SERIES TRUST I", "MFS Value Fund", [["MEIKX", "Class R6"], ["MEIAX", "Class A"]]),
@@ -79,7 +81,7 @@ const IDX = M.buildAfIndex(FIXTURE);
   const wantFam = ["AMCAP FUND", "AMERICAN BALANCED FUND", "AMERICAN FUNDS CORPORATE BOND FUND",
     "AMERICAN FUNDS GLOBAL BALANCED FUND", "American Funds Core Plus Bond Fund",
     "American Funds Target Date Retirement Series", "BOND FUND OF AMERICA",
-    "NEW PERSPECTIVE FUND", "NEW WORLD FUND INC"];
+    "EUPAC FUND", "NEW PERSPECTIVE FUND", "NEW WORLD FUND INC"];
   if (JSON.stringify(fam) !== JSON.stringify(wantFam))
     bad(`the class-ladder family derivation changed: ${JSON.stringify(fam)}`);
   if (IDX.family.has("VANGUARD INDEX FUNDS") || IDX.family.has("MFS SERIES TRUST I"))
@@ -101,6 +103,11 @@ const MUST_FIRE = [
   ["American Funds Amcap R6 Fund", "RAFGX", "a vehicle word in front of and behind nothing"],
   ["American Funds Trgt Date Ret 2055 R6", "RFKTX", "the VINTAGE lifted: the filer puts the year where the registry does not"],
   ["American Fund Trgt Date Ret 2055 R6", "RFKTX", "the same with the SINGULAR house, which blocks nothing"],
+  /* the SOURCED FORMER NAME (2026-12-16): EUPAC FUND was EUROPACIFIC GROWTH
+   * FUND until 2025-05-01 (SEC company record, CIK 0000719603) */
+  ["American Funds EuroPacific Gr R4", "REREX", "the former name, contracted, R-4"],
+  ["American Funds Europacific Growth Fund R6", "RERGX", "the former name in full, R-6"],
+  ["American Funds EUPAC Fund R6", "RERGX", "the REGISTERED name still answers — the alias is additive"],
 ];
 for (const [n, want, why] of MUST_FIRE) {
   const got = ask(M, IDX, n);
@@ -140,6 +147,10 @@ for (const [n, why] of MUST_NOT) {
  * the only thing deciding the verdict. A mutation that leaves every verdict
  * intact is a condition that proves nothing, so a PASS here is a FAILURE. */
 const MUTATIONS = [
+  { name: "the SOURCED former-name ENTRY for EUPAC",
+    from: '  "EUPAC Fund": "EuroPacific Growth Fund",',
+    to: "",
+    expect: [["American Funds EuroPacific Gr R4", null]] },
   { name: "houseRun may SKIP series words (both house words required)",
     from: "if (abbreviates(head, ph, 2, NO_SKIP)) return n;",
     to: "if (abbreviates(head, ph, 2, SKIP)) return n;",

@@ -127,6 +127,26 @@ const CASES = [
    * the bare letter first reached: lowercase = footnote marker, separate
    * account = an insurer's wrapper, registered class word = a mutual fund. */
   ["VANG INST 500 IDX D", "Vanguard", "vanguard::institutional-500-index-trust-unit-d", "Collective trust"],
+  /* GREAT GRAY TRUST COMPANY's own trusts, a STATED class only (2026-12-16) */
+  ["Great Gray Trust American Funds 2045 I", "", "great-gray::trust-american-funds-2045-i", "Collective trust"],
+  ["GREAT GRAY TRUST AMERICAN FUNDS 2030 I", "", "great-gray::trust-american-funds-2030-i", "Collective trust"],
+  ["American Funds 2050 I", "Great Gray Trust", "great-gray::trust-american-funds-2050-i", "Collective trust"],
+  ["Great Gray Trust American Funds 2060 Fund Class I", "", "great-gray::trust-american-funds-2060-i", "Collective trust"],
+  ["RETPILOT AMERI FDS 2040 CL R1", "GREAT GRAY TRUST COMPANY", "great-gray::retirepilot-american-funds-2040-r1", "Collective trust"],
+  ["Great Gray Trust Company-RetPilot Ameri Fds 2035 CI R1", "", "great-gray::retirepilot-american-funds-2035-r1", "Collective trust"],
+  ["GREAT GRAY TRT TRP 2045 TRT R1", "", "great-gray::trp-retirement-date-2045-r1", "Collective trust"],
+  ["Great Gray Trust T. Rowe Price Retirement Date 2055 Trust Fee Class R1", "", "great-gray::trp-retirement-date-2055-r1", "Collective trust"],
+  ["Great Gray Trust American Funds 2045", "", null, "Collective trust"],          // no class stated
+  ["Great Gray Trust American Funds 2045 II", "", null, "Collective trust"],       // not Class I
+  ["Wilmington Trust American Fds 2045 CL I", "", null, "Collective trust"],       // rename not sourced
+  ["American Funds 2045 I", "", null, "Collective trust"],                         // no Great Gray anywhere
+  ["Great Gray Trust American Funds 2045 I", "", null, "Mutual fund"],
+  ["MyGuide American Funds Target Date 2045 Fund R1", "Great Gray Trust", null, "Collective trust"],
+  ["RetirePilot Moderate 2045 Fund R1", "", null, "Collective trust"],
+  ["Great Gray Trust Capital Group 2045 R1", "", null, "Collective trust"],
+  ["Great Gray American Funds Income 2045 Fund Class I", "", null, "Collective trust"], // the Income line, a different trust
+  ["T. Rowe Price Retirement 2035 Trust A", "Great Grey Trust Company", "t-rowe-price::retirement-2035-trust-class-a", "Collective trust"], // T. Rowe's own
+  ["Great Gray Trust T. Rowe Price Retirement Blend 2045 Trust R1", "", null, "Collective trust"],
   /* VANGUARD RETIREMENT SAVINGS TRUST, a STATED class only (2026-12-16) */
   ["Vanguard Retirement Savings Trust III", "", "vanguard::retirement-savings-trust-iii", "Collective trust"],
   ["VANGUARD RET SAV TR IV", "", "vanguard::retirement-savings-trust-iv", "Collective trust"],
@@ -389,6 +409,22 @@ const MUTATIONS = [
     "  const cls = n.match(VG_IDX_UNIT_CLASS)\n",
     '  const cls = ["", "a"] || n.match(VG_IDX_UNIT_CLASS)\n'),
     "Vanguard Institutional 500 Index Trust", null],
+  /* each Great Gray refusal, alone (2026-12-16) */
+  ["GG needs a stated Class I", (t) => t.replace(
+    "if (!GG_CLASS_I.test(n.trim())) return null;", ""),
+    "Great Gray Trust American Funds 2045", null, "", "Collective trust"],
+  ["GG refuses its sibling lines", (t) => t.replace(
+    "if (GG_SIBLING.test(n)) return null;", ""),
+    "Great Gray American Funds Income 2045 Fund Class I", null, "", "Collective trust"],
+  ["GG refuses a mutual-fund type", (t) => t.replace(
+    "if (GG_TYPE_REFUSED.test(String(type || \"\"))) return null;", ""),
+    "Great Gray Trust American Funds 2045 I", null, "", "Mutual fund"],
+  ["GG needs the house in the hay", (t) => t.replace(
+    "if (!GG_HOUSE.test(hay)) return null;", ""),
+    "American Funds 2045 I", null, "", "Collective trust"],
+  ["GG T. Rowe line needs Great Gray in the NAME", (t) => t.replace(
+    "if (!/great\\s*gr[ae]y/i.test(n) || !GG_CLASS_R1.test(n)) return null;", "if (!GG_CLASS_R1.test(n)) return null;"),
+    "T. Rowe Price Retirement 2035 Trust R1", null, "Great Grey Trust Company", "Collective trust"],
   /* each Retirement Savings Trust refusal, alone (2026-12-16) */
   ["RST refuses a separate account", (t) => t.replace(
     "const VG_RST_TYPE_REFUSED = /separate account|", "const VG_RST_TYPE_REFUSED = /^$x|"),

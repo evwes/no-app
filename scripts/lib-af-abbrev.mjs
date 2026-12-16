@@ -388,9 +388,27 @@ const classKey = (cn) => String(cn || "").toLowerCase()
  * `af-abbrev-test.mjs` carries a CONSTRUCTED series (`Premier Class` beside
  * `Premium Class`, both reachable by `prm`) so the condition is tested on the
  * nearest reachable shape rather than claiming to have a live one. */
+/* CAPITAL GROUP'S SOURCED FORMER NAMES (2026-12-16). Same rule as the
+ * Fidelity table below: an ENUMERATED map keyed on the whole registered series
+ * name, one line per fund, each with the source. 2,032 filed rows name
+ * `EuroPacific Growth Fund` (in some spelling) and every one fails the product
+ * match, because the registry carries only the new name.
+ *   EUPAC Fund — SEC EDGAR company record for CIK 0000719603
+ *   (https://data.sec.gov/submissions/CIK0000719603.json): name "EUPAC FUND",
+ *   formerNames [{ name: "EUROPACIFIC GROWTH FUND", from 1995-06-22,
+ *   to 2025-05-01 }]. A single-series registrant, so the registrant's former
+ *   name IS the series' former name.
+ * NOT YET HERE, deliberately: the near-dated target-date funds now registered
+ * as `… Target Date Retirement INCOME Fund`. Their registrant carries many
+ * series, so its company record cannot speak for one fund; they wait for the
+ * issuer's own 497 supplement. */
+export const AF_SERIES_FORMER_NAMES = {
+  "EUPAC Fund": "EuroPacific Growth Fund",
+};
 export const AF_FAMILY = {
   key: "af", label: "Capital Group", why: "af-abbrev",
   markers: FAMILY_CLASSES, house: HOUSE_PHRASES, skip: SKIP, classRelation: false,
+  formerNames: AF_SERIES_FORMER_NAMES,
   band: [30, 55], nameTest: null,
   must: ["EUPAC FUND", "NEW PERSPECTIVE FUND", "AMERICAN BALANCED FUND",
     "SMALLCAP WORLD FUND INC", "American Funds Target Date Retirement Series"],

@@ -190,3 +190,12 @@ for (const [cls, C] of [...byCls.entries()].sort((a, b) => b[1].rows - a[1].rows
 console.log(`\nlargest moves, by value:`);
 for (const M of [...moved.values()].sort((a, b) => b.value - a.value).slice(0, 12))
   console.log(`  ${String(M.rows).padStart(4)} rows  $${Math.round(M.value).toLocaleString().padStart(14)}  fee ${M.bE ?? "—"}->${M.aE ?? "—"}  ytd ${M.bY ?? "—"}->${M.aY ?? "—"}  [${M.cls}]  ${JSON.stringify(M.nameRaw)}`);
+
+/* EVERY CHANGED FEE, printed in full (2026-12-16): the count above asks a
+ * reader to READ these, and a count alone gave them nothing to read. */
+const changed = [...moved.values()].filter((M) => M.bE != null && M.aE != null && M.bE !== M.aE);
+if (changed.length) {
+  console.log(`\nfee CHANGED, every distinct name:`);
+  for (const M of changed.sort((a, b) => b.rows - a.rows))
+    console.log(`  ${String(M.rows).padStart(4)} rows  fee ${M.bE}->${M.aE}  [${M.cls}]  ${JSON.stringify(M.nameRaw)}`);
+}

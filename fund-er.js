@@ -2528,6 +2528,55 @@ function vanguardRstVehicleParts(n, house, type) {
   return { family: null, classStated: true, key: `vanguard::retirement-savings-trust-${c}` };
 }
 
+/* GREAT GRAY TRUST COMPANY — its own collective
+ * trusts, priced per class on Great Gray's fact sheets (2026-12-16). Three
+ * lines, each published with ONE class: Great Gray Trust American Funds <yr>
+ * Fund Class I, RetirePilot American Funds <yr> Fund Class R1, and Great Gray
+ * Trust T. Rowe Price Retirement Date <yr> Trust Class R1.
+ * NOT the same vehicles as the funds they hold: a Great Gray trust wraps an
+ * American Funds or T. Rowe portfolio and adds its own trustee fee, so its
+ * figure may only reach a row whose name or issuer names Great Gray (or the
+ * RetirePilot brand), and only where the filing STATES the class. Great Gray's
+ * sibling lines — MyGuide, MyCompass, RetirementTrack, the Blend and Capital
+ * Group lines — are refused by name, because several carry the same vintage
+ * and the same class letters. */
+/* `Wilmington Trust American Fds 2045 CL I` is refused: Great Gray was
+ * formerly Wilmington Trust's retirement business, but no Great Gray sheet
+ * states that this fund was renamed, and a rename is a fact to be sourced */
+const GG_HOUSE = /great\s*gr[ae]y|\bret(?:ire)?\s*pilot\b/i;
+const GG_PILOT = /\bret(?:ire)?\s*pilot\b/i;
+const GG_AF = /\bam(?:er|eri|erican)?\.?\s+f(?:un)?ds\b/i;
+const GG_TRP = /\bt\.?\s*rowe\b|\btrp\b/i;
+const GG_SIBLING = /myguide|mycompass|my\s*way|retirement\s*track|\bblend\b|hybrid|journey|capital\s*group|\bcptl\b|\bcap\s+group|\bincome\b|\bmod(?:erate)?\b|\bagg(?:ressive)?\b|\bcons(?:ervative)?\b|\bidx\b|\bindex\b/i;
+const GG_TYPE_REFUSED = /mutual fund|separate account|\betf\b|insurance|annuity/i;
+const GG_YEAR = /\b(20(?:0[5-9]|[1-6]\d|70))\b/;
+const GG_CLASS_I = /(?:\bclass|\bcl\.?|\bfund)?\s+I\s*$/;            /* uppercase, final, not II */
+const GG_CLASS_R1 = /\b(?:class|cl|ci|fee\s+class)?\.?\s*R-?1\b/i;
+// eslint-disable-next-line no-unused-vars
+function greatGrayVehicleParts(n, iss, type) {
+  const hay = `${iss || ""} ${n}`;
+  if (!GG_HOUSE.test(hay)) return null;
+  if (GG_TYPE_REFUSED.test(String(type || ""))) return null;
+  if (GG_SIBLING.test(n)) return null;
+  const y = (n.match(GG_YEAR) || [])[1];
+  if (!y || y % 5) return null;
+  if (GG_PILOT.test(n)) {
+    if (!GG_AF.test(n) || !GG_CLASS_R1.test(n)) return null;
+    return { family: null, classStated: true, key: `great-gray::retirepilot-american-funds-${y}-r1` };
+  }
+  if (GG_AF.test(n)) {
+    if (!GG_CLASS_I.test(n.trim())) return null;
+    return { family: null, classStated: true, key: `great-gray::trust-american-funds-${y}-i` };
+  }
+  if (GG_TRP.test(n)) {
+    /* the house must be in the NAME here: an issuer column reading Great Gray
+     * beside `T. Rowe Price Retirement 2035 Trust A` is T. Rowe's own trust */
+    if (!/great\s*gr[ae]y/i.test(n) || !GG_CLASS_R1.test(n)) return null;
+    return { family: null, classStated: true, key: `great-gray::trp-retirement-date-${y}-r1` };
+  }
+  return null;
+}
+
 /* ONE DEFINITION OF THE FAMILY RELATION, called by both sides. The resolver
  * derives a family from a filed NAME; the asset generator has to group
  * PUBLISHED CLASS KEYS by family to build each band. Those are the same
@@ -2848,6 +2897,9 @@ function vehicleParts(name, iss, type) {
    * It is placed LAST in that chain for the same reason it is asked last. */
   const nt = northernTrustVehicleParts(n, house, type);
   if (nt && nt.key) return nt;
+  /* asked after every older keyed arm, key-or-null, so it moves no existing answer */
+  const gg = greatGrayVehicleParts(n, iss, type);
+  if (gg && gg.key) return gg;
   return trp || vg || sch || nt;
 }
 

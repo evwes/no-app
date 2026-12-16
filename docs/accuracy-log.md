@@ -67420,3 +67420,46 @@ guarded the TARGET arm, not this one; it now expects the class it states.
 **Not acted on:** Target Retirement Growth trusts (launched 2026-12-03, no fee
 or return published yet; no filing can hold them).
 **Prevention.** 13 fixtures + 4 single-protection mutations in vehicle-key-test.
+
+## 2026-12-16 — Great Gray Trust Company's own CITs priced from Great Gray's fact sheets
+**Owner pointed at** greatgray.com/cit-fund-info/collective-funds-fact-sheets.
+Behind a Cloudflare check that a real browser passes: 97 families / 855 trusts
+/ 1,620 per-class sheets, loaded per family from `admin-ajax.php?action=
+ajaxGetFundTable`, each sheet a Morningstar-hosted PDF (doc.morningstar.com,
+allowlisted with the owner's approval) stating a dated fee, CUSIP, trustee and
+a Nasdaq symbol. 24,434 filed rows / 10.4M readers name Great Gray.
+**Two captions for one figure:** `Net Expense Ratio %` (LifePath) and `Total
+Fee %` (the American Funds and T. Rowe lines) — the extractor reads both and
+refuses a sheet with neither. Every sheet's header is checked against the
+requested fund+class, and two independent dates (the wrapper's "Morningstar
+Profile (9/30/2026)" and the sheet's "Dated: 09-30-2026") must agree: 40/40.
+**Change.** A resolver arm for three lines, each published with ONE class —
+Trust American Funds <yr> Class I, RetirePilot American Funds <yr> R1, Trust
+T. Rowe Price Retirement Date <yr> R1 — reading only a STATED class, refusing
+mutual-fund/separate-account types and Great Gray's sibling lines (MyGuide,
+MyCompass, RetirementTrack, Blend, Capital Group, Income). 1,104 distinct names
+read. `Wilmington Trust American Fds … CL I` REFUSED: Great Gray was formerly
+Wilmington's business, but no sheet states that fund's rename.
+**Not the same vehicle as what it holds:** a Great Gray trust wraps an AF or
+T. Rowe portfolio and adds its own trustee fee, so its figure reaches only rows
+naming Great Gray in the NAME or issuer (T. Rowe line: the NAME).
+
+## 2026-12-16 — EuroPacific Growth Fund is now registered as EUPAC Fund: a sourced former name
+**Wrong.** Filings written before 2025-05-01 name `EuroPacific Growth Fund` (in
+~40 spellings); the SEC registry carries only `EUPAC Fund`, so the Capital
+Group abbreviation arm failed the product match on every one and the page
+showed no ticker. Found while testing the owner-supplied Capital Group fund
+list (1,188 funds via its Coveo search index, read through a real browser).
+**Source.** SEC EDGAR company record, CIK 0000719603: name "EUPAC FUND",
+formerNames [EUROPACIFIC GROWTH FUND, 1995-06-22 → 2025-05-01]. A
+single-series registrant, so the registrant's former name is the series'.
+**Change.** `AF_SERIES_FORMER_NAMES` in lib-af-abbrev (the mechanism the
+Fidelity table already uses), wired into `AF_FAMILY.formerNames`. Measured over
+the unresolved American Funds rows: **407 newly answered, 0 changed**, every
+one the class the filing states (R4 → REREX, R3 → RERCX, R5 → RERFX …); a row
+stating no class stays blank. The true reach is the regenerated ticker table's.
+**Deliberately NOT done:** the near-dated target-date funds now registered as
+`… Target Date Retirement INCOME Fund` — their registrant holds many series,
+so its company record cannot speak for one fund; they wait for the 497.
+**Prevention.** 3 must-fire cases (former, contracted, and the registered name
+still answering) + 1 mutation removing the entry, in af-abbrev-test.
