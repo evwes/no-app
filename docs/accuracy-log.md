@@ -67487,3 +67487,29 @@ unique (FSPGX, FLCOX, FNBGX, FSPSX, FSKAX, FSGGX); all six read correct.
 **Prevention.** 13 generator controls; 9 fixture cases + 4 single-protection
 mutations in af-abbrev-test, one on a constructed series where only the
 filed-class-token rule protects.
+
+## 2026-12-16 — regulatory notices, Terms, Privacy and a clickwrap gate (owner directive)
+**Owner rules:** DOL and SEC are the first sources, with confirmation that
+sometimes (not always) comes from Schwab, Vanguard or Fidelity; recommendations
+are never stated or implied; no RIA affiliation; uploads/crowdsourcing come
+after launch; an anti-scraping clause exists as a legal form though the data is
+public; a clickwrap gate, built only as far as a static site allows.
+**Corrected before publishing** the advised text: the comparable legend said an
+asterisked row shows the comparable fund's "expense ratio or historical
+return" — wampo shows its SYMBOL only (owner decision 2026-11-05), so the legend
+says so and names the published-unit-class exception; the provenance notice
+claimed "user-submitted disclosures", a feature that does not exist; the RIA
+clause was replaced by "not a registered investment adviser and not affiliated
+with one". The provenance line states SEC as the PREFERRED source rather than
+the actual one, because registered-fund fees still come mostly from Schwab
+until the SEC source ships — a policy stated as a fact would be false.
+**Built:** gate.js (checkbox + agreement, remembered per Terms version in
+localStorage, nothing sent anywhere; terms/privacy never gated) on the explorer
+and all 5,000 crawlable pages; terms.html; privacy.html (no accounts, no
+cookies, no analytics; GitHub Pages and Google Fonts receive IPs); footer and
+fund-table notices. Audit: no recommendation wording in any user-facing text
+(returns coloured by SIGN only; "lower/higher than ≈N% of comparable plans" is
+a factual percentile). Not built (needs a server): audit logging of user/IP/
+timestamp/version. **Prevention:** smoke-test asserts the gate shows, blocks
+until ticked, is remembered, and never covers terms/privacy; browser suites
+pre-accept via scripts/lib-tos.mjs, which READS the version from gate.js.

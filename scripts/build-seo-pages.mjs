@@ -9,11 +9,15 @@
  * "not stated in the public filings" — never a guess. Filenames are
  * EIN-PN (stable forever, no orphans when a sponsor renames). */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { matchQuoteOk, vestingQuoteOk, quoteTrim, accelerationOnlyVesting, terminationOnlyVesting } from "./lib-quote.mjs";
 import { coverageBand, filedUnit, cleanFiledName, isParticipantLoanRow, isNamelessFundRow, hasNoFundIdentity, isLoanDescriptionRow, isLoanAnswerRow, isLoanMaturityRow, isLoanVocabularyRow, isLoanAccountRow, isDateHeaderRow, isDirectionCaptionRow, isOfficeListRow, isPageBreakCaptionRow, isLabelOnlyName, isSentenceRow, isNonIssuerCell, captionFiledType, trustShareBound, trustScheduleDMenu, isForfeitureAccountRow } from "./lib-disclose.mjs";
 import { isGenericTypeName } from "./lib-4i.mjs";
 
 const BASE = "https://evwes.github.io/no-app"; // becomes the custom domain when DNS lands
+/* THE CLICKWRAP GATE (2026-12-16): the same gate.js the explorer loads, stamped
+ * with its content hash so a changed gate is not served from a stale cache. */
+const GATE_V = createHash("sha256").update(readFileSync("gate.js")).digest("hex").slice(0, 8);
 const TOP_N = 5000;
 
 const d = JSON.parse(readFileSync("plans-all.json", "utf8"));
@@ -397,6 +401,7 @@ for (const r of d.plans.slice(0, TOP_N)) {
 <meta name="description" content="${esc(desc.slice(0, 300))}">
 <link rel="canonical" href="${url}">
 <style>${CSS}</style>
+<script src="${BASE}/gate.js?v=${GATE_V}" data-base="${BASE}"></script>
 </head>
 <body>
 <p class="muted"><a href="${BASE}/">wampo</a> › plan filings</p>
@@ -461,8 +466,11 @@ ${peers ? `<p>${peers}</p>` : ""}` : ""}
 ${provRows ? `<h2>Service providers (Schedule C, as filed)</h2>
 <table><tr><th>Provider</th><th>Services</th><th class="num">Paid by plan</th></tr>${provRows}</table>` : ""}
 <p class="muted">EIN ${ein.slice(0, 2)}-${ein.slice(2)} · Plan ${pn} · Source: Form 5500 (DOL EFAST2).
-Informational only — not financial advice. Verify details against your plan documents.
-<a href="${BASE}/about.html">Methodology</a>.</p>
+Impersonal data compiled from public regulatory filings — not financial, investment, tax or legal advice, and
+never a recommendation to buy, sell or hold any investment. Plan data from U.S. Department of Labor Form 5500
+filings; fund identification from SEC registrations. Filings typically reflect a prior plan year — verify details
+against your plan's own documents, including its 404(a)(5) fee disclosure.
+<a href="${BASE}/about.html">Methodology</a> · <a href="${BASE}/terms.html">Terms</a> · <a href="${BASE}/privacy.html">Privacy</a>.</p>
 </body>
 </html>`;
   writeFileSync(`p/${ein}-${pn}.html`, html);

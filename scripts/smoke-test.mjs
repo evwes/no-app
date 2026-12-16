@@ -15,6 +15,7 @@ import { chromium } from "playwright";
 /* the SHIPPED Schedule D menu rule, so the specimen selection below applies
  * the same condition the render applies instead of restating its floor */
 import { trustScheduleDMenu } from "./lib-disclose.mjs";
+import { acceptTos, TOS_VERSION } from "./lib-tos.mjs";
 
 const PORT = 8901;
 const fail = (msg) => { console.error("SMOKE FAIL: " + msg); process.exit(1); };
@@ -144,8 +145,34 @@ try {
   // version's own browser download isn't present (e.g. the CCR sandbox)
   const browser = await chromium.launch(
     process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  const page = await browser.newPage();
+  const page = await acceptTos(await browser.newPage());
   page.on("pageerror", (e) => fail("page JS error: " + e.message));
+
+  /* THE CLICKWRAP GATE (2026-12-16): a fresh visitor meets it, cannot pass
+   * without ticking the box, and is remembered after agreeing; the Terms and
+   * Privacy pages themselves are never gated. Asked on its own browser page
+   * WITHOUT acceptTos, because every other check here pre-accepts. */
+  {
+    const fresh = await browser.newPage();
+    await fresh.goto(`http://localhost:${PORT}/`);
+    await fresh.waitForSelector(".tos-gate", { timeout: 15000 }).catch(() => fail("gate: a fresh visitor was not shown the Terms gate"));
+    if (!(await fresh.$eval("#tosGateGo", (b) => b.disabled).catch(() => false))) fail("gate: Continue is enabled before the box is ticked");
+    if (!/not financial or investment advice/.test(await fresh.$eval(".tos-card", (c) => c.innerText).catch(() => "")))
+      fail("gate: the agreement does not state 'not financial or investment advice'");
+    await fresh.click("#tosGateBox"); await fresh.click("#tosGateGo");
+    if (await fresh.$(".tos-gate")) fail("gate: still shown after agreeing");
+    const v = await fresh.evaluate(() => { try { return localStorage.getItem("wampo.tosAccepted"); } catch (e) { return null; } });
+    if (v !== TOS_VERSION) fail(`gate: agreement stored as ${JSON.stringify(v)}, expected the Terms version ${TOS_VERSION}`);
+    await fresh.reload(); await fresh.waitForTimeout(800);
+    if (await fresh.$(".tos-gate")) fail("gate: shown again after agreeing and reloading");
+    const terms = await browser.newPage();
+    for (const pth of ["terms.html", "privacy.html"]) {
+      await terms.goto(`http://localhost:${PORT}/${pth}`); await terms.waitForTimeout(500);
+      if (await terms.$(".tos-gate")) fail(`gate: ${pth} is gated — a visitor must be able to read what they agree to`);
+    }
+    await fresh.close(); await terms.close();
+    console.log("  gate: shown to a fresh visitor, blocked until ticked, remembered, terms/privacy ungated");
+  }
 
   const openPlan = async (r, label) => {
     await page.goto(`http://localhost:${PORT}/#plan=${encodeURIComponent(id(r))}`);

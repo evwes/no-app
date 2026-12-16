@@ -46,6 +46,7 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { acceptTos } from "./lib-tos.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 8907;
@@ -110,7 +111,7 @@ const server = spawn("python3", ["-m", "http.server", String(PORT)], { stdio: "i
 try {
   const browser = await chromium.launch(
     process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  const page = await browser.newPage();
+  const page = await acceptTos(await browser.newPage());
   page.on("pageerror", (e) => fail("page JS error: " + e.message));
 
   const openTable = async (key) => {

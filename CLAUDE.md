@@ -767,6 +767,21 @@ costs a night.
   the default branch and would commit data straight to main, turning the
   "check main for data-bot commits before mirroring" hazard into a nightly one.
 
+## Regulatory text and the clickwrap gate (owner directive 2026-12-16)
+
+- **Never state or imply a recommendation** — no "best", ratings, buy signals,
+  or sorting by performance. Comparisons are stated as facts (percentiles).
+- **Sources, in order:** DOL Form 5500 and SEC filings first; fund sponsors or
+  trustees where those do not cover a fund (CITs); Schwab, Vanguard and
+  Fidelity only to CONFIRM, and not every figure is confirmed. The footer and
+  terms.html say SEC is the PREFERRED source — update them to "the source" only
+  once registered-fund fees actually come from N-CSR / the prospectus data set.
+- **`gate.js`** is the clickwrap: bump its `TOS_VERSION` whenever terms.html
+  changes in substance. Browser tests pre-accept via `scripts/lib-tos.mjs`.
+  No server-side audit log exists yet; it arrives with a backend. No RIA
+  affiliation. Uploads/crowdsourcing clauses come with that feature, not before.
+- Open owner item: counsel review of terms.html; CIT trustee data agreements.
+
 ## RSI loop (2026-12-16) — `/improve`, the eval, and the learnings index
 
 - **Before changing extraction logic, read `.claude/learnings.md`** (a short

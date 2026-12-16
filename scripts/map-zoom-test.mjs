@@ -26,6 +26,7 @@
  * and selection contract; this one owns the VIEW. */
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
+import { acceptTos } from "./lib-tos.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const PORT = 8109 + (process.pid % 300);
@@ -51,7 +52,7 @@ await new Promise((r) => setTimeout(r, 2500));   // the server needs a moment be
 const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await acceptTos(await browser.newPage({ viewport: { width: 1280, height: 900 } }));
   await page.goto(`http://127.0.0.1:${PORT}/index.html`, { waitUntil: "domcontentloaded" });
   /* the sandbox's headless Chromium freezes an untouched page ~1s after load —
    * timers stop and in-flight response bodies never deliver. One real click

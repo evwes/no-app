@@ -101,7 +101,7 @@ on:
             # listed here -- a gate a file it guards cannot start is
             # indistinguishable from no gate.
             "scripts/lib-effective-date.mjs", "scripts/effective-date-test.mjs",
-            "scripts/lib-disclose.mjs", "scripts/build-seo-pages.mjs",
+            "scripts/lib-disclose.mjs", "scripts/build-seo-pages.mjs", "scripts/lib-tos.mjs", "gate.js", "terms.html", "privacy.html",
             # the SEC ticker table, its consumer's harness, and the matcher
             # whose answers it carries
             "sec-tickers.js", "scripts/sec-tickers-test.mjs",

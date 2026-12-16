@@ -13,6 +13,7 @@
  */
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
+import { acceptTos } from "./lib-tos.mjs";
 
 const PORT = 8098;
 const srv = spawn("python3", ["-m", "http.server", String(PORT)], {
@@ -25,7 +26,7 @@ const bad = (m) => { console.log("FAIL " + m); fail++; };
 const ok = (m) => console.log("ok   " + m);
 const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const pg = await browser.newPage();
+const pg = await acceptTos(await browser.newPage());
 pg.on("pageerror", (e) => bad("page JS error: " + e.message));
 
 /* `#resultCount` reads "N of M plans · showing top 150" — N is the filtered

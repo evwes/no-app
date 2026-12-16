@@ -2,6 +2,7 @@
 // claims to place a plan it could not place.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
+import { acceptTos } from "./lib-tos.mjs";
 
 
 // The sandbox's headless Chromium stops animation frames ~1s after load unless
@@ -33,7 +34,7 @@ await new Promise((r) => setTimeout(r, 2500));
  * download is used — same guard smoke-test.mjs uses. */
 const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+const page = await acceptTos(await browser.newPage({ viewport: { width: 1400, height: 1000 } }));
 page.setDefaultTimeout(90000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));

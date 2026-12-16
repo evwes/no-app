@@ -52,6 +52,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadFundFactsAsset } from "./lib-schema.mjs";
+import { acceptTos } from "./lib-tos.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 8911;
@@ -263,7 +264,7 @@ try {
   /* ---- pass 1: the asset the generator produces RIGHT NOW ---- */
   console.log(`\n  THE PAGE, against the asset generated from data/fund-facts.json`);
   const candidateSrc = readFileSync(path.join(tmp, "candidate.js"), "utf8");
-  const p1 = await browser.newPage();
+  const p1 = await acceptTos(await browser.newPage());
   p1.on("pageerror", (e) => fail("page JS error: " + e.message));
   await p1.route("**/fund-facts.js*", (route) => route.fulfill({
     status: 200, contentType: "application/javascript", body: candidateSrc,
@@ -343,7 +344,7 @@ try {
   const committed = loadFundFactsAsset(path.join(ROOT, "fund-facts.js"));
   const commCurve = Object.values(committed.facts).filter((e) => HOR.some((h) => e[h] != null)).length;
   console.log(`  committed asset carries a curve for ${commCurve} tickers`);
-  const p2 = await browser.newPage();
+  const p2 = await acceptTos(await browser.newPage());
   p2.on("pageerror", (e) => fail("page JS error: " + e.message));
   const got2 = await openTable(p2, SPECS[0].key);
   if (!got2) fail("committed asset: no fund table on the first specimen");
