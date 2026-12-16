@@ -67463,3 +67463,27 @@ stating no class stays blank. The true reach is the regenerated ticker table's.
 so its company record cannot speak for one fund; they wait for the 497.
 **Prevention.** 3 must-fire cases (former, contracted, and the registered name
 still answering) + 1 mutation removing the entry, in af-abbrev-test.
+
+## 2026-12-16 — a Fidelity fund registered with ONE class: naming the fund names its ticker
+**Gap.** 31,661 Fidelity mutual-fund rows published no symbol, the commonest
+being contracted index funds (`FID EXTD MKT IDX`, `FID LG CAP GR IDX`,
+`Fidelity Total Int Idx Fund`). The Fidelity family arm reaches only the
+Freedom class ladder and demands a stated class; these state none — and need
+none, because each series registers exactly one ticker (FSMAX, FSPGX, FTIHX).
+**Change.** `fidSingleClassAsk` in lib-af-abbrev, asked by gen-sec-tickers
+AFTER every family arm, on the filed name only: the same abbreviation relation
+against every Fidelity series, answering only when the product abbreviates
+EXACTLY ONE series and that series registers EXACTLY ONE ticker.
+**Read, and three wrong answers in the first version** — each now a refusal:
+`Fidelity Contrafund K` -> FLCNX (Contrafund K6; the filing means Class K of
+the multi-class fund) — a filed class token must appear verbatim;
+`FID BLUE CHIP GRK` -> FBCGX (`grk` spanned `growth k6`) — a registered class
+word must be matched verbatim; `Fidelity Floating Rate High Income Fund` ->
+FFHCX, `Fidelity Bond Index` -> FIFZX, `Fidelity Advisors Equity Growth A` ->
+FMFMX — a Series fund (sold only inside Fidelity's funds-of-funds) needs the
+filed word Series. Removing the Series competitors made six names newly
+unique (FSPGX, FLCOX, FNBGX, FSPSX, FSKAX, FSGGX); all six read correct.
+**Measured** over the unresolved rows: 4,203 rows / 51 funds, every fund read.
+**Prevention.** 13 generator controls; 9 fixture cases + 4 single-protection
+mutations in af-abbrev-test, one on a constructed series where only the
+filed-class-token rule protects.

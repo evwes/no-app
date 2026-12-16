@@ -66,7 +66,8 @@ import { servedLineup } from "./lib-ledger.mjs";
 import { buildIndex, resolveHolding, norm, decodeEntities, assertRegistrantHouses,
   STRUCTURAL, CLASS_WORDS, DESCRIPTIVE, isAssetWord } from "./match-sec-tickers.mjs";
 import { buildAfIndex, assertAfFamily, buildFidIndex, buildVgIndex, buildJhIndex,
-  assertFamily, afAbbrevAsk, afToks, houseRun } from "./lib-af-abbrev.mjs";
+  assertFamily, afAbbrevAsk, afToks, houseRun,
+  buildFidSingleIndex, fidSingleClassAsk } from "./lib-af-abbrev.mjs";
 import { codeFingerprint, codeLine, assetFingerprint } from "./lib-sec-fingerprint.mjs";
 import { comparableRefusal } from "./lib-comparable-guard.mjs";
 import { shareClassToken } from "./lib-disclose.mjs";
@@ -769,6 +770,32 @@ const FID_FAMILY_N = assertFamily(FID_INDEX);
  * THE HOUSE PHRASE IS ONE WORD, as Fidelity's is, so the short leading runs the
  * relation accepts are checked by READING rather than by argument — the run
  * report at the end of this file prints every key the arm adds. */
+/* ---------- A FIDELITY FUND REGISTERED WITH ONE CLASS (2026-12-16) ---------
+ * Naming a single-class fund names its ticker. Asked AFTER every family arm,
+ * on the filed name only (never through the issuer cell), so it fills a blank
+ * and moves no answer another arm gives. Controls are the read cases: each
+ * wrong answer the first version gave is pinned as a must-not. */
+const FID1_INDEX = buildFidSingleIndex(regRows);
+{
+  const must = [
+    ["FID EXTD MKT IDX", "FSMAX"], ["Fidelity Total Int Idx Fund", "FTIHX"],
+    ["FID INFL-P BD IDX", "FIPDX"], ["FID SMALL CAP GR K6", "FOCSX"],
+    ["FID LG CAP GR IDX", "FSPGX"], ["Fidelity Sm Cp Ind Fd", "FSSNX"],
+    ["Fidelity Contrafund K", null],                 // Class K of a multi-class fund, NOT the K6 fund
+    ["FID BLUE CHIP GRK", null],                     // `grk` must not span `growth k6`
+    ["Fidelity Bond Index", null],                   // not the Series Bond Index fund
+    ["Fidelity Floating Rate High Income Fund", null], // not the Series fund
+    ["Fidelity Advisors Equity Growth A", null],     // not the Advisor Series fund
+    ["Fidelity Contrafund", null],                   // multi-class: the class arms' question
+    ["Vanguard Extended Market Index", null],        // another house
+  ];
+  for (const [n, want] of must) {
+    const got = fidSingleClassAsk(FID1_INDEX, n);
+    if ((got ? got.ticker : null) !== want)
+      throw new Error(`gen-sec-tickers: FID-SINGLE CONTROL — ${JSON.stringify(n)} should answer ${want || "nothing"}, got ${got ? got.ticker : "nothing"}`);
+  }
+  console.error(`fid-single controls OK  (${FID1_INDEX.series.size} Fidelity series, ${must.length} cases)`);
+}
 const VG_INDEX = buildVgIndex(regRows);
 const VG_FAMILY_N = assertFamily(VG_INDEX);
 {
@@ -1546,6 +1573,10 @@ function secAsk(nameRaw, nameClean, iss) {
   }
   if (!out) {
     const a = afAbbrevAsk(JH_INDEX, nameRaw) || afAbbrevAsk(JH_INDEX, nameClean);
+    if (a) out = a;
+  }
+  if (!out) {
+    const a = fidSingleClassAsk(FID1_INDEX, nameRaw) || fidSingleClassAsk(FID1_INDEX, nameClean);
     if (a) out = a;
   }
   /* ---------- THE HOUSE CAN BE IN THE ISSUER CELL AND NOT IN THE NAME --------

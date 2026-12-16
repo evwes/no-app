@@ -969,5 +969,48 @@ for (const mut of VGJH_MUTATIONS) {
   }
 }
 
+/* ---------- THE SINGLE-CLASS FIDELITY ARM (2026-12-16) ----------
+ * Frozen fixture: each wrong answer the first version gave on the live store
+ * is a case here, beside a sibling it must NOT be confused with. Every refusal
+ * is mutated away in turn and must then answer wrongly, or it protects nothing. */
+{
+  const F1 = [
+    ...R("Fidelity Concord Street Trust", "Fidelity Extended Market Index Fund", [["FSMAX", "Fidelity Extended Market Index Fund"]]),
+    ...R("Fidelity Contrafund", "Fidelity Contrafund", [["FCNTX", "Fidelity Contrafund"], ["FCNKX", "Class K"]]),
+    ...R("Fidelity Contrafund", "Fidelity Contrafund K6", [["FLCNX", "Fidelity Contrafund K6"]]),
+    ...R("Fidelity Securities Fund", "Fidelity Blue Chip Growth Fund", [["FBGRX", "Fidelity Blue Chip Growth Fund"], ["FBGKX", "Class K"]]),
+    ...R("Fidelity Securities Fund", "Fidelity Blue Chip Growth K6 Fund", [["FBCGX", "Fidelity Blue Chip Growth K6 Fund"]]),
+    ...R("Fidelity Summer Street Trust", "Fidelity Series Floating Rate High Income Fund", [["FFHCX", "Fidelity Series Floating Rate High Income Fund"]]),
+    ...R("Vanguard Index Funds", "Vanguard Extended Market Index Fund", [["VEXAX", "Admiral Shares"]]),
+    /* CONSTRUCTED, as `Premier Class` beside `Premium Class` is above: the
+     * nearest shape where a filed class letter could ABBREVIATE a product word
+     * and the registered-class-word rule has nothing to say */
+    ...R("Fidelity Constructed Trust", "Fidelity Growth Kingdom Fund", [["GKDMX", "Fidelity Growth Kingdom Fund"]]),
+  ];
+  const cases = [
+    ["FID EXTD MKT IDX", "FSMAX"], ["Fidelity Contrafund K6", "FLCNX"],
+    ["Fidelity Contrafund K", null], ["FID BLUE CHIP GRK", null],
+    ["Fidelity Floating Rate High Income Fund", null], ["Fidelity Contrafund", null],
+    ["Vanguard Extended Market Index", null], ["FID GROWTH K", null], ["Fidelity Blue Chip Growth", null],
+  ];
+  const run = (Mod) => { const ix = Mod.buildFidSingleIndex(F1); return (n) => { const g = Mod.fidSingleClassAsk(ix, n); return g ? g.ticker : null; }; };
+  const live = run(M);
+  for (const [n, want] of cases) if (live(n) !== want) bad(`FID-SINGLE: ${JSON.stringify(n)} should answer ${want || "nothing"}, got ${live(n) || "nothing"}`);
+  const muts = [
+    ["a filed class token must be in the series verbatim", "    if (classToks.some((t) => !s.toks.includes(t))) continue;\n", "", "FID GROWTH K", "GKDMX"],
+    ["a registered class word must be matched verbatim", "    if (s.toks.some((t) => FID_CLASS_TOKEN.test(t) && !head.includes(t))) continue;\n", "", "FID BLUE CHIP GRK", "FBCGX"],
+    ["a Series fund needs the word Series", '    if (s.toks.includes("series") && !head.includes("series")) continue;\n', "", "Fidelity Floating Rate High Income Fund", "FFHCX"],
+    ["the series must register ONE ticker", "  if (s.tickers.size !== 1) return null;\n", "", "Fidelity Blue Chip Growth", "FBGRX"],
+  ];
+  for (const [label, from, to, n, wrong] of muts) {
+    if (!SRC.includes(from)) { bad(`FID-SINGLE MUTATION "${label}" is malformed — its line is not in the source`); continue; }
+    const Mm = await load(SRC.replace(from, to));
+    const got = run(Mm)(n);
+    if (got === null) bad(`FID-SINGLE MUTATION "${label}": still refuses ${JSON.stringify(n)} — the condition protects nothing`);
+    else if (got !== wrong) bad(`FID-SINGLE MUTATION "${label}": answered ${got}, expected the wrong answer ${wrong}`);
+    else console.error(`  mutation ok  fid-single: ${label}`);
+  }
+}
+
 if (fails) { console.error(`\naf-abbrev-test: ${fails} FAILURE(S)`); process.exit(1); }
 console.error(`af-abbrev-test OK  (${MUST_FIRE.length + FID_MUST_FIRE.length + VG_MUST_FIRE.length + JH_MUST_FIRE.length + DIGIT_CASES.length} must-fire, ${MUST_NOT.length + FID_MUST_NOT.length + VG_MUST_NOT.length + JH_MUST_NOT.length} must-not-fire, ${MUTATIONS.length + FID_MUTATIONS.length + VGJH_MUTATIONS.length} mutations, 11 invariants)`);

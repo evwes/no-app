@@ -775,3 +775,68 @@ export function afAbbrevAsk(idx, filedName) {
   }
   return null;
 }
+
+/* ---------- A FIDELITY FUND REGISTERED WITH ONE CLASS, 2026-12-16 ----------
+ * `FID EXTD MKT IDX` is Fidelity Extended Market Index Fund, and that series
+ * registers exactly ONE class: FSMAX. Naming the fund therefore names the
+ * ticker, and no class needs stating. The family arm above cannot reach it:
+ * it is confined to the Freedom class ladder and demands a stated class.
+ * Measured on the live store: 31,661 Fidelity mutual-fund rows publish no
+ * symbol, and the commonest are exactly this shape (`FID LG CAP GR IDX`,
+ * `Fidelity Mid Cap Gr Idx Fd`, `FID SEL SOFTWARE`).
+ *
+ * THE RELATION IS THE SAME ONE — each filed token must ABBREVIATE consecutive
+ * registered words, first letters obligatory — asked against EVERY series a
+ * Fidelity registrant files. Two conditions make it safe:
+ *   1. the product must abbreviate EXACTLY ONE series across ALL of Fidelity's
+ *      series, multi-class ones included, so a name that could equally be a
+ *      multi-class fund abstains rather than picking the single-class one;
+ *   2. that one series must register EXACTLY ONE ticker. A fund with several
+ *      classes stays the class arms' question (or the owner's comparable one).
+ * A `Fidelity Advisor` series is a separate share-class ladder sold under its
+ * own name, so `Advisor` in the filed name must be matched like any word. */
+export function buildFidSingleIndex(funds) {
+  const series = new Map();
+  for (const r of funds) {
+    if (!Array.isArray(r) || !r[1]) continue;
+    const parts = String(r[0]).split("::");
+    const reg = parts[0].trim();
+    if (!/fidelity/i.test(reg)) continue;
+    const name = (parts[1] || parts[0]).trim();
+    const id = `${reg}\u0000${name}`;
+    if (!series.has(id)) series.set(id, { name, reg, toks: afToks(name), tickers: new Set() });
+    series.get(id).tickers.add(String(r[1]).toUpperCase());
+  }
+  return { series };
+}
+const FID_CLASS_TOKEN = /^(?:[aciktmz]|k6|z6|r[1-6])$/;
+export function fidSingleClassAsk(idx, filedName) {
+  const T = afToks(filedName);
+  const h = houseRun(T, FID_FAMILY.house);
+  if (!h) return null;
+  let head = T.slice(h);
+  while (head.length && isNoiseTok(head[head.length - 1])) head = head.slice(0, -1);
+  if (head.join("").length < 6 || head.length < 2) return null;
+  /* A TOKEN THAT READS AS A SHARE CLASS MUST BE IN THE SERIES NAME VERBATIM.
+   * `Fidelity Contrafund K` is Contrafund's Class K (a multi-class series); the
+   * relation let `k` abbreviate `k6` and answered FLCNX, the separate
+   * `Contrafund K6` fund. A class letter is a designation, not an abbreviation. */
+  const classToks = head.filter((t) => FID_CLASS_TOKEN.test(t));
+  const hits = [];
+  for (const s of idx.series.values()) {
+    if (classToks.some((t) => !s.toks.includes(t))) continue;
+    /* and the converse: a class word IN THE REGISTERED NAME (`K6`) must be
+     * matched by that exact filed token — `FID BLUE CHIP GRK` let `grk` span
+     * `growth k6` and answered the K6 fund for what reads as Class K */
+    if (s.toks.some((t) => FID_CLASS_TOKEN.test(t) && !head.includes(t))) continue;
+    /* a `Series` fund is sold only inside Fidelity's own funds-of-funds; a
+     * filing that does not SAY Series means the ordinary fund. Measured: three
+     * wrong answers (FFHCX, FIFZX, FMFMX) before this line. */
+    if (s.toks.includes("series") && !head.includes("series")) continue;
+    if (abbreviates(head, s.toks, 3, FID_FAMILY.skip)) hits.push(s);
+  }
+  if (hits.length !== 1) return null;
+  const s = hits[0];
+  if (s.tickers.size !== 1) return null;
+  return { ticker: [...s.tickers][0], series: s.name, registrant: s.reg, comparable: false, how: "single-class", why: "fid-single" };
+}
