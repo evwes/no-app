@@ -108,7 +108,7 @@ for (const [label, entry, wantExit, key] of CASES) {
     vehicles: { [key || "vanguard::target-retirement-2020-trust-i"]: entry },
   }));
   let code = 0, out = "";
-  try { out = execFileSync("node", [CHECK, f], { encoding: "utf8" }); }
+  try { out = execFileSync("node", [CHECK, f], { encoding: "utf8", maxBuffer: 1 << 28 }); }
   catch (e) { code = e.status ?? 1; out = String(e.stdout || "") + String(e.stderr || ""); }
   if (code === wantExit) console.log(`  ok    ${label}`);
   else {
@@ -140,7 +140,7 @@ for (const [label, entry, wantExit, key] of CASES) {
     const f = path.join(dir, "s.json");
     writeFileSync(f, JSON.stringify({ _schema: "test", funds: {}, vehicles: { "vanguard::x": entry } }));
     let code = 0, out = "";
-    try { out = execFileSync("node", [CHECK, f], { encoding: "utf8" }); }
+    try { out = execFileSync("node", [CHECK, f], { encoding: "utf8", maxBuffer: 1 << 28 }); }
     catch (e) { code = e.status ?? 1; out = String(e.stdout || "") + String(e.stderr || ""); }
     const warned = /dormant record/.test(out);
     if (code === wantExit && warned === wantWarn) console.log(`  ok    ${label}`);
@@ -164,7 +164,7 @@ for (const [label, entry, wantExit, key] of CASES) {
       ytd: 1.1, ytdAsOf: TODAY, ytdSource: SRC } },
     vehicles: { "vanguard::x": base({ ytd: 2.2, ytdAsOf: TODAY, ytdSource: SRC }) },
   }));
-  const out = execFileSync("node", [CHECK, f], { encoding: "utf8" });
+  const out = execFileSync("node", [CHECK, f], { encoding: "utf8", maxBuffer: 1 << 28 });
   const ok = /1 ticker entries \(1 with an expense ratio, 1 with a YTD return/.test(out)
     && /1 vehicle entries \(1 with an expense ratio, 1 with a YTD return/.test(out);
   if (ok) console.log("  ok    ticker and vehicle totals are counted apart");
@@ -178,7 +178,7 @@ for (const [label, entry, wantExit, key] of CASES) {
   const f = path.join(dir, "n.json");
   writeFileSync(f, JSON.stringify({ _schema: "test", funds: {},
     vehicles: { "vanguard::a": base({}), "vanguard::b": base({}) } }));
-  const out = execFileSync("node", [CHECK, f], { encoding: "utf8" });
+  const out = execFileSync("node", [CHECK, f], { encoding: "utf8", maxBuffer: 1 << 28 });
   if (/2 vehicle entries \(2 with an expense ratio[,)]/.test(out)) console.log("  ok    the checker counts the vehicles it read");
   else { bad++; console.log(`  FAIL  the checker did not report 2 vehicle entries: ${out.trim().slice(-160)}`); }
 }
@@ -186,7 +186,7 @@ for (const [label, entry, wantExit, key] of CASES) {
 /* POSITIVE CONTROL ON THE SUITE ITSELF: the live file must still pass, or the
  * widening broke something that is already published. */
 try {
-  execFileSync("node", [CHECK], { encoding: "utf8", cwd: ROOT });
+  execFileSync("node", [CHECK], { encoding: "utf8", cwd: ROOT, maxBuffer: 1 << 28 });
   console.log("  ok    the committed data/fund-facts.json still passes");
 } catch (e) {
   bad++;

@@ -78,7 +78,7 @@ for (const [label, entry, wantExit, wantWarn] of CASES) {
   const f = path.join(dir, "f.json");
   writeFileSync(f, JSON.stringify({ _schema: "test", funds: { TEST: entry }, vehicles: {} }));
   let code = 0, out = "";
-  try { out = execFileSync("node", [CHECK, f], { encoding: "utf8" }); }
+  try { out = execFileSync("node", [CHECK, f], { encoding: "utf8", maxBuffer: 1 << 28 }); }
   catch (e) { code = e.status ?? 1; out = String(e.stdout || "") + String(e.stderr || ""); }
   const warned = /\bwarning/.test(out) && !/0 warnings/.test(out);
   const okExit = code === wantExit, okWarn = warned === wantWarn;

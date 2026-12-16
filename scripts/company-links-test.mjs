@@ -41,7 +41,7 @@ function run(obj) {
   const f = path.join(dir, "t.json");
   writeFileSync(f, JSON.stringify(obj, null, 1));
   try {
-    return { code: 0, out: execFileSync("node", [CHECK, f], { encoding: "utf8" }) };
+    return { code: 0, out: execFileSync("node", [CHECK, f], { encoding: "utf8", maxBuffer: 1 << 28 }) };
   } catch (e) {
     return { code: e.status ?? 1, out: (e.stdout || "") + (e.stderr || "") };
   }
@@ -106,7 +106,7 @@ must("no benefits link at all passes", mut((c) => { delete c.benefits; }), false
 /* and the committed file itself must be valid, or the suite is testing a
  * fixture while the real data rots */
 const r = (() => {
-  try { return { code: 0, out: execFileSync("node", [CHECK], { encoding: "utf8" }) }; }
+  try { return { code: 0, out: execFileSync("node", [CHECK], { encoding: "utf8", maxBuffer: 1 << 28 }) }; }
   catch (e) { return { code: e.status ?? 1, out: (e.stdout || "") + (e.stderr || "") }; }
 })();
 if (r.code !== 0) { console.log("MISBEHAVED the committed data/company-links.json does not validate"); console.log(r.out); bad++; }
