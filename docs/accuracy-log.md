@@ -67353,3 +67353,21 @@ so the list is not the whole menu, and keeps the aggregate filer's attribution.
 **Found by rendering:** UPS was suppressed by a curated `data.js` list that
 this branch never shows. **Prevention:** fixtures in `schd-rowname-test`;
 smoke-test's aggregate-filer check caught a dropped attribution sentence.
+
+## 2026-12-16 — the RSI eval: production parser scored against hand-read filings
+
+**What was missing.** No harness scored the parser's seven reader-facing
+fields against a filing read by hand; the parser gate pins phrasings, the audit
+counts identities, and neither says "this plan's vesting answer is wrong".
+**The change.** `.claude/eval/` — `golden_set.json` (Lennar read in full;
+Waste Management, Southern Company; NRECA and Amazon marked OCR),
+`run_eval.mjs` (production `parse4i` + `extractPlanFeatures`, `lib-ledger`
+cells for state, `isConfident` sliced from fetch-4i), a baseline that only
+shrinks, and site-test wiring. `/improve`, two skills and
+`.claude/learnings.md` (an index, not a third log).
+**First run found three real defects:** Lennar's vesting published as
+"5-year schedule (shape not stated)" from a 1998 ESOP sentence where the notes
+state a 20/40/60/80/100 table; Lennar's loan program unextracted; Waste
+Management's asset-category totals published as a fund list.
+**Prevention.** Both precision checks shown to fire: a wrong golden value and
+a wrong-sentence quote anchor each turn the run red as a NEW failure.

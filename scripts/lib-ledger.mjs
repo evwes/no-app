@@ -147,7 +147,7 @@ const cell = (state, why, value) => ({ state, why, value: value === undefined ? 
  * one code with two incompatible meanings. See `contributionsCell`. */
 const NOTES_FIELDS = new Set(["match", "vesting", "lineup", "fees", "performance"]);
 
-function custodianCell(plan) {
+export function custodianCell(plan) {
   if (plan.recordkeeper) return cell("published", "named in the filing", plan.recordkeeper);
   /* ABSENT rather than impossible, but the REASON STRING USED TO OVER-PROMISE
    * AND THIS IS WHERE THE 9.45M CAME FROM.
@@ -188,7 +188,7 @@ function custodianCell(plan) {
  * member is Dollar General (193,089 readers), which files the §103(a)(3)(C)
  * opinion, the statements and the 4i schedule and no notes at all.
  * Re-derive with `scripts/lib-plannote.mjs`. */
-function matchCell(plan, ft) {
+export function matchCell(plan, ft) {
   if (plan.sf) return cell("impossible", "short form: no audited notes by law");
   if (!ft) return cell("absent", "no features extracted from the attachment — 86% of these readers (1.83M / 4,736 plans) have NO plan-description note in the public copy, so there is nothing to parse; the parser-addressable remainder is 256,305 readers / 145 plans (measured 2026-11-22)");
   if (ft.match) return cell("published", "formula stated", ft.match);
@@ -244,7 +244,7 @@ function matchCell(plan, ft) {
   return cell("absent", "attachment read, no match statement found — and most of it is NOT parser work: of 3,783 plans / 6.37M readers whose notes carry the match vocabulary, only 731 plans / 1.35M have a sentence `matchQuoteOk` would publish at all (5.03M / 3,052 have none, a ceiling); a further 9.46M / 5,071 have notes SILENT on a match and 1.63M / 1,728 have no plan-description note in the public copy (re-derived 2026-11-24 over 98.5% of the bucket)");
 }
 
-function vestingCell(plan, ft) {
+export function vestingCell(plan, ft) {
   if (plan.sf) return cell("impossible", "short form: no audited notes by law");
   /* the identical population and the identical cause — see matchCell above */
   if (!ft) return cell("absent", "no features extracted from the attachment — 86% of these readers (1.83M / 4,736 plans) have NO plan-description note in the public copy, so there is nothing to parse; the parser-addressable remainder is 256,305 readers / 145 plans (measured 2026-11-22)");
@@ -294,7 +294,7 @@ function vestingCell(plan, ft) {
  * evidence, every unknown here stays unknown, and the cell never asserts a
  * `false`. A wrong "no" would tell an advisor a plan has no Roth when it does,
  * which is worse than silence. */
-function contributionsCell(plan, ft) {
+export function contributionsCell(plan, ft) {
   const codes = String(plan.codes || "");
   const roth = !!(ft && ft.roth);
   const afterTax = !!(ft && ft.afterTax);

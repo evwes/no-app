@@ -767,6 +767,21 @@ costs a night.
   the default branch and would commit data straight to main, turning the
   "check main for data-bot commits before mirroring" hazard into a nightly one.
 
+## RSI loop (2026-12-16) — `/improve`, the eval, and the learnings index
+
+- **Before changing extraction logic, read `.claude/learnings.md`** (a short
+  index into accuracy-log / closed-classes) and the skill for the layer:
+  `parse-audit-notes` (match, vesting, contributions, loans, brokerage) or
+  `parse-schedule-h` (4i fund list, reconciliation, typing, tickers).
+- **`node .claude/eval/run_eval.mjs`** scores the PRODUCTION parser on
+  hand-read filings in `.claude/eval/golden_set.json` (text cached in
+  `.claude/eval/text/`): Precision, Coverage, Quote %, Reconcile %, Holdbacks.
+  It fails on any failure not in `baseline.json`; the baseline only shrinks.
+  Golden entries are READ BY HAND — never copied from our own output.
+- **`/improve`** (`.claude/commands/improve.md`) is one cycle: baseline → pin →
+  smallest change → re-run → keep only if no new failure and the score rises,
+  else revert and log under Rejected Edits.
+
 ## Operating protocol (hard-learned)
 
 *The method rules below carry the general lessons; this section is the owner's

@@ -42,6 +42,11 @@ on:
             "scripts/lib-comparable-guard.mjs", "scripts/comparable-guard-test.mjs",
             # the Schedule D row-name join: its gate and its differential
             "scripts/schd-rowname-test.mjs", "scripts/schd-name-diff.mjs",
+            # the RSI eval: golden set, cached texts, harness, baseline
+            ".claude/eval/**",
+            # run_eval slices fetch-4i's isConfident, so the publish band
+            # changing must re-run it
+            "scripts/fetch-4i.mjs",
             "scripts/fund-facts-ingest.mjs",
             # the ISSUER-PAGE extractor and its tether. The tether's own
             # workflow (fund-facts.yml) is dispatch-only, so without these two
@@ -587,6 +592,10 @@ jobs:
       # its trustee, and never fed to the ticker or fee resolvers.
       - name: A Schedule D name appears only on a row that names no fund
         run: node scripts/schd-rowname-test.mjs
+      # THE RSI RATCHET (2026-12-16): the production parser scored against
+      # hand-read filings. Fails on any failure not in the known baseline.
+      - name: RSI eval — no failure beyond the known baseline
+        run: node .claude/eval/run_eval.mjs
       # THE FEE MUST COME FROM ITS OWN COLUMN, NOT FROM THE DAY'S QUOTE. The
       # issuer page puts every label first and every value after, so a
       # label-proximity read returns the price change: it gave FXAIX 0.37%

@@ -1,0 +1,113 @@
+{
+  "_schema": "Ground truth READ BY HAND against each filing's PDF. One entry per filing. Assert ONLY what was read: a field absent from `fields` is not scored. States: published (value + quote anchors), withheld (the page must NOT state a definitive answer), partial (the filing's own wording only, e.g. code 2K), absent / not_stated (no claim may be made). `value_accept` lists every label that is TRUE of the filing; `quote_anchors` are verbatim phrases the published quote must contain (each whitespace-normalised), so a quote taken from the wrong sentence fails even when it occurs in the filing. `ocr: true` = production reads this filing through OCR; skipped unless run_eval --ocr. Add entries with `read_by` and `read_on`; never copy an expectation from our own output.",
+  "filings": [
+    {
+      "id": "lennar-401k",
+      "einpn": "954337490|002",
+      "ack": "20261014112652NAL0006264017001",
+      "sponsor": "Lennar Corporation",
+      "codes": "2E2F2G2J2K2R2S2T3H",
+      "assetsEOY": 1784476333,
+      "read_by": "claude (session 2026-12-16), notes pp. 5-7 and schedule of assets",
+      "read_on": "2026-12-16",
+      "fields": {
+        "recordkeeper": { "state": "published", "value_accept": ["Empower"], "evidence": "Schedule C names EMPOWER ANNUITY INSURANCE COMPANY" },
+        "match": {
+          "state": "published",
+          "value_accept": ["100% of the first 5% of pay"],
+          "quote_anchors": ["Company matching contributions were equal to 100% of participants’ Tax-Deferred Contributions"]
+        },
+        "vesting": {
+          "state": "published",
+          "value_accept": ["5-year graded schedule", "Graded schedule"],
+          "quote_anchors": ["Company contributions are vested as follows"],
+          "note": "20/40/60/80/100 table; a second 33/66/100 table covers CalAtlantic hires. The ESOP sentence ('fully vested after five years') is about the ESOP retired in 1998 and is NOT the plan's vesting schedule."
+        },
+        "roth": { "state": "published", "value_accept": [true], "quote_anchors": ["Roth Contributions"] },
+        "afterTax": {
+          "state": "published",
+          "value_accept": [true],
+          "quote_anchors": ["After-tax contributions are permitted", "After-tax contributions made to the Plan"]
+        },
+        "loans": { "state": "published", "value_accept": [true], "quote_anchors": ["allowed to borrow a maximum of 50%"] },
+        "brokerage": { "state": "published", "value_accept": [true], "evidence": "code 2R; 4i row Self-Directed Brokerage Account $13,789,417" },
+        "fundList": {
+          "state": "published",
+          "n": 31,
+          "sum": 1752146909,
+          "must_include": ["VANG INST 500 IDX D", "TRP RET HYB 2035 T14", "Self-Directed Brokerage Account"],
+          "note": "Sums to 98.2% of Schedule H assets; the gap is notes receivable and receivables."
+        }
+      }
+    },
+    {
+      "id": "waste-management-401k",
+      "einpn": "731309529|001",
+      "ack": "20261013121857NAL0004205171001",
+      "sponsor": "Waste Management, Inc.",
+      "codes": "2F2G2J2K2O2R2S2T3H",
+      "assetsEOY": 4949535174,
+      "read_by": "claude (session 2026-12-16)",
+      "read_on": "2026-12-16",
+      "fields": {
+        "brokerage": { "state": "published", "value_accept": [true], "evidence": "code 2R; 4i row Self-Directed Brokerage Account $136,555,218" },
+        "fundList": {
+          "state": "withheld",
+          "note": "The 4i is ASSET-CATEGORY TOTALS ('Common collective trust funds' $3.2B, 'Mutual funds' $282M) plus an address row ('Houston, Texas'). Category headings are not a fund list; Schedule D names the trusts inside the $3.2B (PIMCO, Lord Abbett Total Return Trust II, John Hancock Stable Value)."
+        }
+      }
+    },
+    {
+      "id": "southern-company-ess",
+      "einpn": "630274273|002",
+      "ack": "20260901100201NAL0007952833001",
+      "sponsor": "Southern Company Services, Inc.",
+      "codes": "2F2G2I2J2K2O2R2S2T3F3H",
+      "assetsEOY": 10251230939,
+      "read_by": "claude (session 2026-12-16)",
+      "read_on": "2026-12-16",
+      "fields": {
+        "fundList": {
+          "state": "published",
+          "must_include": ["SOUTHERN CO STOCK", "VANGUARD INSTL 500 IDX B", "VANGUARD INSTL 500 IDX B GM"],
+          "note": "Two classes per fund (B and GM). Schedule D reports each fund once as the SUM of its two classes (500 Index: 1,991,640,419 + 345,911,579 = 2,337,551,998 to the dollar), so a per-row Schedule D mismatch here is CORRECT."
+        }
+      }
+    },
+    {
+      "id": "nreca-401k",
+      "einpn": "530116145|444",
+      "ack": "20261013152856NAL0002078547001",
+      "sponsor": "National Rural Electric Cooperative Association",
+      "codes": "2C2E2F2G2J2K2R2T2X3F3H",
+      "assetsEOY": 19059100309,
+      "ocr": true,
+      "read_by": "claude (session 2026-12-16)",
+      "read_on": "2026-12-16",
+      "fields": {
+        "fundList": {
+          "state": "withheld",
+          "note": "Published menu was the trust's table of contents ('Corporate stocks (pages 54-164)', 'Preferred (pages 27-42)') plus OCR debris ('wa6o', 'NaBA'). Schedule D names the real funds (S&P 500 Index NL Series Fund Cl A, Coll Russell 1000 Growth/Value Index NL, ...)."
+        }
+      }
+    },
+    {
+      "id": "amazon-401k",
+      "einpn": "820544687|001",
+      "ack": "20261008124416NAL0016118003001",
+      "sponsor": "Amazon.Com Services, Llc",
+      "codes": "2G2J2K2S2T3H2E2R2F",
+      "assetsEOY": 44565538043,
+      "ocr": true,
+      "read_by": "claude (session 2026-12-16)",
+      "read_on": "2026-12-16",
+      "fields": {
+        "fundList": {
+          "state": "published",
+          "must_include": ["VANGUARD TARGET 2050"],
+          "note": "The 4i rounds to $1,000 (4,948,453,326 on Schedule D is 4,948,453,000 here); every fund agrees. A rounding mismatch is NOT a defect."
+        }
+      }
+    }
+  ]
+}

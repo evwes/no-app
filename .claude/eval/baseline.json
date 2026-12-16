@@ -1,0 +1,8 @@
+{
+ "_note": "Known failures. Only ever SHRINK this list: a key may be added only with an owner-visible reason in .claude/learnings.md.",
+ "failures": [
+  "lennar-401k:loans:miss",
+  "lennar-401k:vesting:wrong-value",
+  "waste-management-401k:fundList:published-wrongly"
+ ]
+}
