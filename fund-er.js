@@ -2499,6 +2499,35 @@ function vanguardIndexVehicleParts(n, house, type) {
     key: `vanguard::${line[0]}-trust-unit-${cls[1].toLowerCase()}` };
 }
 
+/* VANGUARD RETIREMENT SAVINGS TRUST — the stable value CIT (2026-12-16).
+ * Vanguard's workplace fund list publishes a dated NET ratio for each class
+ * (II 0.23, III 0.28, IV 0.33, V 0.38, VIII 0.53, B-F 0.22-0.25, base 0.43), so
+ * the class a filing states IS the plan's price. 804 served rows / 3.63M
+ * readers named it with a blank fee. Read only a STATED class: a bare
+ * `Retirement Savings Trust` is refused rather than mapped to the base class,
+ * because filers drop the numeral and the base class is the dearest one.
+ * Every spelling in the regex is live: `Ret Sav Tr III`, `RET SAVINGS TR IV`,
+ * `Trst III`, and the OCR misread `Trust Ill`. A trailing `(i)` is a footnote,
+ * which is why the class must END at a boundary rather than run on. Letter
+ * classes must be UPPERCASE, like the index arm's bare letter. */
+const VG_RST = /\b(?:retirement|ret)\.?\s+(?:savings|sav)\.?\s+(?:trust|trst|tr)\.?\s+(viii|iii|ill|ii|iv|v|[b-f])(?=$|[\s(,])/i;
+const VG_RST_TYPE_REFUSED = /separate account|mutual fund|insurance|annuity/i;
+// eslint-disable-next-line no-unused-vars
+function vanguardRstVehicleParts(n, house, type) {
+  if (!VG_TRUST_FAMILY.test(house)) return null;
+  if (VG_RST_TYPE_REFUSED.test(String(type || ""))) return null;
+  /* `Vanguard Target Retirement Savings Trust III` is read as ambiguous, not
+   * fixed: no such product exists, and a damaged Target Retirement name is as
+   * likely as a damaged Retirement Savings one */
+  if (/\btarget\b|\btgt\b/i.test(n)) return null;
+  const m = n.match(VG_RST);
+  if (!m) return null;
+  let c = m[1];
+  if (c.length === 1 && !/^[B-F]$/.test(c)) return null;   /* lowercase = footnote */
+  c = c.toLowerCase() === "ill" ? "iii" : c.toLowerCase();
+  return { family: null, classStated: true, key: `vanguard::retirement-savings-trust-${c}` };
+}
+
 /* ONE DEFINITION OF THE FAMILY RELATION, called by both sides. The resolver
  * derives a family from a filed NAME; the asset generator has to group
  * PUBLISHED CLASS KEYS by family to build each band. Those are the same
@@ -2806,6 +2835,10 @@ function vehicleParts(name, iss, type) {
    * already gives. */
   const idx = vanguardIndexVehicleParts(n, house, type);
   if (idx && idx.key) return idx;
+  /* key-or-null like the index arm, asked after every older arm so it cannot
+   * move an answer one of them already gives */
+  const rst = vanguardRstVehicleParts(n, house, type);
+  if (rst && rst.key) return rst;
   /* Northern Trust is asked AFTER every older arm, keyed-answer-first like the
    * rest, so it cannot move an answer any of them already gives. Unlike the
    * Vanguard index arm it DOES return family-only objects — a band over its

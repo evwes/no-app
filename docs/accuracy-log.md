@@ -67394,3 +67394,29 @@ hit the 1 MB default buffer once fund-facts.js outgrew it.
 class stated, and this arm builds no band; and `Mid-Cap Growth Index Fund`
 (no share class stated, so VMGIX* is a comparable and carries no fee).
 **Prevention.** 9 fixtures + 4 single-protection mutations in vehicle-key-test.
+
+## 2026-12-16 — Vanguard's workplace fund list: Retirement Savings Trust priced, and a refresher that could not reach its own source
+**Owner pointed at** workplace.vanguard.com/fund-list (collective trusts). Its
+data is a public JSON array, `/fund-list/polaris/fundList`: 629 products, 210
+CITs, each with a dated NET ratio (`ADJEXPRTPC`) and a daily `CYTD` return. It
+agrees EXACTLY with every Vanguard index-trust fee already published.
+**Wrong #1 — a stale return nobody could see.** Five Total Bond trust entries
+were sourced from this endpoint on 2026-11-17 and never refreshed:
+`fund-vehicles-refresh` had no adapter for the host and filed them under "no
+adapter". Unit D sat at -1.41% "as of 2026-11-16" against +0.32% as of
+2026-12-15. Every figure carried its date, so nothing was FALSE — it was a
+month old. **Change:** a workplace adapter, matched on the EXACT recorded
+name, reading ADJEXPRTPC + daily CYTD. Dry run: fees identical on all five.
+**Wrong #2 — 3.16M readers with a blank fee the issuer publishes.** Vanguard
+Retirement Savings Trust (stable value) — 11 classes sourced by the fund-facts
+agent (II 0.23 … VIII 0.53, dated 2026-09-30) and a resolver arm reading only a
+STATED class. Differential: **601 rows / 603 plans / 3,158,767 readers /
+$13.2B gain a sourced fee + YTD; 0 changed, 0 tickers, 0 asterisks, 0 types.**
+All 110 distinct names read; one refused as ambiguous (`Vanguard Target
+Retirement Savings Trust III`). A bare `Retirement Savings Trust` keeps its
+blank: filers drop the numeral, and the base class is the DEAREST (0.43).
+A pre-existing must-not fixture (`VANGUARD RETIREMENT SAVINGS TRUST III` -> null)
+guarded the TARGET arm, not this one; it now expects the class it states.
+**Not acted on:** Target Retirement Growth trusts (launched 2026-12-03, no fee
+or return published yet; no filing can hold them).
+**Prevention.** 13 fixtures + 4 single-protection mutations in vehicle-key-test.

@@ -79,7 +79,9 @@ const SPECS = [
    * however many figures exist. FedEx files the same family WITH the class
    * ("... Trust II"), so the same menu shape resolves and must print. Two
    * specimens, one difference: whether the filing names the class. */
-  { key: "621721435|004", label: "FedEx", minFilled: 12, maxFilled: 20, starred: 12, vehicles: 12,
+  /* vehicles 12 -> 13 on 2026-12-16: FedEx's stable value row, `Vanguard
+   * Retirement Savings Trust II`, now prints that class's own sourced figure */
+  { key: "621721435|004", label: "FedEx", minFilled: 12, maxFilled: 20, starred: 12, vehicles: 13,
     why: "a Vanguard target-date trust menu that STATES its unit class — the rows that must print the trust's own figure" },
   /* A SECOND HOUSE, 2026-11-14. FedEx alone pins the mechanism against ONE
    * issuer's filed shapes, and the T. Rowe arm differs in every detail that

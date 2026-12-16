@@ -89,6 +89,43 @@ const ADAPTERS = [
       return Object.keys(out).length ? { fields: out } : { skip: "the source returned no usable figure" };
     },
   },
+  {
+    /* VANGUARD'S WORKPLACE FUND LIST (2026-12-16). One public JSON array of
+     * every Vanguard product, 210 collective trusts among them, each with an
+     * `expenseList` (ADJEXPRTPC = the NET ratio, dated by `startDate`) and a
+     * daily `CYTD` return dated by `effectiveDate`. 29 vehicles were sourced
+     * from it on 2026-11-17 and then never refreshed, because this script had
+     * no adapter for the host: Total Bond Unit D sat at -1.41% "as of
+     * 2026-11-16" while the list said +0.32% as of 2026-12-15. Matched by the
+     * EXACT recorded name — the list's own `fundFullName` — never by a
+     * pattern, so a refresh cannot move a figure onto a different class. */
+    host: "workplace.vanguard.com",
+    list: null,
+    async read(url, e) {
+      if (!this.list) {
+        const all = await getJson("https://workplace.vanguard.com/fund-list/polaris/fundList");
+        this.list = new Map();
+        for (const x of Array.isArray(all) ? all : []) if (x && x.fundFullName) this.list.set(x.fundFullName, x);
+      }
+      if (!this.list.size) return { skip: "the fund list returned nothing" };
+      const x = this.list.get(e.name);
+      if (!x) return { skip: "recorded name is not in Vanguard's fund list" };
+      const SRC = "https://workplace.vanguard.com/fund-list/polaris/fundList";
+      const out = {};
+      const adj = (x.expenseList || []).find((r) => r.code === "ADJEXPRTPC");
+      const er = adj ? Number(adj.percent) : NaN;
+      if (Number.isFinite(er) && er >= 0 && er <= 5 && adj.startDate) {
+        out.er = Math.round(er * 10000) / 10000; out.erAsOf = isoDay(adj.startDate); out.erSource = SRC;
+      }
+      const y = ((x.performanceReturnDataDaily || {}).returns || [])
+        .find((r) => r.returnPeriod === "CYTD" && r.returnClass === "RTOT");
+      const yv = y ? Number(y.returnPercent) : NaN;
+      if (Number.isFinite(yv) && yv >= -100 && yv <= 500 && y.effectiveDate) {
+        out.ytd = Math.round(yv * 100) / 100; out.ytdAsOf = isoDay(y.effectiveDate); out.ytdSource = SRC;
+      }
+      return Object.keys(out).length ? { fields: out } : { skip: "the source returned no usable figure" };
+    },
+  },
 ];
 
 async function getJson(url) {
@@ -114,7 +151,7 @@ for (const key of keys) {
   const ad = ADAPTERS.find((a) => a.host === host);
   if (!ad) { failedHost++; note(`no adapter for ${host} — source it by hand first`); continue; }
   n++;
-  const got = await ad.read(src);
+  const got = await ad.read(src, e);
   await sleep(150);                       // this is someone else's server
   if (got.skip) { skipped++; note(got.skip); continue; }
 

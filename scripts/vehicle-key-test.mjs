@@ -127,6 +127,20 @@ const CASES = [
    * the bare letter first reached: lowercase = footnote marker, separate
    * account = an insurer's wrapper, registered class word = a mutual fund. */
   ["VANG INST 500 IDX D", "Vanguard", "vanguard::institutional-500-index-trust-unit-d", "Collective trust"],
+  /* VANGUARD RETIREMENT SAVINGS TRUST, a STATED class only (2026-12-16) */
+  ["Vanguard Retirement Savings Trust III", "", "vanguard::retirement-savings-trust-iii", "Collective trust"],
+  ["VANGUARD RET SAV TR IV", "", "vanguard::retirement-savings-trust-iv", "Collective trust"],
+  ["Vanguard Retirement Savings Trust Ill", "", "vanguard::retirement-savings-trust-iii", "Collective trust"],
+  ["Retirement Savings Trust II (i)", "Vanguard", "vanguard::retirement-savings-trust-ii", "Collective trust"],
+  ["Vanguard Retirement Savings TR VIII", "", "vanguard::retirement-savings-trust-viii", "Collective trust"],
+  ["Vanguard Retirement Sav Trust C", "", "vanguard::retirement-savings-trust-c", "Collective trust"],
+  ["Vanguard Retirement Savings Trust", "", null, "Collective trust"],        // no class: never the base class
+  ["Vanguard Retirement Savings Trust Fund", "", null, "Collective trust"],
+  ["Retirement Savings Trust III", "", null, "Collective trust"],             // no Vanguard anywhere
+  ["Vanguard Retirement Savings Trust IV", "", null, "Pooled separate account"],
+  ["Retirement Savings Trust V", "Vanguard", null, "Mutual fund"],
+  ["Vanguard Target Retirement Savings Trust III", "", null, "Collective trust"],
+  ["Vanguard Retirement Savings Trust c", "", null, "Collective trust"],
   ["VG IS EXT MKT IDX D", "Vanguard", "vanguard::institutional-extended-market-index-trust-unit-d", "Collective trust"],
   ["VANGUARD TOTAL BOND MRKT IDX C", "", "vanguard::institutional-total-bond-market-index-trust-unit-c", "Collective trust"],
   ["VANG INST 500 IDX D", "Vanguard", null, "Mutual fund"],
@@ -193,7 +207,9 @@ const CASES = [
    * target-date row and the class token `Trust III` is the savings trust's.
    * It published nothing only because Trust III vintages are dormant. */
   ["Savings Trust III Vanguard Tgt Retire 2020", "", null],
-  ["VANGUARD RETIREMENT SAVINGS TRUST III", "", null],               // no vintage either
+  /* pinned null so the TARGET arm could not claim it (no vintage); since
+   * 2026-12-16 its own arm answers, with the class it actually states */
+  ["VANGUARD RETIREMENT SAVINGS TRUST III", "", "vanguard::retirement-savings-trust-iii"],
   /* ---- T. ROWE'S INCOME SERIES IS A DIFFERENT PRODUCT FROM THE DATED ONE,
    * and the resolver published the dated one's fee and return on its rows
    * until 2026-11-17. Found by a seeded draw over the band population, then
@@ -373,6 +389,20 @@ const MUTATIONS = [
     "  const cls = n.match(VG_IDX_UNIT_CLASS)\n",
     '  const cls = ["", "a"] || n.match(VG_IDX_UNIT_CLASS)\n'),
     "Vanguard Institutional 500 Index Trust", null],
+  /* each Retirement Savings Trust refusal, alone (2026-12-16) */
+  ["RST refuses a separate account", (t) => t.replace(
+    "const VG_RST_TYPE_REFUSED = /separate account|", "const VG_RST_TYPE_REFUSED = /^$x|"),
+    "Vanguard Retirement Savings Trust IV", null, "", "Pooled separate account"],
+  ["RST refuses a Target name", (t) => t.replace(
+    "if (/\\btarget\\b|\\btgt\\b/i.test(n)) return null;", ""),
+    "Vanguard Target Retirement Savings Trust III", null, "", "Collective trust"],
+  ["RST letter class must be uppercase", (t) => t.replace(
+    "if (c.length === 1 && !/^[B-F]$/.test(c)) return null;", ""),
+    "Vanguard Retirement Savings Trust c", null, "", "Collective trust"],
+  ["RST needs Vanguard in the house", (t) => t.replace(
+    "function vanguardRstVehicleParts(n, house, type) {\n  if (!VG_TRUST_FAMILY.test(house)) return null;",
+    "function vanguardRstVehicleParts(n, house, type) {"),
+    "Retirement Savings Trust III", null, "", "Collective trust"],
   /* each refusal of the BARE trailing letter, alone (2026-12-16) */
   ["bare letter needs a pooled type cell", (t) => t.replace(
     "(VEHICLE_TYPE_IS_TRUST.test(t) && !VG_IDX_TAIL_TYPE_REFUSED", "(true && !VG_IDX_TAIL_TYPE_REFUSED"),

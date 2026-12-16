@@ -16493,7 +16493,7 @@ const FUND_FACTS = {
  * the unit class the figure is quoted for -- the page prints it, because "0.055%" means
  * nothing without saying which class of the trust it prices.
  *
- * 698 vehicles · 698 with an expense ratio · 443 with a YTD return · 451 with a trailing return
+ * 709 vehicles · 709 with an expense ratio · 451 with a YTD return · 451 with a trailing return
  */
 const FUND_VEHICLES = {
  "northern-trust::acwi-ex-us-trust-class-nl1":{"er":0.19,"erAsOf":"2026-09-30","cls":"Tier 1 (Non-Lending)"},
@@ -17115,6 +17115,17 @@ const FUND_VEHICLES = {
  "vanguard::institutional-total-stock-market-index-trust-unit-b":{"er":0.008,"erAsOf":"2025-12-31","ytd":3.67,"ytdAsOf":"2026-12-14","r1y":8.7,"rAsOf":"2026-11-30","cls":"Unit B"},
  "vanguard::institutional-total-stock-market-index-trust-unit-c":{"er":0.01,"erAsOf":"2025-12-31","ytd":3.67,"ytdAsOf":"2026-12-14","r1y":8.7,"rAsOf":"2026-11-30","cls":"Unit C"},
  "vanguard::institutional-total-stock-market-index-trust-unit-d":{"er":0.012,"erAsOf":"2025-12-31","ytd":3.67,"ytdAsOf":"2026-12-14","r1y":8.69,"rAsOf":"2026-11-30","cls":"Unit D"},
+ "vanguard::retirement-savings-trust":{"er":0.43,"erAsOf":"2026-09-30","ytd":2.8,"ytdAsOf":"2026-12-15","cls":"Trust"},
+ "vanguard::retirement-savings-trust-b":{"er":0.22,"erAsOf":"2026-09-30","ytd":3.01,"ytdAsOf":"2026-12-15","cls":"Trust B"},
+ "vanguard::retirement-savings-trust-c":{"er":0.25,"erAsOf":"2026-09-30","ytd":2.98,"ytdAsOf":"2026-12-15","cls":"Trust C"},
+ "vanguard::retirement-savings-trust-d":{"er":0.23,"erAsOf":"2026-06-30","cls":"Trust D"},
+ "vanguard::retirement-savings-trust-e":{"er":0.25,"erAsOf":"2026-09-30","cls":"Trust E"},
+ "vanguard::retirement-savings-trust-f":{"er":0.25,"erAsOf":"2026-09-30","cls":"Trust F"},
+ "vanguard::retirement-savings-trust-ii":{"er":0.23,"erAsOf":"2026-09-30","ytd":3,"ytdAsOf":"2026-12-15","cls":"Trust II"},
+ "vanguard::retirement-savings-trust-iii":{"er":0.28,"erAsOf":"2026-09-30","ytd":2.95,"ytdAsOf":"2026-12-15","cls":"Trust III"},
+ "vanguard::retirement-savings-trust-iv":{"er":0.33,"erAsOf":"2026-09-30","ytd":2.9,"ytdAsOf":"2026-12-15","cls":"Trust IV"},
+ "vanguard::retirement-savings-trust-v":{"er":0.38,"erAsOf":"2026-09-30","ytd":2.85,"ytdAsOf":"2026-12-15","cls":"Trust V"},
+ "vanguard::retirement-savings-trust-viii":{"er":0.53,"erAsOf":"2026-09-30","ytd":2.7,"ytdAsOf":"2026-12-15","cls":"Trust VIII"},
  "vanguard::target-retirement-2020-trust-a":{"er":0.0375,"erAsOf":"2026-03-31","ytd":2.27,"ytdAsOf":"2026-12-14","r1y":3.53,"rAsOf":"2026-11-30","cls":"Trust A"},
  "vanguard::target-retirement-2020-trust-ct":{"er":0.045,"erAsOf":"2026-03-31","r1y":3.53,"r3y":9.1,"r5y":4.17,"r10y":6.7,"rAsOf":"2026-11-30","cls":"Trust CT"},
  "vanguard::target-retirement-2020-trust-i":{"er":0.065,"erAsOf":"2026-03-31","ytd":2.24,"ytdAsOf":"2026-12-14","r1y":3.5,"r3y":9.07,"r5y":4.15,"r10y":6.68,"rAsOf":"2026-11-30","cls":"Trust I"},
@@ -17201,7 +17212,7 @@ const FUND_VEHICLES = {
  * The cls field lists them, because a range over a subset does not bound the
  * family and the page must say what it is quoting rather than imply more.
  *
- * 81 families · 68 with a YTD band · 68 with a trailing-return band
+ * 82 families · 69 with a YTD band · 68 with a trailing-return band
  */
 const FUND_VEHICLE_BANDS = {
  "northern-trust::acwi-ex-us":{"erLo":0.06,"erHi":0.19,"erAsOf":"2026-09-30","cls":["Tier 1 (Non-Lending)","Tier 2 (Non-Lending)","Tier 3 (Non-Lending)","Tier 4 (Non-Lending)","Tier 5 (Non-Lending)"]},
@@ -17272,6 +17283,7 @@ const FUND_VEHICLE_BANDS = {
  "t-rowe-price::retirement-blend-2060":{"erLo":0.14,"erHi":0.21,"erAsOf":"2026-05-01","cls":["Class A","Class B","Class C","Class D","Class E","Class F","Class G","Class H","Class I","Class J"],"ytdLo":12.13,"ytdHi":12.22,"ytdAsOf":"2026-09-30","ytdN":9,"r1yLo":15.56,"r1yHi":15.68,"r1yAsOf":"2026-09-30","r1yN":9,"r3yLo":20.02,"r3yHi":20.09,"r3yAsOf":"2026-09-30","r3yN":9,"r5yLo":10.33,"r5yHi":10.41,"r5yAsOf":"2026-09-30","r5yN":9},
  "t-rowe-price::retirement-blend-2065":{"erLo":0.14,"erHi":0.21,"erAsOf":"2026-05-01","cls":["Class A","Class B","Class C","Class D","Class E","Class F","Class G","Class H","Class I","Class J"],"ytdLo":12.08,"ytdHi":12.2,"ytdAsOf":"2026-09-30","ytdN":9,"r1yLo":15.51,"r1yHi":15.65,"r1yAsOf":"2026-09-30","r1yN":9,"r3yLo":19.78,"r3yHi":20.09,"r3yAsOf":"2026-09-30","r3yN":9,"r5yLo":10.27,"r5yHi":10.44,"r5yAsOf":"2026-09-30","r5yN":9},
  "t-rowe-price::retirement-blend-2070":{"erLo":0.14,"erHi":0.21,"erAsOf":"2026-05-01","cls":["Class A","Class B","Class C","Class D","Class E","Class F","Class G","Class H","Class I","Class J"],"ytdLo":12.1,"ytdHi":12.21,"ytdAsOf":"2026-09-30","ytdN":9,"r1yLo":15.44,"r1yHi":15.64,"r1yAsOf":"2026-09-30","r1yN":9},
+ "vanguard::retirement-savings":{"erLo":0.22,"erHi":0.53,"erAsOf":"2026-06-30","cls":["Trust B","Trust C","Trust D","Trust E","Trust F","Trust II","Trust III","Trust IV","Trust V","Trust VIII"],"ytdLo":2.7,"ytdHi":3.01,"ytdAsOf":"2026-12-15","ytdN":7},
  "vanguard::target-retirement-2020":{"erLo":0.0375,"erHi":0.075,"erAsOf":"2026-03-31","cls":["Trust A","Trust CT","Trust I","Trust II","Trust Plus","Trust Select"],"ytdLo":2.22,"ytdHi":2.27,"ytdAsOf":"2026-12-14","ytdN":5,"r1yLo":3.5,"r1yHi":3.53,"r1yAsOf":"2026-11-30","r1yN":6,"r3yLo":9.07,"r3yHi":9.1,"r3yAsOf":"2026-11-30","r3yN":5,"r5yLo":4.14,"r5yHi":4.17,"r5yAsOf":"2026-11-30","r5yN":5,"r10yLo":6.67,"r10yHi":6.7,"r10yAsOf":"2026-11-30","r10yN":5},
  "vanguard::target-retirement-2025":{"erLo":0.0375,"erHi":0.075,"erAsOf":"2026-03-31","cls":["Trust A","Trust CT","Trust I","Trust II","Trust Plus","Trust Select"],"ytdLo":2.61,"ytdHi":2.65,"ytdAsOf":"2026-12-14","ytdN":5,"r1yLo":4.73,"r1yHi":4.76,"r1yAsOf":"2026-11-30","r1yN":6,"r3yLo":10.94,"r3yHi":10.98,"r3yAsOf":"2026-11-30","r3yN":5,"r5yLo":5.28,"r5yHi":5.31,"r5yAsOf":"2026-11-30","r5yN":5,"r10yLo":7.77,"r10yHi":7.8,"r10yAsOf":"2026-11-30","r10yN":5},
  "vanguard::target-retirement-2030":{"erLo":0.0375,"erHi":0.075,"erAsOf":"2026-03-31","cls":["Trust A","Trust CT","Trust I","Trust II","Trust Plus","Trust Select"],"ytdLo":2.76,"ytdHi":2.83,"ytdAsOf":"2026-12-14","ytdN":5,"r1yLo":5.53,"r1yHi":5.56,"r1yAsOf":"2026-11-30","r1yN":6,"r3yLo":12.21,"r3yHi":12.24,"r3yAsOf":"2026-11-30","r3yN":5,"r5yLo":6.11,"r5yHi":6.14,"r5yAsOf":"2026-11-30","r5yN":5,"r10yLo":8.59,"r10yHi":8.62,"r10yAsOf":"2026-11-30","r10yN":5},
