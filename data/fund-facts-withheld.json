@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
@@ -2140,6 +2140,19 @@
     }
    ]
   },
+  "PCEKX": {
+   "rows": 1,
+   "readers": 518,
+   "plans": 1,
+   "sourceName": "Pioneer Core Equity Fund: Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Victory Pioneer Core Equity R6"
+    }
+   ]
+  },
   "VSGAX": {
    "rows": 1,
    "readers": 454,
@@ -2189,6 +2202,19 @@
      "n": 1,
      "cls": "r",
      "name": "SmartRetirement 2060 Fund Class R 5"
+    }
+   ]
+  },
+  "AUIAX": {
+   "rows": 1,
+   "readers": 406,
+   "plans": 1,
+   "sourceName": "AB EQUITY INCOME FUND INC — Class A",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "ab",
+     "name": "Class AB Equity Income Fund Class A"
     }
    ]
   },
@@ -2301,6 +2327,19 @@
     }
    ]
   },
+  "NWXRX": {
+   "rows": 1,
+   "readers": 335,
+   "plans": 1,
+   "sourceName": "Nationwide Small Cap Index Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Small Cap Index Inst"
+    }
+   ]
+  },
   "GIXIX": {
    "rows": 1,
    "readers": 328,
@@ -2373,6 +2412,19 @@
      "n": 1,
      "cls": "r6",
      "name": "Principal Real Estate Securities Instl R6"
+    }
+   ]
+  },
+  "NWXQX": {
+   "rows": 1,
+   "readers": 280,
+   "plans": 1,
+   "sourceName": "Nationwide Mid Cap Market Index Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "NATIONWIDE MID CAP MARKET INDEX INSTL"
     }
    ]
   },
@@ -2490,6 +2542,58 @@
      "n": 1,
      "cls": "admiral",
      "name": "Admiral Share DFA Real Estate Securities Portfolio"
+    }
+   ]
+  },
+  "NWWIX": {
+   "rows": 1,
+   "readers": 247,
+   "plans": 1,
+   "sourceName": "Nationwide Investor Destinations Moderately Aggressive Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Investor Destinations Moderately Aggressive Instl"
+    }
+   ]
+  },
+  "NWWLX": {
+   "rows": 1,
+   "readers": 247,
+   "plans": 1,
+   "sourceName": "Nationwide Investor Destinations Conservative Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Investor Destinations Conservative Instl"
+    }
+   ]
+  },
+  "NWWKX": {
+   "rows": 1,
+   "readers": 247,
+   "plans": 1,
+   "sourceName": "Nationwide Investor Destinations Moderately Conservative Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Investor Destinations Moderately Conservative Instl"
+    }
+   ]
+  },
+  "MAUKX": {
+   "rows": 1,
+   "readers": 240,
+   "plans": 1,
+   "sourceName": "Pioneer Multi-Asset Ultrashort Income Fund: Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Victory Pioneer Multi-Asset Ultrashort Income Fund Class R6"
     }
    ]
   },
@@ -2948,6 +3052,19 @@
     }
    ]
   },
+  "NWWJX": {
+   "rows": 1,
+   "readers": 121,
+   "plans": 1,
+   "sourceName": "Nationwide Investor Destinations Moderate Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Investor Destinations Moderate Institutional Fund"
+    }
+   ]
+  },
   "JOBYX": {
    "rows": 1,
    "readers": 117,
@@ -3036,6 +3153,19 @@
      "n": 1,
      "cls": "a",
      "name": "JP Morga n SmartReti rement Bl end 2045 Fund Cl a s s R6"
+    }
+   ]
+  },
+  "JBYSX": {
+   "rows": 1,
+   "readers": 117,
+   "plans": 1,
+   "sourceName": "JPMorgan SmartRetirement* Blend 2025 Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "JP Morga n SmartReti rement Bl end 2025 Fund Cl a s s R6"
     }
    ]
   }
