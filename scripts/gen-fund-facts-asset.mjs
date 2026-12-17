@@ -191,10 +191,17 @@ function trailingOut(key, f) {
  * *A measurement built to keep a gate honest is allowed to veto the gate.*
  */
 const out = {};
+const successorOf = {};
 const skipped = [];
 let withCls = 0;
 for (const [tk, f] of Object.entries(funds)) {
   const e = {};
+  /* A MERGED CLASS POINTS AT ITS SUCCESSOR (2026-12-17): the page keeps the
+   * filed ticker and prints the successor's own figures under "merged into".
+   * Resolved after this loop, once the successor's entry is known to ship. */
+  if (f.successor && ["merged", "renamed"].includes(f.status) && /^https?:\/\//.test(String(f.statusSource || ""))) {
+    successorOf[String(tk).toUpperCase()] = String(f.successor).toUpperCase(); continue;
+  }
   /* The same refusals the checker applies, repeated HERE rather than trusted,
    * because this file is what a reader sees and the JSON is edited by hand and
    * by an agent. A generator that trusts its input publishes its input's
@@ -224,6 +231,12 @@ for (const [tk, f] of Object.entries(funds)) {
   if (cls) { e.cls = cls; withCls++; }
   out[String(tk).toUpperCase()] = e;
 }
+
+for (const [tk, to] of Object.entries(successorOf)) {
+  if (out[to] && !out[tk]) out[tk] = { into: to };
+  else skipped.push(`${tk}(successor ${to} unpublished)`);
+}
+console.log(`merged classes pointing at a published successor: ${Object.values(out).filter((e) => e.into).length}`);
 
 /* ---- VEHICLES: a collective trust that DOES have a published price -------
  *

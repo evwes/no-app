@@ -113,6 +113,17 @@ for (const [ticker, f] of Object.entries(funds)) {
     if (!["merged", "closed", "renamed"].includes(f.status)) bad(`status ${f.status} is not merged/closed/renamed`);
     if (!isUrl(f.statusSource)) bad("status has no statusSource URL");
   }
+  /* `successor` (2026-12-17): the ticker a MERGED or RENAMED class became,
+   * as stated in the filing at statusSource. The page shows the successor's
+   * own sourced figures under "merged into <successor>", so the successor must
+   * be an entry here and may not itself carry figures of this entry. */
+  if (f.successor !== undefined) {
+    if (!["merged", "renamed"].includes(f.status)) bad("successor needs status merged or renamed");
+    if (typeof f.successor !== "string" || f.successor !== f.successor.toUpperCase() || !funds[f.successor]) bad(`successor ${f.successor} is not a ticker entry in this file`);
+    else if (f.successor === ticker) bad("successor is the entry itself");
+    else if (funds[f.successor].successor) bad(`successor ${f.successor} is itself merged — point at the final class`);
+    if (f.er !== undefined || f.ytd !== undefined) bad("an entry with a successor must not carry its own er/ytd — the page shows the successor's");
+  }
   /* `matchGrade` / `matchWhy` record HOW the filed fund name was tied to this
    * ticker, added 2026-11-04 when `fund-facts-issuer.mjs` began resolving names
    * through `sec-funds.json`. They are provenance about OUR inference, not a
@@ -132,7 +143,7 @@ for (const [ticker, f] of Object.entries(funds)) {
    * match rather than the last one written. */
   if (f.filedNames !== undefined && !(Number.isInteger(f.filedNames) && f.filedNames >= 1)) bad(`filedNames ${f.filedNames} is not a positive integer`);
   for (const k of Object.keys(f)) if (!["name", "er", "erAsOf", "erSource", "ytd", "ytdAsOf", "ytdSource", "source", "updated",
-    "status", "statusSource", "note", "matchGrade", "matchWhy", "filedNames",
+    "status", "statusSource", "successor", "note", "matchGrade", "matchWhy", "filedNames",
     /* trailing returns, 2026-11-06 — annualised, each dated and sourced */
     "returnBasis", "inception",
     "r1y", "r1yAsOf", "r1ySource", "r3y", "r3yAsOf", "r3ySource",

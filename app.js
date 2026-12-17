@@ -5110,8 +5110,16 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * *A guard and the claim it licenses are one change.* */
       let erSourced = null, ytdSourced = null, retSourced = null, vehicleCls = null, retVehicleCls = null;
       let vehicleSchd = false;   // the unit class was read off Schedule D, not the 4i name
+      /* A MERGED CLASS (2026-12-17). The filing names the class the plan held
+       * at year-end; where that class has since merged, data/fund-facts.json
+       * records the successor with the SEC filing that states it, and the
+       * generator ships `{into: <successor>}`. The row keeps the filed ticker
+       * and prints the successor's OWN sourced figures under "merged into",
+       * so the reader sees which class each number belongs to. */
+      let mergedInto = null;
       if (!star && tk && typeof FUND_FACTS === "object" && FUND_FACTS) {
-        const sf = FUND_FACTS[String(tk).toUpperCase()];
+        let sf = FUND_FACTS[String(tk).toUpperCase()];
+        if (sf && sf.into && FUND_FACTS[sf.into]) { mergedInto = sf.into; sf = FUND_FACTS[sf.into]; }
         const filedCls = sf && sf.cls ? shareClassToken(f && f.name) : null;
         const classConflict = !!(sf && sf.cls && filedCls && filedCls !== sf.cls);
         if (!classConflict) {
@@ -5321,7 +5329,8 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
            * so a reader can check every figure at the source. An asterisked
            * comparable is NOT linked: that page describes a different vehicle
            * than the one the plan holds. */
-          : `<div class="fund-ticker"><a class="tk-link" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(tk)}&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener" title="${esc(tk)} on SEC EDGAR — this share class's filings, prospectus and reports">${esc(tk)}</a></div>`) : ""}</td>
+          : `<div class="fund-ticker"><a class="tk-link" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(tk)}&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener" title="${esc(tk)} on SEC EDGAR — this share class's filings, prospectus and reports">${esc(tk)}</a></div>`
+            + (mergedInto ? `<div class="ret-asof" title="${esc(tk)} has merged; the fee and return shown are ${esc(mergedInto)}'s, the class its holders received">merged into <a class="tk-link" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(mergedInto)}&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">${esc(mergedInto)}</a></div>` : "")) : ""}</td>
         <td class="fund-type">${esc(shownType)}</td>
         <td class="num">${erShown != null
           ? erShown.toFixed(erShown < 0.1 ? 3 : 2) + "%"

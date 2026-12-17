@@ -232,14 +232,20 @@ function selftest() {
    *    correct BY CONSTRUCTION. If that ever stops being true the comment
    *    above is wrong and the number should be revisited. */
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  /* SEC N-PORT figures are dated at the MONTH-END they run through (May 31
+   * 2026 was a Sunday), by construction and by the owner's 2026-12-16
+   * decision, and the age arm already treats them separately — so the
+   * weekend claim is about the daily sources only. */
   let weekend = 0, dated = 0;
-  for (const d of store.values()) {
-    if (!d) continue;
+  for (const [t, d] of store) {
+    if (!d || (store.sec && store.sec.has(t))) continue;
     dated++;
     const n = new Date(d + "T00:00:00Z").getUTCDay();
     if (n === 0 || n === 6) weekend++;
   }
-  say(dated >= FLOOR, `calendar: ${dated.toLocaleString()} dated entries to judge the weekend claim on`);
+  /* With SEC month-end figures excluded the daily-sourced remainder is ~1,400
+   * (2026-12-17), so this arm's own floor is 1,000, not the asset's 5,000. */
+  say(dated >= 1000, `calendar: ${dated.toLocaleString()} dated entries to judge the weekend claim on`);
   say(weekend === 0,
     `calendar: ${weekend} of ${dated.toLocaleString()} figures are dated on a ${DOW[6]}/${DOW[0]} — 0 is what makes MAX_AGE=${MAX_AGE} a floor-plus-slack rather than a guess`);
 

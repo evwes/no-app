@@ -191,6 +191,7 @@ ${rowBlock}
       vehicleCls: (typeof vehicleCls === "undefined" ? null : vehicleCls),
       sdNamed: (typeof sdNamed === "undefined" ? false : sdNamed),
       vehicleSchd: (typeof vehicleSchd === "undefined" ? false : vehicleSchd),
+      mergedInto: (typeof mergedInto === "undefined" ? null : mergedInto),
       /* typeof for the same reason as vehicleCls: a BEFORE side built from an
        * app.js predating the band does not declare it, and a bare reference is
        * a ReferenceError. An instrument that omits this field cannot see a

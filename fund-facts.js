@@ -5,7 +5,7 @@
  * for each lives in that JSON, by ticker. A figure here is SOURCED, not
  * estimated, which is the whole reason the page may print it without "est.".
  *
- * 17838 funds · 17363 with an expense ratio · 17352 with a YTD return · 13308 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
+ * 17839 funds · 17363 with an expense ratio · 17352 with a YTD return · 13308 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
  */
 const FUND_FACTS = {
  "AAA":{"er":0.19,"erAsOf":"2026-07-31","ytd":2.33,"ytdAsOf":"2026-06-30","ytdSec":1,"r1y":4.81,"r3y":5.86,"r5y":4.88,"rAsOf":"2026-10-31","cls":"o"},
@@ -5025,6 +5025,7 @@ const FUND_FACTS = {
  "FIUSX":{"er":1.11,"erAsOf":"2026-01-29","ytd":21.3,"ytdAsOf":"2026-06-30","ytdSec":1,"r1y":17.91,"r3y":17.87,"r5y":10.36,"r10y":10.2,"rAsOf":"2026-11-30","cls":"a"},
  "FIVA":{"er":0.18,"erAsOf":"2026-02-28","ytd":16.67,"ytdAsOf":"2026-07-31","ytdSec":1,"r1y":23.98,"r3y":24.58,"r5y":13.26,"rAsOf":"2026-10-31"},
  "FIVCX":{"er":1.86,"erAsOf":"2026-01-29","ytd":20.78,"ytdAsOf":"2026-06-30","ytdSec":1,"r1y":17.03,"r3y":16.99,"r5y":9.54,"r10y":9.38,"rAsOf":"2026-11-30","cls":"c"},
+ "FIVFX":{"into":"FICQX"},
  "FIVLX":{"er":0.8,"erAsOf":"2025-12-30","ytd":10.77,"ytdAsOf":"2026-07-31","ytdSec":1,"r1y":8.27,"r3y":18.12,"r5y":12.74,"r10y":9.49,"rAsOf":"2026-11-30"},
  "FIVQX":{"ytd":10.68,"ytdAsOf":"2026-07-31","ytdSec":1,"cls":"inst"},
  "FIVUX":{"er":0.86,"erAsOf":"2026-01-29","ytd":21.43,"ytdAsOf":"2026-06-30","ytdSec":1,"r1y":18.21,"r3y":18.17,"r5y":10.65,"r10y":10.52,"rAsOf":"2026-11-30","cls":"inst"},

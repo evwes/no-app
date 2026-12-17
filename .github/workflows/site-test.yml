@@ -22,7 +22,7 @@ on:
             # to the file ITSELF can trigger -- a gate the guarded file cannot
             # fire is indistinguishable from no gate.
             "data/fund-facts.json", "scripts/fund-facts-check.mjs",
-            "scripts/fund-facts-returns-test.mjs",
+            "scripts/fund-facts-returns-test.mjs", "scripts/fund-merged-test.mjs",
             # and the VEHICLE branch's own test. `vehicles` is where every
             # collective trust has to live and it held zero entries for its
             # whole life, so its rules were machinery nobody had ever run.
@@ -545,6 +545,8 @@ jobs:
       # network, writes only in the OS temp dir.
       - name: Trailing-return rules refuse a cumulative figure
         run: node scripts/fund-facts-returns-test.mjs
+      - name: A merged share class shows its successor's figures, labelled
+        run: node scripts/fund-merged-test.mjs
       # AND THE SAME, FOR THE SECTION THAT HAS NEVER HELD AN ENTRY. `vehicles`
       # is where every collective trust must live, because `funds` is keyed by
       # ticker and a trust has none. It has been validated and EMPTY, so its

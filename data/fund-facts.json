@@ -331732,6 +331732,15 @@
    "er": 0.8,
    "erAsOf": "2025-12-22",
    "erSource": "https://www.sec.gov/Archives/edgar/data/1035018/000119312525328925/0001193125-25-328925-index.htm"
+  },
+  "FIVFX": {
+   "name": "Fidelity International Capital Appreciation Fund",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/744822/000113322825003761/0001133228-25-003761-index.htm",
+   "successor": "FICQX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000019435&type=&dateb=&owner=include&count=40",
+   "note": "Merged in 2025 into Fidelity Advisor International Capital Appreciation Fund. The proxy (statusSource) states holders receive its Retail Class, created for the reorganization: FICQX, SEC class C000259428, named 'Fidelity International Capital Appreciation Fund', inception 1997-11-03 (FIVFX's). FIVFX filed no N-PORT after 2025-06-26 and is absent from the SEC ticker file; FICQX's N-PORT series begins 2025-08."
   }
  },
  "vehicles": {
