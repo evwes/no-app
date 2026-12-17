@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "why": "an exact SEC prospectus fee disagreeing with the published figure by more than 0.05 points — held, not promoted; read both receipts",
  "held": [
   {
@@ -163,6 +163,15 @@
    "published": 0.03,
    "publishedAsOf": "2026-06-29",
    "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/464288596"
+  },
+  {
+   "ticker": "DOCK",
+   "sec": 0.35,
+   "secAsOf": "2026-05-14",
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/2078265/000207826526000127/0002078265-26-000127-index.htm",
+   "published": 0.45,
+   "publishedAsOf": "2026-05-28",
+   "publishedSource": "https://fundresearch.fidelity.com/mutual-funds/summary/218946788"
   },
   {
    "ticker": "PLTD",
