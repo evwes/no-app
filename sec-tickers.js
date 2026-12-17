@@ -57311,4 +57311,4 @@ const SEC_TICKERS_PIN = {"key":"\u0000(*) Fidelity Freedom 2070","tk":"FRBDX"};
  * was not regenerated, so every key that change would add is silently
  * withheld — which is how 66 gain rows / 9,224 participants accumulated
  * unreported across five ships on 2026-10-11. */
-const SEC_TICKERS_CODE = "sha256:49451bc1416e4ffdb419706b4c50c1b4cc6a6c849e4d7d6b9e18522483d94587";
+const SEC_TICKERS_CODE = "sha256:e160da4aaa5bf098d225c54536e89ac06383785d48c4255643ba266ebe767063";
