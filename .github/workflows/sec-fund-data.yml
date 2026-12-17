@@ -16,7 +16,7 @@ name: SEC fund data (prospectus fees, N-PORT returns)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 11 7 * *"   # the 7th of each month, 06:37 Eastern (EST)
+    - cron: "37 11 5 * *"   # the 5th of each month, 06:37 Eastern (EST; 07:37 EDT)
 
 permissions:
   contents: write
