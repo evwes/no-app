@@ -5116,10 +5116,11 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * generator ships `{into: <successor>}`. The row keeps the filed ticker
        * and prints the successor's OWN sourced figures under "merged into",
        * so the reader sees which class each number belongs to. */
-      let mergedInto = null;
+      let mergedInto = null, liquidated = false;
       if (!star && tk && typeof FUND_FACTS === "object" && FUND_FACTS) {
         let sf = FUND_FACTS[String(tk).toUpperCase()];
         if (sf && sf.into && FUND_FACTS[sf.into]) { mergedInto = sf.into; sf = FUND_FACTS[sf.into]; }
+        if (sf && sf.closed) liquidated = true;
         const filedCls = sf && sf.cls ? shareClassToken(f && f.name) : null;
         const classConflict = !!(sf && sf.cls && filedCls && filedCls !== sf.cls);
         if (!classConflict) {
@@ -5237,7 +5238,10 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
           if (bf.ytdLo != null && bf.ytdAsOf) ytdDates.add(bf.ytdAsOf);
         }
       }
-      const erShown = erSourced ? erSourced.er : er;
+      /* A LIQUIDATED fund has no current fee: the name-pattern estimate would
+       * price a fund that no longer exists, so it is withdrawn (owner rule
+       * 2026-11-05: a fee shown to be wrong is blanked, not kept). */
+      const erShown = erSourced ? erSourced.er : (liquidated ? null : er);
       if (erSourced) sourcedAny = true;
       if (ytdSourced) ytdDates.add(ytdSourced.ytdAsOf);
       /* an SEC N-PORT YTD is COMPOUNDED here from filed monthly returns, so the
@@ -5330,6 +5334,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
            * comparable is NOT linked: that page describes a different vehicle
            * than the one the plan holds. */
           : `<div class="fund-ticker"><a class="tk-link" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(tk)}&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener" title="${esc(tk)} on SEC EDGAR — this share class's filings, prospectus and reports">${esc(tk)}</a></div>`
+            + (liquidated ? `<div class="ret-asof" title="${esc(tk)} was liquidated, per its SEC filings; it has no current fee or return">liquidated</div>` : "")
             + (mergedInto ? `<div class="ret-asof" title="${esc(tk)} has merged; the fee and return shown are ${esc(mergedInto)}'s, the class its holders received">merged into <a class="tk-link" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${encodeURIComponent(mergedInto)}&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">${esc(mergedInto)}</a></div>` : "")) : ""}</td>
         <td class="fund-type">${esc(shownType)}</td>
         <td class="num">${erShown != null

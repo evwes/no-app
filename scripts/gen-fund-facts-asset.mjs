@@ -202,6 +202,10 @@ for (const [tk, f] of Object.entries(funds)) {
   if (f.successor && ["merged", "renamed"].includes(f.status) && /^https?:\/\//.test(String(f.statusSource || ""))) {
     successorOf[String(tk).toUpperCase()] = String(f.successor).toUpperCase(); continue;
   }
+  /* A LIQUIDATED fund has no figure to show; the page says so instead of a
+   * blank, with the SEC filing in data/fund-facts.json as the receipt. */
+  if (f.status === "closed" && /^https?:\/\//.test(String(f.statusSource || ""))
+      && f.er == null && f.ytd == null) { out[String(tk).toUpperCase()] = { closed: 1 }; continue; }
   /* The same refusals the checker applies, repeated HERE rather than trusted,
    * because this file is what a reader sees and the JSON is edited by hand and
    * by an agent. A generator that trusts its input publishes its input's

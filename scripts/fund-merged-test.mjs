@@ -28,6 +28,15 @@ const m = row("International Capital Appreciation Fund", "Fidelity");
 say(m.tk === "FIVFX", `merged row keeps the filed ticker FIVFX (got ${m.tk})`);
 say(m.mergedInto === "FICQX", `merged row names its successor FICQX (got ${m.mergedInto})`);
 say(!!(m.ytdSourced && m.ytdSourced.ytd === facts.FICQX.ytd), `merged row prints FICQX's own YTD ${facts.FICQX.ytd} (got ${m.ytdSourced && m.ytdSourced.ytd})`);
+const lq = row("MassMutual US Government Money Market Fund", "");
+say(lq.tk === "MKSXX" && lq.liquidated === true, `liquidated fund is labelled (${lq.tk}, liquidated=${lq.liquidated})`);
+say(lq.erShown == null, `liquidated fund shows no fee — the pattern estimate is withdrawn (got ${lq.erShown})`);
+/* every merged entry must reach the browser as {into}, its successor shipped */
+const asset = readFileSync(path.join(ROOT, "fund-facts.js"), "utf8");
+for (const [tk, e] of Object.entries(facts)) if (e.successor) {
+  say(asset.includes(`"${tk}":{"into":"${e.successor}"}`) && new RegExp(`"${e.successor}":\\{"(er|ytd)`).test(asset),
+    `${tk} ships as {into: ${e.successor}} and ${e.successor} ships with a figure`);
+}
 const c = row("Vanguard 500 Index Admiral", "");
 say(c.tk === "VFIAX" && c.mergedInto === null, `control: an unmerged row has no successor (${c.tk}, ${c.mergedInto})`);
 

@@ -331741,6 +331741,157 @@
    "successor": "FICQX",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000019435&type=&dateb=&owner=include&count=40",
    "note": "Merged in 2025 into Fidelity Advisor International Capital Appreciation Fund. The proxy (statusSource) states holders receive its Retail Class, created for the reorganization: FICQX, SEC class C000259428, named 'Fidelity International Capital Appreciation Fund', inception 1997-11-03 (FIVFX's). FIVFX filed no N-PORT after 2025-06-26 and is absent from the SEC ticker file; FICQX's N-PORT series begins 2025-08."
+  },
+  "FZAAX": {
+   "name": "Fidelity Advisor Balanced Fund — Class Z",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/722574/000113322824006923/fabf-html8170_497.htm",
+   "successor": "FBAVX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FZAAX&type=&dateb=&owner=include&count=40",
+   "note": "Fidelity Advisor Balanced Fund merged into Fidelity Balanced Fund on or about 2024-10-25; each class received the corresponding class (statusSource)."
+  },
+  "FABLX": {
+   "name": "Fidelity Advisor Balanced Fund — Class A",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/722574/000113322824006923/fabf-html8170_497.htm",
+   "successor": "FBAOX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FABLX&type=&dateb=&owner=include&count=40",
+   "note": "As FZAAX: Class A -> Fidelity Balanced Fund's 'Fidelity Advisor Balanced Fund: Class A'."
+  },
+  "FAIOX": {
+   "name": "Fidelity Advisor Balanced Fund — Class I",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/722574/000113322824006923/fabf-html8170_497.htm",
+   "successor": "FBAUX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FAIOX&type=&dateb=&owner=include&count=40",
+   "note": "As FZAAX: Class I -> Fidelity Balanced Fund's 'Fidelity Advisor Balanced Fund: Class I'."
+  },
+  "ARWDX": {
+   "name": "One Choice 2025 Portfolio — R6 Class",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/1293210/000129321025000004/acaap03082024ocp2025497.htm",
+   "successor": "ARDTX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ARWDX&type=&dateb=&owner=include&count=40",
+   "note": "One Choice 2025 Portfolio reorganized into One Choice In Retirement Portfolio on or about 2025-06-13; holders received the corresponding class (statusSource). Last N-PORT 2025-06-27."
+  },
+  "ARWIX": {
+   "name": "One Choice 2025 Portfolio — Investor Class",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/1293210/000129321025000004/acaap03082024ocp2025497.htm",
+   "successor": "ARTOX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ARWIX&type=&dateb=&owner=include&count=40",
+   "note": "As ARWDX: Investor Class -> One Choice In Retirement Portfolio Investor Class."
+  },
+  "FGIZX": {
+   "name": "Fidelity Advisor Growth & Income Fund — Class Z",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/722574/000072257425000061/filing8352.htm",
+   "successor": "FGJEX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FGIZX&type=&dateb=&owner=include&count=40",
+   "note": "Fidelity Advisor Growth & Income Fund reorganized into Fidelity Growth & Income Portfolio (expected March 2025); each class received the corresponding class (statusSource). Last N-PORT 2025-04-25."
+  },
+  "FGIOX": {
+   "name": "Fidelity Advisor Growth & Income Fund — Class I",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/722574/000072257425000061/filing8352.htm",
+   "successor": "FGJDX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FGIOX&type=&dateb=&owner=include&count=40",
+   "note": "As FGIZX: Class I -> 'Fidelity Advisor Growth & Income Fund: Class I' of Fidelity Growth & Income Portfolio."
+  },
+  "MGRSX": {
+   "name": "MassMutual Growth Opportunities Fund — Class R5",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/916053/000113322824007529/mmsf-html8248_497.htm",
+   "successor": "MBCSX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MGRSX&type=&dateb=&owner=include&count=40",
+   "note": "Reorganized into MassMutual Blue Chip Growth Fund (expected 2024-09-23); 'shareholders of each class ... will receive shares of the same class' (statusSource)."
+  },
+  "MVUSX": {
+   "name": "MassMutual Fundamental Value Fund — Class R5",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/916053/000113322824007529/mmsf-html8248_497.htm",
+   "successor": "MDVSX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MVUSX&type=&dateb=&owner=include&count=40",
+   "note": "Reorganized into MassMutual Diversified Value Fund (expected 2024-09-23), same class (statusSource)."
+  },
+  "MFUFX": {
+   "name": "MassMutual Fundamental Value Fund — Class R4",
+   "updated": "2026-12-17",
+   "status": "merged",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/916053/000113322824007529/mmsf-html8248_497.htm",
+   "successor": "MDDRX",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MFUFX&type=&dateb=&owner=include&count=40",
+   "note": "As MVUSX: Class R4 -> MassMutual Diversified Value Fund Class R4."
+  },
+  "MKSXX": {
+   "name": "MassMutual U.S. Government Money Market Fund — Class R5",
+   "updated": "2026-12-17",
+   "status": "closed",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/927972/000113322825008346/mpf-efp17338_497.htm",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MKSXX&type=&dateb=&owner=include&count=40",
+   "note": "Liquidated in 2025 (statusSource refers to the liquidation of the Fund)."
+  },
+  "HAIGX": {
+   "name": "Harbor International Growth Fund — Institutional Class",
+   "updated": "2026-12-17",
+   "status": "closed",
+   "statusSource": "https://www.sec.gov/Archives/edgar/data/793769/000119312524200350/d637629d497.htm",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HAIGX&type=&dateb=&owner=include&count=40",
+   "note": "Liquidated; the liquidation was expected on 2024-10-23 (statusSource). Last N-PORT 2024-09-27."
+  },
+  "FBAVX": {
+   "name": "Fidelity Balanced Fund — Fidelity Advisor Balanced Fund: Class Z",
+   "updated": "2026-12-17",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000254531&type=&dateb=&owner=include&count=40",
+   "note": "Created from SEC data (N-PORT / prospectus Risk/Return) as the successor class of a merged fund (see the entry naming it); name from the SEC registry.",
+   "ytd": 9.88,
+   "ytdAsOf": "2026-05-31",
+   "ytdSource": "https://www.sec.gov/Archives/edgar/data/81205/000003540226004639/0000035402-26-004639-index.htm"
+  },
+  "FBAOX": {
+   "name": "Fidelity Balanced Fund — Fidelity Advisor Balanced Fund: Class A",
+   "updated": "2026-12-17",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000254532&type=&dateb=&owner=include&count=40",
+   "note": "Created from SEC data (N-PORT / prospectus Risk/Return) as the successor class of a merged fund (see the entry naming it); name from the SEC registry.",
+   "ytd": 9.69,
+   "ytdAsOf": "2026-05-31",
+   "ytdSource": "https://www.sec.gov/Archives/edgar/data/81205/000003540226004639/0000035402-26-004639-index.htm"
+  },
+  "FBAUX": {
+   "name": "Fidelity Balanced Fund — Fidelity Advisor Balanced Fund: Class I",
+   "updated": "2026-12-17",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000254529&type=&dateb=&owner=include&count=40",
+   "note": "Created from SEC data (N-PORT / prospectus Risk/Return) as the successor class of a merged fund (see the entry naming it); name from the SEC registry.",
+   "ytd": 9.82,
+   "ytdAsOf": "2026-05-31",
+   "ytdSource": "https://www.sec.gov/Archives/edgar/data/81205/000003540226004639/0000035402-26-004639-index.htm"
+  },
+  "FGJEX": {
+   "name": "Fidelity Growth & Income Portfolio — Fidelity Advisor Growth & Income Fund: Class Z",
+   "updated": "2026-12-17",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000256790&type=&dateb=&owner=include&count=40",
+   "note": "Created from SEC data (N-PORT / prospectus Risk/Return) as the successor class of a merged fund (see the entry naming it); name from the SEC registry.",
+   "ytd": 11.39,
+   "ytdAsOf": "2026-07-31",
+   "ytdSource": "https://www.sec.gov/Archives/edgar/data/754510/000003540226006170/0000035402-26-006170-index.htm"
+  },
+  "FGJDX": {
+   "name": "Fidelity Growth & Income Portfolio — Fidelity Advisor Growth & Income Fund: Class I",
+   "updated": "2026-12-17",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000256789&type=&dateb=&owner=include&count=40",
+   "note": "Created from SEC data (N-PORT / prospectus Risk/Return) as the successor class of a merged fund (see the entry naming it); name from the SEC registry.",
+   "ytd": 11.33,
+   "ytdAsOf": "2026-07-31",
+   "ytdSource": "https://www.sec.gov/Archives/edgar/data/754510/000003540226006170/0000035402-26-006170-index.htm"
   }
  },
  "vehicles": {

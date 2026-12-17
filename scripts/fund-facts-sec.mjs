@@ -53,10 +53,14 @@ for (const r of JSON.parse(readFileSync("sec-funds.json", "utf8")).funds || []) 
 if (REG_NAME.size < 10000) throw new Error(`sec-funds.json gave ${REG_NAME.size} names — a failed read`);
 
 const added = { tried: 0, created: 0, noSec: 0, noName: 0, nothing: 0 };
+/* A MERGED class's successor must be an entry (the checker requires it). Where
+ * it is not one yet, create it exactly as an asserted ticker is created. */
+const wantSucc = [...new Set(Object.values(funds).map((e) => e && e.successor).filter((t) => t && !funds[t]))];
 const ai = process.argv.indexOf("--add-from");
-if (ai > 0) {
-  const gaps = JSON.parse(readFileSync(process.argv[ai + 1], "utf8")).tickers;
+if (ai > 0 || wantSucc.length) {
+  const gaps = (ai > 0 ? JSON.parse(readFileSync(process.argv[ai + 1], "utf8")).tickers : []);
   if (!Array.isArray(gaps)) throw new Error("--add-from: no `tickers` array — wrong file");
+  for (const t of wantSucc) gaps.push({ tk: t, stale: null });
   for (const g of gaps) {
     if (g.stale !== null) continue;               /* only never-sourced */
     const tk = String(g.tk).toUpperCase();
@@ -71,7 +75,9 @@ if (ai > 0) {
     const feeOk = f && f.exact && typeof f.net === "number" && f.net >= 0 && f.net <= FEE_MAX && f.asOf && f.asOf <= today && f.url;
     if (!ytdOk && !feeOk) { added.nothing++; continue; }
     funds[tk] = { name, updated: today, source: s.classUrl,
-      note: "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry." };
+      note: wantSucc.includes(tk)
+        ? "Created from SEC data (N-PORT / prospectus Risk/Return) as the successor class of a merged fund (see the entry naming it); name from the SEC registry."
+        : "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry." };
     added.created++;
   }
   console.log(`fund-facts-sec --add-from: ${added.tried} never-sourced tickers — created ${added.created}, ` +
