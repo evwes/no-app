@@ -67546,3 +67546,9 @@ a contact email (403), and none is to be invented or borrowed.
 - **Display:** the return cell prints "SEC thru <date>" under the figure; tooltips name N-PORT / the prospectus. `mayReplace` never lets a non-SEC figure overwrite an SEC one, so the daily Schwab refresh cannot undo this.
 - **Prevention:** `.github/workflows/sec-fund-data.yml` re-runs monthly (needs repo variable `SEC_USER_AGENT`, a contact email — SEC returns 403 without one). The 20 MB raw extract is gitignored and kept as a 90-day run artifact.
 - Exact SEC fees agreed with the published figure on 7,823 of 7,916 (98.8%).
+
+## 2026-12-17 — SEC figures for asserted tickers nothing had sourced
+
+- **What was missing:** 1,007 tickers the page prints had no figure at all; the SEC extract covers 777 of them (the other 230 are mostly employer stock). `fund-facts-sec.mjs` only updated existing entries.
+- **Change:** `--add-from <gaps.json>` creates an entry for a never-sourced, page-asserted ticker where the SEC has a YTD or an exact in-bound fee, named with the SEC registry's own fund + class name (as `fund-facts-issuer.mjs` does). Dry run: 724 created, 716 with an N-PORT YTD and 353 with a prospectus fee. A seeded draw of 16 read against the filed names: all 16 the same fund and class (NWXRX's 0.51% is the Institutional Service class, which the registry confirms).
+- **Also fixed:** the monthly SEC job never re-ran the share-class screen, so an SEC-promoted figure skipped the "filing states another class" withholding the daily job applies. It now runs `fund-facts-class-screen.mjs --emit` before the asset is built and commits `data/fund-facts-withheld.json`.

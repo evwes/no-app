@@ -19,7 +19,16 @@
  * this script cannot disagree with the nightly refresh about what outranks
  * what. It never creates an entry, changes a key, or touches `vehicles`.
  *
- * Usage: node scripts/fund-facts-sec.mjs [--dry]
+ * `--add-from <gaps.json>` (owner directive 2026-12-17) ALSO creates entries
+ * for tickers the page already ASSERTS and nothing has ever sourced — the
+ * `stale: null` rows of scripts/fund-ticker-gaps.mjs — where the SEC has a
+ * figure. It adds no ticker the page does not already print: the symbol is
+ * the page's claim, and this only attaches the SEC's dated figure to it. The
+ * name is the SEC registry's own fund + class name (sec-funds.json), exactly
+ * as fund-facts-issuer.mjs names a symbol-sourced entry; a ticker with no
+ * registry name, or with neither a YTD nor an exact in-bound fee, is skipped.
+ *
+ * Usage: node scripts/fund-facts-sec.mjs [--dry] [--add-from <gaps.json>]
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { mayReplace } from "./fund-facts-fidelity.mjs";
@@ -32,6 +41,42 @@ const funds = doc.funds;
 const today = new Date().toISOString().slice(0, 10);
 const FEE_MAX = 3;          /* the checker's bound; a filer who tagged 0.99 as a ratio reads 99% */
 const HOLD_GAP = 0.05;
+
+/* The registry's own name, built exactly as fund-facts-issuer.mjs builds it. */
+const REG_NAME = new Map();
+for (const r of JSON.parse(readFileSync("sec-funds.json", "utf8")).funds || []) {
+  if (!Array.isArray(r) || !r[1]) continue;
+  const T = String(r[1]).toUpperCase(); if (REG_NAME.has(T)) continue;
+  const fund = String(r[0] || "").split("::").pop().trim(), cls = String(r[3] || "").trim();
+  REG_NAME.set(T, cls && !cls.toLowerCase().includes(fund.toLowerCase()) && !fund.toLowerCase().includes(cls.toLowerCase()) ? `${fund} — ${cls}` : (cls.length > fund.length ? cls : fund));
+}
+if (REG_NAME.size < 10000) throw new Error(`sec-funds.json gave ${REG_NAME.size} names — a failed read`);
+
+const added = { tried: 0, created: 0, noSec: 0, noName: 0, nothing: 0 };
+const ai = process.argv.indexOf("--add-from");
+if (ai > 0) {
+  const gaps = JSON.parse(readFileSync(process.argv[ai + 1], "utf8")).tickers;
+  if (!Array.isArray(gaps)) throw new Error("--add-from: no `tickers` array — wrong file");
+  for (const g of gaps) {
+    if (g.stale !== null) continue;               /* only never-sourced */
+    const tk = String(g.tk).toUpperCase();
+    if (funds[tk]) continue;
+    added.tried++;
+    const s = SEC.tickers[tk];
+    if (!s) { added.noSec++; continue; }
+    const name = REG_NAME.get(tk);
+    if (!name || name.trim().length < 3) { added.noName++; continue; }
+    const r = s.ret, f = s.fee;
+    const ytdOk = r && typeof r.ytd === "number" && Math.abs(r.ytd) < 200 && r.through && r.through <= today && r.url;
+    const feeOk = f && f.exact && typeof f.net === "number" && f.net >= 0 && f.net <= FEE_MAX && f.asOf && f.asOf <= today && f.url;
+    if (!ytdOk && !feeOk) { added.nothing++; continue; }
+    funds[tk] = { name, updated: today, source: s.classUrl,
+      note: "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry." };
+    added.created++;
+  }
+  console.log(`fund-facts-sec --add-from: ${added.tried} never-sourced tickers — created ${added.created}, ` +
+    `no SEC record ${added.noSec}, no registry name ${added.noName}, no usable figure ${added.nothing}`);
+}
 
 const n = { ytdSet: 0, ytdKept: 0, feeSet: 0, feeSame: 0, feeHeld: 0, feeRounded: 0, feeBound: 0, noSec: 0 };
 const held = [];
