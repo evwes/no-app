@@ -34,6 +34,9 @@
 
 ## Waiting on the run (the daily cycle at 7:59 ET takes it over)
 
+**State at 11:46Z (06:46 ET):** run `50258870441` — prep done, 13 of 20 parse
+shards finished, all `success`; 7 still parsing (OCR-heavy), merge not started.
+
 1. Verdict: confident should rise (+34 to ~+200), nothing published lost.
 2. Repair the six known flaky filings with `ONLY_ACKS_4I` (they degrade every re-parse).
 3. Re-run `sec-11k-compare.mjs` — Polaris and TopBuild should move to agree.
