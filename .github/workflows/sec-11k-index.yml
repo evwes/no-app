@@ -1,0 +1,45 @@
+name: Index SEC Form 11-K filings (sizing input)
+
+# Lists every Form 11-K filed since 2025 with each filer's EIN, so wampo can
+# measure which plans an 11-K could fill (fund list, match, vesting). Reads
+# the SEC with the SEC_USER_AGENT secret, as the monthly SEC job does.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-11k-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Require the SEC contact
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then echo "::error::Set the repository secret SEC_USER_AGENT."; exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/wampo-401k-live-nx1t4o
+          fetch-depth: 20
+      - name: Index the 11-K filings and their filers' EINs
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python3 -I scripts/sec_11k_index.py
+      - name: Commit the index to the dev branch
+        run: |
+          git config user.name "wampo-data-bot"
+          git config user.email "noreply@anthropic.com"
+          git add data/sec-11k-index.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -qm "Index SEC Form 11-K filings with filer EINs [skip ci]"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin claude/wampo-401k-live-nx1t4o && git push -q origin HEAD:claude/wampo-401k-live-nx1t4o && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
