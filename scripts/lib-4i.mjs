@@ -15,7 +15,7 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 216;
+export const PARSER_VERSION = 217;
 
 /* v207: THE QUOTE'S OWN WORDS CAN DENY WHAT THE FLAG ASSERTS, and 76 plans /
  * 175,656 readers were published that way — `afterTax: true` or `roth: true`
@@ -3181,7 +3181,7 @@ export function parseRows(section, opts = {}) {
   // when the caller saw the millions marker, so ordinary regions can't grow
   // fake rows from stray digits
   const valueRe = opts.smallValues
-    ? /\$?\s*([0-9][0-9,]*)(?:\.\d{1,2})?\s*$/
+    ? /\$?\s*([0-9][0-9,]*(?:\.\d{1,2})?)\s*$/
     : /\$?\s*([0-9][0-9,]{2,})(?:\.\d{1,2})?\s*$/;
 
   for (const raw of section) {
@@ -3301,6 +3301,11 @@ export function parseRows(section, opts = {}) {
      * it look like a data row. A street suffix followed by a state and ZIP is
      * an address in any filing, never a fund. */
     if (/\b(?:street|st|road|rd|avenue|ave|boulevard|blvd|drive|dr|lane|ln|way|suite|ste|floor|fl)\b[^0-9]{0,40}\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/i.test(t)) { nameBuf = []; continue; }
+    /* v217: a report-header IDENTIFIER line is never a holding. Louisiana-
+     * Pacific's attachment repeats "ERISA Plan #   040" on every page, and in
+     * a millions-scaled schedule the plan number read as a $40,000,000 row;
+     * Trinity's "Exhibit 23" header became a $23,000,000 one. */
+    if (/^\s*(?:erisa\s+)?plan\s*(?:#|no\.?|number)\s*:?\s*\d{3}\s*$|^\s*exhibit\s+[\d.]+\s*$/i.test(t)) { nameBuf = []; continue; }
     // SKIP_ROW's statement vocabulary ("contributions?") is unanchored and
     // swallowed master-trust holdings whose NAME contains it — Northrop's
     // "Defined Contribution Plans Master Trust  ** $39,301,997" ($39.3B,
@@ -6110,7 +6115,7 @@ function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed 
     best.funds.every((f, i) => best.all[i] === f);
   const srcFunds = uncapped ? best.all : best.funds;
   const topN = best.funds.length;
-  let funds = best.scale > 1 ? srcFunds.map((f, i) => ({ ...f, value: f.value * best.scale, ...(uncapped && i >= topN ? { _deep: 1 } : {}) }))
+  let funds = best.scale > 1 ? srcFunds.map((f, i) => ({ ...f, value: Math.round(f.value * best.scale), ...(uncapped && i >= topN ? { _deep: 1 } : {}) }))
     : srcFunds.map((f, i) => { if (uncapped && i >= topN) f._deep = 1; return f; });
   const tracePost = (tag) => { if (TRACE_ROWS && TRACE_MATCH && !/^\d+$/.test(TRACE_MATCH)) console.error(`[post ${tag}] ${funds.filter((f) => String(f.name).includes(TRACE_MATCH)).length} matching rows of ${funds.length} (uncapped=${uncapped ? 1 : 0}, all=${Array.isArray(best.all) ? best.all.length : "-"}, ordered=${Array.isArray(best.ordered) ? best.ordered.length : "-"})`); };
   tracePost("start");
@@ -6264,7 +6269,7 @@ function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed 
     const r = best.ratio || 0;
     if (!(r > 0.45 && r < 1.6)) {
       best = bestMenu;
-      funds = best.scale > 1 ? best.funds.map((f) => ({ ...f, value: f.value * best.scale })) : best.funds;
+      funds = best.scale > 1 ? best.funds.map((f) => ({ ...f, value: Math.round(f.value * best.scale) })) : best.funds;
     }
   }
 

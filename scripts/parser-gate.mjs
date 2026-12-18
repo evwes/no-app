@@ -1020,6 +1020,13 @@ const SPECIMENS = [
   // identities ("Vangrd Trgt Retire 2035 Fd") under the custodian's name in
   // the description once stayed merged into a 55.5% "Voya Reitrement
   // Insurance & Annuity" row that then won the region contest (Triangle)
+  /* v217: a "$ in millions" schedule keeps its one decimal ("75.6" is
+   * $75,600,000, not $75,000,000), and a plan-number / exhibit header line is
+   * never a holding ("ERISA Plan # 040" once read as a $40M row). */
+  ["Louisiana-Pacific (millions with a decimal; 'ERISA Plan # 040' header)", "20260806111335NAL0004827874001", 594891288,
+    { found: true, n: 24, sum: 544200000 }],
+  ["Trinity Industries (millions with a decimal; 'Exhibit' header)", "20261013084044NAL0006470514001", 440927906,
+    { found: true, n: 25, sum: 432300000 }],
   ["Triangle Chemical (half-split group must not win)", "20261012095001NAL0000838435001", 64991830,
     { found: true, n: 38, sum: 64980306 }],
   // a recordkeeper page of bare house totals ("Fidelity $8,971,947") beat the
