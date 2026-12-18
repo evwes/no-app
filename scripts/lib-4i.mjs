@@ -15,7 +15,7 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 217;
+export const PARSER_VERSION = 218;
 
 /* v207: THE QUOTE'S OWN WORDS CAN DENY WHAT THE FLAG ASSERTS, and 76 plans /
  * 175,656 readers were published that way — `afterTax: true` or `roth: true`
@@ -4915,13 +4915,22 @@ export function parseRows(section, opts = {}) {
    * in every case examined, so exactness costs nothing. */
   const leaves = [];
   let group = 0, groupN = 0, leafSum = 0;
+  /* v217: the tolerance is cents-truncation in DOLLARS. In a millions-stated
+   * schedule a unit is $1M, so "groupN + 2" let Louisiana-Pacific's $13.9M
+   * Mid-Cap Growth Fund pass as the "subtotal" of $0.5M + $9.8M and its $20.8M
+   * 2020 Fund likewise — two real funds silently dropped. Millions values
+   * carry one decimal, so a rounding tolerance there is a tenth per row. */
+  const subTol = (n) => opts.smallValues ? 0.05 * n + 0.001 : n + 2;
   for (const r of rows) {
-    if (groupN >= 2 && Math.abs(r.value - group) <= groupN + 2) { group = 0; groupN = 0; continue; }
-    if (leaves.length >= 3 && Math.abs(r.value - leafSum) <= leaves.length + 2) continue;
+    if (groupN >= 2 && Math.abs(r.value - group) <= subTol(groupN)) { group = 0; groupN = 0; continue; }
+    if (leaves.length >= 3 && Math.abs(r.value - leafSum) <= subTol(leaves.length)) continue;
     let hit = 0, suffix = 0;                    // suffix grows monotonically,
     for (let j = 1; j <= leaves.length; j++) {  // so the first exact hit is
       suffix += leaves[leaves.length - j].value; // the only one
-      if (j >= 2 && suffix === r.value) { hit = j; break; }
+      // v217: at $0.1M resolution an exact suffix match is a coincidence as
+      // often as a subtotal (Louisiana-Pacific's $20.8M 2020 Fund equals its
+      // six predecessors), so in millions mode only a row CALLED a total counts
+      if (j >= 2 && Math.abs(suffix - r.value) < 1e-6 && (!opts.smallValues || /\btotal\b/i.test(r.name))) { hit = j; break; }
     }
     if (hit) { group = 0; groupN = 0; continue; }
     leaves.push(r); group += r.value; groupN++; leafSum += r.value;
@@ -5101,13 +5110,20 @@ export function parseRows(section, opts = {}) {
     !/\d+(?:\.\d+)?\s*%|\bdue\b|\bmaturing\b|\b(?:inc|corp|corporation|co|company|plc|ltd|llc|n\.a)\.?\s*$/i.test(s);
   const keyOf = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const splitBase = new Set();
+  /* v217: a VEHICLE-TYPE CAPTION with an asset class after a dash
+   * ("Mutual Funds - Fixed Income", Louisiana-Pacific) names a CATEGORY, never
+   * a fund, so two different identities under it are proven different funds
+   * even when neither carries a fund word ("Met West Total Return Bond I"). */
+  const captionName = (n) => /^\s*(?:mutual\s+funds?|collective\s+(?:investment\s+)?trusts?|common\s*\/?\s*collective\s+trusts?|separate\s+accounts?|registered\s+investment\s+compan(?:y|ies))\s*[-\u2013\u2014:]\s*[a-z]/i.test(String(n));
   let totalValue = 0;
   for (const r of leaves) {
     if (!r.value) continue;
     {
       const kb = keyOf(r.name), e0 = seen.get(kb);
-      if (r.iss && keyOf(r.iss) !== kb && ((splitBase.has(kb) && looseIss(r.iss)) || productIss(r.iss) &&
-          (e0 && e0.row.iss && productIss(e0.row.iss) && keyOf(e0.row.iss) !== keyOf(r.iss) && !e0.vals.has(r.value)))) {
+      const diffIss = (ok) => e0 && e0.row.iss && ok(e0.row.iss) && keyOf(e0.row.iss) !== keyOf(r.iss) && !e0.vals.has(r.value);
+      if (r.iss && keyOf(r.iss) !== kb && ((splitBase.has(kb) && looseIss(r.iss)) ||
+          (productIss(r.iss) && diffIss(productIss)) ||
+          (captionName(r.name) && looseIss(r.iss) && (!e0 || diffIss(looseIss))))) {
         if (!splitBase.has(kb) && e0) {
           seen.delete(kb);
           e0.row.name = String(e0.row.iss).slice(0, 90); delete e0.row.iss;

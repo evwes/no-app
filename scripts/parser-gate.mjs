@@ -1024,7 +1024,7 @@ const SPECIMENS = [
    * $75,600,000, not $75,000,000), and a plan-number / exhibit header line is
    * never a holding ("ERISA Plan # 040" once read as a $40M row). */
   ["Louisiana-Pacific (millions with a decimal; 'ERISA Plan # 040' header)", "20260806111335NAL0004827874001", 594891288,
-    { found: true, n: 24, sum: 544200000 }],
+    { found: true, n: 28, sum: 578900000 }],
   ["Trinity Industries (millions with a decimal; 'Exhibit' header)", "20261013084044NAL0006470514001", 440927906,
     { found: true, n: 25, sum: 432300000 }],
   ["Triangle Chemical (half-split group must not win)", "20261012095001NAL0000838435001", 64991830,
