@@ -5,6 +5,10 @@ name: Index SEC Form 11-K filings (sizing input)
 # the SEC with the SEC_USER_AGENT secret, as the monthly SEC job does.
 on:
   workflow_dispatch:
+    inputs:
+      step:
+        description: "index | schedules | both"
+        default: "both"
 
 permissions:
   contents: write
@@ -16,7 +20,7 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - name: Require the SEC contact
         env:
@@ -28,16 +32,23 @@ jobs:
           ref: claude/wampo-401k-live-nx1t4o
           fetch-depth: 20
       - name: Index the 11-K filings and their filers' EINs
+        if: inputs.step != 'schedules'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python3 -I scripts/sec_11k_index.py
+      # The tagged (inline XBRL) schedule of assets out of each 2026 11-K.
+      - name: Read the tagged schedules of assets
+        if: inputs.step != 'index'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python3 -I scripts/sec_11k_xbrl.py --since 2026-01-01
       - name: Commit the index to the dev branch
         run: |
           git config user.name "wampo-data-bot"
           git config user.email "noreply@anthropic.com"
-          git add data/sec-11k-index.json
+          git add data/sec-11k-index.json data/sec-11k-schedules.json 2>/dev/null || true; git add data/sec-11k-index.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -qm "Index SEC Form 11-K filings with filer EINs [skip ci]"
+          git commit -qm "SEC Form 11-K index and tagged schedules [skip ci]"
           for i in 1 2 3 4; do
             git pull -q --rebase origin claude/wampo-401k-live-nx1t4o && git push -q origin HEAD:claude/wampo-401k-live-nx1t4o && exit 0
             sleep $((i * 5))
