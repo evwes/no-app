@@ -782,6 +782,18 @@ costs a night.
   affiliation. Uploads/crowdsourcing clauses come with that feature, not before.
 - Open owner item: counsel review of terms.html; CIT trustee data agreements.
 
+## The contract (2026-12-18) — goals, hypotheses, verdicts
+
+- **`docs/contract.json`** states what must be true (goals with measurable
+  acceptance) apart from how we expect to get there (hypotheses, each `active`
+  or `rejected` with evidence and `reopen_if`). **A failed hypothesis never
+  closes a goal** — the SEC data and the 11-K were both lost for months that way.
+- **`node scripts/contract-verdict.mjs`** runs first in every daily cycle:
+  met / progressing / stalled / blocked / unmeasured / new per goal, one line to
+  `docs/contract-history.jsonl`. STALLED means question the diagnosis, the
+  source or the check — never retry the same route. Funds are goals like any
+  other. Targets marked `proposed` are the owner's to change.
+
 ## RSI loop (2026-12-16) — `/improve`, the eval, and the learnings index
 
 - **Before changing extraction logic, read `.claude/learnings.md`** (a short

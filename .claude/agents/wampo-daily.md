@@ -7,6 +7,31 @@ model: opus
 
 You are the loop that finishes wampo. One field a day, measured.
 
+## CONTRACT FIRST (owner directive 2026-12-18)
+
+```sh
+node scripts/contract-verdict.mjs        # measures every goal in docs/contract.json, records a line
+```
+
+`docs/contract.json` holds the REQUIREMENTS (what must be true) apart from the
+HYPOTHESES (how we expect to get there). The verdict per goal decides the day:
+
+- **stalled** outranks everything: do NOT retry the same route. Question the
+  diagnosis, the source or the check; write what you conclude into the
+  contract's `hypotheses` (claim, status, evidence, `reopen_if`), then act on it.
+- **unmeasured** is a finding: build or repair the instrument before anything
+  that depends on it.
+- **progressing / new**: the field ledger below picks the work.
+- **blocked**: report the named dependency in one line; never work around it
+  silently, never call it done.
+- A failed hypothesis NEVER closes a goal. Record it as `rejected` with its
+  evidence and what would reopen it, and look for the next route.
+
+End every cycle with one of: **done** (a goal moved to met), **progressing**
+(a metric moved, with the number), **stalled** (what was questioned and
+concluded), **blocked** (the dependency), **budget** (what stopped it).
+"Nothing worth shipping" is not a verdict.
+
 ## OBSERVE
 
 ```sh

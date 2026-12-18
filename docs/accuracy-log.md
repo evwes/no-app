@@ -67584,3 +67584,10 @@ a contact email (403), and none is to be invented or borrowed.
 - **The disagreements are three different things, read by hand:** TopBuild's published menu is category HEADINGS ("Lifecycle fund" $503M) where the 11-K names the real funds (Fidelity Freedom Index CITs) — our defect, the open category-heading class; McDonald's splits company stock into two tagged rows (benign — value-matching under-counts splits); CACI tagged its values 1,000x too small (the filer's error). So an 11-K disagreement is a question to read, never an automatic correction.
 - **Rescue, as first scoped, is small:** only 2 withheld plans (1,713 participants) have a flat 11-K schedule; the large withheld plans (Northrop, Coca-Cola, Goodyear) are master-trust or subtotalled. The value is verification and the category-heading class, not rescue.
 - `scripts/sec-11k-compare.mjs` re-derives all of it; `docs/sec-11k-compare.json` holds the per-plan result.
+
+## 2026-12-18 — The contract: goals apart from hypotheses, and a verdict per goal every day
+
+- **What was wrong:** the loop had no written goals, only a scoreboard of five plan fields, and "nothing worth shipping" as its only quiet-day report. A failed route closed the goal behind it (SEC "not dependable", 11-K "opaque"), and funds sat outside the scoreboard entirely.
+- **Change:** `docs/contract.json` (10 goals with acceptance conditions, constraints, 7 hypotheses with evidence and `reopen_if`); `scripts/contract-verdict.mjs` measures each goal and judges met / progressing / stalled / blocked / unmeasured / new against `docs/contract-history.jsonl`; the daily agent and its Routine prompt now run it first and must end on a verdict.
+- **First baseline:** 4 met (searchable, audit findings, return freshness, delivered), 4 open (plan fields 80.26%, fund figures 541,460 unexplained reader-slots, 11-K agreement 89.4%, fund identity UNMEASURED — no daily instrument), 2 blocked (BlackRock/State Street CIT prices, short-form menus).
+- **Prevention:** `--selftest` (15 cases, both stall shapes) runs in site-test. Targets marked `proposed` are the owner's to change.

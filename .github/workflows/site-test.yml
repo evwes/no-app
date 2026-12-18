@@ -23,6 +23,7 @@ on:
             # fire is indistinguishable from no gate.
             "data/fund-facts.json", "scripts/fund-facts-check.mjs",
             "scripts/fund-facts-returns-test.mjs", "scripts/fund-merged-test.mjs",
+            "scripts/contract-verdict.mjs", "docs/contract.json",
             # and the VEHICLE branch's own test. `vehicles` is where every
             # collective trust has to live and it held zero entries for its
             # whole life, so its rules were machinery nobody had ever run.
@@ -547,6 +548,8 @@ jobs:
         run: node scripts/fund-facts-returns-test.mjs
       - name: A merged share class shows its successor's figures, labelled
         run: node scripts/fund-merged-test.mjs
+      - name: The contract's verdict rules (met / progressing / stalled / blocked)
+        run: node scripts/contract-verdict.mjs --selftest && node -e "JSON.parse(require('fs').readFileSync('docs/contract.json','utf8'))"
       # AND THE SAME, FOR THE SECTION THAT HAS NEVER HELD AN ENTRY. `vehicles`
       # is where every collective trust must live, because `funds` is keyed by
       # ticker and a trust has none. It has been validated and EMPTY, so its
