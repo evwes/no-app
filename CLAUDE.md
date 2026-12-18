@@ -1365,7 +1365,7 @@ participant-weighted scalar and the addressable gap per field; it is DERIVED and
 must never be copied forward. Re-derived 2026-12-05 after adopting main's ten
 days of ingest across the owner's pause — **`pv` 215**, which clears the
 partial-store gate:
-**115,775 plans / 119,994,218 participants / overall 80.26%**, 80,163,443
+**115,775 plans / 119,994,218 participants / overall 80.27%**, 80,163,443
 participant-cells addressable, with addressable gaps below.
 ***AND THE SCALAR ROSE 80.14 -> 80.26 WITH NO AGENT WORK AT ALL***, which is
 worth more than the 0.12 it moved: the eleven-day pause ran the pipeline and
