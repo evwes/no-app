@@ -792,7 +792,7 @@ costs a night.
   met / progressing / stalled / blocked / unmeasured / new per goal, one line to
   `docs/contract-history.jsonl`. STALLED means question the diagnosis, the
   source or the check — never retry the same route. Funds are goals like any
-  other. Targets marked `proposed` are the owner's to change.
+  other. Targets were approved by the owner 2026-12-18; changing one is theirs.
 
 ## RSI loop (2026-12-16) — `/improve`, the eval, and the learnings index
 
