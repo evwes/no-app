@@ -5114,7 +5114,7 @@ export function parseRows(section, opts = {}) {
    * ("Mutual Funds - Fixed Income", Louisiana-Pacific) names a CATEGORY, never
    * a fund, so two different identities under it are proven different funds
    * even when neither carries a fund word ("Met West Total Return Bond I"). */
-  const captionName = (n) => /^\s*(?:mutual\s+funds?|collective\s+(?:investment\s+)?trusts?|common\s*\/?\s*collective\s+trusts?|separate\s+accounts?|registered\s+investment\s+compan(?:y|ies))\s*[-\u2013\u2014:]\s*[a-z]/i.test(String(n));
+  const captionName = (n) => !/\b(?:funds?|fd|r[1-6]|class|portfolio|trust|index|inst(?:itutional)?|admiral)\b/i.test(String(n).replace(/^[^-\u2013\u2014:]*/, "")) && /^\s*(?:mutual\s+funds?|collective\s+(?:investment\s+)?trusts?|common\s*\/?\s*collective\s+trusts?|separate\s+accounts?|registered\s+investment\s+compan(?:y|ies))\s*[-\u2013\u2014:]+\s*(?:(?:domestic|international|global|foreign|u\.?s\.?|large|mid|small|emerging)\b[\w\s.-]*|equit(?:y|ies)|stocks?|fixed\s+income|bonds?|balanced|money\s+market|target\s+date|real\s+estate|stable\s+value|asset\s+allocation|growth|value|income|blend)\s*\d*\s*$/i.test(String(n));
   let totalValue = 0;
   for (const r of leaves) {
     if (!r.value) continue;
@@ -5123,7 +5123,7 @@ export function parseRows(section, opts = {}) {
       const diffIss = (ok) => e0 && e0.row.iss && ok(e0.row.iss) && keyOf(e0.row.iss) !== keyOf(r.iss) && !e0.vals.has(r.value);
       if (r.iss && keyOf(r.iss) !== kb && ((splitBase.has(kb) && looseIss(r.iss)) ||
           (productIss(r.iss) && diffIss(productIss)) ||
-          (captionName(r.name) && looseIss(r.iss) && (!e0 || diffIss(looseIss))))) {
+          (captionName(r.name) && looseIss(r.iss) && String(r.iss).trim().split(/\s+/).length >= 3 && !/\b(?:accounts?|brokerage|self[- ]directed|managed|participants?)\b/i.test(r.iss) && (!e0 || diffIss(looseIss))))) {
         if (!splitBase.has(kb) && e0) {
           seen.delete(kb);
           e0.row.name = String(e0.row.iss).slice(0, 90); delete e0.row.iss;
