@@ -10,9 +10,9 @@
  "few": 7,
  "usable": 380,
  "sameYear": 367,
- "agree": 328,
- "partial": 30,
- "disagree": 9,
+ "agree": 330,
+ "partial": 31,
+ "disagree": 6,
  "otherYear": 11,
  "rescue": [
   {
@@ -193,7 +193,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000276/axp-20260617.htm",
    "k11Total": 10283440000,
    "oursTotal": 10681598000,
-   "matchedShare": 0.797
+   "matchedShare": 0.831
   },
   {
    "plan": "133180631|001",
@@ -207,7 +207,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/820027/000082002726000033/amp-20251231.htm",
    "k11Total": 3857689312,
    "oursTotal": 3857689312,
-   "matchedShare": 0.809
+   "matchedShare": 0.808
   },
   {
    "plan": "250851535|002",
@@ -235,7 +235,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1037868/000103786826000169/ame-20260625.htm",
    "k11Total": 2340930741,
    "oursTotal": 2225707508,
-   "matchedShare": 0.998
+   "matchedShare": 0.951
   },
   {
    "plan": "953540776|001",
@@ -249,7 +249,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000113/amgn-20260611.htm",
    "k11Total": 8911872984,
    "oursTotal": 8911871043,
-   "matchedShare": 0.53
+   "matchedShare": 0.994
   },
   {
    "plan": "340117420|003",
@@ -263,7 +263,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/109563/000010956326000025/ait-20260616.htm",
    "k11Total": 926877867,
    "oursTotal": 926877867,
-   "matchedShare": 0.844
+   "matchedShare": 0.767
   },
   {
    "plan": "363853103|002",
@@ -347,7 +347,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000273/t-20260622.htm",
    "k11Total": 2354285000,
    "oursTotal": 2347083000,
-   "matchedShare": 0.799
+   "matchedShare": 0.82
   },
   {
    "plan": "751743247|002",
@@ -375,7 +375,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1122976/000112297626000106/avnt-20260622.htm",
    "k11Total": 730905991,
    "oursTotal": 838122287,
-   "matchedShare": 1
+   "matchedShare": 0.946
   },
   {
    "plan": "320375147|001",
@@ -403,7 +403,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000026/apd-20260622.htm",
    "k11Total": 3069869000,
    "oursTotal": 3069869000,
-   "matchedShare": 0.762
+   "matchedShare": 0.81
   },
   {
    "plan": "581456434|002",
@@ -445,7 +445,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/9092/000119312526277522/bmi-20251231.htm",
    "k11Total": 224955267,
    "oursTotal": 225278646,
-   "matchedShare": 0.925
+   "matchedShare": 0.999
   },
   {
    "plan": "132578432|005",
@@ -529,7 +529,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/927971/000119312526278932/d20446d11k.htm",
    "k11Total": 5554828235,
    "oursTotal": 5497644207,
-   "matchedShare": 0.42
+   "matchedShare": 0.657
   },
   {
    "plan": "010393663|002",
@@ -571,7 +571,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1130713/000113071326000050/bbby-20251231.htm",
    "k11Total": 153751733,
    "oursTotal": 153751733,
-   "matchedShare": 0.998
+   "matchedShare": 0.999
   },
   {
    "plan": "873296749|001",
@@ -823,7 +823,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/16058/000162828026040861/caci-20260604.htm",
    "k11Total": 4293233,
    "oursTotal": 4446042000,
-   "matchedShare": 0
+   "matchedShare": 0.151
   },
   {
    "plan": "210419870|008",
@@ -963,7 +963,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1130310/000113031026000035/cnp-20260623.htm",
    "k11Total": 2736906144,
    "oursTotal": 3169040081,
-   "matchedShare": 0.912
+   "matchedShare": 0.919
   },
   {
    "plan": "680275553|001",
@@ -1033,7 +1033,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000158/cvx-20260624.htm",
    "k11Total": 21420749000,
    "oursTotal": 22121543000,
-   "matchedShare": 0.99
+   "matchedShare": 0.992
   },
   {
    "plan": "311188630|006",
@@ -1047,7 +1047,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000023/ctas-20260625.htm",
    "k11Total": 4368413875,
    "oursTotal": 4368413875,
-   "matchedShare": 0.986
+   "matchedShare": 0.991
   },
   {
    "plan": "521568099|004",
@@ -1173,7 +1173,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000056/cost-20251231.htm",
    "k11Total": 40237114000,
    "oursTotal": 40216071000,
-   "matchedShare": 0.99
+   "matchedShare": 0.992
   },
   {
    "plan": "880320154|001",
@@ -1285,7 +1285,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/64803/000006480326000090/cvs-20260622.htm",
    "k11Total": 34271284257,
    "oursTotal": 24605806298,
-   "matchedShare": 0.739
+   "matchedShare": 0.74
   },
   {
    "plan": "233079390|010",
@@ -1411,7 +1411,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/313616/000031361626000153/dhr-20260616.htm",
    "k11Total": 6650428132,
    "oursTotal": 6960202285,
-   "matchedShare": 0.847
+   "matchedShare": 0.849
   },
   {
    "plan": "340176110|004",
@@ -1481,7 +1481,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000021/dov-20260623.htm",
    "k11Total": 1956610000,
    "oursTotal": 1941897000,
-   "matchedShare": 0.989
+   "matchedShare": 0.997
   },
   {
    "plan": "611800317|001",
@@ -1495,7 +1495,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1688568/000168856826000040/dxc-20260521.htm",
    "k11Total": 2754446064,
    "oursTotal": 2747988738,
-   "matchedShare": 0.981
+   "matchedShare": 0.978
   },
   {
    "plan": "270528991|001",
@@ -1579,7 +1579,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/827052/000082705226000051/eix-20260625.htm",
    "k11Total": 7977887000,
    "oursTotal": 7610107000,
-   "matchedShare": 0.636
+   "matchedShare": 0.769
   },
   {
    "plan": "760697621|001",
@@ -1621,7 +1621,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1025835/000102583526000122/efsc-20260625.htm",
    "k11Total": 252380998,
    "oursTotal": 219738761,
-   "matchedShare": 1
+   "matchedShare": 0.837
   },
   {
    "plan": "060810627|005",
@@ -1649,7 +1649,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000081/xom-20260610.htm",
    "k11Total": 25651830000,
    "oursTotal": 25650251000,
-   "matchedShare": 0.912
+   "matchedShare": 0.903
   },
   {
    "plan": "541887631|037",
@@ -1691,7 +1691,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2104052/000210405226000120/nvri-20260618.htm",
    "k11Total": 88118000,
    "oursTotal": 5861000,
-   "matchedShare": 0
+   "matchedShare": 0.048
   },
   {
    "plan": "231702594|005",
@@ -1915,7 +1915,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1031296/000103129626000100/fe-20260626.htm",
    "k11Total": 4156383821,
    "oursTotal": 4096283495,
-   "matchedShare": 0.556
+   "matchedShare": 0.675
   },
   {
    "plan": "391833695|004",
@@ -2069,7 +2069,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1659166/000165916626000016/ftv-20260622.htm",
    "k11Total": 1557720584,
    "oursTotal": 1610155543,
-   "matchedShare": 0.873
+   "matchedShare": 0.868
   },
   {
    "plan": "752018505|002",
@@ -2097,7 +2097,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000138/gev-20260625.htm",
    "k11Total": 10670436598,
    "oursTotal": 9317820411,
-   "matchedShare": 1
+   "matchedShare": 0.873
   },
   {
    "plan": "800873306|001",
@@ -2461,7 +2461,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1274173/000143774926021464/jhg20261231_11k.htm",
    "k11Total": 611801415,
    "oursTotal": 611801415,
-   "matchedShare": 0.986
+   "matchedShare": 0.972
   },
   {
    "plan": "953666267|001",
@@ -2489,7 +2489,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/860748/000086074826000069/kmpr-20260615.htm",
    "k11Total": 968758000,
    "oursTotal": 968757806,
-   "matchedShare": 0.995
+   "matchedShare": 1
   },
   {
    "plan": "132744380|001",
@@ -2699,7 +2699,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/60519/000006051926000028/lpx-20260626.htm",
    "k11Total": 578900000,
    "oursTotal": 580000000,
-   "matchedShare": 0.254
+   "matchedShare": 0.544
   },
   {
    "plan": "560578072|003",
@@ -2839,7 +2839,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/63276/000162828026045530/mat-20260624.htm",
    "k11Total": 1409018000,
    "oursTotal": 1409018000,
-   "matchedShare": 0.979
+   "matchedShare": 1
   },
   {
    "plan": "061185706|002",
@@ -2881,7 +2881,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/63908/000110465926075561/mcd-20251231x11k.htm",
    "k11Total": 3854970758,
    "oursTotal": 3852969852,
-   "matchedShare": 0.421
+   "matchedShare": 0.992
   },
   {
    "plan": "942579843|001",
@@ -2951,7 +2951,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/65270/000006527026000033/mei-20251231.htm",
    "k11Total": 97166494,
    "oursTotal": 97166494,
-   "matchedShare": 0.976
+   "matchedShare": 1
   },
   {
    "plan": "341538688|031",
@@ -3119,7 +3119,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1476034/000110465926075125/mcb-20251231x11k.htm",
    "k11Total": 42876538,
    "oursTotal": 43521527,
-   "matchedShare": 0.931
+   "matchedShare": 1
   },
   {
    "plan": "462279221|001",
@@ -3189,7 +3189,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/356309/000035630926000035/njr-20260624.htm",
    "k11Total": 392060794,
    "oursTotal": 394437259,
-   "matchedShare": 0.636
+   "matchedShare": 0.907
   },
   {
    "plan": "361953130|012",
@@ -3329,7 +3329,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1021860/000119312526277672/nov-20251231.htm",
    "k11Total": 1815524736,
    "oursTotal": 1815524720,
-   "matchedShare": 0.947
+   "matchedShare": 0.941
   },
   {
    "plan": "130736530|002",
@@ -3525,7 +3525,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526281017/pcar-20251231.htm",
    "k11Total": 2975548042,
    "oursTotal": 2975591841,
-   "matchedShare": 0.97
+   "matchedShare": 1
   },
   {
    "plan": "611203323|001",
@@ -3553,7 +3553,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/805676/000080567626000054/prk-20251231.htm",
    "k11Total": 281291458,
    "oursTotal": 273691674,
-   "matchedShare": 1
+   "matchedShare": 0.973
   },
   {
    "plan": "161124166|001",
@@ -3679,7 +3679,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000078/pfe-20260615.htm",
    "k11Total": 23713261000,
    "oursTotal": 23575899000,
-   "matchedShare": 0.934
+   "matchedShare": 0.932
   },
   {
    "plan": "391344447|001",
@@ -3735,7 +3735,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000220/ppg-20260622.htm",
    "k11Total": 4126000000,
    "oursTotal": 3980000000,
-   "matchedShare": 0.946
+   "matchedShare": 0.952
   },
   {
    "plan": "852484385|001",
@@ -3833,7 +3833,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/76334/000007633426000078/ph-20260624.htm",
    "k11Total": 10100807000,
    "oursTotal": 10058387000,
-   "matchedShare": 0.936
+   "matchedShare": 0.934
   },
   {
    "plan": "150408130|002",
@@ -4043,7 +4043,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/715072/000071507226000058/rnst-20260624.htm",
    "k11Total": 357717000,
    "oursTotal": 345548000,
-   "matchedShare": 0.594
+   "matchedShare": 0.749
   },
   {
    "plan": "610862051|001",
@@ -4113,7 +4113,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1000275/000110465926078769/tmb-20251231x11k.htm",
    "k11Total": 1938438017,
    "oursTotal": 1938438017,
-   "matchedShare": 0.958
+   "matchedShare": 1
   },
   {
    "plan": "590739250|005",
@@ -4127,7 +4127,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/85961/000162828026045456/r-20260625.htm",
    "k11Total": 2433275247,
    "oursTotal": 2590978075,
-   "matchedShare": 0.972
+   "matchedShare": 0.968
   },
   {
    "plan": "995127620|001",
@@ -4141,7 +4141,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2041385/000204138526000059/ral-20260624.htm",
    "k11Total": 745347134,
    "oursTotal": 741336867,
-   "matchedShare": 0.891
+   "matchedShare": 0.881
   },
   {
    "plan": "141002430|005",
@@ -4169,7 +4169,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000036/spgi-20260625.htm",
    "k11Total": 5948262000,
    "oursTotal": 6295724000,
-   "matchedShare": 0.829
+   "matchedShare": 0.868
   },
   {
    "plan": "250776600|002",
@@ -4365,7 +4365,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/93556/000009355626000023/swk-20260623.htm",
    "k11Total": 2548965000,
    "oursTotal": 2548964988,
-   "matchedShare": 0.769
+   "matchedShare": 1
   },
   {
    "plan": "042456637|002",
@@ -4673,7 +4673,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/86312/000008631226000132/trv-20260610.htm",
    "k11Total": 11326093608,
    "oursTotal": 11326256980,
-   "matchedShare": 0.96
+   "matchedShare": 0.969
   },
   {
    "plan": "541497771|002",
@@ -4701,7 +4701,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/99780/000009978026000043/trn-20260514.htm",
    "k11Total": 424100000,
    "oursTotal": 432000000,
-   "matchedShare": 0.17
+   "matchedShare": 0.304
   },
   {
    "plan": "560939887|003",
@@ -4757,7 +4757,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1633931/000110465926072983/bld-20251231x11k.htm",
    "k11Total": 647736804,
    "oursTotal": 674592317,
-   "matchedShare": 0.057
+   "matchedShare": 0.197
   },
   {
    "plan": "381465835|001",
@@ -5009,7 +5009,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/936528/000093652826000051/wfsl-20260618.htm",
    "k11Total": 258170415,
    "oursTotal": 245759398,
-   "matchedShare": 0.991
+   "matchedShare": 0.937
   },
   {
    "plan": "060273620|003",
@@ -5037,7 +5037,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/72971/000007297126000277/wfc-20251231.htm",
    "k11Total": 63681342017,
    "oursTotal": 61909702199,
-   "matchedShare": 0.991
+   "matchedShare": 0.981
   },
   {
    "plan": "550571723|002",
@@ -5163,7 +5163,7 @@
    "url": "https://www.sec.gov/Archives/edgar/data/717538/000071753826000105/arow-20260713.htm",
    "k11Total": 44647753,
    "oursTotal": 44639323,
-   "matchedShare": 0.966
+   "matchedShare": 1
   },
   {
    "plan": "204606266|002",

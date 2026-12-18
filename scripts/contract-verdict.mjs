@@ -67,7 +67,11 @@ tryM("funds.unexplainedSlots", () => {
 });
 
 /* fund_identity: no daily instrument yet — reported, not invented */
-tryM("funds.untickeredShare", () => { throw new Error("no instrument measures this daily yet"); });
+tryM("funds.untickeredShare", () => {
+  if (FAST) throw new Error("--fast: fund-identity walk skipped");
+  const r = JSON.parse(execFileSync("node", [`${ROOT}/scripts/fund-identity-size.mjs`, "--json"], { encoding: "utf8", maxBuffer: 1 << 26, timeout: 2400000 }));
+  return r.untickeredShare;
+});
 
 /* independent_agreement: the 11-K cross-check's last result */
 tryM("k11.agreeShare", () => {

@@ -68,12 +68,27 @@ for (const x of S.plans) {
   }
   if (yr !== y11) { res.otherYear++; continue; }
   res.sameYear++;
-  const vals = funds.map((f) => +f.value || 0).filter((v) => v > 0).sort((a, b) => a - b);
-  let matched = 0;
-  for (const h of x.holdings) {
-    const v = Math.abs(h.v), tol = Math.max(1000, v * 0.005);
-    if (vals.some((w) => Math.abs(w - v) <= tol)) matched += v;
-  }
+  /* A holding matches a row of the same value, or the SUM OF TWO rows on the
+   * other side: a filer may split one holding across two tagged rows
+   * (McDonald's company stock: COM TWO + COM THREE = our single row), or we
+   * may list two where the 11-K tags one. Each row is used once. */
+  const ours = funds.map((f) => +f.value || 0).filter((v) => v > 0);
+  const used = new Array(ours.length).fill(false);
+  const near = (a, b) => Math.abs(a - b) <= Math.max(1000, b * 0.005);
+  const hv = x.holdings.map((h) => Math.abs(h.v));
+  const hit = new Array(hv.length).fill(false);
+  hv.forEach((v, i) => { const j = ours.findIndex((w, k) => !used[k] && near(w, v)); if (j >= 0) { used[j] = true; hit[i] = true; } });
+  hv.forEach((v, i) => {
+    if (hit[i]) return;
+    for (let a = 0; a < ours.length && !hit[i]; a++) { if (used[a]) continue;
+      for (let b = a + 1; b < ours.length; b++) if (!used[b] && near(ours[a] + ours[b], v)) { used[a] = used[b] = true; hit[i] = true; break; } }
+  });
+  ours.forEach((w, k) => {
+    if (used[k]) return;
+    for (let a = 0; a < hv.length; a++) { if (hit[a]) continue;
+      for (let b = a + 1; b < hv.length; b++) if (!hit[b] && near(hv[a] + hv[b], w)) { hit[a] = hit[b] = true; used[k] = true; return; } }
+  });
+  const matched = hv.reduce((acc, v, i) => acc + (hit[i] ? v : 0), 0);
   const kept = x.holdings.reduce((a, h) => a + Math.abs(h.v), 0) || 1;
   row.matchedShare = +(matched / kept).toFixed(3);
   if (row.matchedShare >= 0.9) res.agree++; else if (row.matchedShare >= 0.5) res.partial++; else res.disagree++;

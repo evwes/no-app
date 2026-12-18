@@ -32,6 +32,12 @@ const DIR = process.env.CORPUS_DIR || "/tmp/wampo-corpus";
 const tmp = mkdtempSync(path.join(os.tmpdir(), "wampo-ldiff-"));
 const basePath = path.join(tmp, "lib-4i-baseline.mjs");
 writeFileSync(basePath, execFileSync("git", ["show", `${ref}:scripts/lib-4i.mjs`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+/* lib-4i imports its siblings (lib-quote, lib-effective-date, …) relatively,
+ * so the baseline needs THOSE from the same ref beside it, or it cannot load
+ * (found broken 2026-12-18). Every ./lib-*.mjs it names is copied. */
+for (const m of new Set([...readFileSync(basePath, "utf8").matchAll(/from\s+"\.\/(lib-[\w-]+\.mjs)"/g)].map((x) => x[1]))) {
+  writeFileSync(path.join(tmp, m), execFileSync("git", ["show", `${ref}:scripts/${m}`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+}
 
 const base = await import(basePath);
 const work = await import(new URL("./lib-4i.mjs", import.meta.url).href);

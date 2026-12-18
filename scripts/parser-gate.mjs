@@ -1003,6 +1003,25 @@ const SPECIMENS = [
    * plans (12,750,205 participants); nothing else about this specimen moved. */
   ["Reliance One (Total-prefixed fund name)", "20250926115624NAL0003997507001", 4979584,
     { found: true, n: 25, sum: 4741012 }],
+  /* v216: a SHARED DESCRIPTION merged different funds. Polaris files each
+   * Vanguard Target Retirement vintage beside "CCT lifecycle"; the vintages
+   * summed into one $657,429,862 row. TopBuild did the same with 13 Fidelity
+   * Freedom Index trusts ("Lifecycle fund") and its mutual funds ("Domestic
+   * equity fund"). JD Machine's spelled-out empty cost column ("Not
+   * required") glued onto "Mutual Fund" and merged real funds the same way.
+   * Found by the SEC 11-K cross-check, whose tagged schedule lists each. */
+  ["Polaris (vintages under a shared 'CCT lifecycle')", "20260817114931NAL0011954355001", 1286000000,
+    { found: true, n: 33, sum: 1267315757 }],
+  ["TopBuild (funds under 'Lifecycle fund' / 'Domestic equity fund')", "20260623150048NAL0005527075001", 694792405,
+    { found: true, n: 26, sum: 674592317 }],
+  ["JD Machine ('Not required' cost cell glued to the type)", "20260413164334NAL0014929265001", 16200000,
+    { found: true, n: 30, sum: 16231901 }],
+  // ...and a group proven to hold different funds splits WHOLE: abbreviated
+  // identities ("Vangrd Trgt Retire 2035 Fd") under the custodian's name in
+  // the description once stayed merged into a 55.5% "Voya Reitrement
+  // Insurance & Annuity" row that then won the region contest (Triangle)
+  ["Triangle Chemical (half-split group must not win)", "20261012095001NAL0000838435001", 64991830,
+    { found: true, n: 38, sum: 64980306 }],
   // a recordkeeper page of bare house totals ("Fidelity $8,971,947") beat the
   // filed 21-fund schedule on closeness (Producers Rice Mill)
   ["Producers Rice (house-total page)", "20251009155148NAL0006843793001", 23935999,

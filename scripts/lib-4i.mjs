@@ -15,7 +15,7 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 215;
+export const PARSER_VERSION = 216;
 
 /* v207: THE QUOTE'S OWN WORDS CAN DENY WHAT THE FLAG ASSERTS, and 76 plans /
  * 175,656 readers were published that way — `afterTax: true` or `roth: true`
@@ -2093,7 +2093,10 @@ function stripTrailingColumns(body) {
   // v146: `N/R` / `N/A` is how a participant-directed filing writes the empty
   // cost column ("JP Morgan Mid Cap Growth Fund   N/R   22,050,627"); it is a
   // column cell, not the end of a name \u2014 238 plans / 486k ppl published it
-  const tail = /\s+(?:[*$\u2013\u2014-]+|N\/[RA]|\$?\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+\.\d+%?|\d+%)\s*$/i;  // \u2013/\u2014: the empty cost column renders as an en/em dash and glued onto names (BWXT, report #18)
+  // v216: the same empty cost column SPELLED OUT ("Mutual Fund   Not required
+  // 542,069", JD Machine) glued onto the description, which then failed the
+  // type test and merged real funds into a "Mutual Fund Not required" row
+  const tail = /\s+(?:[*$\u2013\u2014-]+|N\/[RA]|Not\s+(?:required|applicable)|\$?\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+\.\d+%?|\d+%)\s*$/i;  // \u2013/\u2014: the empty cost column renders as an en/em dash and glued onto names (BWXT, report #18)
   for (let m = b.match(tail); m; m = b.match(tail)) b = b.slice(0, b.length - m[0].length);
   return b.trim();
 }
@@ -5062,9 +5065,55 @@ export function parseRows(section, opts = {}) {
   }
   const seen = new Map();
   const seenStem = new Map();
+  /* v216: A SHARED DESCRIPTION MAY NOT MERGE HOLDINGS WHOSE IDENTITIES ARE
+   * DIFFERENT FUNDS. Polaris (10,502 ppl) files "Vanguard Target Retirement
+   * 2050 | CCT lifecycle" and ten sister vintages; the description won the
+   * name on every row, each kept its own fund in `iss`, and the rows SUMMED on
+   * the shared name into one $657,429,862 "CCT lifecycle" holding at 51.9% of
+   * the plan. TopBuild (19,361 ppl) did the same with 13 Fidelity Freedom
+   * Index trusts under "Lifecycle fund" and five real mutual funds under
+   * "Domestic equity fund". Found by the SEC 11-K cross-check (2026-12-18),
+   * which tags each vintage separately — no count could see it, because every
+   * dollar was present. v162 fixed this family one VOCABULARY at a time
+   * ("Asset Allocation Mutual Fund"); this is keyed on STRUCTURE instead: two
+   * rows under one name, different values, and BOTH identities are product
+   * names rather than houses. Then each row is named by its own product. A
+   * house identity (the same fund through four insurance carriers, v130) still
+   * merges, and a schedule rendered twice still collapses on equal value. */
+  /* FUND-shaped, never SECURITY-shaped: a managed account itemizes bonds and
+   * stocks under one label ("Preferred stock", v74's specimen) and folding
+   * those is deliberate, so an identity with a coupon, a maturity or a company
+   * suffix never licenses a split. */
+  const productIss = (s) => !!s && !isHouseName(s) && !typeOnly(s) &&
+    /\b(?:funds?|trust|index|portfolio|pool|target|retirement|lifecycle|lifepath|freedom|class|r[1-6]|admiral|institutional)\b/i.test(s) &&
+    !/\d+(?:\.\d+)?\s*%|\bdue\b|\bmaturing\b|\b(?:inc|corp|corporation|co|company|plc|ltd|llc|n\.a)\.?\s*$/i.test(s);
+  /* once a shared description is PROVEN to cover different funds (two strict
+   * identities above), every other row under it is named by its own identity
+   * too — abbreviated ones included ("Vangrd Trgt Retire 2035 Fd", Triangle
+   * Chemical), or the group is left half split and the remainder still sums
+   * into a fabricated row that can now win the region contest. */
+  const looseIss = (s) => !!s && !isHouseName(s) && !typeOnly(s) && s.replace(/[^a-z]/gi, "").length >= 6 &&
+    !/\d+(?:\.\d+)?\s*%|\bdue\b|\bmaturing\b|\b(?:inc|corp|corporation|co|company|plc|ltd|llc|n\.a)\.?\s*$/i.test(s);
+  const keyOf = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const splitBase = new Set();
   let totalValue = 0;
   for (const r of leaves) {
     if (!r.value) continue;
+    {
+      const kb = keyOf(r.name), e0 = seen.get(kb);
+      if (r.iss && keyOf(r.iss) !== kb && ((splitBase.has(kb) && looseIss(r.iss)) || productIss(r.iss) &&
+          (e0 && e0.row.iss && productIss(e0.row.iss) && keyOf(e0.row.iss) !== keyOf(r.iss) && !e0.vals.has(r.value)))) {
+        if (!splitBase.has(kb) && e0) {
+          seen.delete(kb);
+          e0.row.name = String(e0.row.iss).slice(0, 90); delete e0.row.iss;
+          const k0 = keyOf(e0.row.name);
+          if (seen.has(k0)) { seen.get(k0).row.value += e0.row.value; for (const v of e0.vals) seen.get(k0).vals.add(v); }
+          else seen.set(k0, e0);
+          splitBase.add(kb);
+        }
+        r.name = String(r.iss).slice(0, 90); delete r.iss;
+      }
+    }
     /* v74: dedup on PUNCTUATION-INSENSITIVE names. Filings render the schedule
      * twice and the two renders do not always agree on typography: Blain
      * Supply files "T Rowe Price Retirement 2030 Fund I" in one and "T. Rowe
