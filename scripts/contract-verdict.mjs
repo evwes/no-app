@@ -59,8 +59,11 @@ tryM("funds.unexplainedSlots", () => {
   const out = path.join(mkdtempSync(path.join(os.tmpdir(), "wampo-contract-")), "gaps.json");
   execFileSync("node", [`${ROOT}/scripts/fund-ticker-gaps.mjs`, out], { stdio: "pipe", maxBuffer: 1 << 26, timeout: 1500000 });
   const g = JSON.parse(readFileSync(out, "utf8")).tickers.filter((x) => x.stale === null);
-  const stockish = (x) => /stock|common|\binc\b|corp|plc|company|class a$|shares$/i.test(x.ex)
-    && !/fund|portfolio|index|etf|trust/i.test(x.ex);
+  /* company stock has no fund fee or return: judged by the page's own row
+   * TYPE first (a "Leidos Common Stock Fund" row is typed company stock),
+   * and by the name only where no type was recorded */
+  const stockish = (x) => /company stock|employer (?:stock|securit)|common stock/i.test(x.type || "")
+    || (!x.type && /stock|common|\binc\b|corp|plc|company|class a$|shares$/i.test(x.ex) && !/fund|portfolio|index|etf|trust/i.test(x.ex));
   const left = g.filter((x) => !stockish(x));
   m["funds.neverSourced"] = g.length;
   return left.reduce((a, x) => a + x.slots, 0);

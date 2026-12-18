@@ -91,7 +91,7 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`)) {
       if (!/^[A-Z]{4,5}$/.test(r.tk)) continue;     // a symbol, not a CUSIP or a stock fragment
       const stale = have.has(r.tk) ? staleAsOf(r.tk) : null;
       if (have.has(r.tk) && !stale) continue;
-      const g = GAP.get(r.tk) || { tk: r.tk, rows: 0, slots: 0, ex: r.name, stale };
+      const g = GAP.get(r.tk) || { tk: r.tk, rows: 0, slots: 0, ex: r.name, stale, type: String(r.shownType || raw.type || "") };
       g.rows++; g.slots += ppl; GAP.set(r.tk, g);
     }
   }
