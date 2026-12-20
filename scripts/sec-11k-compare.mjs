@@ -105,4 +105,4 @@ for (const r of res.rescue.sort((a, b) => b.ppl - a.ppl).slice(0, SHOW)) {
 }
 const dis = res.rows.filter((r) => r.matchedShare < 0.5).sort((a, b) => b.ppl - a.ppl);
 if (dis.length) { console.log("\n  largest DISAGREEMENTS (published menu, same year, <50% of 11-K value matched):"); for (const r of dis.slice(0, SHOW)) console.log(`    ${r.name} ${r.plan} ${Math.round(r.ppl).toLocaleString()} ppl matched ${r.matchedShare} ours ${r.nOurs} rows $${Math.round(r.oursTotal).toLocaleString()} vs 11-K ${r.nK} $${Math.round(r.k11Total).toLocaleString()}  ${r.url}`); }
-if (argv.includes("--json")) writeFileSync(`${ROOT}docs/sec-11k-compare.json`, JSON.stringify(res, null, 1) + "\n");
+writeFileSync(`${ROOT}docs/sec-11k-compare.json`, JSON.stringify(res, null, 1) + "\n");
