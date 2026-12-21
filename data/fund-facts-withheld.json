@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-21",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
   "MEIKX": {
-   "rows": 490,
-   "readers": 645161,
-   "plans": 468,
+   "rows": 493,
+   "readers": 648424,
+   "plans": 471,
    "sourceName": "MFS Value Fund Class R6",
    "filed": [
     {
@@ -15,7 +15,7 @@
      "name": "MFS Value R3"
     },
     {
-     "n": 44,
+     "n": 46,
      "cls": "r4",
      "name": "MFS Value Fund Class R4"
     }
@@ -94,9 +94,9 @@
    ]
   },
   "VTSAX": {
-   "rows": 55,
-   "readers": 179795,
-   "plans": 55,
+   "rows": 57,
+   "readers": 180384,
+   "plans": 57,
    "sourceName": "Vanguard Morningstar Total Stock Market Index Fund Admiral Shares",
    "filed": [
     {
@@ -112,9 +112,9 @@
    ]
   },
   "VIMAX": {
-   "rows": 90,
-   "readers": 178791,
-   "plans": 90,
+   "rows": 91,
+   "readers": 179077,
+   "plans": 91,
    "sourceName": "Vanguard Morningstar Mid-Cap Index Fund Admiral Shares",
    "filed": [
     {
@@ -130,9 +130,9 @@
    ]
   },
   "VSMAX": {
-   "rows": 109,
-   "readers": 169126,
-   "plans": 109,
+   "rows": 110,
+   "readers": 169412,
+   "plans": 110,
    "sourceName": "Vanguard Morningstar Small-Cap Index Fund Admiral Shares",
    "filed": [
     {
@@ -148,9 +148,9 @@
    ]
   },
   "VTIAX": {
-   "rows": 48,
-   "readers": 159238,
-   "plans": 48,
+   "rows": 50,
+   "readers": 159827,
+   "plans": 50,
    "sourceName": "Vanguard Total International Stock Index Fund Admiral Shares",
    "filed": [
     {
@@ -166,9 +166,9 @@
    ]
   },
   "VFIAX": {
-   "rows": 115,
-   "readers": 155277,
-   "plans": 115,
+   "rows": 116,
+   "readers": 155697,
+   "plans": 116,
    "sourceName": "Vanguard 500 Index Fund Admiral Shares",
    "filed": [
     {
@@ -178,8 +178,8 @@
     },
     {
      "n": 5,
-     "cls": "investor",
-     "name": "500 Index Fund Investor Shares"
+     "cls": "signal",
+     "name": "Vanguard 500 Index Fund Signal"
     }
    ]
   },
@@ -433,6 +433,19 @@
     }
    ]
   },
+  "VMRXX": {
+   "rows": 1,
+   "readers": 23194,
+   "plans": 1,
+   "sourceName": "Vanguard Cash Reserves Federal Money Market Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Institutional Class Vanguard Cash Reserves Federal MM Fund"
+    }
+   ]
+  },
   "DODGX": {
    "rows": 9,
    "readers": 20887,
@@ -483,9 +496,9 @@
    ]
   },
   "NWKDX": {
-   "rows": 8,
-   "readers": 18678,
-   "plans": 8,
+   "rows": 9,
+   "readers": 18864,
+   "plans": 9,
    "sourceName": "Nationwide Geneva Small Cap Growth Fund — Institutional Service Class",
    "filed": [
     {
@@ -569,6 +582,24 @@
      "n": 1,
      "cls": "r5",
      "name": "R5 T. Rowe Price Retirement 2015 I"
+    }
+   ]
+  },
+  "VUSXX": {
+   "rows": 17,
+   "readers": 16517,
+   "plans": 17,
+   "sourceName": "Vanguard Treasury Money Market Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "admiral",
+     "name": "Admiral Treasury Money Market"
+    },
+    {
+     "n": 3,
+     "cls": "admiral",
+     "name": "Vanguard Admiral Treasury Money Market Fund"
     }
    ]
   },
@@ -1247,19 +1278,6 @@
     }
    ]
   },
-  "TIOIX": {
-   "rows": 1,
-   "readers": 2284,
-   "plans": 1,
-   "sourceName": "TIAA-CREF International Opportunities Fund Institutional Class",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r6",
-     "name": "Nuveen International Opportunities Fund R6 Class"
-    }
-   ]
-  },
   "DFEVX": {
    "rows": 4,
    "readers": 2268,
@@ -1306,19 +1324,6 @@
      "n": 1,
      "cls": "k",
      "name": "Freedom Idx 2030 Inst Prem +k"
-    }
-   ]
-  },
-  "BMGKX": {
-   "rows": 1,
-   "readers": 1783,
-   "plans": 1,
-   "sourceName": "BlackRock Mid-Cap Growth Equity Portfolio Class K",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r6",
-     "name": "Class R6 Blackrock Mid-Cap Growth Equity K"
     }
    ]
   },
@@ -2272,6 +2277,19 @@
      "n": 1,
      "cls": "r6",
      "name": "American Fds 2060 Tar Ret R6"
+    }
+   ]
+  },
+  "RLBGX": {
+   "rows": 1,
+   "readers": 367,
+   "plans": 1,
+   "sourceName": "American Funds American Balanced Fund® Class R-6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "es",
+     "name": "American Funds Balanced Fund Classes R-6 Mutual funds"
     }
    ]
   },
