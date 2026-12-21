@@ -268,9 +268,12 @@ for (const rec of records) {
   } else if (f.ytd != null) keptYtd++;
   for (const k of ["r1y", "r3y", "r5y", "r10y"]) {
     if (f[k] == null) continue;
-    if (!mayReplace(ent[`${k}AsOf`], ent.source || ent.ytdSource, f[`${k}AsOf`], f.src)) continue;
+    if (!mayReplace(ent[`${k}AsOf`], ent[`${k}Source`] || ent.source || ent.ytdSource, f[`${k}AsOf`], f.src)) continue;
     if (ent[k] !== f[k]) moved = true;
-    ent[k] = f[k]; ent[`${k}AsOf`] = f[`${k}AsOf`];
+    // each trailing figure carries its OWN receipt: inheriting the entry's
+    // ytdSource left VLTCX (no YTD) sourceless, the checker refused it, and
+    // that one refusal failed the whole daily job for six days (2026-12-16..21)
+    ent[k] = f[k]; ent[`${k}AsOf`] = f[`${k}AsOf`]; ent[`${k}Source`] = f.src;
     ent.returnBasis = "annualised";
   }
   if (f.inception && !ent.inception) ent.inception = f.inception;
