@@ -1,5 +1,13 @@
 /* wampo — 401k.live-inspired layout. Fraunces (serif accents),
  * Instrument Sans (UI), IBM Plex Mono (figures). Light/dark themed. */
+/* The map and view-toggle rules were written against --card/--line/--fg/
+ * --muted/--bg, which this palette never defined, so every one resolved to
+ * its initial value: the map's land drew SOLID BLACK. Alias them to the real
+ * tokens (both themes, since the targets are themed). */
+:root {
+  --card: var(--surface-1); --line: var(--border); --fg: var(--text-primary);
+  --muted: var(--text-muted); --bg: var(--page);
+}
 :root {
   --page:        #f6f5f1;
   --surface-1:   #ffffff;
@@ -539,6 +547,8 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 20px 48px; }
 .map-info-table .num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .map-info-table th.num { text-align: right; padding-right: 0; }
 .map-info-name { font-weight: 600; }
+.map-info-plan { all: unset; cursor: pointer; font-weight: 600; color: var(--accent); }
+.map-info-plan:hover, .map-info-plan:focus-visible { text-decoration: underline; }
 .map-info-table i { color: var(--muted); font-style: italic; }
 .map-info-open { margin-top: 10px; padding: 6px 12px; font-size: 12px; cursor: pointer;
   background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; }

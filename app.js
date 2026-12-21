@@ -6404,7 +6404,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     const rows = ranked.slice(0, MAP_CARD_MAX).map((p) => {
       const prov = p.provider || p.recordkeeper || "";
       return `<tr>` +
-        `<td class="map-info-name">${esc(publicName(p) || p.company)}</td>` +
+        `<td class="map-info-name"><button class="map-info-plan" data-pid="${esc(String(p.id))}">${esc(publicName(p) || p.company)}</button></td>` +
         `<td>${prov ? esc(prov) : "<i>not yet verified</i>"}</td>` +
         `<td class="num">${p.participants ? fmtInt.format(p.participants) : "—"}</td>` +
         `<td class="num">${p.avgBal != null ? money(p.avgBal / 1e6) : "—"}</td>` +
@@ -6420,6 +6420,19 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       `<button id="mapInfoTable" class="map-info-open">Open ${g.n === 1 ? "this plan" : `all ${fmtInt.format(g.n)} plans`} in the table</button>`;
     box.hidden = false;
     $("mapInfoClose").onclick = () => { box.hidden = true; box.innerHTML = ""; };
+    /* a plan's name opens THAT plan's report: the owner asked to click through
+     * from the location list rather than open every plan at the dot. */
+    box.querySelectorAll(".map-info-plan").forEach((btn) => {
+      btn.onclick = () => {
+        const p = g.plans.find((x) => String(x.id) === btn.dataset.pid);
+        if (!p) return;
+        state.dotPick = new Set([p.id]);
+        state.expanded.add(p.id); ensureDetail(p);
+        setView("table");
+        render();
+        window.scrollTo({ top: $("tableSection").offsetTop - 70, behavior: "smooth" });
+      };
+    });
     $("mapInfoTable").onclick = () => {
       state.dotPick = new Set(g.plans.map((p) => p.id));
       if (g.n === 1) { state.expanded.add(g.plans[0].id); ensureDetail(g.plans[0]); }
