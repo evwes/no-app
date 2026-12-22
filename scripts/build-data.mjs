@@ -1368,8 +1368,11 @@ const FIELDS = ["ein", "pn", "sponsorName", "planName", "city", "state", "zip", 
   "contribEmployer", "contribParticipant", "rollovers", "adminExpenses",
   "filedDate", "recordkeeper", "ticker", "ack", "codes", "pyb", "partBalances", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "benefitsPaid", "mtiaAck", "sf", "shr", "pye", "feeSal", "cctVals", "partEOY", "mtiaName", "alias", "activeBOY", "cctCls", "loansEOY",
   // plan-change detection (lib-plan-status.mjs): Part I line B, Sch H 5a,
-  // line 4b/4d when it names ANOTHER EIN, Sch H 5b transferees, line-4 links
-  "finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey"];
+  // line 4b/4d when it names ANOTHER EIN, Sch H 5b transferees, line-4 links.
+  // succKey stays in the schema and is now always empty: its rows are removed.
+  // predName: the REMOVED older listing's "sponsor — plan name", so the newer
+  // page names what it continues without linking to a row that is gone
+  "finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey", "predName"];
 
 // pye is stored only for IRREGULAR plan years (short first/final years) —
 // blank means the year ends at the natural 12-month boundary, which keeps
@@ -1432,15 +1435,48 @@ const cont = continuationLinks(contRows);
   const ppl = new Map(contRows.map((r) => [r.key, r.participants]));
   const l4 = contRows.filter((r) => r.priorEin && String(r.priorEin).replace(/\D/g, "") !== r.ein && /\d{9}/.test(String(r.priorEin).replace(/\D/g, ""))).length;
   console.log(`line-4 continuation: ${l4} newest filings name a prior EIN; ${cont.succ.size} older rows linked to their continuation ` +
-    `(${[...cont.succ.keys()].reduce((a, k) => a + (ppl.get(k) || 0), 0).toLocaleString()} participants on the older rows, still listed); ` +
+    `(${[...cont.succ.keys()].reduce((a, k) => a + (ppl.get(k) || 0), 0).toLocaleString()} participants on the older rows); ` +
     `refused ${cont.refused.length} (${["assets-discontinuous", "older-not-earlier", "ambiguous"].map((w) => w + " " + cont.refused.filter((x) => x.why === w).length).join(", ")})`);
   const fin = universe.filter((p) => p.finalFiling).length, term = universe.filter((p) => (p.sf ? p.sfH : (schH.get(p.ack) || {})).termRes).length;
   console.log(`ended/transferred: final return/report ${fin}, termination resolution ${term}, line-5b transferees on ${universe.filter((p) => xferTo.has(p.ack)).length} plans` +
     (fin ? "" : " — final=0 means FINAL_FILING_IND did not resolve; check the columns printed above"));
 }
 
+/* OWNER DECISION 2026-12-22 ("remove older listings"): the OLDER row of every
+ * linked line-4 continuation leaves the universe — it is the same plan as its
+ * successor, and listing both counted its participants twice. Only the strict
+ * rule's links (continuationLinks); the weaker same-name / line-4-blank class
+ * is NOT removed. The removal is auditable: data/plans/continuations.json maps
+ * every removed EIN|PN to its successor with the old sponsor, plan name, plan
+ * year and headcount, travels with the detail shards (uploaded, merged and
+ * committed with them), and is what app.js's deep-link handler and
+ * build-seo-pages read to send an old URL to the successor. */
+const byKeyU = new Map(universe.map((p) => [`${p.ein}|${p.pn}`, p]));
+const removed = {};
+for (const [oldK, newK] of cont.succ) {
+  const o = byKeyU.get(oldK);
+  /* a CHAIN (A -> B -> C, B itself continued) maps A to the LAST listing, so a
+   * redirect never lands on a row that was also removed. 12 such on 2026-12-22. */
+  let to = newK;
+  for (let hop = 0; cont.succ.has(to) && hop < 10; hop++) to = cont.succ.get(to);
+  removed[oldK] = { to, ...(to !== newK ? { via: newK } : {}), sponsor: titleCase(o.sponsorName), plan: o.planName || "",
+    planYear: o.planYearBegin ? +String(o.planYearBegin).slice(0, 4) : o.year, participants: +o.participants || 0, ack: o.ack };
+}
+{
+  const rm = Object.entries(removed);
+  const ppl = rm.reduce((a, [, v]) => a + v.participants, 0);
+  mkdirSync("data/plans", { recursive: true });
+  writeFileSync("data/plans/continuations.json", JSON.stringify({ generated: new Date().toISOString(),
+    rule: "Form 5500 line 4b names the older row's EIN (PN matches), older plan year earlier, older EOY assets = newer BOY within 1%, one claimant (scripts/lib-plan-status.mjs continuationLinks)",
+    count: rm.length, participants: ppl, removed }));
+  console.log(`older listings REMOVED (owner decision 2026-12-22): ${rm.length} plans / ${ppl.toLocaleString()} participants -> data/plans/continuations.json\n  ` +
+    rm.sort((a, b) => b[1].participants - a[1].participants).slice(0, 12)
+      .map(([k, v]) => `${v.sponsor} ${k} (${v.planYear}, ${v.participants.toLocaleString()}) -> ${v.to}`).join("\n  "));
+}
+
 const rowsOut = [];
 for (const p of universe) {
+  if (removed[`${p.ein}|${p.pn}`]) continue;
   const h = p.sf ? p.sfH : (schH.get(p.ack) || {});
   rowsOut.push([
     p.ein, p.pn, titleCase(p.sponsorName), p.planName, titleCase(p.city), p.state, p.zip, p.businessCode,
@@ -1458,7 +1494,8 @@ for (const p of universe) {
     normEin(p.priorEin) && normEin(p.priorEin) !== p.ein ? normEin(p.priorEin) : "",
     normEin(p.priorEin) && normEin(p.priorEin) !== p.ein ? String(p.priorPn || "").trim() : "",
     xferTo.has(p.ack) ? packXfer(xferTo.get(p.ack)) : "",
-    cont.succ.get(`${p.ein}|${p.pn}`) || "", cont.pred.get(`${p.ein}|${p.pn}`) || "",
+    "", cont.pred.get(`${p.ein}|${p.pn}`) || "",
+    cont.pred.has(`${p.ein}|${p.pn}`) ? `${removed[cont.pred.get(`${p.ein}|${p.pn}`)].sponsor} — ${removed[cont.pred.get(`${p.ein}|${p.pn}`)].plan}` : "",
   ]);
 }
 rowsOut.sort((a, b) => b[12] - a[12]); // by assets desc
@@ -1525,7 +1562,7 @@ console.log(`wrote plans-all.json: ${rowsOut.length} plans, ${(Buffer.byteLength
     "mtiaAck", "mtiaName", "assetsBOY", "assetsEOY", "contribEmployer", "contribParticipant", "rollovers",
     "adminExpenses", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "feeSal", "benefitsPaid",
     "partBalances", "activeParticipants", "alias", "loansEOY",
-    "finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey"];
+    "finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey", "predName"];
   for (const r of rowsOut) {
     const codes = g(r, "codes") || "";
     const cf = (/2R/.test(codes) ? 1 : 0) | (/2S/.test(codes) ? 2 : 0) | (/2K/.test(codes) ? 4 : 0) |
@@ -1625,7 +1662,7 @@ console.log(`wrote mtias.json: ${mtiaOut.length} referenced master trusts`);
 }
 
 /* --- S&P subset (existing shape; feeds fetch-4i + curated overlay) --- */
-const picked = pickTickered(universe);
+const picked = pickTickered(universe.filter((p) => !removed[`${p.ein}|${p.pn}`]));
 const out = [];
 const missing = [];
 for (const c of companies) {

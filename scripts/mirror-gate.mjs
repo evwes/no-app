@@ -175,14 +175,21 @@ const planKeyed = (() => {
     const mt = r[B.ix.mt];
     return !!(mt && branch[mt] && branch[mt].c);
   };
-  const out = { superseded: 0, wind: 0, shortForm: 0, real: [], gone: 0 };
+  const out = { superseded: 0, wind: 0, shortForm: 0, real: [], gone: 0, continued: 0 };
+  /* REMOVED OLDER LISTINGS (owner decision 2026-12-22): prep drops the older
+   * row of a line-4 EIN continuation and maps it to its successor in
+   * data/plans/continuations.json. Those leave the universe on purpose; this
+   * says how many of the "no longer in the universe" are that mapping, so the
+   * count can be read against it rather than taken on trust. */
+  let contKeys = new Set();
+  try { contKeys = new Set(Object.keys(JSON.parse(readBranch("data/plans/continuations.json")).removed || {})); } catch { /* no map yet */ }
   const seen = new Set();
   const classify = (key) => {
     if (seen.has(key)) return;
     seen.add(key);
     if (servedBranch(key)) { out.superseded++; return; }        // same plan, newer ack
     const r = B.byKey.get(key);
-    if (!r) { out.gone++; return; }                             // plan no longer filed
+    if (!r) { out.gone++; if (contKeys.has(key)) out.continued++; return; }  // plan no longer filed / removed as a continuation
     if ((+r[B.ix.eoy] || 0) === 0) { out.wind++; return; }      // wind-down: correct
     if (r[B.ix.sf]) { out.shortForm++; return; }                // no attachment by law
     out.real.push({ key, ack: r[B.ix.ack], nm: String(r[B.ix.nm] || "").slice(0, 34),
@@ -205,7 +212,8 @@ if (planKeyed) {
   const realPpl = p.real.reduce((a, x) => a + x.ppl, 0);
   console.log(`             by PLAN (EIN|PN): ${p.real.length} plan(s) / ${realPpl.toLocaleString()} participants actually stop being served`);
   console.log(`               benign: ${p.superseded} superseded by a newer filing, ${p.wind} wind-down ($0 year-end), ` +
-              `${p.shortForm} now short-form (no attachment by law), ${p.gone} no longer in the universe`);
+              `${p.shortForm} now short-form (no attachment by law), ${p.gone} no longer in the universe` +
+              (p.continued ? ` (${p.continued} of them REMOVED as the older listing of an EIN continuation — see data/plans/continuations.json)` : ""));
 }
 
 /* Refuse on the plan-keyed residue when the join was possible, on the raw ack

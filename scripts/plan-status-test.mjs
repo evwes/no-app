@@ -66,5 +66,29 @@ ok(/plan number|PN/.test(app) && /which also counts spinoffs/.test(app) && !/mer
   "the report never calls a 5b transfer a merger");
 const seo = readFileSync(new URL("./build-seo-pages.mjs", import.meta.url), "utf8");
 ok(/from "\.\/lib-plan-status\.mjs"/.test(seo) && /\["Plan status"/.test(seo), "build-seo-pages prints the plan status row");
+// 5. OWNER DECISION 2026-12-22: the OLDER listing of a linked pair is removed
+const Lr = continuationLinks([lp.older, lp.newer]);
+ok(Lr.succ.has("270500485|001") && !Lr.succ.has("201538254|001"), "Lifepoint: the OLDER row 270500485|001 is the one removed, never the newer");
+ok(/if \(removed\[`\$\{p\.ein\}\|\$\{p\.pn\}`\]\) continue;/.test(bd), "build-data skips removed rows when writing plans-all / plans-list / detail");
+ok(/for \(const \[oldK, newK\] of cont\.succ\)/.test(bd) && !/kod|sameName|continuation-unstated/i.test(bd.slice(bd.indexOf("const removed = {}"), bd.indexOf("const rowsOut = []"))),
+  "only the strict rule's links are removed (the weaker same-name class is not)");
+ok(/for \(let hop = 0; cont\.succ\.has\(to\)/.test(bd), "a chain A -> B -> C maps A to C, never to a removed B");
+ok(bd.includes('writeFileSync("data/plans/continuations.json"'), "the removal is written to data/plans/continuations.json (committed with data/plans)");
+const pf = app.slice(app.indexOf("function planStatusHtml"), app.indexOf("const detailShardCache"));
+ok(!/link\(plan\.predKey/.test(pf) && /plan\.predName/.test(pf), "the newer report names the removed listing as text and never links to it");
+ok(/function continuationRedirect\(raw\)/.test(app) && app.includes('fetch("data/plans/continuations.json"') && (app.match(/continuationRedirect\((?:m|hm)\[1\]\)/g) || []).length === 2,
+  "app.js sends an old #plan= link to the successor, on boot and on hashchange");
+ok(/data\/plans\/continuations\.json/.test(seo) && /movedPages\+\+/.test(seo) && /http-equiv="refresh"/.test(seo), "build-seo-pages rewrites an old published page to point at the successor");
+let cmap = null;
+try { cmap = JSON.parse(readFileSync(new URL("../data/plans/continuations.json", import.meta.url), "utf8")); } catch { /* written by the next prep */ }
+if (cmap) {
+  ok(cmap.removed && cmap.removed["270500485|001"] && cmap.removed["270500485|001"].to === "201538254|001", "the committed map removes Lifepoint 270500485|001 -> 201538254|001");
+  const pa = JSON.parse(readFileSync(new URL("../plans-all.json", import.meta.url), "utf8"));
+  const ie = pa.fields.indexOf("ein"), ip = pa.fields.indexOf("pn");
+  const keys = new Set(pa.plans.map((r) => r[ie] + "|" + r[ip]));
+  ok(!keys.has("270500485|001") && keys.has("201538254|001"), "plans-all lists Lifepoint once, under the newer EIN");
+  ok(Object.keys(cmap.removed).every((k) => !keys.has(k)), `no removed listing is still in plans-all (${Object.keys(cmap.removed).length} mapped)`);
+  ok(Object.values(cmap.removed).every((e) => keys.has(e.to)), "every removed listing maps to a successor that IS listed (chains resolved to their last link)");
+} else console.log("note data/plans/continuations.json not written yet — the store-side pins bind after the next prep");
 if (fail) { console.log(`\n${fail} FAILED`); process.exit(1); }
 console.log("\nplan-status-test: all green");
