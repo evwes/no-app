@@ -307,7 +307,18 @@ const MUST = [
    * verified to resolve to nothing today: `^` is the only thing keeping the
    * token from being read mid-name (some other firm's initials), and `\b` the
    * only thing keeping it off a longer word. */
-  ["Fidelity Total bond K-6 Fund", "FTBFX"],
+  /* FTKFX since 2026-12-22, and it is a CORRECTION of this pin, not drift:
+   * `Fidelity Total Bond K6 Fund` is its own registered series (FTKFX, 0.30%),
+   * not a class of FTBFX (0.45%) — see FID_K6_FUND in fund-er.js. The pin's
+   * point (the K-6 collapse must not move a RIGHT answer) stands; the answer
+   * it recorded was the wrong fund. */
+  ["Fidelity Total bond K-6 Fund", "FTKFX"],
+  /* the MasTec report: the K6 FUND, never the retail fund it shares a name with */
+  ["FIDELITY LOW PRICED STK FND K6", "FLKSX"],
+  ["Fidelity Contrafund - Class K6", "FLCNX"],
+  ["FID OTC K6", "FOKFX"],
+  ["FID BLUE CHIP GR K6", "FBCGX"],
+  ["Fidelity Low-Priced Stock Fund", "FLPSX"],          // control: no K6 stated, the retail fund stays
   ["JP Morgan Large Cap Growth R-6", "JLGMX"],
   ["PIMCO TOTAL RETURN I-2", "PTTRX"],
   /* THE TWO SINGLE-PROTECTION CASES FOR THAT ARM'S OWN CONDITIONS, both found
