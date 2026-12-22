@@ -85,7 +85,9 @@ export function loadPlans(path = "plans-all.json") {
 /* ds (v113) = the DOCUMENT's shape, from classifyDocument(): why the FILING
  * yields no schedule (noattach / notable / omitted / scanned / absent /
  * readfail / unread). Distinct from dx, which says what the PARSER did. */
-export const STATUS_FIELDS = ["pv", "ov", "c", "s", "f", "e", "fb", "ffb", "tp", "ocr", "dx", "rw", "rt", "ds"];
+/* kb/kbw (2026-12-22) = the keep-best rule kept the stored lineup over a worse
+ * re-read: consecutive-keep count and why (scripts/lib-keepbest.mjs). */
+export const STATUS_FIELDS = ["pv", "ov", "c", "s", "f", "e", "fb", "ffb", "tp", "ocr", "dx", "rw", "rt", "ds", "kb", "kbw"];
 export function loadStatus(path = "lineups-status.json") {
   const raw = JSON.parse(readFileSync(path, "utf8"));
   if (!raw.plans) throw new Error(`${path}: expected a .plans map; got keys ${Object.keys(raw).join(",")}`);

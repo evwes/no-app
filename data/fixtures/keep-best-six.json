@@ -1,0 +1,1412 @@
+{
+ "note": "keep-best fixtures: the six recorded re-parse-degraded acks. `stored` = the entry after the v218 hand repair (commit 5887e599), `degraded` = the entry CI's v218 run wrote (5887e599^), `degradedMeta` = its status. Features/sma/source stripped; the rule reads none of them.",
+ "acks": {
+  "20251015124600NAL0006127440001": {
+   "name": "Sorinex Exercise Equipment",
+   "stored": {
+    "ack": "20251015124600NAL0006127440001",
+    "ticker": "",
+    "planYear": 2024,
+    "sdba": false,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 1.04,
+    "funds": [
+     {
+      "name": "SORINEX EXERCISE EQUIPMENT, INC.",
+      "type": "",
+      "value": 1031278
+     },
+     {
+      "name": "Equipment, Inc. Sorinex Exercise Equipment, Inc. 57-",
+      "type": "",
+      "value": 1031278
+     },
+     {
+      "name": "© General investments: a ee",
+      "type": "Cash / short-term",
+      "value": 1,
+      "ownType": 1
+     }
+    ],
+    "ocr": 1
+   },
+   "storedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 1,
+    "s": 0
+   },
+   "degraded": {
+    "confident": false,
+    "funds": [],
+    "dx": "few",
+    "rw": 2,
+    "rt": 104
+   },
+   "degradedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 0,
+    "s": 0,
+    "dx": "few",
+    "rw": 2,
+    "rt": 104
+   }
+  },
+  "20261015150331NAL0009065457001": {
+   "name": "St. Vincent De Paul Village",
+   "stored": {
+    "ack": "20261015150331NAL0009065457001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 0.97,
+    "funds": [
+     {
+      "name": "IndexSelect Moderate Retire Fund Class I",
+      "type": "Collective trust",
+      "value": 1279115,
+      "ownType": 1,
+      "cit": 1,
+      "sdName": "INDEXSELECT MODERATE RETIRE FUND CL",
+      "sdCode": "C"
+     },
+     {
+      "name": "IndexSelect Moderate 2045 Fund Class I",
+      "type": "Collective trust",
+      "value": 1259268,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT MODERATE 2045 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "IndexSelect Moderate 2055 Fund Class I",
+      "type": "Collective trust",
+      "value": 1246808,
+      "cit": 1,
+      "sdName": "INDEXSELECT MODERATE 2055 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "IndexSelect Moderate 2035 Fund Class I",
+      "type": "Collective trust",
+      "value": 1098141,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT MODERATE 2035 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "Fidelity 500 Index",
+      "type": "Mutual fund",
+      "value": 795920,
+      "ownType": 1,
+      "stk": "FXAIX"
+     },
+     {
+      "name": "PIMCO Income Instl",
+      "type": "Mutual fund",
+      "value": 484422,
+      "ownType": 1,
+      "stk": "PIMIX"
+     },
+     {
+      "name": "IndexSelect Moderate 2065 Fund Class I",
+      "type": "Collective trust",
+      "value": 450879,
+      "ownType": 1,
+      "cit": 1,
+      "sdName": "INDEXSELECT MODERATE 2065 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "Reliance MetLife Series 25053 C1",
+      "type": "Collective trust",
+      "value": 315450,
+      "ownType": 1,
+      "iss": "Reliance Trust Company",
+      "cit": 1,
+      "sdName": "RELIANCE METLIFE SERIES 25053 CL 0",
+      "sdCode": "C"
+     },
+     {
+      "name": "Fidelity Blue Chip Growth K6",
+      "type": "Mutual fund",
+      "value": 309597,
+      "ownType": 1,
+      "stk": "FBCGX"
+     },
+     {
+      "name": "Fidelity International Index",
+      "type": "Mutual fund",
+      "value": 308809,
+      "ownType": 1,
+      "stk": "FSPSX"
+     },
+     {
+      "name": "Putnam Large Cap Value R6",
+      "type": "Mutual fund",
+      "value": 301244,
+      "ownType": 1
+     },
+     {
+      "name": "Fidelity US Bond Index",
+      "type": "Mutual fund",
+      "value": 266345,
+      "ownType": 1
+     },
+     {
+      "name": "PGIM Total Retur Bond R6",
+      "type": "Mutual fund",
+      "value": 190109,
+      "ownType": 1
+     },
+     {
+      "name": "Fidelity Small Cap Index",
+      "type": "Mutual fund",
+      "value": 91311,
+      "ownType": 1,
+      "stk": "FSSNX"
+     },
+     {
+      "name": "Victory Sycamore Established Value R6",
+      "type": "Mutual fund",
+      "value": 70801,
+      "ownType": 1,
+      "stk": "VEVRX"
+     },
+     {
+      "name": "JPMorgan Mid Cap Growth R6",
+      "type": "Mutual fund",
+      "value": 51503,
+      "ownType": 1,
+      "stk": "JMGMX"
+     },
+     {
+      "name": "Fidelity Small Cap Growth K6",
+      "type": "Mutual fund",
+      "value": 48246,
+      "ownType": 1,
+      "stk": "FOCSX"
+     },
+     {
+      "name": "Fidelity Mid Cap Index",
+      "type": "Mutual fund",
+      "value": 33470,
+      "ownType": 1,
+      "stk": "FSMDX"
+     },
+     {
+      "name": "IndexSelect Conservative Ret Fund Class I",
+      "type": "Collective trust",
+      "value": 31816,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT CONSERVATIVE RET FUND C",
+      "sdCode": "C"
+     },
+     {
+      "name": "Undiscovered Mgrs Behavioral Value R6",
+      "type": "Mutual fund",
+      "value": 31274,
+      "ownType": 1
+     },
+     {
+      "name": "IndexSelect Growth 2065 Fund Class I",
+      "type": "Collective trust",
+      "value": 11160,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT GROWTH 2065 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "Fidelity Advisor Strategic Income Z",
+      "type": "Mutual fund",
+      "value": 10146,
+      "ownType": 1
+     },
+     {
+      "name": "IndexSelect Growth 2035 Fund Class I",
+      "type": "Collective trust",
+      "value": 3349,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1
+     }
+    ]
+   },
+   "storedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 1,
+    "s": 0,
+    "f": 1
+   },
+   "degraded": {
+    "dx": "band-lo",
+    "rw": 6,
+    "rt": 30,
+    "ds": "readfail",
+    "ack": "20261015150331NAL0009065457001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": false,
+    "coverageRatio": 0.3,
+    "funds": [
+     {
+      "name": "IndexSelect Moderate 2045 Fund Class I",
+      "type": "Collective trust",
+      "value": 1259268,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT MODERATE 2045 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "IndexSelect Moderate 2035 Fund Class I",
+      "type": "Collective trust",
+      "value": 1098141,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT MODERATE 2035 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "Reliance MetLife Series 25053 C1",
+      "type": "Collective trust",
+      "value": 315450,
+      "ownType": 1,
+      "iss": "Reliance Trust Company",
+      "cit": 1,
+      "sdName": "RELIANCE METLIFE SERIES 25053 CL 0",
+      "sdCode": "C"
+     },
+     {
+      "name": "IndexSelect Conservative Ret Fund Class I",
+      "type": "Collective trust",
+      "value": 31816,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT CONSERVATIVE RET FUND C",
+      "sdCode": "C"
+     },
+     {
+      "name": "IndexSelect Growth 2065 Fund Class I",
+      "type": "Collective trust",
+      "value": 11160,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1,
+      "sdName": "INDEXSELECT GROWTH 2065 FUND CL I",
+      "sdCode": "C"
+     },
+     {
+      "name": "IndexSelect Growth 2035 Fund Class I",
+      "type": "Collective trust",
+      "value": 3349,
+      "ownType": 1,
+      "iss": "Great Grey Trust Company",
+      "cit": 1
+     }
+    ]
+   },
+   "degradedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 0,
+    "s": 0,
+    "dx": "band-lo",
+    "rw": 6,
+    "rt": 30,
+    "ds": "readfail",
+    "f": 1
+   }
+  },
+  "20261015105340NAL0003855651001": {
+   "name": "Belay Solutions",
+   "stored": {
+    "ack": "20261015105340NAL0003855651001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 0.99,
+    "funds": [
+     {
+      "name": "John Hancock Lifestyle Blend Moderate Portfolio",
+      "type": "Pooled separate account",
+      "value": 4892000,
+      "ownType": 1
+     },
+     {
+      "name": "John Hancock Lifestyle Blend Growth Portfolio",
+      "type": "Pooled separate account",
+      "value": 943939,
+      "ownType": 1,
+      "sdName": "JH LIFESTYLE BLEND GROWTH",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2050 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 434234,
+      "ownType": 1,
+      "sdName": "JH 2050 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2055 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 432718,
+      "ownType": 1,
+      "sdName": "JH 2055 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock Lifestyle Blend Balanced Portfolio",
+      "type": "Pooled separate account",
+      "value": 339761,
+      "ownType": 1,
+      "sdName": "JH LIFESTYLE BLEND BALANCED",
+      "sdCode": "P"
+     },
+     {
+      "name": "500 Index Fund",
+      "type": "Pooled separate account",
+      "value": 301734,
+      "ownType": 1,
+      "sdName": "500 INDEX FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "Vanguard Growth Index Fund",
+      "type": "Pooled separate account",
+      "value": 243410,
+      "ownType": 1,
+      "sdName": "VANGUARD GROWTH INDEX FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2045 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 202767,
+      "ownType": 1,
+      "sdName": "JH 2045 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2035 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 199839,
+      "ownType": 1,
+      "sdName": "JH 2035 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "Vanguard Mid-Cap Growth ETF",
+      "type": "Pooled separate account",
+      "value": 194402,
+      "ownType": 1,
+      "sdName": "VANGUARD MID-CAP GROWTH ETF",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2060 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 143293,
+      "ownType": 1,
+      "sdName": "JH 2060 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2030 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 132283,
+      "ownType": 1,
+      "sdName": "JH 2030 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "DFA U.S. Targeted Value Fund",
+      "type": "Pooled separate account",
+      "value": 130385,
+      "ownType": 1,
+      "sdName": "DFA US TARGETED VALUE FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "JPMorgan U.S. Equity Fund",
+      "type": "Pooled separate account",
+      "value": 111795,
+      "ownType": 1,
+      "sdName": "JPMORGAN U.S. EQUITY FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "DFA Emerging Markets Value Fund",
+      "type": "Pooled separate account",
+      "value": 109702,
+      "ownType": 1,
+      "sdName": "DFA EMERGING MARKETS VALUE",
+      "sdCode": "P"
+     },
+     {
+      "name": "DFA International Value Fund",
+      "type": "Pooled separate account",
+      "value": 106186,
+      "ownType": 1,
+      "sdName": "DFA INTERNATIONAL VALUE",
+      "sdCode": "P"
+     },
+     {
+      "name": "Vanguard Short-Term Federal Fund",
+      "type": "Pooled separate account",
+      "value": 93154,
+      "ownType": 1,
+      "sdName": "VANGUARD SHORT-TERM FEDERAL",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2065 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 82752,
+      "ownType": 1,
+      "sdName": "JH 2065 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock 2040 Lifetime Blend Portfolio",
+      "type": "Pooled separate account",
+      "value": 71666,
+      "ownType": 1,
+      "sdName": "JH 2040 LIFETIME BLEND",
+      "sdCode": "P"
+     },
+     {
+      "name": "Vanguard Total World Stock Index ETF",
+      "type": "Pooled separate account",
+      "value": 70778,
+      "ownType": 1,
+      "sdName": "VANGUARD TOT WLD STK INDEX ETF",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock Lifestyle Blend Aggressive Portfolio",
+      "type": "Pooled separate account",
+      "value": 61744,
+      "ownType": 1,
+      "sdName": "JH LIFESTYLE BLEND AGGRESSIVE",
+      "sdCode": "P"
+     },
+     {
+      "name": "Fidelity Advisor Total Bond Fund",
+      "type": "Pooled separate account",
+      "value": 58031,
+      "ownType": 1,
+      "sdName": "FIDELITY ADVISOR TOTAL BOND",
+      "sdCode": "P"
+     },
+     {
+      "name": "American Funds The Growth Fund of America",
+      "type": "Pooled separate account",
+      "value": 57024,
+      "ownType": 1,
+      "sdName": "AF THE GROWTH FUND OF AMERICA",
+      "sdCode": "P"
+     },
+     {
+      "name": "Vanguard Small Cap Growth Index Fund",
+      "type": "Pooled separate account",
+      "value": 50281,
+      "ownType": 1,
+      "sdName": "VANGUARD SMALL CAP GROW INDEX",
+      "sdCode": "P"
+     },
+     {
+      "name": "International Equity Index Fund",
+      "type": "Pooled separate account",
+      "value": 35357,
+      "ownType": 1,
+      "sdName": "INTL EQUITY INDEX FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "John Hancock Disciplined Value Fund",
+      "type": "Pooled separate account",
+      "value": 26338,
+      "ownType": 1,
+      "sdName": "JOHN HANCOCK DISCIPLINED VALUE",
+      "sdCode": "P"
+     },
+     {
+      "name": "American Funds EUPAC Fund",
+      "type": "Pooled separate account",
+      "value": 25609,
+      "ownType": 1,
+      "sdName": "AMERICAN FUNDS EUPAC FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "Small Cap Index Fund",
+      "type": "Pooled separate account",
+      "value": 24599,
+      "ownType": 1,
+      "sdName": "SMALL CAP INDEX FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "Mid Cap Index Fund",
+      "type": "Pooled separate account",
+      "value": 19021,
+      "ownType": 1,
+      "sdName": "MID CAP INDEX FUND",
+      "sdCode": "P"
+     },
+     {
+      "name": "Vanguard Small Cap Value Index Fund",
+      "type": "Pooled separate account",
+      "value": 15616,
+      "ownType": 1,
+      "sdName": "VANGUARD SMALL CAP VALUE INDEX",
+      "sdCode": "P"
+     },
+     {
+      "name": "Vanguard Mid-Cap Value ETF",
+      "type": "Pooled separate account",
+      "value": 8486,
+      "ownType": 1
+     },
+     {
+      "name": "American Funds Capital World Growth and Income Fund",
+      "type": "Pooled separate account",
+      "value": 2339,
+      "ownType": 1
+     },
+     {
+      "name": "American Funds The Investment Company of America",
+      "type": "Pooled separate account",
+      "value": 1539,
+      "ownType": 1
+     },
+     {
+      "name": "Opportunistic Fixed Income Fund",
+      "type": "Pooled separate account",
+      "value": 1085,
+      "ownType": 1
+     },
+     {
+      "name": "John Hancock Variable Insurance Trust",
+      "type": "Pooled separate account",
+      "value": 570,
+      "ownType": 1
+     }
+    ]
+   },
+   "storedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 1,
+    "s": 0,
+    "f": 1
+   },
+   "degraded": {
+    "dx": "stmt",
+    "rw": 2,
+    "rt": 111,
+    "ds": "readfail",
+    "ack": "20261015105340NAL0003855651001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": false,
+    "coverageRatio": 1.11,
+    "funds": [
+     {
+      "name": "Pooled separate accounts",
+      "type": "Pooled separate account",
+      "value": 9686589,
+      "ownType": 1
+     },
+     {
+      "name": "Participants SE",
+      "type": "",
+      "value": 1136666
+     }
+    ]
+   },
+   "degradedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 0,
+    "s": 0,
+    "dx": "stmt",
+    "rw": 2,
+    "rt": 111,
+    "ds": "readfail",
+    "f": 1
+   }
+  },
+  "20261006152601NAL0033914642001": {
+   "name": "Hexcel Corporation Master Trust",
+   "stored": {
+    "ack": "20261006152601NAL0033914642001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": true,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 1.04,
+    "funds": [
+     {
+      "name": "etc.)",
+      "type": "",
+      "value": 586630396
+     },
+     {
+      "name": "Othel a ccmnnenmnnnnnnnnnnunnnennnnnnnnnnnnnnenne | A0(15) |",
+      "type": "",
+      "value": 22930945
+     },
+     {
+      "name": "Self-Directed Brokerage Account",
+      "type": "Brokerage window",
+      "value": 12464887
+     },
+     {
+      "name": "(Fens 2HBIAL ond Benne 2M) |",
+      "type": "",
+      "value": 1650871
+     },
+     {
+      "name": "HEXCEL CORPORATION",
+      "type": "",
+      "value": 1109521
+     },
+     {
+      "name": ") Cpieate of dopsthonnnn nner (B) U.S.",
+      "type": "Government securities",
+      "value": 422660,
+      "ownType": 1
+     },
+     {
+      "name": "@ Total non",
+      "type": "Cash / short-term",
+      "value": 107608,
+      "ownType": 1
+     },
+     {
+      "name": "Othe a eeencisnncnnnnnnnennennnnannnnnaennne | 103)",
+      "type": "",
+      "value": 34032
+     },
+     {
+      "name": "(B) All othe fcc (1038) | 0 (A) Preferred cccccnssennnnnennennnnnnnnannennennen [AeA | 0 |",
+      "type": "",
+      "value": 16281
+     }
+    ],
+    "ocr": 1
+   },
+   "storedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 1,
+    "s": 1
+   },
+   "degraded": {
+    "confident": false,
+    "funds": [],
+    "dx": "few",
+    "rw": 2,
+    "rt": 100,
+    "ds": "readfail"
+   },
+   "degradedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 0,
+    "s": 1,
+    "dx": "few",
+    "rw": 2,
+    "rt": 100,
+    "ds": "readfail"
+   }
+  },
+  "20261015092401NAL0013059426001": {
+   "name": "Impact Wellness Network",
+   "stored": {
+    "ack": "20261015092401NAL0013059426001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 1.14,
+    "funds": [
+     {
+      "name": "Mt Washington",
+      "type": "",
+      "value": 621510
+     },
+     {
+      "name": "Vanguard Target Retirement 2055 Fund",
+      "type": "Mutual fund",
+      "value": 612975,
+      "ownType": 1,
+      "sdName": "VANGUARD TARGET RET 2055",
+      "sdCode": "P",
+      "stk": "VFFVX"
+     },
+     {
+      "name": "Vanguard Target Retirement 2050 Fund",
+      "type": "Mutual fund",
+      "value": 431199,
+      "ownType": 1,
+      "sdName": "VANGUARD TARGET RET 2050",
+      "sdCode": "P",
+      "stk": "VFIFX"
+     },
+     {
+      "name": "Vanguard Target Retirement 2060 Fund",
+      "type": "Mutual fund",
+      "value": 300090,
+      "ownType": 1,
+      "sdName": "VANGUARD TARGET RET 2060",
+      "sdCode": "P",
+      "stk": "VTTSX"
+     },
+     {
+      "name": "Vanguard Target Retirement 2065 Fund",
+      "type": "Mutual fund",
+      "value": 153670,
+      "ownType": 1,
+      "stk": "VLXVX"
+     },
+     {
+      "name": "Vanguard Target Retirement 2030 Fund",
+      "type": "Mutual fund",
+      "value": 147848,
+      "ownType": 1,
+      "sdName": "VANGUARD TARGET RET 2030",
+      "sdCode": "P",
+      "stk": "VTHRX"
+     },
+     {
+      "name": "Vanguard Target Retirement 2040 Fund",
+      "type": "Mutual fund",
+      "value": 147829,
+      "ownType": 1,
+      "sdName": "VANGUARD TARGET RET 2040",
+      "sdCode": "P",
+      "stk": "VFORX"
+     },
+     {
+      "name": "0 Vanguard Target Retirement 2045 Fund",
+      "type": "Mutual fund",
+      "value": 131930,
+      "ownType": 1,
+      "sdName": "VANGUARD TARGET RET 2045",
+      "sdCode": "P"
+     },
+     {
+      "name": "• Cmt.llla al,,• ._ Ill ..cc:o1dalu:ie",
+      "type": "",
+      "value": 111111
+     },
+     {
+      "name": "Fidelity International Index Fund",
+      "type": "Mutual fund",
+      "value": 10015,
+      "ownType": 1,
+      "sdName": "FIDELITY INTERNATIONAL INDEX",
+      "sdCode": "P",
+      "stk": "FSPSX"
+     },
+     {
+      "name": "Fidelity Mid-Cap Index Fund",
+      "type": "Mutual fund",
+      "value": 9654,
+      "ownType": 1,
+      "stk": "FSMDX"
+     },
+     {
+      "name": "Nuveen Small Cap Blend Index fund",
+      "type": "Mutual fund",
+      "value": 9080,
+      "ownType": 1
+     },
+     {
+      "name": "Vanguard Target Retirement Income Fund",
+      "type": "Mutual fund",
+      "value": 8988,
+      "ownType": 1,
+      "stk": "VTINX"
+     },
+     {
+      "name": "Allspring Special Small Cap Value Fund",
+      "type": "Mutual fund",
+      "value": 8959,
+      "ownType": 1
+     },
+     {
+      "name": "Dodge & Cox International Stock Fund",
+      "type": "Mutual fund",
+      "value": 8711,
+      "ownType": 1
+     },
+     {
+      "name": "J.P. Morgan U.S. Equity Fund",
+      "type": "Mutual fund",
+      "value": 7623,
+      "ownType": 1
+     },
+     {
+      "name": "John Hancock Stable Value Fund",
+      "type": "Collective trust",
+      "value": 7142,
+      "ownType": 1
+     },
+     {
+      "name": "Vanguard Explorer Fund",
+      "type": "Mutual fund",
+      "value": 4899,
+      "ownType": 1
+     },
+     {
+      "name": "John Hancock Equity Income Fund",
+      "type": "Mutual fund",
+      "value": 4639,
+      "ownType": 1
+     },
+     {
+      "name": "Federated Hermes Institutional High Yield Bond Fund",
+      "type": "Mutual fund",
+      "value": 4053,
+      "ownType": 1,
+      "stk": "FIHBX"
+     },
+     {
+      "name": "Vanguard Mid-Cap Value ETF",
+      "type": "Mutual fund",
+      "value": 2728,
+      "ownType": 1
+     },
+     {
+      "name": "Vanguard Mid-Cap Growth ETF",
+      "type": "Mutual fund",
+      "value": 2575,
+      "ownType": 1
+     },
+     {
+      "name": "American Funds Bond Fund of America",
+      "type": "Mutual fund",
+      "value": 697,
+      "ownType": 1
+     },
+     {
+      "name": "Invesco Discovery Mid-Cap Growth Fund",
+      "type": "Mutual fund",
+      "value": 532,
+      "ownType": 1
+     },
+     {
+      "name": "American Funds Capital World Bond Fund",
+      "type": "Mutual fund",
+      "value": 498,
+      "ownType": 1
+     }
+    ]
+   },
+   "storedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 1,
+    "s": 0,
+    "f": 1
+   },
+   "degraded": {
+    "dx": "stmt",
+    "rw": 3,
+    "rt": 109,
+    "ds": "readfail",
+    "ack": "20261015092401NAL0013059426001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": false,
+    "coverageRatio": 1.09,
+    "funds": [
+     {
+      "name": "Mutual funds",
+      "type": "Mutual fund",
+      "value": 2298770,
+      "ownType": 1
+     },
+     {
+      "name": "Employer Participants Rollovers T",
+      "type": "",
+      "value": 254900
+     },
+     {
+      "name": "Cash",
+      "type": "Collective trust",
+      "value": 72404
+     }
+    ]
+   },
+   "degradedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 0,
+    "s": 0,
+    "dx": "stmt",
+    "rw": 3,
+    "rt": 109,
+    "ds": "readfail",
+    "f": 1
+   }
+  },
+  "20261012143055NAL0002707651001": {
+   "name": "Wd Management Company",
+   "stored": {
+    "ack": "20261012143055NAL0002707651001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 0.99,
+    "funds": [
+     {
+      "name": "Fid Fdm Idx 2035 Prm",
+      "type": "Mutual fund",
+      "value": 7048950,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2030 Prm",
+      "type": "Mutual fund",
+      "value": 5696151,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2045 Prm",
+      "type": "Mutual fund",
+      "value": 5586843,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2050 Prm",
+      "type": "Mutual fund",
+      "value": 4771431,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2040 Prm",
+      "type": "Mutual fund",
+      "value": 4701284,
+      "ownType": 1
+     },
+     {
+      "name": "Fid 500 Index",
+      "type": "Mutual fund",
+      "value": 3258872,
+      "ownType": 1,
+      "stk": "FXAIX"
+     },
+     {
+      "name": "Fid Fdm Idx 2055 Prm",
+      "type": "Mutual fund",
+      "value": 3248591,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2020 Prm",
+      "type": "Mutual fund",
+      "value": 1182712,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2060 Prm",
+      "type": "Mutual fund",
+      "value": 885871,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2025 Prm",
+      "type": "Mutual fund",
+      "value": 804531,
+      "ownType": 1
+     },
+     {
+      "name": "Jpm Lg Cap Growth R6",
+      "type": "Mutual fund",
+      "value": 610194,
+      "ownType": 1,
+      "stk": "JLGMX"
+     },
+     {
+      "name": "Fid Intl Index",
+      "type": "Mutual fund",
+      "value": 462480,
+      "ownType": 1,
+      "stk": "FSPSX"
+     },
+     {
+      "name": "Jpm Equity Income R6",
+      "type": "Mutual fund",
+      "value": 319901,
+      "ownType": 1,
+      "stk": "OIEJX"
+     },
+     {
+      "name": "Fid Sm Cap Idx",
+      "type": "Mutual fund",
+      "value": 238812,
+      "ownType": 1,
+      "stk": "FSSNX"
+     },
+     {
+      "name": "Fid Us Bond Idx AF",
+      "type": "Mutual fund",
+      "value": 214624,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2065 Prm",
+      "type": "Mutual fund",
+      "value": 168117,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Mid Cap Idx",
+      "type": "Mutual fund",
+      "value": 165728,
+      "ownType": 1,
+      "stk": "FSMDX"
+     },
+     {
+      "name": "Jpm Intl Equity R6",
+      "type": "Mutual fund",
+      "value": 125140,
+      "ownType": 1,
+      "stk": "JNEMX"
+     },
+     {
+      "name": "Vang Treasury Mm",
+      "type": "Cash / short-term",
+      "value": 110720,
+      "ownType": 1
+     },
+     {
+      "name": "Dfa Us Target Val I",
+      "type": "Mutual fund",
+      "value": 54185,
+      "ownType": 1
+     },
+     {
+      "name": "Blkrk Hlth Sci Opp K",
+      "type": "Mutual fund",
+      "value": 48756,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2015 Prm",
+      "type": "Mutual fund",
+      "value": 46455,
+      "ownType": 1
+     },
+     {
+      "name": "J H Enterprise N",
+      "type": "Mutual fund",
+      "value": 38225,
+      "ownType": 1
+     },
+     {
+      "name": "J H Flexible Bond N",
+      "type": "Mutual fund",
+      "value": 30880,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2070 Prm",
+      "type": "Mutual fund",
+      "value": 27137,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Frdm Idx Ret Prm",
+      "type": "Mutual fund",
+      "value": 11649,
+      "ownType": 1
+     },
+     {
+      "name": "C&S Us Realty Rs",
+      "type": "Collective trust",
+      "value": 5159,
+      "ownType": 1,
+      "cit": 1
+     },
+     {
+      "name": "Mfs Mid Cap Value R6",
+      "type": "Mutual fund",
+      "value": 1785,
+      "ownType": 1,
+      "stk": "MVCKX"
+     },
+     {
+      "name": "Ld Abt Sh Dtn Inc R6",
+      "type": "Mutual fund",
+      "value": 74,
+      "ownType": 1
+     },
+     {
+      "name": "Fid Fdm Idx 2010 Prm",
+      "type": "Mutual fund",
+      "value": 29,
+      "ownType": 1
+     }
+    ]
+   },
+   "storedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 1,
+    "s": 0,
+    "f": 1
+   },
+   "degraded": {
+    "dx": "few",
+    "rw": 2,
+    "rt": 88,
+    "ds": "readfail",
+    "ack": "20261012143055NAL0002707651001",
+    "ticker": "",
+    "planYear": 2025,
+    "sdba": false,
+    "thousands": false,
+    "confident": false,
+    "coverageRatio": 0.88,
+    "funds": [
+     {
+      "name": "Investment values certified",
+      "type": "",
+      "value": 32189298
+     },
+     {
+      "name": "Participants Employer Rollover T",
+      "type": "",
+      "value": 3247708
+     }
+    ]
+   },
+   "degradedMeta": {
+    "pv": 218,
+    "ov": 8,
+    "c": 0,
+    "s": 0,
+    "dx": "few",
+    "rw": 2,
+    "rt": 88,
+    "ds": "readfail",
+    "f": 1
+   }
+  }
+ },
+ "counter": {
+  "20250527163103NAL0004067363001": {
+   "name": "Goodwill Industries Of Southern Arizona",
+   "why": "v216 (run commit 0a1faf0e) re-read the same 13 holdings at identical values under the filing's abbreviated names (AMFDS 2025 TRGTDTRTRMT R6). Not a degradation; must LAND.",
+   "stored": {
+    "ack": "20250527163103NAL0004067363001",
+    "ticker": "",
+    "planYear": 2023,
+    "sdba": false,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 0.99,
+    "funds": [
+     {
+      "name": "American Funds 2025 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 1615837,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2035 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 1275905,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2030 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 929890,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "Best of America IV Annuity",
+      "type": "",
+      "value": 582255,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2055 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 478607,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2040 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 440321,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2045 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 420182,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2050 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 271629,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2060 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 268358,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2020 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 156238,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2015 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 104971,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "American Funds 2065 Target Date Retirement R6",
+      "type": "Pooled separate account",
+      "value": 81595,
+      "iss": "Nationwide"
+     },
+     {
+      "name": "Fidelity 500 Index",
+      "type": "Pooled separate account",
+      "value": 47650,
+      "iss": "Nationwide"
+     }
+    ]
+   },
+   "storedMeta": {
+    "pv": 215,
+    "ov": 8,
+    "c": 1,
+    "s": 0,
+    "f": 1
+   },
+   "fresh": {
+    "ack": "20250527163103NAL0004067363001",
+    "ticker": "",
+    "planYear": 2023,
+    "sdba": false,
+    "thousands": false,
+    "confident": true,
+    "coverageRatio": 0.99,
+    "funds": [
+     {
+      "name": "AMFDS 2025 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 1615837
+     },
+     {
+      "name": "AMFDS 2035 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 1275905
+     },
+     {
+      "name": "AMFDS 2030 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 929890
+     },
+     {
+      "name": "UNALLOCATED INSURANCE CONTRACTS",
+      "type": "",
+      "value": 582255,
+      "iss": "BEST OF AMERICA-FIXED"
+     },
+     {
+      "name": "AMFDS 2055 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 478607
+     },
+     {
+      "name": "AMFDS 2040 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 440321
+     },
+     {
+      "name": "AMFDS 2045 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 420182
+     },
+     {
+      "name": "AMFDS 2050 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 271629
+     },
+     {
+      "name": "AMFDS 2060 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 268358
+     },
+     {
+      "name": "AMFDS 2020 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 156238
+     },
+     {
+      "name": "AMFDS 2015 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 104971
+     },
+     {
+      "name": "AMFDS 2065 TRGTDTRTRMT R6",
+      "type": "",
+      "value": 81595
+     },
+     {
+      "name": "FID 500 INDX",
+      "type": "",
+      "value": 47650
+     }
+    ]
+   }
+  }
+ }
+}
