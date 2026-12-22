@@ -208,6 +208,11 @@ on:
             # runs it -- gate-coverage raised exactly that as a FINDING when
             # the run line was added and this entry was not.
             "scripts/vesting-entity-arm-test.mjs",
+            # v219's recordkeeper-change gate: the extractor is in lib-4i
+            # (listed), the display predicate in lib-rkshown with a verbatim
+            # twin in app.js (listed), and MasTec's notes are the fixture
+            "scripts/rk-change-test.mjs", "scripts/lib-rkshown.mjs",
+            "data/fixtures/rk-change.json",
             "scripts/schc-item1-test.mjs", "scripts/schd-name-test.mjs",
             "scripts/lib-disclose.mjs", "scripts/lib-quote.mjs",
             "data/fund-facts.json", "scripts/fund-facts-check.mjs",
@@ -452,6 +457,7 @@ jobs:
           node scripts/vesting-quotekeep-test.mjs
           node scripts/vesting-gate-arm-test.mjs
           node scripts/vesting-entity-arm-test.mjs
+          node scripts/rk-change-test.mjs
           node scripts/wrap-repair-test.mjs
           node scripts/roth-pairing-test.mjs
           # --quick ON PURPOSE, and the reason is the honest half of this gate:

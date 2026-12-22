@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 import { matchQuoteOk, vestingQuoteOk, quoteTrim, accelerationOnlyVesting, terminationOnlyVesting } from "./lib-quote.mjs";
 import { coverageBand, filedUnit, cleanFiledName, isParticipantLoanRow, isNamelessFundRow, hasNoFundIdentity, isLoanDescriptionRow, isLoanAnswerRow, isLoanMaturityRow, isLoanVocabularyRow, isLoanAccountRow, isDateHeaderRow, isDirectionCaptionRow, isOfficeListRow, isPageBreakCaptionRow, isLabelOnlyName, isSentenceRow, isNonIssuerCell, captionFiledType, trustShareBound, trustScheduleDMenu, isForfeitureAccountRow } from "./lib-disclose.mjs";
 import { isGenericTypeName } from "./lib-4i.mjs";
+import { rkChangeShown } from "./lib-rkshown.mjs";
 
 const BASE = "https://evwes.github.io/no-app"; // becomes the custom domain when DNS lands
 /* THE CLICKWRAP GATE (2026-12-16): the same gate.js the explorer loads, stamped
@@ -237,11 +238,17 @@ for (const r of d.plans.slice(0, TOP_N)) {
   const employerMoney = g(r, "contribEmployer") || 0;
   const matchNoneThisYear = ff.match && /discretionary/i.test(ff.match) && employerMoney === 0;
 
+  // v219: the same predicate the report uses (lib-rkshown.mjs); featFb is read
+  // off the plan's OWN entry, since a trust substitution above keeps only features
+  const ownEntry = shardGet("lineups", ack);
+  const rkShown = rkChangeShown(g(r, "recordkeeper"), ff, ownEntry && ownEntry.featFb, new Date().toISOString(), planYear);
   const facts = [
     ["Plan year filed", planYear],
     ["Participants", participants.toLocaleString("en-US")],
     ["Plan assets", usdB(assets)],
-    ["Recordkeeper", g(r, "recordkeeper") ? esc(g(r, "recordkeeper")) : nStat()],
+    ["Recordkeeper", rkShown
+      ? `${esc(rkShown.name)} — ${rkShown.mode === "replace" ? "changed from" : "took over from"} ${esc(rkShown.was)}${esc(rkShown.when)}, per the audited notes${rkShown.quote ? `<details><summary>quote</summary><blockquote>“${esc(rkShown.quote)}”</blockquote></details>` : ""}`
+      : g(r, "recordkeeper") ? esc(g(r, "recordkeeper")) : nStat()],
     ["Employer match", ff.match ? esc(ff.match) + (matchNoneThisYear ? " — <strong>none made this plan year</strong>" : "")
       : matchQuote ? "See the filed formula below"
       : ff.nec ? `No match stated — this plan makes a <strong>nonelective contribution</strong> instead (below)`

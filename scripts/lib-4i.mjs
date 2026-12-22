@@ -8190,6 +8190,191 @@ export function mq3Candidate(flatText) {
   return false;
 }
 
+/* v219: A RECORDKEEPER CHANGE STATED IN THE AUDITED NOTES (2026-12-22, MasTec).
+ *
+ * The published recordkeeper is chosen from Schedule C item 2 by score, and a
+ * plan that CHANGES recordkeeper mid-year files BOTH firms coded 15 — so
+ * compensation decides and a late-year change publishes the OUTGOING firm.
+ * MasTec (29,836 participants) paid Merrill $990,513 and Schwab $15,550 and
+ * read "Bank of America" while its own notes say "Effective October 1, 2025,
+ * the Plan's trustee, custodian and recordkeeper was changed from Bank of
+ * America Merrill Lynch ... to Schwab Retirement Plan Services, Inc. ...".
+ * Schedule C amounts can never say which firm is CURRENT; the notes can.
+ *
+ * This returns `{from, to, eff, effText, quote}` only for a sentence that
+ * states, in the PAST tense, a change OF THE RECORDKEEPER from one named firm
+ * to a different named firm. It refuses, by measurement of the corpus:
+ *  - a recordkeeper word that is not the changed role ("Change in Trustees and
+ *    Record Keeper The Plan changed its trustee from ..." — a heading glued to
+ *    a trustee-only sentence); the role must be the verb's subject, its object
+ *    ("changed its trustee and recordkeeper from"), or "as record-keeper";
+ *  - dates in the from/to slots ("for the period from January 1 to ...");
+ *  - the future ("will transition", "expected to occur", "approved to change",
+ *    "executed an agreement"), because a planned change is not a current one;
+ *  - a from or to naming two DIFFERENT firms (ambiguous which is the keeper);
+ *  - from and to resolving to the SAME firm (a rename: Great-West -> Empower).
+ * The display decides separately whether the published name may yield to it
+ * (`app.js`, only when the published name IS the outgoing firm). */
+const RKC_MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?";
+const RKC_DATE = new RegExp(`\\b(${RKC_MONTH}\\s+\\d{1,2},?\\s+\\d{4}|${RKC_MONTH},?\\s+\\d{4}|\\d{1,2}\\/\\d{1,2}\\/\\d{4})`, "i");
+const RKC_FIRMS = [
+  [/FIDELITY|\bFID(?:ELITY)?\s+INV|\bFIIOC\b|\bFMR\b/i, "Fidelity"], [/VANGUARD/i, "Vanguard"], [/EMPOWER|GREAT[- ]WEST/i, "Empower"],
+  [/ALIGHT|HEWITT/i, "Alight"], [/\bVOYA\b|\bING LIFE|\bVRIAC\b/i, "Voya"], [/SCHWAB/i, "Schwab"],
+  [/T\.?\s*ROWE|TROWE/i, "T. Rowe Price"], [/PRINCIPAL/i, "Principal"],
+  [/MERRILL|BANK OF AMERICA|\bBOFA\b/i, "Bank of America"], [/TRANSAMERICA/i, "Transamerica"],
+  [/JOHN HANCOCK/i, "John Hancock"], [/PRUDENTIAL/i, "Prudential"], [/\bTIAA\b|TEACHERS INSURANCE AND ANNUITY/i, "TIAA"],
+  [/\bADP\b/i, "ADP"], [/PAYCHEX/i, "Paychex"], [/ASCENSUS/i, "Ascensus"],
+  [/NATIONWIDE/i, "Nationwide"], [/MILLIMAN/i, "Milliman"], [/CONDUENT/i, "Conduent"],
+  [/NORTHWEST PLAN|\bNWPS\b/i, "NWPS"], [/LINCOLN/i, "Lincoln Financial"],
+  [/MASS\s*MUTUAL|MASSMUTUAL/i, "MassMutual"], [/SENTINEL/i, "Sentinel"],
+  [/VESTWELL/i, "Vestwell"], [/GUIDELINE/i, "Guideline"], [/BETTERMENT/i, "Betterment"],
+  [/SLAVIC/i, "Slavic401k"], [/OneAmerica|ONE AMERICA/i, "OneAmerica"],
+  [/MORGAN STANLEY/i, "Morgan Stanley"], [/WELLS FARGO/i, "Wells Fargo"], [/NEWPORT/i, "Newport"],
+  [/MUTUAL OF AMERICA/i, "Mutual of America"], [/\bVALIC\b|COREBRIDGE/i, "Corebridge (VALIC)"],
+  [/\bEQUITABLE\b|\bAXA\b/i, "Equitable"], [/STANDARD (?:INSURANCE|RETIREMENT)/i, "The Standard"],
+  [/AMERICAN TRUST/i, "American Trust"], [/ALERUS/i, "Alerus"], [/\bOTTAWAY|\bJ\.?P\.? ?MORGAN/i, "J.P. Morgan"],
+];
+export function rkFirm(name) {
+  const s = String(name || "");
+  for (const [re, b] of RKC_FIRMS) if (re.test(s)) return b;
+  return s.toUpperCase().replace(/[^A-Z0-9& ]/g, " ")
+    .replace(/\b(?:INC|LLC|L L C|CO|CORP|CORPORATION|COMPANY|THE|LP|LLP|NA|N A|LTD|USA|U S A|U S)\b/g, " ")
+    .trim().split(/\s+/).slice(0, 2).join(" ");
+}
+const RKC_ABBR = /(?:\b(?:Inc|Co|Corp|Ltd|LLC|L\.L\.C|N\.A|U\.S|U\.S\.A|Jr|Sr|St|No|P\.C|L\.P|LLP|Bros|Mr|Ms|Dr)|\b[A-Z])$/;
+const RKC_STARTER = /^(?:The|This|These|Along|In|As|All|Effective|During|Participants?|Plan|A|An|Subsequent|Other|No|There|Contributions|Prior|On|Additionally|Also|Its|Such|Fees|Following|After|Upon|Certain)\b/;
+/* end of the sentence that contains `i`, skipping abbreviation periods */
+function rkcSentenceEnd(t, i) {
+  const re = /[.;]\s+(?=[A-Z(“"0-9])/g;
+  re.lastIndex = i;
+  let m;
+  while ((m = re.exec(t))) {
+    if (m[0][0] === "." && RKC_ABBR.test(t.slice(Math.max(0, m.index - 6), m.index)) &&
+      !RKC_STARTER.test(t.slice(m.index + m[0].length, m.index + m[0].length + 16))) continue;
+    return m.index + 1;
+  }
+  return Math.min(t.length, i + 300);
+}
+function rkcSentenceStart(t, i) {
+  const lo = Math.max(0, i - 320);
+  const seg = t.slice(lo, i);
+  const re = /[.;:]\s+(?=[A-Z(“"])/g;
+  let m, at = -1;
+  while ((m = re.exec(seg))) {
+    if (m[0][0] === "." && RKC_ABBR.test(seg.slice(Math.max(0, m.index - 6), m.index))) continue;
+    at = m.index + m[0].length;
+  }
+  return at === -1 ? lo : lo + at;
+}
+/* trim a captured firm phrase to the firm's name */
+function rkcName(raw) {
+  let s = String(raw || "")
+    .split(/\s+-\s*\d{1,3}\s*-\s+/)[0]
+    .split(/\s*[(“"”;]|,?\s+(?:respectively|respectfully|effective|as of|on (?=[A-Z][a-z]+\.? \d)|in (?=[A-Z][a-z]+\.? \d|\d{4})|during|beginning|commencing|starting|which|who|for (?:the|all|its)|as (?:the|its|a|plan|record|trustee|custodian|new|soon)|in connection|with (?:an|the|a|all)|at the|upon|along with|pursuant|following|concurrent(?:ly)?|prior to)\b/i)[0]
+    // case-SENSITIVE cuts: a lower-case clause after "and" or a new sentence
+    // ... and a sentence end: a period after an entity suffix or a lower-case
+    // word, then a capital or a digit ("LLC. Significant changes", "LLC. 2025
+    // 2024 Investment values certified $ ..."), never "T. Rowe" or "Inc. and"
+    .split(/(?<=\b(?:Inc|LLC|L\.L\.C|Corp|Co|Company|Ltd|N\.A|FSB|LP|LLP|[a-z]{2,}))\.\s+(?=[A-Z0-9$])/)[0]
+    .split(/,?\s+and\s+(?=[a-z])|\.\s+(?=[A-Z])(?=(?:The|This|These|Along|In|As|All|Effective|During|Participants?|Plan|A|An|Subsequent|Other|No|There|Contributions|Prior|On|Additionally|Also|Its|Such|Fees|Following|After|Upon|Certain)\b)/)[0]
+    .replace(/[.,\s]+$/, "")
+    .trim();
+  if (/^the\s+/i.test(s) && !/^the principal\b|^the standard\b|^the vanguard\b/i.test(s)) s = s.replace(/^the\s+/i, "");
+  return s;
+}
+/* "Teachers Insurance and Annuity Association" is ONE firm; "Schwab and
+ * Milliman" is two. Split on "and" only where the left side ends like an
+ * entity or is itself a known house. */
+const RKC_ENTITY_END = /(?:Inc\.?|LLC|L\.L\.C\.?|Company|Bank|N\.A\.?|Corporation|Corp\.?|Trust|Services|Group|Ltd\.?|America|Solutions|[A-Z]{3,})$/;
+function rkcParts(s) {
+  const out = [];
+  // ", Inc." / ", LLC" belong to the name before them, never start a new one
+  const flat = String(s).replace(/,\s+(?=(?:Inc|LLC|L\.L\.C|N\.A|NA|Co|Corp|Ltd|LP|LLP|FSB)\b)/g, " ");
+  for (const piece of flat.split(/\s*,\s+(?=[A-Z])/)) {
+    const bits = piece.split(/\s+and\s+(?=[A-Z])/);
+    let cur = bits[0];
+    for (let k = 1; k < bits.length; k++) {
+      if (RKC_ENTITY_END.test(cur) || RKC_FIRMS.some(([re]) => re.test(cur))) { out.push(cur); cur = bits[k]; }
+      else cur += " and " + bits[k];
+    }
+    out.push(cur);
+  }
+  return out.filter((x) => x.length > 1 && rkFirm(x));
+}
+const RKC_ROLE = "(?:record[- ]?keep(?:er|ers|ing)|record keep(?:er|ers|ing))";
+const RKC_VERB = "(?:changed|transitioned|switched|converted|moved|transferred|replaced|completed a (?:transition|conversion|change))";
+export function extractRkChange(text) {
+  const t = String(text || "").replace(/[​-‏﻿]/g, "").replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+  // the change clause: role word attached to a change verb, then "from X to Y"
+  const shapes = [
+    // subject: "the Plan's trustee, custodian and recordkeeper was changed from"
+    new RegExp(`${RKC_ROLE}(?:\\s+services?|\\s+providers?|\\s+responsibilities)?(?:(?:\\s*,\\s*|\\s+and\\s+|\\s+|\\s*\\/\\s*)(?:and\\s+)?(?:the\\s+)?(?:trustee|custodian|third[- ]party administrator|administrator|custodial|trustee\\/custodian|for the assets of the Plan|of the Plan|services?|providers?)){0,4}\\s+(?:was |were |has been |have been |had been )?${RKC_VERB}\\s+(?:from)\\s+`, "gi"),
+    // object: "changed its trustee and recordkeeper from", "transitioned recordkeepers from"
+    new RegExp(`\\b${RKC_VERB}\\s+(?:(?:its|their|the|Plan|Plan's|plan|of|a|in|to)\\s+)*(?:(?:trustee|custodian|custodians|third[- ]party administrator|administrator|custodial|asset|payroll|related|service|and|,|\\/)\\s*)*${RKC_ROLE}(?:\\s+(?:and|services?|providers?|functions|responsibilities|custodial|trustee|custodian|related|service|provider|,|\\/)\\b\\s*)*\\s*from\\s+`, "gi"),
+  ];
+  const cands = [];
+  for (const re of shapes) for (const m of t.matchAll(re)) cands.push({ i: m.index, j: m.index + m[0].length });
+  // "The Plan changed from VALIC to Newport Group as record-keeper"
+  for (const m of t.matchAll(new RegExp(`\\b${RKC_VERB}\\s+from\\s+(?=[^.]{2,150}?\\s+to\\s+[^.]{2,120}?\\s+as\\s+(?:the\\s+)?(?:Plan's\\s+)?(?:new\\s+)?${RKC_ROLE})`, "gi")))
+    cands.push({ i: m.index, j: m.index + m[0].length });
+  cands.sort((a, b) => a.i - b.i);
+  for (const { i, j } of cands) {
+    const end = rkcSentenceEnd(t, j);
+    const tail = t.slice(j, end);
+    const ft = tail.match(/^(.{2,150}?)\s+to\s+(.{2,160})/);
+    if (!ft) continue;
+    const fromRaw = ft[1], toRaw = ft[2];
+    if (!/^[A-Z“"]/.test(fromRaw) || !/^(?:the\s+)?[A-Z“"]/.test(toRaw)) continue;
+    if (RKC_DATE.test(fromRaw.slice(0, 20)) || /^\d/.test(fromRaw) || RKC_DATE.test(toRaw.slice(0, 20))) continue;
+    const from = rkcName(fromRaw), to = rkcName(toRaw);
+    if (from.length < 2 || to.length < 2) continue;
+    // two firms on one side, unless they are one firm ("Schwab RPS and Charles Schwab Trust Bank")
+    if (/\bfrom\b/i.test(fromRaw)) continue; // two role clauses folded into one ("X and Custodian from Y to Z")
+    const tf = new Set(rkcParts(to).map(rkFirm)), ff = new Set(rkcParts(from).map(rkFirm));
+    if (tf.size !== 1) continue;
+    const toFirm = [...tf][0];
+    if (ff.has(toFirm)) continue; // a rename or an internal entity move
+    let s0 = rkcSentenceStart(t, i);
+    // no sentence boundary near (a heading or a page header glued on): open
+    // at the nearest temporal lead-in, else at the clause, marked as cut
+    let lead = "";
+    if (i - s0 > 170) {
+      const w = t.slice(i - 170, i);
+      const lm = [...w.matchAll(/\b(?:Effective|On|During|In|As of|Subsequent to|Beginning|Prior to)\b/g)].pop();
+      if (lm) s0 = i - 170 + lm.index; else { s0 = i; lead = "…"; }
+    }
+    // a page footer glued on ("... Inc. - 12 - Supplemental Schedule ...")
+    const sent = lead + t.slice(s0, end).replace(/\s+-\s*\d{1,3}\s*-\s+.*$/, "").replace(/\s+\d{1,2}\.$/, "").trim();
+    const after = t.slice(end, end + 240);
+    if (/\b(?:will|shall|expected to|expects to|is scheduled|are scheduled|plans? to|intends? to|anticipated|executed an agreement|approved (?:to|a|the)|has selected|selected|is in the process)\b/i.test(sent)) continue;
+    if (/^\s*(?:The|This) (?:transition|change|conversion|transfer)[^.]{0,60}\b(?:is expected|will|is scheduled)\b/i.test(after)) continue;
+    const dm = sent.match(new RegExp(`\\b(?:effective|as of|on|beginning|commencing|starting|in|during)\\s+(?:the\\s+)?(${RKC_DATE.source.slice(3, -1)})`, "i"));
+    // a year alone ("During 2025, ... transitioned from X to Y") is kept as a
+    // YEAR, and the page says "during 2025", never a made-up day
+    const dy = dm ? null : sent.match(/\b(?:in|during)\s+(?:the\s+)?(?:(?:plan|calendar|fiscal)\s+year\s+)?((?:19|20)\d\d)\b(?!\s*(?:and|through|to|-)\s*\d)/i);
+    const effText = dm ? dm[1] : dy ? dy[1] : null;
+    return {
+      from, to, toFirm, fromFirms: [...ff],
+      // what the page prints: the house where one is known, else the filed name
+      toName: RKC_FIRMS.some(([re]) => re.test(to)) ? toFirm : to,
+      ...(effText ? { effText, eff: rkcIso(effText) } : {}),
+      quote: sent.length > 420 ? sent.slice(0, 417) + "…" : sent,
+    };
+  }
+  return null;
+}
+const RKC_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function rkcIso(s) {
+  if (/^(?:19|20)\d\d$/.test(s)) return s;
+  let m = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (m && RKC_MON[m[1].toLowerCase()]) return `${m[3]}-${String(RKC_MON[m[1].toLowerCase()]).padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+  m = s.match(/^([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})$/);
+  if (m && RKC_MON[m[1].toLowerCase()]) return `${m[2]}-${String(RKC_MON[m[1].toLowerCase()]).padStart(2, "0")}`;
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+  return undefined;
+}
+
 /* v208: THE THIRD ARGUMENT IS THE PLAN YEAR, AND WITHOUT IT THERE IS NO DATE
  * TEST AT ALL. `{pyb, pye}` exactly as `build-data.mjs` writes them; the roth
  * and after-tax arms use it to skip a candidate sentence whose grant is not yet
@@ -11121,6 +11306,14 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
   if (ae2) {
     out.autoEnroll = ae ? `${+ae[1]}% default deferral` : true;
     out.autoEnrollText = sentence(ae2.index);
+  }
+
+  // v219: a recordkeeper change the notes state (see extractRkChange). Only
+  // attached beside other features: a features object holding nothing else
+  // would flip every "Source: audit notes" label on the page for no plan fact.
+  if (Object.keys(out).length) {
+    const rkc = extractRkChange(text);
+    if (rkc) out.rkChange = rkc;
   }
 
   return Object.keys(out).length ? out : null;

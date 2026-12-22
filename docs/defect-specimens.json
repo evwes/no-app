@@ -1320,6 +1320,13 @@
    "fixed": "v219",
    "sponsor": "MasTec, Inc.",
    "was": "published the recordkeeper abbreviated 4i (FIDELITY FREEDOM 2050 INSTL, INVESCO OPPENHEIMER DISC R6) while the audited 4i in the same PDF names the same holdings in full at the same values; v219 adds fullName/series as identification evidence"
+  },
+  {
+   "ack": "20260629150942NAL0011863169002",
+   "class": "recordkeeper-change-in-notes",
+   "fixed": "v219",
+   "sponsor": "MasTec, Inc.",
+   "was": "published 'Bank of America' (Merrill $990,513 out-scored Schwab $15,550, both coded 15) while the notes say 'Effective October 1, 2025, the Plan's trustee, custodian and recordkeeper was changed from Bank of America Merrill Lynch ... to Schwab'; v219 stores features.rkChange and the page shows Schwab"
   }
  ]
 }
