@@ -1,0 +1,161 @@
+{
+ "why": [
+  "v219 recordkeeper-change fixtures. MasTec is the motivating filing (owner report 2026-12-22): its",
+  "Schedule C pays Merrill $990,513 and Schwab $15,550, both coded 15, so compensation published the",
+  "OUTGOING firm. The excerpt is verbatim pdftotext -layout of ack 20260629150942NAL0011863169002.",
+  "Every negative is a sentence shape read in the corpus (or its exact structure) that must NOT yield a change."
+ ],
+ "mastec": {
+  "ack": "20260629150942NAL0011863169002",
+  "ein": "650829355",
+  "pn": "002",
+  "published": "Bank of America",
+  "expect": {
+   "toFirm": "Schwab",
+   "toName": "Schwab",
+   "fromFirms": [
+    "Bank of America"
+   ],
+   "eff": "2025-10-01",
+   "effText": "October 1, 2025"
+  },
+  "text": "\nThe following description of The MasTec, Inc. 401(k) Retirement Plan (the “Plan”), as amended, provides only general\ninformation.\n\nParticipants should refer to the Plan Document for a more complete description of the Plan’s provisions.\n\nGeneral\n\nThe Plan is a defined contribution plan covering all eligible employees of MasTec, Inc. and its subsidiaries that elect to\nparticipate in the Plan (collectively, the “Company”) who have completed at least one (1) full calendar month of\nemployment. Employees enter the Plan on the first day of the month coinciding with or the next month following the date\non which they meet the eligibility requirements. The Plan is subject to the provisions of the Employee Retirement Income\nSecurity Act of 1974 (“ERISA”), as amended. Effective October 1, 2025, the Plan’s trustee, custodian and recordkeeper\nwas changed from Bank of America Merrill Lynch (“Merrill Lynch”) to Schwab Retirement Plan Services, Inc. and\nCharles Schwab Trust Bank, respectively (collectively, “Schwab”). In connection with this change, plan assets totaling\napproximately $884,820,204, including $19,331,614 of notes receivables from participants, were transferred from Merrill\nLynch to Schwab. A blackout period was in effect from September 22, 2025 to October 23, 2025 during which participants\nwere temporarily unable to direct investments, request loans or take distributions from the Plan.\n\nThe Investment Committee is responsible for oversight of the Plan and determines the appropriateness of the Plan’s\ninvestment offerings and monitors investment performance.\n\nContributions\n\nThe Plan has a Safe Harbor match, which provides for a match of 100 percent of a participant’s salary deferrals that do not\nexceed 3 percent of the participant’s compensation plus 50 percent of a participant’s salary deferral between 3 percent and\n5 percent of the participant’s compensation. The match is credited on a quarterly basis, in the months of April, July,\nOctober of the current year, and January of the following year. The Company’s matching contribution is funded 50 percent\nin the form of the Company’s common stock, and 50 percent in cash, which is invested in accordance with each\nparticipant’s investment directive. The Company’s Safe Harbor matching contributions are vested immediately.\nParticipants can change their investment options with respect to the matching contributions made in the form of the\nCompany’s common stock as soon as the matching contribution is funded, subject to the terms of the Plan. The Plan also\nallows for a discretionary profit sharing contribution.\n\nContributions from participants are recorded when payroll deductions are made. The Plan is required to return\ncontributions received during the Plan year in excess of the Internal Revenue Service (“IRS”) limits. Subject to the terms of\nthe Plan, participants may also contribute amounts representing distributions from other qualified defined benefit or defined\ncontribution plans. Participants who have attained age 50 during the calendar year are eligible to make catch-up\ncontributions to the Plan. Upon enrollment, a participant may direct employee contributions, in 1 percent increments, into\nvarious investment options offered by the Plan. Participants may change their investment options daily. Effective January\n1, 2025, the Plan adopted the optional provisions of Section 109 of the SECURE 2.0 Act of 2022, which increases the\ncatch-up contribution limit for participants who attain ages 60 through 63 during the calendar year to the greater of $10,000\nor 150% of the regular catch-up contribution limit. For the year ended December 31, 2025, this enhanced catch-up\ncontribution limit was $11,250.\n\nParticipants’ Accounts\n\nEach participant’s account is credited with the participant’s contributions and Company’s matching contributions, as well\nas allocations of Plan’s earnings. Participant accounts are charged with an allocation of administrative expenses that are\npaid by the Plan. Allocations are based on participant earnings, account balances, or specific participant transactions, as\ndefined in the Plan. Loan and distribution expenses are charged directly to the respective participant. The benefit to which a\nparticipant is entitled is the benefit that can be provided from the participant’s vested account.\n\n\n\n\n                                                              6\n\fVesting\n\nParticipants vest immediately in their contributions plus actual earnings thereon and amounts rolled over into the Plan. In\naddition, all Safe Harbor matching contributions vest immediately.\n\nVested interested on a profit sharing contribution account is determined by the following schedule, based on the years of\nservice.\n\n1 year of Vesting Service .............. 33.00% Vested\n2 years of Vesting Service ............. 66.00% Vested\n3 years of Vesting Service ........... 100.00% Vested\n\nForfeitures\n\nForfeitures of participant account balances are allocated to the general funds of the Plan and can be used to pay\nadministrative expenses of the Plan and to reduce contributions otherwise required of the Company. Any remaining\nforfeitures shall be allocated to participants. At December 31, 2025 there were no unallocated forfeited accounts. At\nDecember 31, 2024, unallocated forfeited accounts totaled $46,075. The Company has elected to use the forfeitures to\nreduce employer contributions. During the year ended December 31, 2025, no forfeitures were used to pay administrative\nfees. During the year ended December 31, 2024, $14,525 of forfeitures were used to reduce employer contributions.\n\nNotes Receivable from Participants\n\nNotes receivable from participants consist of participant loans that are secured by the balance in the participant’s account.\nEach participant may have only one loan outstanding at any given time. The Plan’s loan feature allows participants to\nborrow up to a maximum equal to the lesser of $50,000 or 50 percent of their vested account balance. The loans bear"
+ },
+ "positive": [
+  {
+   "why": "object form, one firm spelled with 'and'",
+   "text": "Plan merger Effective May 1, 2025, the Plan merged into The Independent School Group Retirement Plan, a MEP, and changed its recordkeeper from Teachers Insurance and Annuity Association of America (“TIAA”) to Transamerica Retirement Solutions Corporation (\"Transamerica\"). In connection with the merger, substantially all Plan assets were transferred.",
+   "toFirm": "Transamerica",
+   "fromFirms": [
+    "TIAA"
+   ],
+   "eff": "2025-05-01"
+  },
+  {
+   "why": "'as record-keeper' after the incoming firm",
+   "text": "The Plan changed from VALIC to Newport Group as record-keeper during the 2019 plan year, and, as such, all contributions to the account have ceased.",
+   "toFirm": "Newport",
+   "fromFirms": [
+    "Corebridge (VALIC)"
+   ]
+  },
+  {
+   "why": "an LLC. sentence end must not glue the next sentence into the name",
+   "text": "Effective January 21, 2025, the Plan has changed its recordkeeper from TRSL to John Hancock Retirement Plan Services LLC. Along with this, the Plan also amended and restated the Plan documents.",
+   "toFirm": "John Hancock",
+   "toName": "John Hancock",
+   "eff": "2025-01-21"
+  },
+  {
+   "why": "a YEAR alone is kept as a year (Vs Service Company shape)",
+   "text": "During 2025, recordkeeping and trustee services transitioned from Alight Solutions and Matrix Trust Company, respectively, to T. Rowe Price Retirement Plan Services, Inc. and T. Rowe Price Trust Company.",
+   "toFirm": "T. Rowe Price",
+   "eff": "2025"
+  },
+  {
+   "why": "a sentence end after LLC. followed by digits must not reach the name",
+   "text": "Effective June 30, 2025, the Plan changed its trustee and recordkeeper from Mid Atlantic Trust Company to ADP Retirement Trust Services, LLC. 2025 2024 Investment values certified $ 10,480,031 $ 8,511,570",
+   "toFirm": "ADP",
+   "to": "ADP Retirement Trust Services, LLC"
+  },
+  {
+   "why": "a page footer glued to the name and the quote (Keith Smith shape)",
+   "text": "Additionally, the Plan's recordkeeping services transitioned from Ascensus, LLC to T. Rowe Price Retirement Plan Services, Inc. - 12 - Supplemental Schedule Keith Smith Company, Inc. Employee Profit Sharing Plan Schedule H, Line 4i",
+   "toFirm": "T. Rowe Price",
+   "quote": "Additionally, the Plan's recordkeeping services transitioned from Ascensus, LLC to T. Rowe Price Retirement Plan Services, Inc."
+  }
+ ],
+ "negative": [
+  {
+   "why": "heading glued to a TRUSTEE-only sentence (Fairfield County Bank shape)",
+   "text": "Change in Trustees and Record Keeper The Plan changed its trustee from Empower Annuity Insurance Company and Empower Trust Company, LLC to State Street Bank and Trust Company (collectively, the \"Trustees\") effective October 1, 2025."
+  },
+  {
+   "why": "a date range in the from/to slots (guard: RKC_DATE)",
+   "text": "The Plan's recordkeeper was changed from January 1, 2024 to June 30, 2024 on an interim basis."
+  },
+  {
+   "why": "future: approved, expected to occur",
+   "text": "In November 2025, the Plan approved to change its record keeper from Ascensus, LLC to Empower. The transition to Empower is expected to occur in May 2026."
+  },
+  {
+   "why": "future: an agreement executed, assets expected to move",
+   "text": "Plan management executed an agreement to change custodian and recordkeeping services from Transamerica Retirement Solutions, LLC, to Empower. The Plan's assets are expected to be transferred from Transamerica to Empower as soon as administratively feasible."
+  },
+  {
+   "why": "a rename inside one house",
+   "text": "Effective January 1, 2023, the Plan's recordkeeper changed from Great-West Financial to Empower Retirement, LLC."
+  },
+  {
+   "why": "a plan NAME change near a recordkeeper word",
+   "text": "The custodian of the Plan is Empower Trust Company, LLC, and the recordkeeper is Empower Retirement, LLC. Effective February 11, 2025, the Plan name was changed from Tulkoff Food Products, Inc. 401(k) Profit Sharing Plan to Tulkoff 401(k) Plan."
+  },
+  {
+   "why": "the incoming side names two different houses",
+   "text": "Effective July 1, 2025, the Plan changed its recordkeeper and trustee from Ascensus to Fidelity and Reliance Trust Company, respectively."
+  }
+ ],
+ "shown": [
+  {
+   "why": "published IS the outgoing firm: replace",
+   "provider": "Bank of America",
+   "featFb": null,
+   "today": "2026-12-22",
+   "mode": "replace",
+   "name": "Schwab",
+   "was": "Bank of America",
+   "planYear": 2025,
+   "when": " effective October 1, 2025"
+  },
+  {
+   "why": "published is already the incoming firm: confirm, keep the name",
+   "provider": "Schwab",
+   "featFb": null,
+   "today": "2026-12-22",
+   "mode": "confirm",
+   "name": "Schwab",
+   "planYear": 2025
+  },
+  {
+   "why": "published is NEITHER firm: no claim",
+   "provider": "Usi Consulting Group",
+   "featFb": null,
+   "today": "2026-12-22",
+   "mode": null,
+   "planYear": 2025
+  },
+  {
+   "why": "notes from a prior year's filing: refused",
+   "provider": "Bank of America",
+   "featFb": 2024,
+   "today": "2026-12-22",
+   "mode": null,
+   "planYear": 2025
+  },
+  {
+   "why": "effective date still in the future: refused",
+   "provider": "Bank of America",
+   "featFb": null,
+   "today": "2025-09-30",
+   "mode": null,
+   "planYear": 2025
+  },
+  {
+   "why": "replace refused when the change predates the filing's plan year",
+   "provider": "Bank of America",
+   "featFb": null,
+   "today": "2026-12-22",
+   "planYear": 2026,
+   "mode": null
+  },
+  {
+   "why": "confirm survives an old date (a true statement either way)",
+   "provider": "Schwab",
+   "featFb": null,
+   "today": "2026-12-22",
+   "planYear": 2026,
+   "mode": "confirm",
+   "name": "Schwab"
+  }
+ ]
+}

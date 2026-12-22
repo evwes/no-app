@@ -1313,6 +1313,13 @@
    "fixed": "v216",
    "sponsor": "Triangle Chemical Company",
    "was": "COUNTER-SPECIMEN found while building v216: a half-split group (abbreviated identities stayed merged under 'Voya Reitrement Insurance & Annuity', 55.5%) won the region contest; the group must split whole"
+  },
+  {
+   "ack": "20260629150942NAL0011863169002",
+   "class": "recordkeeper-change-in-notes",
+   "fixed": "v219",
+   "sponsor": "MasTec, Inc.",
+   "was": "published 'Bank of America' (Merrill $990,513 out-scored Schwab $15,550, both coded 15) while the notes say 'Effective October 1, 2025, the Plan's trustee, custodian and recordkeeper was changed from Bank of America Merrill Lynch ... to Schwab'; v219 stores features.rkChange and the page shows Schwab"
   }
  ]
 }

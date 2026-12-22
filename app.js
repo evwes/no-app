@@ -3737,6 +3737,28 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     return funds.length === lu.funds.length ? lu : { ...lu, funds };
   }
 
+  /* v219: a recordkeeper change stated in the audited notes. The canonical
+   * body is scripts/lib-rkshown.mjs (read its header); this is a verbatim copy
+   * and scripts/rk-change-test.mjs fails if the two differ. */
+  /* RKCHANGE-SHOWN BEGIN */
+  function rkChangeShown(provider, ff, featFb, today, planYear) {
+    const c = ff && ff.rkChange;
+    if (!c || !c.toName || featFb) return null;
+    if (c.eff && c.eff > String(today || "").slice(0, c.eff.length)) return null;
+    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const p = norm(provider);
+    if (!p) return null;
+    const eq = (x) => { const n = norm(x); return n.length >= 3 && (n === p || (p.length >= 4 && n.includes(p))); };
+    const when = !c.effText ? "" : /^\d{4}$/.test(c.effText) ? ` during ${c.effText}` : ` effective ${c.effText}`;
+    const out = (mode, name, was) => ({ mode, name, was, when, quote: c.quote || "" });
+    if (eq(c.toFirm) || eq(c.toName) || eq(c.to)) return out("confirm", provider, c.from);
+    // a change dated BEFORE the filing's plan year cannot explain why that
+    // year's Schedule C still names the outgoing firm: refuse rather than guess
+    if (c.eff && planYear && +c.eff.slice(0, 4) < +planYear) return null;
+    if ((c.fromFirms || []).some(eq) || eq(c.from)) return out("replace", c.toName, provider);
+    return null;
+  }
+  /* RKCHANGE-SHOWN END */
   async function ensureLineup(plan) {
     ensureFees(plan); // independent on-demand fetch; self-guarded, re-renders on arrival
     ensureSchd(plan); // the plan's own Schedule D, read only where no fund list exists
@@ -3796,6 +3818,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       if (lu && lu.features) {
         const ff = lu.features;
         plan.filedFeatures = ff;
+        plan.rkShown = rkChangeShown(plan.provider, ff, lu.featFb, new Date().toISOString(), plan.planYear);
         // features read from a PRIOR year's filing (the newest filing's public
         // copy is withdrawn from the EFAST2 bucket, or carries no readable
         // notes): a match formula can change between plan years, so the report
@@ -5868,7 +5891,9 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
           if (plan.zeroEOY && plan.detailLoaded) return `<p class="stat-value">—</p><p class="stat-sub">No year-end assets to hold</p>`;
           return `<p class="stat-value">—</p><p class="stat-sub">No readable schedule of assets in this filing</p>`;
         })()}</div>
-        <div class="stat"><p class="stat-label">Recordkeeper</p><p class="stat-value stat-small">${esc(plan.provider || "—")}</p><p class="stat-sub">${plan.provider
+        <div class="stat"><p class="stat-label">Recordkeeper</p><p class="stat-value stat-small">${esc((plan.rkShown && plan.rkShown.name) || plan.provider || "—")}</p><p class="stat-sub">${plan.rkShown
+          ? `${plan.rkShown.mode === "replace" ? `Changed from ${esc(plan.rkShown.was)}` : `Took over from ${esc(plan.rkShown.was)}`}${esc(plan.rkShown.when)}, per the audited notes${plan.rkShown.quote ? `<details><summary>quote</summary><blockquote class="quote">“${esc(plan.rkShown.quote)}”</blockquote></details>` : ""}`
+          : plan.provider
           ? esc(plan.filed || "")
           : plan.isSF
             ? "Short-form filers don't file Schedule C, which names service providers"

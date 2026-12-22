@@ -805,7 +805,7 @@ const FEATURE_GROUPS = [
   ["autoEnroll", "autoEnrollText"], ["autoEscalate", "autoEscalateText"],
   ["eligibility", "eligibilityText"], ["frozen", "frozenText"], ["loans", "loansText"],
   ["nec", "necText"], ["noEmployer", "noEmployerText"], ["roth", "rothText"],
-  ["inPlanRoth"], ["menu"], ["safeHarbor"], ["sdbaBrand"], ["trueUp"],
+  ["inPlanRoth"], ["menu"], ["safeHarbor"], ["sdbaBrand"], ["trueUp"], ["rkChange"],
 ];
 function mergeFeatures(base, ocr) {
   if (!ocr) return base;
