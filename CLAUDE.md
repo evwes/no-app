@@ -826,6 +826,18 @@ directives, the standing machinery, and the procedures with a specific shape.*
   `scripts/gap-verify.mjs` distinguishes "we cannot read it" from "it is not
   there". **A cause that is merely plausible is not a cause — instrument before
   believing one.**
+- **ONE REPORTED PLAN IS A CLASS, NEVER A ONE-OFF (owner directive,
+  2026-12-22, after MasTec).** Every defect found on one plan — by the owner,
+  a draw or a session — is closed only when ALL FOUR exist: (1) it is SIZED
+  across the whole universe through the page's own renderers (plans, readers);
+  (2) the fix is general, not a patch for that plan; (3) the plan is PINNED as
+  a permanent regression case (parser-gate specimen, defect-specimens.json, or
+  a site-test fixture); (4) a CHECK that runs on every data refresh counts the
+  class (`audit-data.mjs` finding, a coverage key, or a contract metric), so
+  the class cannot return unnoticed. A fix missing (4) is not closed. MasTec
+  produced four classes this way: recordkeeper changed mid-year, abbreviated
+  fund names with no ticker, the twin full-name schedule, and participant
+  loans the form states but the page called unknown.
 - **ACCURACY IS THE FIRST PRINCIPLE (owner directive, 2026-07-25).** Every
   accuracy defect gets a permanent entry in `docs/accuracy-log.md`: what was
   wrong → the change → the prevention. **Never delete entries.** Every parser
