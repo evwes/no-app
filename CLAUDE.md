@@ -1366,7 +1366,7 @@ participant-weighted scalar and the addressable gap per field; it is DERIVED and
 must never be copied forward. Re-derived 2026-12-05 after adopting main's ten
 days of ingest across the owner's pause — **`pv` 215**, which clears the
 partial-store gate:
-**115,775 plans / 119,994,218 participants / overall 80.27%**, 80,163,443
+**115,775 plans / 119,994,218 participants / overall 80.26%**, 80,163,443
 participant-cells addressable, with addressable gaps below.
 ***AND THE SCALAR ROSE 80.14 -> 80.26 WITH NO AGENT WORK AT ALL***, which is
 worth more than the 0.12 it moved: the eleven-day pause ran the pipeline and
@@ -1879,8 +1879,8 @@ because most carry a refuted route that must not be rebuilt.
   consultant, advisor or broker as the recordkeeper, of which ~36 are
   unarguable (an accountant is never a recordkeeper). The fix needs no new
   source and moves up to ~2,200 published names.
-- **`overshoot` 366 -> 764 -> 679 -> 683 -> 675 -> 669 is a DOL refresh, not a
-  regression** (669 after v216-v218, 2026-12-20; 675 read 2026-12-05 off main's ingest, with no parser change
+- **`overshoot` 366 -> 764 -> 679 -> 683 -> 675 -> 669 -> 668 is a DOL refresh, not a
+  regression** (668 after the plan-year dedupe fix 2026-12-22; 669 after v216-v218; 675 read 2026-12-05 off main's ingest, with no parser change
   between — which is the entry's own claim demonstrated once more, in the
   downward direction this time)
   (764 attributed 2026-11-05 at `PARSER_VERSION` 204; v205's re-parse took it to
