@@ -67656,3 +67656,29 @@ a contact email (403), and none is to be invented or borrowed.
 - **Why the notes missed MasTec, NOT fixed here (lib-4i is another agent's):** the note reads "The Plan's loan feature allows participants to borrow up to … the lesser of $50,000 or 50 percent", and the loans regex at `lib-4i.mjs:10796` knows only "participants may borrow / obtain loans", "loans are permitted/available/allowed" and "loan provision" — tested on the filing text raw AND whitespace-collapsed, false both ways. A spelling gap, not a layout one.
 - **Prevention:** `scripts/loans-row-test.mjs` (site-test) slices the row from app.js, pins MasTec's exact sentence, asserts zero/absent are unchanged with a zero-as-amount MUTANT that must fail by name on exactly the three zero cases, asserts the exact column names in build-data, and binds MasTec's stored 20,260,287 once a prep run writes the field.
 - **Data appears only after a prep run** (build-data.yml); until then every row renders exactly as before.
+
+## 2026-12-22 — v219: THE SCHEDULE FILED TWICE, ONCE IN FULL — the auditor's names were in the same PDF and thrown away
+
+**WRONG.** MasTec (650829355|002, 29,836 participants) published 39 rows from the
+recordkeeper's 30-character 4i (`INVESCO OPPENHEIMER DISC R6`, fourteen
+`FIDELITY FREEDOM 20xx INSTL`), while the auditor's schedule twenty lines up
+names the same holdings in full at the same values — and states the fourteen
+vintages as ONE row, `Fidelity Freedom Index Target Date Series` $4,674,035,
+**their exact sum**: the filing's own proof they are the INDEX series (owner
+confirmed FFOPX), where the matcher guessed the active Freedom funds.
+**CHANGE.** `twinScheduleNames` (lib-4i, called in `parse4i` after the legend
+and double-render passes) re-reads every other 4i region, pairs rows by value
+(within $1 — the two renderings round independently), unique both ways, same
+first word, and only believes a region that pairs ≥4 rows and covers ≥60% of the
+menu. It ADDS `fullName` (one-directional: the twin must be fuller, same
+vehicle, explain >half the filed words, not abbreviate one, and not explain a
+DIFFERENT row better — Transamerica's shifted value column) and `series` (≥3
+rows sharing two words summing to one twin row). Name, value and row set are
+never touched. **SIZE** (stored confident entries x local corpus, 22,268 of
+62,131 confident filings judged): **1,396 filings / 1,705,295 readers / 10,637
+rows gain `fullName`, 37 rows `series`**; a seeded draw of 40 pairs read 40/40
+the same holding. **PREVENTION.** parser-gate pins MasTec (17 / 14 plus a named
+pair of each kind) and GE Vernova at 0/0 as the single-schedule counter-specimen.
+**OPEN:** nothing consumes the fields yet. The filed name's unexplained words
+stay binding — an auditor drops classes (`Instl Pl` -> `Institutional`), so a
+consumer that swaps names launders a class, which is the Black Hills hazard.

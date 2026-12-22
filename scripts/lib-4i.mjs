@@ -15,7 +15,7 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 218;
+export const PARSER_VERSION = 219;
 
 /* v207: THE QUOTE'S OWN WORDS CAN DENY WHAT THE FLAG ASSERTS, and 76 plans /
  * 175,656 readers were published that way — `afterTax: true` or `roth: true`
@@ -6815,6 +6815,7 @@ export function parse4i(text, assetsEOY, sponsorName = "", codes = "") {
   if (!Array.isArray(out.funds)) return { ...out, funds: [] };
   applyLegend(out, text);
   collapseDoubleRender(out, assetsEOY);
+  if (out.found && !out.stmt) twinScheduleNames(out.funds, text);
   /* v185: ASK THE DOMINANCE GUARD AGAIN, ABOUT THE ROWS THE READER GETS.
    *
    * `audit-dominant-row` read 1 for the first time since v105, and it is not a
@@ -6849,6 +6850,206 @@ export function parse4i(text, assetsEOY, sponsorName = "", codes = "") {
     if (d.aggOnly || d.aggSplit) out.stmt = 1;
   }
   return out;
+}
+
+/* v219: THE SAME SCHEDULE FILED TWICE, ONCE IN FULL. A composite PDF often
+ * carries the 4i schedule TWICE: the recordkeeper's generated page, which
+ * abbreviates every name to a 30-character field (`INVESCO OPPENHEIMER DISC
+ * R6`, `PIMCO INTL BOND USD HDGD INSTL`, `FIDELITY FREEDOM 2050 INSTL`), and the
+ * auditor's own schedule, which names the same holdings in full (`Invesco
+ * Discovery Fund Class R6`, `PIMCO Foreign Bond Fund (US Dollar-Hedged)
+ * Institutional Class`). The region contest keeps ONE and the other's
+ * information is thrown away. MasTec (EIN 650829355, 29,836 participants) publishes
+ * the abbreviated one, and the reader sees fourteen `FIDELITY FREEDOM 20xx
+ * INSTL` rows the ticker matcher reads as the ACTIVE Freedom series, while the
+ * audited schedule in the same filing states them as ONE row, `Fidelity
+ * Freedom Index Target Date Series` $4,674,035 — which is EXACTLY their sum, so
+ * the filing itself says they are the Freedom INDEX funds.
+ *
+ * WHAT THIS DOES, AND WHAT IT REFUSES TO DO. It never changes a row's `name`,
+ * its value, or the row set: the published menu is the one the contest chose,
+ * and the filed name stays what the page quotes. It adds EVIDENCE:
+ *   - `fullName` — the other schedule's name for the same holding, where it is
+ *     the fuller spelling;
+ *   - `series`   — the other schedule's single row whose value is the exact
+ *     SUM of a group of this schedule's rows sharing their first two words.
+ * Both are for identification (ticker resolution), never for display in place
+ * of the filed name.
+ *
+ * THE WITNESS IS ARITHMETIC ACROSS A WHOLE SET, NOT A NAME. A pair is a value
+ * match to within $1 (the two renderings round independently: MasTec's
+ * BlackRock Total Return is 107,513,900 on one and 107,513,901 on the other),
+ * UNIQUE in both directions, and sharing the issuer's first word. And no pair
+ * is believed alone: the other region must pair at least 4 rows and cover 60%
+ * of this menu between pairs and sums, which is what makes it the same
+ * schedule rather than a note table or another plan's holdings that happen to
+ * share a figure. A region whose rows mostly match the winner's own rows by
+ * name AND value is the winner's own region (or a re-rendering of it) and
+ * contributes nothing — so a filing with ONE schedule can never gain a field.
+ *
+ * "FULLER" IS ONE-DIRECTIONAL: the other name must carry more letters than the
+ * filed one and must not be a type label. Where the CONTEST kept the audited
+ * schedule and the twin is the abbreviation, nothing is added. A case-only or
+ * punctuation-only difference adds nothing either. */
+const TWIN_HEAD = /(schedule\s+h.{0,40}line\s*4i|schedule\s+of\s+assets\s*\(held|schedule\s+of\s+assets\s+held|identity of (?:issue|issuer)\b|description of investment)/i;
+const TWIN_END = /(line\s*4j|acquired\s+and\s+disposed|signature of)/i;
+function twinTokens(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9&]+/g, " ").trim().split(" ").filter(Boolean);
+}
+function twinKeyName(f) {
+  const n = String(f.name || "").trim();
+  return f.iss && isGenericTypeName(n) ? String(f.iss).trim() : n;
+}
+/* the twin's own column debris, measured on a seeded draw of the corpus
+ * pairs: a stray lower-case footnote tail (`Mid-Cap Index Fund b b`,
+ * `Principal Stable Value Sgnture a`, `… RetOpt nla`), the type column glued
+ * on (`… 2030 Registered Investment Company`), and a hyphen the line wrap
+ * split (`US Dollar- Hedged`) */
+function twinClean(n) {
+  let s = String(n).replace(/\s+/g, " ").replace(/([A-Za-z])- ([A-Za-z])/g, "$1-$2").trim();
+  s = s.replace(/\s+(?:registered investment compan(?:y|ies)|mutual funds?)$/i, "");
+  s = s.replace(/(?:\s+[a-z]{1,3})+$/, "");
+  return s.trim();
+}
+function twinLetters(s) { return (String(s).match(/[A-Za-z]/g) || []).length; }
+/* fuller = more letters overall, OR it EXPANDS one of the filed name's
+ * abbreviations (`INTERNATL` -> `International`: a filed token absent from the
+ * twin that is an in-order letter subsequence of a longer twin token sharing
+ * its first letter). Never the reverse direction. */
+function twinSubseq(w, a) {
+  if (a.length <= w.length || a[0] !== w[0]) return false;
+  let k = 0;
+  for (const c of a) if (c === w[k]) k++;
+  return k === w.length;
+}
+/* Words a schedule drops or abbreviates freely without naming a different
+ * holding: the vehicle-neutral filler and the share-class words. The class
+ * itself is NOT carried by `fullName` — a consumer takes the class from the
+ * filed name (an auditor's `Vanguard Institutional Index Fund` beside the
+ * recordkeeper's `Vanguard Instl Idx Instl Pl Fd` has dropped `Plus`). */
+const TWIN_FILLER = new Set(["fd", "fds", "fund", "funds", "cl", "cls", "class", "inst", "instl", "institutional",
+  "adm", "admiral", "inv", "investor", "shs", "shrs", "shares", "share", "the", "and", "of", "series", "portfolio",
+  "port", "prem", "premier", "premium", "svc", "service", "retail", "plus", "pls", "sel", "select"]);
+const TWIN_TRUST = /\b(?:tr|trst|trust|cit|ct|collective|cmngld|commingled)\b/i;
+/* how many of the filed name's substantive words the twin accounts for,
+ * verbatim or spelled out */
+function twinExplain(filed, twin) {
+  const ft = twinTokens(filed), at = twinTokens(twin), aset = new Set(at);
+  let subst = 0, expl = 0;
+  for (const w of ft) {
+    if (!/^[a-z]{3,}$/.test(w) || TWIN_FILLER.has(w)) continue;
+    subst++;
+    if (aset.has(w) || at.some((a) => twinSubseq(w, a))) expl++;
+  }
+  return { subst, expl, frac: subst ? expl / subst : 1 };
+}
+function twinFuller(filed, twin) {
+  const ft = twinTokens(filed), at = twinTokens(twin), fset = new Set(ft), aset = new Set(at);
+  // a different VEHICLE is a different holding as far as a ticker is concerned:
+  // `Vanguard Target Rtmt 2045 Tr I` beside the auditor's `Vanguard Target
+  // Retirement 2045 Fund` must never lend the trust a mutual fund's name
+  if (TWIN_TRUST.test(filed) !== TWIN_TRUST.test(twin)) return false;
+  // MORE THAN HALF of the substantive filed words must be accounted for in the
+  // twin, verbatim or spelled out. Not all: an auditor renames as well as
+  // expands (`INVESCO OPPENHEIMER DISC R6` is `Invesco Discovery Fund Class R6`
+  // after the Oppenheimer merger; `PIMCO INTL BOND USD HDGD` is `PIMCO Foreign
+  // Bond Fund (US Dollar-Hedged)`). But a truncated twin (`ALLSPRING GOVT
+  // MONEY MKT FD` beside `AllSpring Government`, 2 of 4) is not fuller.
+  const { subst, expl } = twinExplain(filed, twin);
+  if (subst && expl * 2 <= subst) return false;
+  // the twin ABBREVIATES something the filed name spells out (`Am Funds EUPAC`
+  // against `EuroPacific Grth`): it is not the fuller spelling, whatever its length
+  if (at.some((a) => /^[a-z]{3,}$/.test(a) && !fset.has(a) && ft.some((w) => twinSubseq(a, w)))) return false;
+  if (twinLetters(twin) > twinLetters(filed)) return true;
+  return ft.some((w) => /^[a-z]{2,}$/.test(w) && !aset.has(w) && at.some((a) => twinSubseq(w, a)));
+}
+export function twinScheduleNames(funds, text) {
+  if (!Array.isArray(funds) || funds.length < 4 || !text) return { pairs: 0, series: 0 };
+  const lines = String(text).split("\n");
+  const starts = [];
+  for (let i = 0; i < lines.length; i++) if (TWIN_HEAD.test(lines[i])) starts.push(i);
+  if (starts.length < 2 || starts.length > 120) return { pairs: 0, series: 0 };
+  const own = new Set(funds.map((f) => `${String(f.name).replace(/\s+/g, " ").trim()}|${Math.round(+f.value || 0)}`));
+  const alt = [];
+  for (let k = 0; k < starts.length; k++) {
+    let end = Math.min(lines.length, k + 1 < starts.length ? starts[k + 1] : starts[k] + 1500);
+    for (let i = starts[k] + 3; i < end; i++) if (TWIN_END.test(lines[i])) { end = i; break; }
+    if (end - starts[k] < 4) continue;
+    let rows;
+    try { rows = parseRows(lines.slice(starts[k], end)).funds || []; } catch { continue; }
+    rows = rows.filter((r) => (+r.value || 0) >= 100);
+    if (!rows.length) continue;
+    const mine = rows.filter((r) => own.has(`${String(r.name).replace(/\s+/g, " ").trim()}|${Math.round(+r.value || 0)}`)).length;
+    if (mine * 2 >= rows.length) continue;           // the winner's own region
+    for (const r of rows) alt.push({ name: twinKeyName(r), value: Math.round(+r.value) });
+  }
+  if (alt.length < 4) return { pairs: 0, series: 0 };
+  const usable = (a) => a.name.length >= 6 && !isGenericTypeName(a.name);
+  const used = new Set(), pairOf = new Map();
+  for (let i = 0; i < funds.length; i++) {
+    const f = funds[i], v = Math.round(+f.value || 0);
+    if (v < 100) continue;
+    const fn = twinKeyName(f), ft = twinTokens(fn);
+    if (!ft.length) continue;
+    const hits = [];
+    for (let j = 0; j < alt.length; j++) if (Math.abs(alt[j].value - v) <= 1) hits.push(j);
+    // the same holding may be printed on two pages of the twin; collapse
+    // identical-name hits, then require exactly one
+    const byName = new Map(hits.map((j) => [alt[j].name.toLowerCase(), j]));
+    if (byName.size !== 1) continue;
+    const j = [...byName.values()][0];
+    const at = twinTokens(alt[j].name);
+    if (!usable(alt[j]) || at[0] !== ft[0]) continue;
+    // unique in the other direction too: no other row of THIS menu sits at that value
+    if (funds.some((g, q) => q !== i && Math.abs(Math.round(+g.value || 0) - alt[j].value) <= 1)) continue;
+    if (used.has(alt[j].name.toLowerCase() + "|" + alt[j].value)) continue;
+    used.add(alt[j].name.toLowerCase() + "|" + alt[j].value);
+    pairOf.set(i, alt[j]);
+  }
+  // series: an unpaired twin row equal to the sum of ALL unpaired rows of
+  // this menu that share its first two words
+  const groups = new Map();
+  funds.forEach((f, i) => {
+    if (pairOf.has(i)) return;
+    const t = twinTokens(twinKeyName(f));
+    if (t.length < 3) return;
+    const key = t[0] + " " + t[1];
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(i);
+  });
+  const seriesOf = new Map();
+  for (const a of alt) {
+    if (used.has(a.name.toLowerCase() + "|" + a.value) || !usable(a)) continue;
+    const t = twinTokens(a.name);
+    if (t.length < 3) continue;
+    const g = groups.get(t[0] + " " + t[1]);
+    if (!g || g.length < 3 || g.some((i) => seriesOf.has(i))) continue;
+    const sum = g.reduce((s, i) => s + Math.round(+funds[i].value || 0), 0);
+    if (Math.abs(sum - a.value) > g.length) continue;
+    for (const i of g) seriesOf.set(i, a.name);
+  }
+  const covered = pairOf.size + seriesOf.size;
+  if (pairOf.size < 4 || covered < 0.6 * funds.length) return { pairs: 0, series: 0 };
+  let pairs = 0, series = 0;
+  for (const [i, a0] of pairOf) {
+    const f = funds[i], fn = twinKeyName(f);
+    const a = { ...a0, name: twinClean(a0.name) };
+    if (a.name.length < 6) continue;
+    if (twinTokens(fn).join(" ") === twinTokens(a.name).join(" ")) continue;
+    if (!twinFuller(fn, a.name)) continue;
+    /* THE VALUE POINTS AT ONE ROW AND THE NAME AT ANOTHER: refuse. Transamerica
+     * plans file `American Fds Fdamental Invs Ret Opt` at $517,549 where the
+     * auditor's schedule puts $517,549 on `American Funds Europacific Growth
+     * Ret Opt` — one of the two schedules has its value column shifted, and
+     * the twin's name explains a DIFFERENT row of this menu better than the
+     * one its value landed on. A value match is the witness only where the
+     * name does not contradict it. */
+    const mine = twinExplain(fn, a.name).frac;
+    if (funds.some((g, q) => q !== i && twinExplain(twinKeyName(g), a.name).frac > mine)) continue;
+    f.fullName = a.name; pairs++;
+  }
+  for (const [i, nm] of seriesOf) { funds[i].series = nm.replace(/\s+/g, " ").trim(); series++; }
+  return { pairs, series };
 }
 
 /* v140: THE SCHEDULE NAMES ITS HOLDINGS BY CODE AND DEFINES THE CODES IN A

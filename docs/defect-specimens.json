@@ -1313,6 +1313,13 @@
    "fixed": "v216",
    "sponsor": "Triangle Chemical Company",
    "was": "COUNTER-SPECIMEN found while building v216: a half-split group (abbreviated identities stayed merged under 'Voya Reitrement Insurance & Annuity', 55.5%) won the region contest; the group must split whole"
+  },
+  {
+   "ack": "20260629150942NAL0011863169002",
+   "class": "twin-schedule-abbreviated-names",
+   "fixed": "v219",
+   "sponsor": "MasTec, Inc.",
+   "was": "published the recordkeeper abbreviated 4i (FIDELITY FREEDOM 2050 INSTL, INVESCO OPPENHEIMER DISC R6) while the audited 4i in the same PDF names the same holdings in full at the same values; v219 adds fullName/series as identification evidence"
   }
  ]
 }
