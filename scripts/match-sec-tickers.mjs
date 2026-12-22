@@ -113,6 +113,11 @@ const ABBREV = [
   [/\blg\b/g, "large"], [/\bval\b/g, "value"], [/\bgrwth\b|\bgrth\b/g, "growth"],
   [/\bsoc\b/g, "social"], [/\bstk\b/g, "stock"], [/\brtn\b/g, "return"],
   [/\bmm\b/g, "money market"], [/\badm\b/g, "admiral"], [/\binst\b/g, "institutional"],
+  /* `RET` IS RETIREMENT EXCEPT AFTER TOTAL / REAL / ABSOLUTE, where it is
+   * RETURN — `PIMCO COMMODITY REAL RET INSTL` is CommodityRealReturn, and the
+   * blanket rule below turned it into `real retirement`, a product no house
+   * registers. Must precede the blanket rule. (2026-12-22, MasTec.) */
+  [/\b(total|tot|tl|ttl|real|absolute) ret\b/g, "$1 return", 1],
   [/\bret\b/g, "retirement"], [/\bsvng\b/g, "savings"], [/\beuropac\b/g, "europacific"],
   /* Measured against the ranked gap list 2026-08-23: these spellings alone
    * account for ~10k unmatched holdings whose SEC series exists verbatim.
@@ -147,6 +152,72 @@ const ABBREV = [
    * family. */
   [/\badmrl\b/g, "admiral"], [/\bvan\b(?! kampen)/g, "vanguard"], [/\bfid\b/g, "fidelity"],
   [/\bu s\b/g, "us"], [/\bcp\b/g, "cap"],
+  /* RECORDKEEPER ABBREVIATIONS, 2026-12-22 — the MasTec report. A Schwab-style
+   * 4i writes `BLACKROCK INFLT PROT BOND K`, `CAUSEWAY INTERNATL VALUE INSTL`,
+   * `UNDISCOVERED MGRS BEHAV VAL R6`; measured through the page's own
+   * renderRow, 36,253 published rows / 14,467 distinct names / ~89.6M
+   * reader-slots are all-caps abbreviated names showing no ticker.
+   *
+   * EVERY ENTRY HERE IS AN UNAMBIGUOUS EXPANSION OR IS CONTEXT-ANCHORED, and
+   * the ones LEFT OUT are the point: `div` is dividend AND diversified, `dev`
+   * is developed AND developing (`AMERICAN BEACON DEV WORLD INCOME` is
+   * Developing World), `est` is estate AND established (`VICTORY S EST VAL`
+   * is Sycamore Established Value), `int` is international AND intermediate,
+   * `opp` is opportunity AND Oppenheimer, `prem` is premier AND premium — each
+   * expands only beside the word that settles it. Norm runs on BOTH sides, and
+   * the registry spells these words out, so an expansion cannot merge two
+   * registered series; a WRONG expansion yields a token no series carries,
+   * which the subset test refuses. Applied in order, after the table above. */
+  [/\binternatl\b|\bintrnl\b|\bintnl\b|\bintrntl\b|\bintern\b/g, "international", 1],
+  [/\binflt\b|\binfl\b|\binf(?= (?:prot|prt|protd|protected|protection|linked|sec)\b)/g, "inflation", 1],
+  [/\bprot\b|\bprt\b|\bprotd\b/g, "protected", 1],
+  [/\bhdgd\b|\bhdg\b/g, "hedged", 1],
+  [/\bgwth\b|\bgrw\b|\bgro\b|\bgr\b/g, "growth", 1],
+  [/\bbehav\b/g, "behavioral", 1], [/\bmgrs\b/g, "managers", 1], [/\bundisc\b/g, "undiscovered", 1],
+  [/\bfd\b|\bfnd\b|\bfds\b/g, "fund", 1],
+  [/\bemrg\b|\bemg\b|\bemerg\b|\bemmerg\b/g, "emerging", 1],
+  [/\bmkts\b|\bmkt s\b/g, "markets", 1],
+  [/\bdev(?= (?:market|markets|mkt|mkts)\b)/g, "developed", 1],
+  [/\bextd\b|\bext(?= (?:market|mkt|mk)\b)/g, "extended", 1],
+  [/\bglb\b|\bglbl\b/g, "global", 1], [/\bbal\b|\bbald\b/g, "balanced", 1],
+  [/\beq\b|\beqty\b|\beqt\b/g, "equity", 1], [/\bdivrsn\b/g, "diversification", 1],
+  [/\bdiv(?= (?:growth|income|inc|value|yield|appreciation)\b)/g, "dividend", 1],
+  [/\bttl\b/g, "total", 1], [/\bfdm\b|\bfrdm\b/g, "freedom", 1],
+  [/\byld\b/g, "yield", 1], [/\bhi(?= yield\b)/g, "high", 1],
+  [/\bgovt\b|\bgov t\b/g, "government", 1], [/\bbnd\b/g, "bond", 1],
+  [/\bapprec\b/g, "appreciation", 1], [/\balloc\b/g, "allocation", 1],
+  [/\bopps\b/g, "opportunities", 1], [/\bvl\b/g, "value", 1],
+  [/\bsmcap\b|\bsmcp\b/g, "small cap", 1], [/\bsml\b/g, "small", 1],
+  [/\bmdcap\b|\bmdcp\b/g, "midcap", 1], [/\bmd(?= cap\b)/g, "mid", 1],
+  [/\blgcap\b|\blgcp\b/g, "large cap", 1], [/\blrg\b/g, "large", 1],
+  [/\bindx\b|\binx\b/g, "index", 1], [/\bblkrk\b|\bblackrck\b|\bblkrck\b/g, "blackrock", 1],
+  [/\bamercent\b|\bamer cent\b/g, "american century", 1], [/\btroweprice\b/g, "t rowe price", 1],
+  [/\bgoldmansachs\b/g, "goldman sachs", 1], [/\bamerfds\b/g, "american funds", 1],
+  /* `ADV` is ADVISOR, and leaving it short let `CLASS_MARK` excuse it as a
+   * class word, so `Fidelity Adv Freedom Ret K6 Fd` landed on the RETAIL
+   * Freedom Retirement series' K6 (FYTKX) when Fidelity registers a separate
+   * `Fidelity Advisor Freedom` series with its own K6. Spelled out, the
+   * Advisor series is the longer subset and wins on its own evidence. */
+  [/\badv\b/g, "advisor", 1],
+  [/\bnuv\b/g, "nuveen", 1], [/\bputn\b/g, "putnam", 1], [/\bhtfd\b/g, "hartford", 1],
+  // `SEC` is securities only beside the words that settle it (a bare `sec`
+  // is the regulator in half the filed strings that carry it).
+  [/\b(real estate|protected|inflation) sec\b/g, "$1 securities", 1],
+  [/\breal est\b/g, "real estate", 1],
+  [/\b(total|real) rt\b/g, "$1 return", 1],
+  [/\b(emerging|developed|frontier) market\b/g, "$1 markets", 1],
+  [/\busd\b/g, "us dollar", 1],
+  [/\bcommodity ?real ?return(?! strategy)\b/g, "commodityrealreturn strategy", 1],
+  /* THE NUMBERED INSTITUTIONAL CLASSES are ONE token, so they cannot read as
+   * bare `institutional`: Columbia registers `Institutional`, `Institutional 2`
+   * and `Institutional 3` on one series, and `COLUMBIA DIVIDEND INCOME INST3`
+   * must select the third, not tie three ways. PIMCO's `I-2` / `I-3` take the
+   * same token on the registry side. */
+  [/\b(?:institutional|instl|inst|ins|i) ?([23])\b/g, "institutional$1", 1],
+  // `IS PL` / `INST PL` (Vanguard Institutional Plus) and a TRAILING `IS`. NOT `IP`:
+  // Vanguard writes it for Institutional PLUS and Fidelity for Institutional PREMIUM.
+  [/\binstitutional pl\b|\bis pl\b|\bins pl\b/g, "institutional plus", 1],
+  [/ is$/g, " institutional", 1],
 ];
 // words that carry no identity — dropped from BOTH sides before comparison
 // "series" is deliberately NOT here: "Fidelity Series Bond Index Fund" is a
@@ -155,12 +226,19 @@ const ABBREV = [
 const NOISE = new Set(["fund", "funds", "the", "inc", "trust", "portfolio", "shares", "share",
   "class", "cl", "account", "of", "and", "co", "company", "lp", "llc", "incorporated"]);
 
+/* Set only by `resolveHolding` while it asks whether an answer needed the
+ * 2026-12-22 recordkeeper expansions (entries marked `1` above). */
+const NORM_LEGACY = { on: false };
 export function norm(s) {
   let t = String(s).toLowerCase()
     .replace(/[®™℠]/g, " ")
+    /* `GR&INC`, `GROWTH & INC` are Growth & INCOME; `Worldwide Growth, Inc.`
+     * is a corporate suffix. Only the ampersand tells them apart, and it is
+     * gone once punctuation is stripped, so this reads it first. */
+    .replace(/&\s*inc\b/g, " & income")
     .replace(/[^a-z0-9 ]/g, " ")
     .replace(/\s+/g, " ").trim();
-  for (const [re, full] of ABBREV) t = t.replace(re, full);
+  for (const [re, full, isNew] of ABBREV) if (!(isNew && NORM_LEGACY.on)) t = t.replace(re, full);
   /* "TD" is target-date, but only where a vintage year says so. Audited across
    * the universe 2026-08-23: all 3,004 holdings carrying a standalone "td"
    * token are target-date funds ("American Funds 2050 TD Ret R6"), and none is
@@ -199,9 +277,17 @@ const CLASS_HINTS = [
    * `Premier II Class` must not read as `premier`, and `Institutional Premium
    * Class` must not read as bare `institutional`. */
   ["premier", /\bpremier\b(?!\s*(?:ii|2)\b)/],
-  ["institutional", /\binstitutional\b(?!\s*(?:premium|select)\b)|\binst\b/],
+  /* numbered and Plus institutional classes, each its own class (2026-12-22):
+   * read before bare `institutional`, which must not also answer to them. */
+  ["institutional3", /\binstitutional3\b/], ["institutional2", /\binstitutional2\b/],
+  ["institutional plus", /\binstitutional plus\b/],
+  ["institutional", /\binstitutional\b(?!\s*(?:premium|select|plus)\b)|\binst\b/],
   ["investor", /\binvestor\b|\binv\b/],
   ["r6", /\br ?6\b/], ["r5", /\br ?5\b/], ["r4", /\br ?4\b/], ["r3", /\br ?3\b/],
+  /* R-2 and R-1, 2026-12-22: American Funds registers both, and without them
+   * `AMERICAN FUNDS AMERICAN BAL R1` could only ever read as unstated. `R-2E`
+   * norms to `r 2e` and does not match (`\b` fails before the `e`). */
+  ["r2", /\br ?2\b/], ["r1", /\br ?1\b/],
   /* THE F CLASSES, ADDED 2026-10-09 — and their absence is the R-6 miss
    * repeated on the same table. The comment above `[/\br (\d)\b/g, "r$1"]`
    * records that "the whole American Funds R-6 family failed the subset test"
@@ -226,10 +312,29 @@ const CLASS_HINTS = [
    * answer falls through to an asterisk on Class A. */
   ["529", /\b529\b/],
   ["f3", /\bf ?3\b/], ["f2", /\bf ?2\b/], ["f1", /\bf ?1\b/],
-  ["k6", /\bk ?6\b/], ["k", /\bclass k\b|\bk shares?\b/],
-  ["z", /\bclass z\b|\bz shares?\b/], ["y", /\bclass y\b/], ["i", /\bclass i\b|\bi shares?\b/],
-  ["a", /\bclass a\b/], ["c", /\bclass c\b/], ["r", /\bclass r\b/],
+  ["k6", /\bk ?6\b/],
+  /* A BARE TRAILING CLASS LETTER IS A CLASS, 2026-12-22. Recordkeeper-
+   * abbreviated 4i names end in the letter alone — `BLACKROCK TOTAL RETURN K`,
+   * `JANUS HENDERSON ENTERPRISE N`, `T ROWE PRICE DIV GWTH FD I` — and the
+   * arms below required `class k` / `k shares`, so the stated class was
+   * invisible and the row fell to an unstated-class comparable (or, where the
+   * registry carries one class, to that class AS FACT). `cl` is the same word
+   * as `class` (`CL A`). The PIMCO registry spells its classes as the bare
+   * letter (`A`, `C`, `R`), which the `^` arm now reads too. Only the LAST
+   * token is read this way: a letter mid-name is part of the name. */
+  ...["k", "z", "y", "i", "a", "c", "r", "n"].map((L) =>
+    [L, new RegExp(`\\b(?:class|cl|cls) ${L}\\b|\\b${L} class$` + (/[kzi]/.test(L) ? `|\\b${L} shares?\\b` : ""))]),
 ];
+/* …and the BARE trailing letter is read only when NOTHING ELSE in the name
+ * states a class, because a trailing letter is also the commonest OCR debris
+ * on this corpus: `Vanguard 500 Index Adm a`, `Columbia Small Cap Value II
+ * Inst i`, `Hermes Institutional High Yield Bond Fund a` — 971 distinct
+ * stored names / 1,101 rows end in a stray letter AFTER a stated class, and
+ * reading it as a second class turned 971 exact answers into asterisks. */
+// `Series I` / `Series II` are insurance-trust CLASS NAMES (John Hancock VIT
+// registers `Series I` beside `Class I` of the same fund), so a letter after
+// `series` is that word's numeral, not a class letter.
+const TRAILING_CLASS = /(?:^|[\s\-–])(?<![Ss][Ee][Rr][Ii][Ee][Ss] )([KZYIACRN])\s*$/;
 /* Words that change WHICH product a name refers to. A series may legitimately
  * be shorter than the filed name, but not by one of these. */
 const DISCRIMINATORS = new Set(["value", "growth", "index", "blend", "international",
@@ -319,7 +424,7 @@ export function subseqOf(a, b) {
 }
 
 /* Share-class markers: words a filing adds that name a class, not a fund. */
-const CLASS_MARK = /^(?:r[1-6]|f[123]|k6|cl|cls|[akyzci]|inv|investor|adm|admrl|admiral|adv|advisor|institutional|instl|inst|premier|premium|retail|service|select|shares?)$/;
+const CLASS_MARK = /^(?:r[1-6]|f[123]|k6|cl|cls|[akyzcinr]|institutional[23]|inv|investor|adm|admrl|admiral|adv|advisor|institutional|instl|inst|premier|premium|retail|service|select|shares?)$/;
 /* …and the subset of those that also NAME A SEPARATE SERIES, which is the only
  * reason the interrupting-token guard below exists. Measured, not guessed: on
  * the v189 store, restricting the guard to this word costs 954 names / 1,551
@@ -333,13 +438,83 @@ const CLASS_MARK = /^(?:r[1-6]|f[123]|k6|cl|cls|[akyzci]|inv|investor|adm|admrl|
 const INTERRUPT_WORD = /^(?:institutional|instl|inst)$/;
 
 const hintOf = (s) => { const t = norm(s); for (const [k, re] of CLASS_HINTS) if (re.test(t)) return k; return null; };
+/* The REPRESENTATIVE class of an unstated-class comparable is chosen by the
+ * hint as it was read before 2026-12-22 (`Class A`, never `A-Class` or a
+ * bare `A`). Reading more class spellings must not re-pick which symbol an
+ * asterisked row shows: that would move published comparables for no new
+ * evidence about the row (measured: 61 names, Guggenheim `A-Class`, Royce
+ * `A Class`). */
+const LEGACY_REP = new Map([
+  ["k", /\bclass k\b|\bk shares?\b/], ["z", /\bclass z\b|\bz shares?\b/], ["y", /\bclass y\b/],
+  ["i", /\bclass i\b|\bi shares?\b/], ["a", /\bclass a\b/], ["c", /\bclass c\b/], ["r", /\bclass r\b/],
+
+]);
+const repHintOf = (s) => {
+  const t = norm(s);
+  for (const [k, re] of CLASS_HINTS) {
+    if (k === "n" || k === "institutional3" || k === "institutional2" || k === "institutional plus") continue;
+    if (k === "institutional" ? /\binstitutional\b(?!\s*(?:premium|select)\b)|\binst\b|\binstl\b|\binstitution\b/.test(String(s).toLowerCase())
+      : (LEGACY_REP.get(k) || re).test(t)) return k;
+  }
+  return null;
+};
 /* EVERY class word a name states, not just the first one CLASS_HINTS happens
  * to list. `hintOf` returns the earliest match in table order, so "Principal
  * Real Estate Securities Instl R6" answered "institutional" — the table lists
  * it above r6 — and the Institutional ticker PIREX was returned AS FACT for a
  * holding whose filed name says R-6. The ticker is wrong and so is the fee
  * beside it, which is the whole reason the class is read at all. */
-const hintsRaw = (s) => { const t = norm(s); return CLASS_HINTS.filter(([, re]) => re.test(t)).map(([k]) => k); };
+const hintsRaw = (s, registry) => {
+  const t = norm(s);
+  const hit = CLASS_HINTS.filter(([, re]) => re.test(t)).map(([k]) => k);
+  if (hit.length) return hit;
+  /* On the REGISTRY side only a class name that IS the bare letter (PIMCO's
+   * `A`, `C`, `R`) reads this way: `Class ABLE-A` and `Class 529-A` end in a
+   * letter too, and reading them as Class A tied American Funds' money
+   * market three ways and asterisked AFAXX. */
+  if (registry && !/^\s*[A-Z]\s*$/.test(String(s))) return hit;
+  /* Read on the RAW string and UPPER CASE only: the debris letter is
+   * lower case on this corpus (`Target Retirement 2050 Fund a`, `DFA
+   * International Value a`, `Van Target Retire 2055 (i)`), the class letter
+   * is not (`BLACKROCK TOTAL RETURN K`, `iShares S&P 500 Index A`). A
+   * bracketed letter never reaches here — `hintsOf` strips brackets first
+   * and the `)` blocks the anchor on its fallback. */
+  const m = TRAILING_CLASS.exec(String(s));
+  if (!m) return hit;
+  const out = [m[1].toLowerCase()]; out.trailing = true;   // the weakest reading; see hintsOf
+  return out;
+};
+/* A STATED CLASS IS "ABSENT" ONLY WHEN NO CLASS COULD BE WHAT THE FILER
+ * WROTE. Recordkeepers abbreviate `Institutional` to `I` (every DFA
+ * portfolio: `DFA US Targeted Value I` is the `- Institutional Class`, the
+ * only class registered) and PIMCO's `Administrative` to `ADM`; read
+ * literally, both would make 2,653 correct stored answers "absent". This is
+ * a COMPATIBILITY test for the absence rule only — it never SELECTS a class,
+ * so it cannot turn a comparable into an exact answer. */
+/* The class words a filing STATES for the absence rule are the TRAILING
+ * run of class words only — where a 4i schedule puts the class. Two things
+ * that are NOT a statement about this row's class sit elsewhere: a LEADING
+ * class word is the previous row's class rotated in front of this row's
+ * name (`Admiral Shares Vanguard Target Retirement 2020`, whose only
+ * registered class is Investor — recorded in CLAUDE.md as the commonest
+ * collateral of a name repair), and a MID-NAME class word is often a fund's
+ * former NAME (`Vanguard Admiral Treasury Money Market Fund` is VUSXX's old
+ * name; `MassMutual Premier U.S. Government Money Market Fund` is MKSXX's).
+ * A word outside the trailing run may still SELECT a class exactly as it
+ * always has; it may not DEMOTE or REFUSE one. */
+const TRAIL_CLASSISH = /^(?:admiral|adm|admrl|institutional|institution|instl|inst|ins|investor|inv|premium|prem|premier|plus|pl|select|shares?|class|cl|cls|fund|fd|fds|r-?[1-6]|[akizycnr]|k6|f-?[123]|(?:inst|instl|i)-?[23]|advisor|adv|service|retail|is)$/i;
+const statedForAbsence = (filedName) => {
+  const t = String(filedName).replace(/\([^)]*\)/g, " ").trim().split(/\s+/).map((w) => w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9-]+$/g, "")).filter(Boolean);
+  let i = t.length; while (i > 1 && TRAIL_CLASSISH.test(t[i - 1])) i--;
+  return i < t.length ? hintsOf(t.slice(i).join(" ")) : [];
+};
+const classCompatible = (k, className) => {
+  const h = regHintsOf(className);
+  if (h.includes(k)) return true;
+  if (k === "i" || k === "institutional") return h.some((x) => x === "i" || x.startsWith("institutional"));
+  if (k === "admiral") return /\badministrative\b|\badmin\b/.test(norm(className));
+  return false;
+};
 /* A CLASS WORD INSIDE PARENTHESES LOSES TO ONE OUTSIDE THEM, because a 4i
  * schedule's parentheses are usually a FOOTNOTE MARKER and not a class.
  * `Invesco Diversified Dividend Fund R5 Class (i)` states R-5 in the open and
@@ -348,10 +523,17 @@ const hintsRaw = (s) => { const t = norm(s); return CLASS_HINTS.filter(([, re]) 
  * asterisk — a correct answer lost to a marker this project has already
  * recorded costing 1.17M readers in another guise. Where the brackets hold the
  * only class word there is nothing to prefer, so the full name is used. */
-const hintsOf = (s) => {
-  const open = hintsRaw(String(s).replace(/\([^)]*\)/g, " "));
-  return open.length ? open : hintsRaw(s);
+const hintsOf = (s, registry) => {
+  const open = hintsRaw(String(s).replace(/\([^)]*\)/g, " "), registry);
+  if (open.length && !open.trailing) return open;
+  /* A bare trailing letter outside brackets loses to a class WORD inside
+   * them: `Principal Funds Inc. Small Cap Growth Fund I (Instl Class)` ends
+   * in the series' own roman numeral, and the bracket states the class. */
+  const full = hintsRaw(s, registry);
+  if (full.length && !full.trailing) return full;
+  return open.length ? open : full;
 };
+const regHintsOf = (s) => hintsOf(s, true);
 
 /* Manager vocabulary, derived from the SEC entity names rather than hand-listed
  * so it covers every registrant in the file. A token counts as a manager word
@@ -594,7 +776,7 @@ export function buildIndex(indexPath) {
      * floor is about DERIVING a phrase from a legal name, not about a token a
      * filing is sourced to state. */
     const house = REGISTRANT_HOUSE.get(entity);
-    list.push({ ticker, className: className || "", hint: hintOf(className || ""), entity, series,
+    list.push({ ticker, className: className || "", hint: repHintOf(className || ""), entity, series,
       mgrKeys: [managerPhrase(entity), managerPhrase(series), house].filter(Boolean) });
     bySeries.set(key, list);
   }
@@ -739,7 +921,7 @@ export function buildIndex(indexPath) {
   }
   const entities = new Set();
   for (const [name] of funds) if (String(name).includes(" :: ")) entities.add(String(name).split(" :: ")[0]);
-  return { bySeries, byLead, byYear, byTicker, words, houseLeads, entities, managers: MANAGERS, memo: new Map(), generated: j.generated, source: j.source, rows: funds.length };
+  return { bySeries, byLead, byYear, byTicker, words, houseLeads, entities, managers: MANAGERS, memo: new Map(), generated: j.generated, source: j.source, rows: funds.length, indexPath };
 }
 
 /* THE FILING PRINTS THE TICKER, SO READING IT IS READING THE FILING.
@@ -993,6 +1175,38 @@ export function repairFiledName(s) {
 }
 
 export function resolveHolding(idx, filedName, issuer) {
+  const r = resolveHoldingInner(idx, filedName, issuer);
+  if (!r || !r.comparable) return r;
+  /* AN EXPANDED NAME EARNS AN EXACT ANSWER OR NOTHING, 2026-12-22 — the rule
+   * `joinCandidates` already applies to a joined word, for the same reason: a
+   * comparable is an approximation of a name we have ALREADY ALTERED, two
+   * inferences deep. It is also a pre-emption: `gen-sec-tickers` takes the
+   * first answer this function gives, so a new asterisk here would shadow a
+   * house arm's exact answer further down its chain (`FIDELITY Gov't Income`
+   * is FGOVX exact through the Fidelity single-class arm, and expanding
+   * `gov t` made this function answer it first with FVIAX* — the Advisor A
+   * class, behind an asterisk). So the comparable stands only if the name
+   * resolves WITHOUT the new expansions too. */
+  if (!idx.indexPath) return r;                    // a hand-built index: no witness, keep the old behaviour
+  NORM_LEGACY.on = true;
+  let legacy;
+  try {
+    /* The witness is the WHOLE pre-2026-12-22 pipeline, index included: the
+     * registry side is normalised by the same table, so asking the new index
+     * with a legacy-normalised name would refuse `PGIM Global Total Return
+     * (USD Hedged) Fund` merely because the INDEX now spells `us dollar`. */
+    if (!idx.legacyIdx) {
+      // `MANAGERS` is module-global and buildIndex adds to it; the witness
+      // must not widen the vocabulary the LIVE index answers with.
+      const saved = new Set(MANAGERS);
+      try { idx.legacyIdx = buildIndex(idx.indexPath); }
+      finally { MANAGERS.clear(); for (const m of saved) MANAGERS.add(m); }
+    }
+    legacy = resolveHoldingInner(idx.legacyIdx, filedName, issuer);
+  } finally { NORM_LEGACY.on = false; }
+  return legacy ? r : null;
+}
+function resolveHoldingInner(idx, filedName, issuer) {
   /* THE DEFECT IS SYMMETRIC AND THE FILED SIDE IS WHERE THE ONLY LOSS WAS, so
    * the decode is applied to BOTH. Three published rows reaching 988 people are
    * named `iShares S&amp;P 500 Index Fund Class K Shares` — the escape is in the
@@ -1098,9 +1312,73 @@ function joinCandidates(idx, filedName) {
   return out;
 }
 
+/* A HOUSE THE FILING LEADS WITH, ABSORBED BY A DESCRIPTOR-ONLY SERIES OF A
+ * DIFFERENT HOUSE, 2026-12-22. Found reading the gains of the abbreviation
+ * pass: `PIMCO EMMERG MKTS FD INST CL` resolved EXACTLY to DFEMX, DFA's
+ * `Emerging Markets Portfolio`, and the spelled-out `PIMCO Emerging Markets
+ * Portfolio Institutional` already did so before any expansion — so the
+ * defect is older than the pass and the pass only widened its reach. The
+ * registry carries series named by DESCRIPTION alone (DFA `Emerging Markets
+ * Portfolio`, American Century `EMERGING MARKETS FUND`, Principal `SmallCap
+ * Value Fund II`, Homestead `Intermediate Bond Fund`, GuideStone `Emerging
+ * Markets Equity Fund`), and `MANAGERS` is permissive by design, so the
+ * series' own words pass the manager gate for ANY house's filing.
+ * `resolveFaithful` already applied this question to the ISSUER branch; the
+ * DIRECT branch never asked it.
+ *
+ * THREE CONDITIONS, AND THE THIRD IS WHAT SPARES AMERICAN FUNDS. Refuse only
+ * when (1) the filed name LEADS with a house that the answer's series, class
+ * and registrant do not carry, (2) the answer's series is descriptor-only,
+ * and (3) the answer's REGISTRANT names a house of its own. American Funds'
+ * `INTERNATIONAL GROWTH & INCOME FUND` is registered under a registrant of
+ * the same descriptive name, which names no house, so `AM FDS INTL GR INC`
+ * keeps IGAAX; DFA's registrant is `DFA INVESTMENT DIMENSIONS GROUP`. A
+ * platform prefix (`Transamerica – Vanguard Target Retirement 2035`,
+ * `Charles Schwab & Company Schwab S&P 500`) is spared by (2): the series
+ * names its own house. */
+const DESCRIPTOR_EXTRA = /^(?:i|ii|iii|iv|v|vi|\d+|smallcap|midcap|largecap|s|p|sp|cap|caps|markets|market|core|plus|select|fund|portfolio|limited|duration|managed|volatility|financial|services|allocation|asset|strategy|strategies|commodity|technology|health|care|energy|utilities|real|estate|securities|opportunities|opportunity|discovery|appreciation|capital|dividend|return|total|balanced|stock|equity)$/;
+/* The second half of that list was MEASURED, not imagined: widening it over
+ * every name the page or the merge asks moved exactly four stored answers, and
+ * all four were another house's descriptor series — Cavanal Hill's `Limited
+ * Duration Fund` (AASTX, AISTX) for `Columbia Limited Duration Credit`,
+ * Bridgeway's `Managed Volatility Fund` (BRBPX) for `John Hancock Managed
+ * Volatility`, Saratoga's `Financial Services Portfolio` (SFPIX) for `Fidelity
+ * Advisor Financial Services Fund - Class I`. */
+function wrongHouseDescriptor(idx, filedName, ans) {
+  const lead = leadManager(idx, filedName);
+  if (!lead) return false;
+  const ent = entityOfTicker(idx, ans.ticker);
+  const hay = " " + norm(ans.series || "") + " | " + norm(ans.className || "") + " | " + norm(ent) + " ";
+  if (hay.includes(" " + lead + " ")) return false;
+  const st = tokens(ans.series || "");
+  if (!st.length || !st.every((w) => DESCRIPTIVE.has(w) || STRUCTURAL.has(w) || CLASS_WORDS.has(w) || DESCRIPTOR_EXTRA.test(w))) return false;
+  const own = managerPhrase(ent);
+  return !!own && !(" " + norm(filedName) + " ").includes(" " + own + " ");
+}
+/* Is there a series whose tokens are a strict superset of `series`', sharing
+ * its first token, with a class compatible with one of `stated`? */
+function siblingHasClass(idx, series, stated) {
+  const st = tokens(series || "");
+  if (!st.length) return false;
+  const key = st.join(" ") + "\u0000" + stated.join(",");
+  if (!idx.siblingMemo) idx.siblingMemo = new Map();
+  if (idx.siblingMemo.has(key)) return idx.siblingMemo.get(key);
+  let hit = false;
+  for (const [k, list] of idx.bySeries) {
+    const kt = k.split(" ");
+    if (kt.length <= st.length || kt[0] !== st[0] || !st.every((w) => kt.includes(w))) continue;
+    if (list.some((c) => stated.some((h) => classCompatible(h, c.className)))) { hit = true; break; }
+  }
+  idx.siblingMemo.set(key, hit);
+  return hit;
+}
+function entityOfTicker(idx, t) {
+  if (!idx.entityOf) { idx.entityOf = new Map(); for (const list of idx.bySeries.values()) for (const c of list) if (!idx.entityOf.has(c.ticker)) idx.entityOf.set(c.ticker, c.entity || ""); }
+  return idx.entityOf.get(t) || "";
+}
 function resolveFaithful(idx, filedName, issuer) {
   const direct = resolve(idx, filedName);
-  if (direct) return direct;
+  if (direct) return wrongHouseDescriptor(idx, filedName, direct) ? null : direct;
   const iss = String(issuer || "").replace(/\*+/g, "").trim();
   if (!iss) return null;
   const out = resolve(idx, iss + " " + filedName, new Set(norm(iss).split(" ").filter(Boolean)));
@@ -1494,6 +1772,23 @@ function resolveUncached(idx, filedName, issuerWords) {
 
   const uniq = [...new Map(classes.map((c) => [c.ticker, c])).values()];
   if (uniq.length === 1) {
+    /* A STATED CLASS THE ONLY REGISTERED CLASS DOES NOT CARRY IS NOT THAT
+     * CLASS, 2026-12-22. The registry lists `iShares S&P 500 Index Fund` with
+     * ONE class, `Class K Shares` (WFSPX), and `ISHARES S&P 500 INDEX FD
+     * INSTL` was returned as WFSPX EXACT — the K symbol asserted, with the K
+     * fee, for a filing that says Institutional. A single registered class is
+     * the registry's coverage, not the fund's. Only where the class name
+     * STATES a class of its own (`Class K Shares`, `Investor Shares`): a class
+     * name that is merely the series name (`Fidelity 500 Index Fund`, the
+     * fund's only class since its classes merged) says nothing a filed legacy
+     * label could contradict. Demoted to a COMPARABLE, never refused: the
+     * series is right, only the class is unknown. */
+    if (!pooled) {
+      const own = new Set(hintsOf(uniq[0].series));
+      const clsStates = regHintsOf(uniq[0].className).some((k) => !own.has(k));
+      if (clsStates && statedForAbsence(filedName).some((k) => !own.has(k) && !classCompatible(k, uniq[0].className)))
+        return { ticker: uniq[0].ticker, comparable: true, why: why + "+classabsent1", series: uniq[0].series, className: uniq[0].className };
+    }
     return { ticker: uniq[0].ticker, comparable: pooled, why: pooled ? why + "+pooled" : why, series: uniq[0].series, className: uniq[0].className };
   }
   // several share classes -> does the filed name name one?
@@ -1516,8 +1811,17 @@ function resolveUncached(idx, filedName, issuerWords) {
    * word is taken at face value; the filter fires only where a SECOND word
    * can carry the class instead. */
   let hs = hintsOf(filedName);
+  /* TWO CLASS WORDS, ONE OF THEM DEBRIS: `Class R1 MFS International Growth
+   * Fund Class R6` carries the previous row's class in front. Where the
+   * TRAILING run states exactly one of them, that is the row's class — the
+   * same position rule as `statedForAbsence`. `Principal Real Estate
+   * Securities Instl R6` states both IN the trailing run and still ties. */
   if (hs.length > 1) {
-    const seriesOwns = new Set(hintsOf(uniq[0].series || ""));
+    const tail = statedForAbsence(filedName);
+    if (tail.length === 1 && hs.includes(tail[0])) hs = tail;
+  }
+  if (hs.length > 1) {
+    const seriesOwns = new Set(regHintsOf(uniq[0].series || ""));
     const kept = hs.filter((k) => !seriesOwns.has(k));
     if (kept.length) hs = kept;
   }
@@ -1528,7 +1832,7 @@ function resolveUncached(idx, filedName, issuerWords) {
      * is stored as `… Institutional Fund Class Y`, so all four carried the
      * hint `institutional` and a filing naming Class Y could not be matched.
      * Asking whether the class STATES the hint reads the whole name. */
-    let hit = uniq.filter((c) => hintsOf(c.className).includes(hs[0]));
+    let hit = uniq.filter((c) => regHintsOf(c.className).includes(hs[0]));
     /* A FILING STATING ONE CLASS WORD MEANS THE CLASS THAT STATES ONLY THAT
      * WORD. `Class F-2` and `Class 529-F-2` both state `f2`, so a filing
      * saying F-2 matched two candidates and fell through to the ambiguous
@@ -1539,7 +1843,7 @@ function resolveUncached(idx, filedName, issuerWords) {
      * it is not what a bare mention selects. Only applied when it leaves
      * exactly one, so a genuine tie still asterisks. */
     if (hit.length > 1) {
-      const exact = hit.filter((c) => hintsOf(c.className).length === 1);
+      const exact = hit.filter((c) => regHintsOf(c.className).length === 1);
       if (exact.length === 1) hit = exact;
     }
     if (hit.length === 1) {
@@ -1551,7 +1855,7 @@ function resolveUncached(idx, filedName, issuerWords) {
      * about the class is a guess about the FEE. When none does, this falls
      * through to the ambiguous branch below and the asterisk goes on, which
      * is the honest form of "the fund is identified and the class is not". */
-    const hit = uniq.filter((c) => { const s = new Set(hintsOf(c.className)); return hs.every((k) => s.has(k)); });
+    const hit = uniq.filter((c) => { const s = new Set(regHintsOf(c.className)); return hs.every((k) => s.has(k)); });
     if (hit.length === 1) {
       return { ticker: hit[0].ticker, comparable: pooled, why: why + (pooled ? "+pooled" : "+class"), series: hit[0].series, className: hit[0].className };
     }
@@ -1561,6 +1865,33 @@ function resolveUncached(idx, filedName, issuerWords) {
   // a retail class is the honest representative when the filing names none;
   // American Funds has no Investor class, so Class A is its retail face and
   // picking uniq[0] handed back whichever R-class happened to sort first
+  /* A STATED CLASS THAT NO CLASS OF A MULTI-CLASS SERIES CAN BE, WHERE A
+   * LONGER SIBLING SERIES DOES HAVE IT, IS EVIDENCE THE SERIES IS WRONG,
+   * 2026-12-22, and the answer is REFUSED rather than asterisked. `FIDELITY FREEDOM 2050 INSTL` matched the ACTIVE `Fidelity
+   * Freedom 2050 Fund` (retail, K, K6, Premier — no Institutional) and
+   * published FFFHX* as its comparable; MasTec's own audited schedule names
+   * these holdings `Fidelity Freedom INDEX`, whose Institutional Premium class
+   * is the one the filing states. With the series' full class list in hand,
+   * a class it does not have says the filer meant another product, and a
+   * comparable would still name the wrong FUND. `classCompatible` keeps the
+   * recordkeeper spellings (`I` for Institutional, `ADM` for Administrative)
+   * from reading as absence.
+   *
+   * THE SIBLING CONDITION IS WHAT KEEPS THIS FROM REFUSING A REGISTRY GAP.
+   * The registry does not carry every class (`ROYCE PREMIER FUND INV CL`:
+   * Royce Premier is registered without an Investor class, and the series is
+   * right), so absence alone is not evidence of a wrong series. It becomes
+   * evidence when a series whose name CONTAINS the matched one — `Fidelity
+   * Freedom INDEX 2050` contains `Fidelity Freedom 2050` — carries the stated
+   * class: then the filer's abbreviation dropped the word that separates
+   * them, and the matched series is the one it did not mean. Without a
+   * sibling the answer stays the unstated-class comparable it always was. */
+  if (!pooled) {
+    const sOwn = new Set(hintsOf(uniq[0].series || ""));
+    const stated = statedForAbsence(filedName).filter((k) => !sOwn.has(k));   // `Royce Premier Fund` names itself
+    if (stated.length && !uniq.some((c) => stated.some((k) => classCompatible(k, c.className)))
+        && siblingHasClass(idx, uniq[0].series, stated)) return null;
+  }
   const rep = uniq.find((c) => c.hint === "investor") || uniq.find((c) => c.hint === "a")
     || uniq.find((c) => c.hint === "admiral") || uniq.find((c) => c.hint === "institutional") || uniq[0];
   return { ticker: rep.ticker, comparable: true, why: why + "+ambiguous", series: rep.series, className: rep.className, classes: uniq.length };
@@ -1661,7 +1992,9 @@ const SELFTEST = [
   // …and the controls that prove it is not a blanket refusal
   ["American Funds SMALLCAP World Fund R6", "RLLGX"],       // `smallcap` is IN this series' name
   ["Vanguard Small-Cap Value Index Fund Admiral Shares", "VSIAX"],
-  ["Vanguard Mid-Cap Index Fund Institutional", "VIMSX*"],
+  /* VMCIX since 2026-12-22: `Institutional Plus` became its own class hint,
+   * so `Institutional` no longer ties Institutional with Institutional Plus. */
+  ["Vanguard Mid-Cap Index Fund Institutional", "VMCIX"],
   ["Vanguard Short Term Bond Index Fund", "VBISX*"],
   ["American Funds Capital World Growth and Income R6", "RWIGX"],
   /* A DESCRIPTIVE SERIES NAME MUST NOT MANUFACTURE A HOUSE. Homestead's series
@@ -1704,12 +2037,75 @@ const SELFTEST = [
    * This expectation was written the other way round and the selftest caught
    * it: the rule is about what the STRING can discriminate, not about which
    * fund a reader knows is meant. */
+  /* THE MASTEC REPORT, 2026-12-22 (EIN 650829355 PN 002, ack
+   * 20260629150942NAL0011863169002, shard data/lineups/52.json). Its 4i names
+   * are recordkeeper-abbreviated capitals; the audited schedule in the same
+   * PDF names them in full. Every expected symbol below was read against
+   * sec-funds.json, not written from memory. */
+  ["COLUMBIA DIVIDEND INCOME INST3", "CDDYX"],            // Institutional 3 Class, not Institutional
+  ["JANUS HENDERSON ENTERPRISE N", "JDMNX"],              // bare trailing class letter
+  ["CAUSEWAY INTERNATL VALUE INSTL", "CIVIX"],
+  ["UNDISCOVERED MGRS BEHAV VAL R6", "UBVFX"],
+  ["PIMCO COMMODITY REAL RET INSTL", "PCRIX"],            // REAL RET is Return, not Retirement
+  ["T ROWE PRICE DIV GWTH FD I", "PDGIX"],                // `-I Class` read as Class I
+  ["PRINCIPAL REAL ESTATE SEC R6", "PFRSX"],
+  ["PIMCO INTL BOND USD HDGD INSTL", "PFORX"],
+  ["FIDELITY LOW PRICED STK FND K6", "FLKSX"],            // the K6 FUND, not FLPSX
+  ["FID EMERGING MKTS K", "FKEMX"],                       // was an Advisor Class A asterisk in the prototype
+  ["FID DIVIDEND GR K", "FDGKX"],
+  /* A STATED CLASS THE MATCHED SERIES DOES NOT HAVE IS NEVER EXACT. */
+  ["FIDELITY FREEDOM 2050 INSTL", "—"],                   // was FFFHX*, the ACTIVE series; the plan holds Freedom INDEX
+  ["iShares S&P 500 Index Instl", "WFSPX*"],              // was WFSPX EXACT: the registry lists only Class K
+  ["ISHARES S&P 500 INDEX K", "WFSPX"],                   // …and the K the registry does list stays exact
+  ["ROYCE PREMIER FUND INV CL", "RPFIX*"],                // no sibling series has Investor: a registry gap, not a wrong series
+  ["Vanguard Mid-Cap Growth Admiral", "VMGRX*"],          // the registry lists only Investor; was VMGRX exact
+  ["Fidelity 500 Index Institutional Premium", "FXAIX"],  // a classless single class: a legacy label cannot contradict it
+  /* ONLY THE TRAILING RUN DEMOTES: debris in front, a former NAME mid-string,
+   * and a lower-case stray letter must each leave the exact answer alone. */
+  ["Admiral Shares Vanguard Target Retirement 2020", "VTWNX"],
+  ["Vanguard Admiral Treasury Money Market Fund", "VUSXX"],
+  ["Vanguard Target Retirement 2050 Fund a", "VFIFX"],
+  ["Vanguard 500 Index Adm a", "VFIAX"],
+  ["Class R1 MFS International Growth Fund Class R6", "MGRDX"],   // the trailing run breaks the tie
+  ["American Funds U.S. Government Money Market Fund Class A", "AFAXX"],    // registry `Class ABLE-A` is not Class A
+  /* the controls for `wrongHouseDescriptor` (its refusals are pinned in the
+   * issuer table, because the guard lives in `resolveHolding`'s caller path) */
+  ["Transamerica – Vanguard Target Retirement 2035", "VTTHX"],      // (2) the series names its own house
+  ["Principal American Century Small Cap Growth R6", "ANODX"],      // (3) the registrant's house is in the filed name
+  /* `& INC` is Income; a corporate `, Inc.` is not; and `Real Estate Inc` is
+   * left alone because Invesco registers both readings. */
+  ["FID GROWTH & INC K", "FGIKX"],                        // was FDGRX*, Growth COMPANY
+  ["BNY Mellon Worldwide Growth, Inc. A", "PGROX"],
+  ["Invesco Global Real Estate Inc R6", "FGREX"],
+  ["PGIM Global Total Return (USD Hedged) Fund", "PHEAX*"],         // the legacy witness asks a LEGACY index
+  ["Fidelity Adv Freedom Ret K6 Fd", "FEGLX"],            // ADV is Advisor: the Advisor series' own K6
+  ["AMERICAN FUNDS AMERICAN BAL R1", "RLBAX"],            // R-1 is a class hint now
+  ["VANG DEV MKT IDX IP", "—"],                           // IP is Vanguard Plus AND Fidelity Premium: not expanded
 ];
 
 /* THE ISSUER CELL, pinned separately because it is a CALLER rule and the
  * table above tests `resolve` alone. Negative control: the old caller pattern
  * (`resolve(name) || resolve(issuer + " " + name)`) must fail on the first. */
 const SELFTEST_ISS = [
+  /* 2026-12-22, the MasTec report — the rules that live in `resolveHolding`
+   * and its caller path rather than in `resolve`, so they are pinned HERE. */
+  // A HOUSE THE FILING LEADS WITH, ABSORBED BY A DESCRIPTOR-ONLY SERIES OF A
+  // DIFFERENT HOUSE, IS REFUSED (`wrongHouseDescriptor`):
+  ["PIMCO EMMERG MKTS FD INST CL", "", "—"],              // was DFEMX, DFA's `Emerging Markets Portfolio`
+  ["PIMCO Emerging Markets Portfolio Institutional", "", "—"], // the same defect spelled out, older than any expansion
+  ["BlackRock Emerging Markets Instl", "", "—"],          // was DFEMX
+  ["Transamerica – Vanguard Target Retirement 2035", "", "VTTHX"],   // control: the series names its own house
+  ["Principal American Century Small Cap Growth R6", "", "ANODX"],   // control: the registrant's house is filed too
+  ["American Funds International Growth and Income R6", "", "RIGGX"],// control: the registrant names no house
+  // AN EXPANDED NAME EARNS AN EXACT ANSWER OR NOTHING: `gov t` expands and the
+  // answer would be an Advisor-A asterisk; gen-sec-tickers' Fidelity
+  // single-class arm is what answers this row (FGOVX).
+  ["FIDELITY Gov't Income", "", "—"],
+  ["Principal Funds Inc. Small Cap Growth Fund I (Instl Class)", "", "PGRTX"], // a series roman numeral is not Class I
+  ["EMG MKT CORE EQ 2 I", "", "DFCEX"],                    // control for condition (1): the `house` is the answer's own words
+  ["Principal MFS Value R6", "", "MEIKX"],                  // control for condition (2): a platform prefix, the series names MFS
+  ["Columbia Limited Duration Credit Class A", "", "—"],    // was AASTX, Cavanal Hill's `Limited Duration Fund`
+
   ["BlackRock High Yield Portfolio K Fund", "Principal Trust Company", "—"],
   ["Columbia Small Cap Value Fund", "Empower Trust Company, LLC", "—"],
   ["Invesco Core Bond r6", "Vanguard", "—"],
@@ -1804,7 +2200,13 @@ const SELFTEST_ISS = [
   ["Growth Fund R6", "American Funds", "—"],
   ["Growth Fund R4", "American Funds", "—"],
   ["American Funds Growth R3", "", "—"],
-  ["AF GRTH & INC R6", "", "—"],
+  /* RGNGX since 2026-12-22, and NOT the magnet: `& INC` is now read as
+   * Growth & INCOME (an ampersand before `inc` is never the corporate
+   * suffix), so the filed words are {american funds, growth, income, r6} and
+   * the series they land on is `American Funds Growth and Income Portfolio`,
+   * R-6 — every filed word accounted for. The magnet this pin guarded was
+   * `Growth Portfolio`, {american, growth}, which no longer wins. */
+  ["AF GRTH & INC R6", "", "RGNGX"],
   ["American Funds EUPAC Growth R6", "", "—"],
   ["American Funds New Perspective Growth Fund", "", "—"],
   ["JPMORGAN GRWTH ADV FUND SELECT CLASS af", "", "—"],
@@ -2051,9 +2453,13 @@ const SELFTEST_GATE = [
    * share-class gap this record has named repeatedly, visible here only
    * because the arm now gets far enough to reach it, and it reaches NO READER:
    * `merge-4i` stores a ticker only when the answer is not comparable. */
-  ["TCW Securitized Bond Fund Class I", "", "TGLMX*"],
+  /* TGLMX and MWTIX EXACT since 2026-12-22: `I CLASS` (the letter BEFORE the
+   * word, at the end) is now read as Class I, which is the residual named
+   * above. BBH's `CLASS I SHARES` against a filed `Class Institutional`
+   * still ties, and stays pinned as the asterisk. */
+  ["TCW Securitized Bond Fund Class I", "", "TGLMX"],
   ["BBH Limited Duration Fund Class Institutional", "", "BBBMX*"],
-  ["TCW MetWest Total Return Bond Fund I", "", "MWTIX*"],
+  ["TCW MetWest Total Return Bond Fund I", "", "MWTIX"],
   /* must KEEP — "the series leads with its OWN registrant's leading token",
    * refuted: a registrant named after its product satisfies it for free, and
    * this is the row it would publish — AMERICAN MUTUAL FUND for a WASHINGTON

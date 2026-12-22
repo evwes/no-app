@@ -893,6 +893,33 @@ const rpTwoClaims = (s) => new Set(rpVintages(s)).size > 1
  * registered fund (mutual fund/ETF). Institutional vehicles — collective
  * trusts, commingled pools, separate accounts, annuity contracts — have no
  * public ticker and never get one. First match wins. */
+/* A FIDELITY ACTIVE FUND'S K6 IS A SEPARATE REGISTERED FUND, NOT A CLASS OF
+ * IT (2026-12-22, the MasTec report). `FIDELITY LOW PRICED STK FND K6` was
+ * published as FLPSX — the RETAIL Low-Priced Stock fund — with FLPSX's sourced
+ * 0.59% under a check mark, on a row whose filing states K6; the SEC registers
+ * `Fidelity Low-Priced Stock K6 Fund` as its own series (FLKSX, its sole
+ * class, 0.50%). This is the Contrafund K6 defect of 2026-12-14 (FLCNX, above
+ * in the table) in seven more funds, and the arm comment that read "class
+ * suffixes K/K6 share the strategy" is FALSE for every one of them: each pair
+ * below is the registry's own `Fidelity <X> K6 Fund` series against the
+ * retail ticker the table maps the name to (sec-funds.json, read 2026-12-22),
+ * and every K6 ticker is already sourced in fund-facts, so a corrected row
+ * prints its own fund's dated fee. A K6-stated row reaching a Fidelity active
+ * arm with NO registered K6 fund (OTC) gets nothing rather than the retail
+ * symbol. Applied where the table is consulted, so `fundER` (the estimate,
+ * keyed on the name) is untouched by construction. */
+const FID_K6_RE = /\bk[- ]?6\b/i;       // `K6`, `K 6`, `K-6`
+const FID_K6_FUND = {
+  FLPSX: "FLKSX",   // Fidelity Low-Priced Stock K6 Fund
+  FDGRX: "FGKFX",   // Fidelity Growth Company K6 Fund
+  FBGRX: "FBCGX",   // Fidelity Blue Chip Growth K6 Fund
+  FPURX: "FPKFX",   // Fidelity Puritan K6 Fund
+  FBALX: "FBKFX",   // Fidelity Balanced K6 Fund
+  FDIVX: "FKIDX",   // Fidelity Diversified International K6 Fund
+  FTBFX: "FTKFX",   // Fidelity Total Bond K6 Fund
+  FOCPX: "FOKFX",   // Fidelity OTC K6 Portfolio
+  FCNTX: "FLCNX",   // Fidelity Contrafund K6 (also caught by its own arm above)
+};
 const FUND_TICKER = [
   // Fidelity index funds (single retail class)
   [/fidelity (500|s&p 500) index/i, "FXAIX"],
@@ -905,7 +932,8 @@ const FUND_TICKER = [
   [/fidelity global ex.?u\.?s\.? index/i, "FSGGX"],
   [/fidelity (us|u\.s\.) bond index/i, "FXNAX"],
   [/fidelity infl.*(protected|pr).*(bond|bd).*(index|idx)/i, "FIPDX"],
-  // Fidelity active (name = one fund; class suffixes K/K6 share the strategy)
+  // Fidelity active (name = one fund; a K suffix is a class of it, but a K6 is
+  // a SEPARATE registered fund — see FID_K6_FUND, applied where this is read)
   // Contrafund K6 is a SEPARATE registered fund (FLCNX, its sole class), not a
   // class of Contrafund: mapping it to FCNTX published retail Contrafund's
   // sourced 0.74% on K6 rows (0.45%). Found by the 2026-12-14 integrity draw.
@@ -1008,8 +1036,9 @@ const FUND_TICKER = [
   [/dodge & cox income/i, "DODIX"],
   [/dodge & cox international/i, "DODFX"],
   /* --- added 2026-08-31 from the ranked blanks (see the ABBREV note) --- */
-  // Fidelity Total Bond: one strategy, and the K6 suffix is a share class of
-  // it, which is why the row matches the name rather than the class
+  // Fidelity Total Bond: one strategy. (The K6 suffix is NOT a share class of
+  // it — `Fidelity Total Bond K6 Fund` is its own registered series, FTKFX —
+  // and `FID_K6_FUND` above remaps a K6-stated row; 2026-12-22.)
   // "Fidelity Advisor" is a separate product line with its own tickers and
   // fees — "Fidelity Advisor Total Bond Z" is not FTBFX — so the exact ticker
   // excludes it while the ER row below still estimates the strategy
@@ -1982,7 +2011,11 @@ function fundTickerInfo(name, type) {
    * tokens, and the row names neither product. */
   if (hit(RP_FAMILY_RE) && [name, ...vs].some(rpTwoClaims)) return null;
   if (!pooled) {
-    for (const [re, tk] of FUND_TICKER) if (hit(re)) return { tk, comparable: false };
+    for (const [re, tk] of FUND_TICKER) if (hit(re)) {
+      if (!FID_K6_RE.test(name)) return { tk, comparable: false };
+      const k6 = FID_K6_FUND[tk];
+      return { tk: k6 || tk, comparable: false };
+    }
     if (wrapped) return null;
     // The comparable table lists retail funds. When the holding is NOT a
     // pooled vehicle, a match there is the fund itself, not an analogue --
