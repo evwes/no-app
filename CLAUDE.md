@@ -877,6 +877,14 @@ directives, the standing machinery, and the procedures with a specific shape.*
    not been tested** — this one was verified with a crafted delta through the
    real merge, in both directions.
 
+- **SAME PLAN UNDER TWO EINs: THE OLDER LISTING IS REMOVED (owner decision
+  2026-12-22).** When the newer filing's line 4 names the older EIN, the plan
+  numbers match, the older plan year is strictly earlier and its year-end
+  assets equal the newer beginning-of-year assets within 1% (881 pairs at
+  first count, 20 of 20 read as the same plan), prep drops the older row and
+  keeps an auditable old -> new mapping; old links lead to the successor. The
+  weaker unstated class (line 4 blank) is only counted, never removed.
+
 ### Procedures
 
 - **Mirror ONLY with `bash scripts/mirror.sh`.** It refuses when main carries a
