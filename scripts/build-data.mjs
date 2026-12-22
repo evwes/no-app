@@ -888,13 +888,34 @@ for (const year of YEARS) {
   }
 }
 
-// dedupe universe by EIN+PN keeping the newest filing year
+/* dedupe universe by EIN+PN keeping the NEWEST PLAN YEAR (2026-12-22).
+ * This used to rank by DATASET year, but a late filing is made on the current
+ * year's form and lands in the current dataset: Geisinger's plan-year-2018
+ * filing sits in the 2025 extract beside its plan-year-2025 filing, filed the
+ * same day, and file order picked 2018 for 28,986 readers. 901 plans had a
+ * newer plan year in data we already held. Rank by the plan-year BEGIN date the
+ * filing covers, then by received date (an amendment of the same year wins),
+ * then by dataset year. */
+const pyKey = (m) => {
+  const s = String(m.planYearBegin || "").trim();
+  let d = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if (d) return `${d[1]}-${d[2]}-${d[3]}`;
+  d = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
+  if (d) return `${d[3]}-${d[1].padStart(2, "0")}-${d[2].padStart(2, "0")}`;
+  return `${m.year}-00-00`;            // no begin date: fall back to the dataset year
+};
+const newerFiling = (m, cur) => {
+  const a = pyKey(m), b = pyKey(cur);
+  if (a !== b) return a > b;
+  const ra = String(m.received || ""), rb = String(cur.received || "");
+  if (ra !== rb) return ra > rb;
+  return m.year > cur.year;
+};
 const byPlan = new Map();
 for (const m of collected) {
   const key = `${m.ein}|${m.pn}`;
   const cur = byPlan.get(key);
-  if (!cur || m.year > cur.year ||
-      (m.year === cur.year && String(m.received || "") > String(cur.received || ""))) byPlan.set(key, m);
+  if (!cur || newerFiling(m, cur)) byPlan.set(key, m);
 }
 const universe = [...byPlan.values()];
 console.log(`\nuniverse: ${universe.length} unique 401(k) plans with ≥${MIN_UNIVERSE} participants`);
