@@ -23,6 +23,7 @@
  *
  * Usage: node scripts/fund-vehicles-refresh.mjs [--dry] [--limit N]
  */
+import { mayReplace } from "./fund-facts-fidelity.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -66,10 +67,14 @@ const ADAPTERS = [
         }
       }
       const perf = await getJson(`https://investor.vanguard.com/vmf/api/${id}/performance`);
-      if (perf && perf.YTD && perf.YTD.regular != null && perf.YTD.asOfDate) {
-        const y = Number(perf.YTD.regular);
+      /* MONTH-END YTD (owner directive 2026-12-22): monthEndAvgAnnualRtn's
+       * calendarYTDPct, dated by its own month-end asOfDate — not the daily
+       * YTD block. */
+      const me = perf && perf.monthEndAvgAnnualRtn && perf.monthEndAvgAnnualRtn.fundReturn;
+      if (me && me.calendarYTDPct != null && me.asOfDate) {
+        const y = Number(me.calendarYTDPct);
         if (Number.isFinite(y) && y >= -100 && y <= 500) {
-          out.ytd = y; out.ytdAsOf = isoDay(perf.YTD.asOfDate);
+          out.ytd = y; out.ytdAsOf = isoDay(me.asOfDate);
           out.ytdSource = `https://investor.vanguard.com/vmf/api/${id}/performance`;
         }
       }
@@ -117,8 +122,9 @@ const ADAPTERS = [
       if (Number.isFinite(er) && er >= 0 && er <= 5 && adj.startDate) {
         out.er = Math.round(er * 10000) / 10000; out.erAsOf = isoDay(adj.startDate); out.erSource = SRC;
       }
-      const y = ((x.performanceReturnDataDaily || {}).returns || [])
-        .find((r) => r.returnPeriod === "CYTD" && r.returnClass === "RTOT");
+      // MONTH-END YTD (owner directive 2026-12-22): the monthly series' CYTM
+      const y = ((x.performanceReturnDataMonthly || {}).returns || [])
+        .find((r) => r.returnPeriod === "CYTM" && r.returnClass === "RTOT");
       const yv = y ? Number(y.returnPercent) : NaN;
       if (Number.isFinite(yv) && yv >= -100 && yv <= 500 && y.effectiveDate) {
         out.ytd = Math.round(yv * 100) / 100; out.ytdAsOf = isoDay(y.effectiveDate); out.ytdSource = SRC;
@@ -169,7 +175,11 @@ for (const key of keys) {
     const asOfKey = `${k}AsOf`;
     const newAsOf = got.fields[asOfKey];
     if (!newAsOf || newAsOf > today) { note("source returned a future or undated figure"); continue; }
-    if (e[asOfKey] && newAsOf < e[asOfKey]) { note("source is staler than what we hold"); continue; }
+    // returns follow the shared rule (a month-end replaces a daily figure even
+    // when older); a fee keeps "never go backwards"
+    const isRet = k === "ytd" || /^r\d+y$/.test(k);
+    if (isRet ? !mayReplace(e[asOfKey], e[`${k}Source`] || e.ytdSource, newAsOf, got.fields[`${k}Source`] || got.fields.ytdSource || "", true)
+              : (e[asOfKey] && newAsOf < e[asOfKey])) { note("source is staler than what we hold"); continue; }
     if (e[k] === v && e[asOfKey] === newAsOf) continue;
     e[k] = v; e[asOfKey] = newAsOf;
     if (got.fields[`${k}Source`]) e[`${k}Source`] = got.fields[`${k}Source`];
