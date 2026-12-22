@@ -58,9 +58,11 @@
  *                    still carries the outgoing firm. Prep applies the change
  *                    (lib-plan-status rkApplied), so this should read ~0; a
  *                    rise means the prep step stopped reaching the store.
- *   7 two-EINs       (a) the older row of a line-4 continuation (succKey) is
- *                    still listed as a current plan: the same plan published
- *                    twice. Removal is an OWNER question; this counts it.
+ *   7 two-EINs       (a) the older row of a line-4 continuation is still
+ *                    listed: its key is in data/plans/continuations.json (the
+ *                    owner-decided removal, 2026-12-22) or it carries a
+ *                    succKey. Prep removes these, so this reads 0; a non-zero
+ *                    count means the removal stopped reaching the store.
  *                    (b) same plan name, assets continuous to 1%, different
  *                    EIN, but line 4 is blank — a continuation the form does
  *                    not state, so the page says nothing. Report-only.
@@ -274,8 +276,8 @@ export function rkBootVerdict(published, features, featFb, today, planYear) {
   return rkApplied(published, features, featFb, today, planYear, brandOf) ? "published-is-outgoing" : null;
 }
 /* FINDING TYPE 7 */
-export function twoEinVerdict(row, other) {
-  if (row.succKey) return "older-row-still-listed";
+export function twoEinVerdict(row, other, removed) {
+  if (row.succKey || (removed && removed.has(row.key))) return "older-row-still-listed";
   if (other && !row.predKey && !other.succKey && !row.priorEin && continuityOk(other, row)) return "continuation-unstated";
   return null;
 }
@@ -360,9 +362,12 @@ export async function selftest() {
 
   const lpOld = { key: "270500485|001", ein: "270500485", pn: "001", pyb: "2024-01", assetsBOY: 2270825015, assetsEOY: 2575185745, succKey: "201538254|001" };
   const lpNew = { key: "201538254|001", ein: "201538254", pn: "001", pyb: "2025-01", assetsBOY: 2575185745, assetsEOY: 2996492991, priorEin: "270500485", predKey: "270500485|001" };
-  let t7 = twoEinVerdict(lpOld);
-  want("7a+ Lifepoint's 270500485 row (succKey set) must flag older-row-still-listed", t7, t7 === "older-row-still-listed");
-  t7 = twoEinVerdict(lpNew, { ...lpOld, succKey: "" });
+  const rmSet = new Set(["270500485|001"]);
+  let t7 = twoEinVerdict({ ...lpOld, succKey: "" }, null, rmSet);
+  want("7a+ Lifepoint's 270500485 row still listed though the continuation map removed it must flag", t7, t7 === "older-row-still-listed");
+  t7 = twoEinVerdict(lpOld);
+  want("7a+ a row carrying succKey must flag", t7, t7 === "older-row-still-listed");
+  t7 = twoEinVerdict(lpNew, { ...lpOld, succKey: "" }, rmSet);
   want("7- the NEWER Lifepoint row must NOT flag", t7, t7 === null);
   const kodOld = { key: "800961989|001", ein: "800961989", pn: "001", pyb: "2024-01", assetsBOY: 1, assetsEOY: 193487394 };
   const kodNew = { key: "320449100|001", ein: "320449100", pn: "001", pyb: "2025-01", assetsBOY: 193487394, assetsEOY: 2 };
@@ -526,6 +531,9 @@ async function walk() {
   for (const p of plans) { const k = nmKey(p.planName); if (k.length < 6) continue; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(p); }
   const today = new Date().toISOString();
   const statusPins = { lifepoint: null, vmware: null, mastecRk: null };
+  let contMap = null;
+  try { contMap = JSON.parse(readFileSync(path.join(ROOT, "data/plans/continuations.json"), "utf8")); } catch { /* not written yet */ }
+  const removedSet = new Set(Object.keys((contMap && contMap.removed) || {}));
   let rkChangeRows = 0;
   for (const p of plans) {
     const prov = fees.get(p.ack) || (p.mtiaAck ? fees.get(p.mtiaAck) : null);
@@ -561,16 +569,17 @@ async function walk() {
     /* types 7 and 8 */
     if (hasStatus) {
       const others = (byName.get(nmKey(p.planName)) || []).filter((o) => o.ein !== p.ein);
-      let v7 = twoEinVerdict(p), other = null;
+      let v7 = twoEinVerdict(p, null, removedSet), other = null;
       if (!v7) for (const o of others) { if ((v7 = twoEinVerdict(p, o))) { other = o; break; } }
-      if (v7) hit(v7 === "older-row-still-listed" ? "7 two-EINs: older row of a line-4 continuation still listed as a current plan"
+      if (v7) hit(v7 === "older-row-still-listed" ? "7 two-EINs: older row of a line-4 continuation still listed (removed by prep; should be 0)"
         : "7 two-EINs: same name, assets continuous, line 4 blank (report-only)", [p], p.key,
-        { plan: p.sponsorName, key: p.key, other: v7 === "older-row-still-listed" ? "continues as " + p.succKey : other.key + " (" + other.sponsorName + ")", readers: p.participants }, p.participants);
+        { plan: p.sponsorName, key: p.key, other: v7 === "older-row-still-listed" ? "continues as " + (p.succKey || contMap.removed[p.key].to) : other.key + " (" + other.sponsorName + ")", readers: p.participants }, p.participants);
       const v8 = endedVerdict(p);
       if (v8) hit(v8 === "final-with-assets" ? "8 ended: marked final, ends the year with assets (no wind-down note)"
         : "8 ended: $0 year-end note fires with no final box, 5b transferee or 5a resolution", [p], p.key,
         { plan: p.sponsorName, key: p.key, boy: p.assetsBOY, eoy: p.assetsEOY, readers: p.participants }, p.participants);
-      if (p.key === "270500485|001") statusPins.lifepoint = p.succKey || "(no succKey)";
+      if (p.key === "270500485|001") statusPins.lifepointOldListed = true;
+      if (p.key === "201538254|001") statusPins.lifepoint = p.predKey || "(no predKey)";
       if (p.key === "943292913|002") statusPins.vmware = (+p.finalFiling ? "final" : "not-final") + " / " + (String(p.xferTo).includes("203387670") ? "5b Broadcom" : "no 5b");
     }
     if (!(ff && ff.loans)) { loanUnknownPlans++; loanUnknownReaders += p.participants; }
@@ -586,7 +595,9 @@ async function walk() {
   if (!mastecRk) pinFail.push("MasTec is NOT a >=2-recordkeeper finding");
   /* status pins bind only once the store carries the fields: before prep
    * writes them, and before v219 writes rkChange, they read UNMEASURED */
-  if (hasStatus && statusPins.lifepoint !== "201538254|001") pinFail.push(`Lifepoint 270500485|001 is NOT linked to its continuation 201538254|001 (got ${statusPins.lifepoint})`);
+  if (hasStatus && statusPins.lifepoint !== "270500485|001") pinFail.push(`Lifepoint 201538254|001 does NOT carry predKey 270500485|001 (got ${statusPins.lifepoint})`);
+  if (hasStatus && contMap && statusPins.lifepointOldListed) pinFail.push("Lifepoint's OLDER listing 270500485|001 is still in the universe though prep removes it");
+  if (hasStatus && contMap && !removedSet.has("270500485|001")) pinFail.push("data/plans/continuations.json does not map Lifepoint 270500485|001");
   if (hasStatus && statusPins.vmware !== "final / 5b Broadcom") pinFail.push(`VMware 943292913|002 must read final with a 5b transfer to Broadcom 203387670 (got ${statusPins.vmware})`);
   if (statusPins.mastecRk && statusPins.mastecRk !== "Schwab") pinFail.push(`MasTec's stored rkChange is NOT applied to the published recordkeeper (got ${statusPins.mastecRk})`);
   if (pinFail.length) throw new Error("page-filing-check PIN FAILED:\n  " + pinFail.join("\n  "));

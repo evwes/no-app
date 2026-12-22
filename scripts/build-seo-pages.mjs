@@ -8,7 +8,7 @@
  * formulas appear WITH their verbatim filing quotes; absent fields say
  * "not stated in the public filings" — never a guess. Filenames are
  * EIN-PN (stable forever, no orphans when a sponsor renames). */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { matchQuoteOk, vestingQuoteOk, quoteTrim, accelerationOnlyVesting, terminationOnlyVesting } from "./lib-quote.mjs";
 import { coverageBand, filedUnit, cleanFiledName, isParticipantLoanRow, isNamelessFundRow, hasNoFundIdentity, isLoanDescriptionRow, isLoanAnswerRow, isLoanMaturityRow, isLoanVocabularyRow, isLoanAccountRow, isDateHeaderRow, isDirectionCaptionRow, isOfficeListRow, isPageBreakCaptionRow, isLabelOnlyName, isSentenceRow, isNonIssuerCell, captionFiledType, trustShareBound, trustScheduleDMenu, isForfeitureAccountRow } from "./lib-disclose.mjs";
@@ -246,7 +246,7 @@ for (const r of d.plans.slice(0, TOP_N)) {
   /* plan status from the form (lib-plan-status.mjs; the report's
    * planStatusHtml says the same, with links). Text only here. */
   const statusBits = [];
-  if (g(r, "predKey")) statusBits.push(`previously filed under EIN ${fmtEin(String(g(r, "predKey")).split("|")[0])} (Form 5500 line 4; that filing is listed separately)`);
+  if (g(r, "predKey")) statusBits.push(`previously filed under EIN ${fmtEin(String(g(r, "predKey")).split("|")[0])}${g(r, "predName") ? ` as ${g(r, "predName")}` : ""} (Form 5500 line 4); the older listing is the same plan and is not listed separately`);
   else if (g(r, "priorEin")) statusBits.push(`line 4 says the last return/report was filed under EIN ${fmtEin(g(r, "priorEin"))}`);
   if (g(r, "succKey")) statusBits.push(`continued under a new EIN, ${fmtEin(String(g(r, "succKey")).split("|")[0])} — figures here are from the older filing`);
   if (+g(r, "finalFiling")) statusBits.push("marked as the final return/report (Part I, line B)");
@@ -497,6 +497,38 @@ against your plan's own documents, including its 404(a)(5) fee disclosure.
   written++;
 }
 
+/* REMOVED OLDER LISTINGS (owner decision 2026-12-22). Prep drops the older
+ * row of a line-4 EIN continuation and maps it in data/plans/continuations.json.
+ * A page already published for that row would otherwise stay committed, frozen
+ * and silently wrong (the generator only writes pages for rows it has), so it
+ * is REWRITTEN as a short page naming the successor and redirecting to it. Only
+ * pages that already exist are touched: a URL never published is not a URL a
+ * reader can hold. Not in the sitemap; noindex, canonical to the successor. */
+let movedPages = 0;
+{
+  let cm = null;
+  try { cm = JSON.parse(readFileSync("data/plans/continuations.json", "utf8")); } catch { /* none yet */ }
+  const pageSet = new Set(urls);
+  for (const [oldK, e] of Object.entries((cm && cm.removed) || {})) {
+    const [oe, op] = oldK.split("|"), [ne, np] = String(e.to).split("|");
+    const file = `p/${oe}-${op}.html`;
+    if (!existsSync(file)) continue;
+    const succUrl = `${BASE}/p/${ne}-${np}.html`;
+    const target = pageSet.has(succUrl) ? succUrl : `${BASE}/#plan=${encodeURIComponent(e.to)}`;
+    writeFileSync(file, `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>${esc(e.sponsor)} — continued under EIN ${fmtEin(ne)}</title>
+<link rel="canonical" href="${esc(target)}"><meta http-equiv="refresh" content="0; url=${esc(target)}">
+<style>${CSS}</style></head><body>
+<h1>${esc(e.sponsor)}${e.plan ? ` — ${esc(titlePlanName(e.plan))}` : ""}</h1>
+<p>This plan's newer Form 5500 states on line 4 that it was previously filed under EIN ${fmtEin(oe)}, plan ${esc(op)},
+and begins its year with the assets this listing's plan year ${esc(String(e.planYear))} filing ended with. The two are
+the same plan, so it is now listed once, under EIN ${fmtEin(ne)}: <a href="${esc(target)}">open the current listing</a>.</p>
+</body></html>`);
+    movedPages++;
+  }
+}
+
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${BASE}/</loc></url>
@@ -504,4 +536,4 @@ writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `<url><loc>${u}</loc></url>`).join("\n")}
 </urlset>`);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
-console.log(`wrote ${written} static plan pages + sitemap.xml (${urls.length + 2} URLs) + robots.txt`);
+console.log(`wrote ${written} static plan pages + sitemap.xml (${urls.length + 2} URLs) + robots.txt; ${movedPages} published pages of REMOVED older listings rewritten to point at their successor`);

@@ -3645,7 +3645,9 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     const out = [];
     if (plan.predKey) {
       const [e, n] = plan.predKey.split("|");
-      out.push(`<strong>Previously filed under EIN ${esc(fe(e))}</strong> (plan number ${esc(n)}) — line 4 of this filing names it, and that EIN's newest filing ends its year with the assets this one begins with. That earlier filing is listed separately: ${link(plan.predKey, "open it")}.`);
+      // the older listing was REMOVED from the universe (owner decision
+      // 2026-12-22), so it is named as text and never linked
+      out.push(`<strong>Previously filed under EIN ${esc(fe(e))}</strong> (plan number ${esc(n)})${plan.predName ? ` as ${esc(plan.predName)}` : ""} — line 4 of this filing names it, and that earlier filing ends its year with the assets this one begins with. The two are the same plan, so only this newer filing is listed.`);
     } else if (plan.priorEin) {
       out.push(`Line 4 of this filing says the plan's last return/report was filed under <strong>EIN ${esc(fe(plan.priorEin))}</strong>${plan.priorPn ? `, plan number ${esc(plan.priorPn)}` : ""}.`);
     }
@@ -3724,7 +3726,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
         plan.mtiaName = d.mtiaName || null;
         if (d.alias) plan.alias = d.alias;
         // plan status from the form (planStatusHtml); prep drops empty fields
-        for (const f of ["finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey"]) plan[f] = d[f] || "";
+        for (const f of ["finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey", "predName"]) plan[f] = d[f] || "";
         const b = plan.bits || 0;
         if ((b & 1) && d.ack) plan.lineupKey = d.ack;
         if ((b & 2048) && d.mtiaAck) plan.trustKey = d.mtiaAck;
@@ -6087,7 +6089,8 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       (state.filters.fullFiling ? " full-filing plans" : " plans") +
       (plans.length > limit ? ` · showing top ${fmtInt.format(limit)}` : "") +
       (state.query.trim() ? ` for “${state.query.trim()}”` : "") +
-      (state.deepLinkMiss ? ` — the shared link named a plan (${state.deepLinkMiss}) that isn’t in the current filings; showing everything instead` : "");
+      (state.deepLinkMoved ? ` — ${state.deepLinkMoved}`
+        : state.deepLinkMiss ? ` — the shared link named a plan (${state.deepLinkMiss}) that isn’t in the current filings; showing everything instead` : "");
     document.querySelectorAll(".col-sort").forEach((b) => {
       b.classList.toggle("sorted", b.dataset.sort === state.tableSort.key);
       b.dataset.dir = state.tableSort.dir > 0 ? "asc" : "desc";
@@ -6664,6 +6667,29 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       }) || null;
     }
 
+    /* AN OLDER LISTING THAT WAS REMOVED STILL HAS LINKS (owner decision
+     * 2026-12-22): prep drops the older row of a line-4 EIN continuation and
+     * writes data/plans/continuations.json (old EIN|PN -> successor). A link
+     * that resolves to nothing is looked up there and sent to the successor
+     * with a line saying so, never left as a silent miss. */
+    // state.deepLinkMoved / deepLinkMovedTo are set here, not in the state
+    // initializer: that block is inside sec-tickers' fingerprinted prologue
+    let contMap = null;
+    function continuationRedirect(raw) {
+      const want = String(decodeURIComponent(raw)).replace(/[^0-9a-z|]/gi, "").split("|").slice(0, 2);
+      if (!want[0] || !want[1]) return;
+      const key = want[0] + "|" + want[1].padStart(3, "0");
+      if (!contMap) contMap = fetch("data/plans/continuations.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+      contMap.then((j) => {
+        const e = j && j.removed && j.removed[key];
+        if (!e || !resolveHashId(e.to)) return;
+        const fe = (x) => x.slice(0, 2) + "-" + x.slice(2);
+        state.deepLinkMoved = `the shared link named EIN ${fe(want[0])} plan ${key.split("|")[1]} (${e.sponsor}${e.plan ? " — " + e.plan : ""}), which continued under EIN ${fe(e.to.split("|")[0])} (Form 5500 line 4); showing that filing`;
+        state.deepLinkMovedTo = e.to;
+        location.hash = "#plan=" + encodeURIComponent(e.to);
+      });
+    }
+
     // deep link: #plan=<id> opens that plan's report directly
     const m = location.hash.match(/^#plan=(.+)$/);
     if (m) {
@@ -6676,6 +6702,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       } else {
         // say so rather than showing the homepage as if nothing was asked for
         state.deepLinkMiss = decodeURIComponent(m[1]);
+        continuationRedirect(m[1]);
       }
     }
     render();
@@ -6696,6 +6723,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
          * plan they can see for the plan they asked for — a different plan's
          * assets and match formula under someone else's link. */
         state.deepLinkMiss = decodeURIComponent(hm[1]);
+        continuationRedirect(hm[1]);
         state.expanded.clear();
         state.query = "";
         $("search").value = "";
@@ -6703,6 +6731,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
         return;
       }
       state.deepLinkMiss = null;
+      if (state.deepLinkMovedTo !== plan.einRaw + "|" + plan.pn) state.deepLinkMoved = null;
       state.query = plan.company || "";
       $("search").value = state.query;
       state.expanded.clear();
