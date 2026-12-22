@@ -91,7 +91,7 @@ for (const [tk, ent] of Object.entries(funds)) {
   if (!s) { n.noSec++; continue; }
   const r = s.ret;
   if (r && typeof r.ytd === "number" && Math.abs(r.ytd) < 200 && r.through && r.through <= today && r.url) {
-    if (mayReplace(ent.ytdAsOf, ent.ytdSource, r.through, r.url)) {
+    if (mayReplace(ent.ytdAsOf, ent.ytdSource, r.through, r.url, true)) {
       if (ent.ytd !== r.ytd || ent.ytdAsOf !== r.through || ent.ytdSource !== r.url) {
         ent.ytd = r.ytd; ent.ytdAsOf = r.through; ent.ytdSource = r.url; ent.updated = today; n.ytdSet++;
       }

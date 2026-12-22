@@ -60,7 +60,7 @@ for (const tk of tickers) {
     for (const k of Object.keys(BOUND)) {
       if (p[k] == null) continue;
       if ((Date.parse(p.asOf) - Date.parse(ent.inception || p.inception)) / 31557600000 + 0.1 < +k.slice(1, -1)) continue;
-      if (ent[k] != null && !mayReplace(ent[`${k}AsOf`], ent[`${k}Source`], p.asOf, url(tk))) continue;
+      if (ent[k] != null && !mayReplace(ent[`${k}AsOf`], ent[`${k}Source`], p.asOf, url(tk), true)) continue;
       ent[k] = p[k]; ent[`${k}AsOf`] = p.asOf; ent[`${k}Source`] = url(tk);
       ent.returnBasis = "annualised"; wrote++;
     }

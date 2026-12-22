@@ -395,7 +395,7 @@ for (const w of QUEUE) {
       } else rep.keptEr = (rep.keptEr || 0) + 1;
     }
     if (e.ytd != null) {
-      if (mayReplace(ent.ytdAsOf, ent.ytdSource, e.ytdAsOf, e.src)) {
+      if (mayReplace(ent.ytdAsOf, ent.ytdSource, e.ytdAsOf, e.src, true)) {
         ent.ytd = e.ytd; ent.ytdAsOf = e.ytdAsOf; ent.ytdSource = e.src;
       } else rep.keptYtd = (rep.keptYtd || 0) + 1;
     }

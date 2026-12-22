@@ -119,23 +119,29 @@ export function figuresFrom(rec) {
  * source got there with the fresher date, rather than naming a favourite.
  * Equal dates from DIFFERENT sources resolve to "keep what is stored", which
  * also makes the refresh idempotent instead of flip-flopping. */
-export function mayReplace(oldAsOf, oldSrc, newAsOf, newSrc) {
+export function mayReplace(oldAsOf, oldSrc, newAsOf, newSrc, ret = false) {
   if (!oldAsOf) return true;
   if (!newAsOf) return false;
   /* MONTH-END OUTRANKS DAILY (owner directive 2026-12-22). A daily figure
    * never replaces a month-end one, and a month-end figure replaces any daily
    * one, whatever their dates. */
   const me = (d) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + 1); return t.getUTCDate() === 1; };
-  if (me(oldAsOf) && !me(newAsOf)) return false;
-  if (me(newAsOf) && !me(oldAsOf)) return true;
+  /* RETURNS ONLY: an expense ratio is dated by its prospectus, not a month-end */
+  if (ret && me(oldAsOf) && !me(newAsOf)) return false;
+  if (ret && me(newAsOf) && !me(oldAsOf)) return true;
   const host = (u) => { try { return new URL(u).host; } catch { return String(u || ""); } };
   /* THE SEC FIGURE OUTRANKS EVERY OTHER SOURCE (owner directive 2026-12-16:
    * "always show SEC figure"). An N-PORT YTD is months older than a daily one
    * BY CONSTRUCTION, so "newer replaces" would undo the decision every night.
    * Only a newer SEC figure may replace an SEC figure. */
   const isSec = (u) => /(^|\.)sec\.gov$/i.test(host(u));
-  if (isSec(oldSrc) && !isSec(newSrc)) return false;
-  if (isSec(newSrc) && !isSec(oldSrc)) return true;
+  /* NEWEST MONTH-END WINS (owner directive 2026-12-22, superseding "always
+   * show SEC" for returns): an N-PORT YTD runs months behind by construction
+   * (FXAIX showed 2026-05-31 while Schwab had 2026-11-30). SEC keeps the TIE
+   * and anything not strictly newer: a same-or-older figure never displaces it. */
+  // for an expense ratio SEC still outranks absolutely ("always show SEC")
+  if (isSec(oldSrc) && !isSec(newSrc)) return ret ? newAsOf > oldAsOf : false;
+  if (isSec(newSrc) && !isSec(oldSrc)) return ret ? newAsOf >= oldAsOf : true;
   /* SAME SOURCE STILL MAY NOT GO BACKWARDS. The first version returned true
    * unconditionally here, which let a REPLAY of older saved pages overwrite a
    * fresher figure from the same host with a staler one — a regression with a
@@ -171,8 +177,8 @@ if (IS_MAIN && process.argv.includes("--selftest")) {
     ["name HTML stripped", f.name === "Zed® Index Fund"],
     ["er + its own prospectus date", f.er === 0.015 && f.erAsOf === "2026-04-29"],
     ["ytd is the MONTH-END figure (owner 2026-12-22), not the 11.53 daily one", f.ytd === 11.75 && f.ytdAsOf === "2026-10-31"],
-    ["month-end outranks a NEWER daily figure", mayReplace("2026-12-18", "https://b.com/y", "2026-11-30", "https://b.com/y") === true],
-    ["a daily figure never replaces a month-end one", mayReplace("2026-11-30", "https://b.com/y", "2026-12-18", "https://b.com/y") === false],
+    ["month-end outranks a NEWER daily figure", mayReplace("2026-12-18", "https://b.com/y", "2026-11-30", "https://b.com/y", true) === true],
+    ["a daily figure never replaces a month-end one", mayReplace("2026-11-30", "https://b.com/y", "2026-12-18", "https://b.com/y", true) === false],
     ["trailing carry the month-end date", f.r10y === 15.43 && f.r10yAsOf === "2026-10-31"],
     ["inception", f.inception === "1988-02-17"],
     ["source is cusip-keyed", f.src.endsWith("/000000000")],
@@ -182,8 +188,12 @@ if (IS_MAIN && process.argv.includes("--selftest")) {
       mayReplace("2026-11-13", "https://a.com/x", "2026-11-12", "https://a.com/y") === false],
     ["other source, EQUAL date, refused", mayReplace("2026-11-13", "https://a.com/x", "2026-11-13", "https://b.com/y") === false],
     ["other source, OLDER date, refused", mayReplace("2026-11-13", "https://a.com/x", "2026-11-12", "https://b.com/y") === false],
-    ["SEC figure is NOT replaced by a newer non-SEC one", mayReplace("2026-06-30", "https://www.sec.gov/Archives/x", "2026-12-15", "https://www.schwab.wallst.com/y") === false],
-    ["SEC figure replaces an older-or-newer non-SEC one", mayReplace("2026-12-15", "https://www.schwab.wallst.com/y", "2026-06-30", "https://www.sec.gov/Archives/x") === true],
+    ["a NEWER month-end non-SEC figure replaces an SEC one (owner 2026-12-22)", mayReplace("2026-05-31", "https://www.sec.gov/Archives/x", "2026-11-30", "https://www.schwab.wallst.com/y", true) === true],
+    ["a DAILY non-SEC figure never replaces an SEC month-end", mayReplace("2026-05-31", "https://www.sec.gov/Archives/x", "2026-12-15", "https://www.schwab.wallst.com/y", true) === false],
+    ["an OLDER or same-date non-SEC figure never replaces an SEC one", mayReplace("2026-11-30", "https://www.sec.gov/Archives/x", "2026-11-30", "https://www.schwab.wallst.com/y", true) === false],
+    ["an SEC month-end replaces a same-date non-SEC one", mayReplace("2026-11-30", "https://www.schwab.wallst.com/y", "2026-11-30", "https://www.sec.gov/Archives/x", true) === true],
+    ["an OLDER SEC figure does not replace a newer month-end", mayReplace("2026-11-30", "https://www.schwab.wallst.com/y", "2026-06-30", "https://www.sec.gov/Archives/x", true) === false],
+    ["an expense ratio: SEC still outranks a newer non-SEC one", mayReplace("2026-04-29", "https://www.sec.gov/a", "2026-10-31", "https://www.schwab.wallst.com/y") === false],
     ["a newer SEC figure replaces an SEC figure", mayReplace("2026-06-30", "https://www.sec.gov/a", "2026-09-30", "https://www.sec.gov/b") === true],
     ["an older SEC figure does not", mayReplace("2026-09-30", "https://www.sec.gov/a", "2026-06-30", "https://www.sec.gov/b") === false],
     ["other source, NEWER date, allowed", mayReplace("2026-11-13", "https://a.com/x", "2026-11-14", "https://b.com/y") === true],
@@ -274,13 +284,13 @@ for (const rec of records) {
     if (ent.er !== f.er || ent.erAsOf !== f.erAsOf) moved = true;
     ent.er = f.er; ent.erAsOf = f.erAsOf; ent.erSource = f.src;
   } else if (f.er != null) keptEr++;
-  if (f.ytd != null && mayReplace(ent.ytdAsOf, ent.ytdSource, f.ytdAsOf, f.src)) {
+  if (f.ytd != null && mayReplace(ent.ytdAsOf, ent.ytdSource, f.ytdAsOf, f.src, true)) {
     if (ent.ytd !== f.ytd || ent.ytdAsOf !== f.ytdAsOf) moved = true;
     ent.ytd = f.ytd; ent.ytdAsOf = f.ytdAsOf; ent.ytdSource = f.src;
   } else if (f.ytd != null) keptYtd++;
   for (const k of ["r1y", "r3y", "r5y", "r10y"]) {
     if (f[k] == null) continue;
-    if (!mayReplace(ent[`${k}AsOf`], ent[`${k}Source`] || ent.source || ent.ytdSource, f[`${k}AsOf`], f.src)) continue;
+    if (!mayReplace(ent[`${k}AsOf`], ent[`${k}Source`] || ent.source || ent.ytdSource, f[`${k}AsOf`], f.src, true)) continue;
     if (ent[k] !== f[k]) moved = true;
     // each trailing figure carries its OWN receipt: inheriting the entry's
     // ytdSource left VLTCX (no YTD) sourceless, the checker refused it, and
