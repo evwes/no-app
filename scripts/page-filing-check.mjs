@@ -273,7 +273,7 @@ export async function selftest() {
   v = statedClassVerdict("T ROWE PRICE INSTL LG CP GRWTH", "TRLGX", false);
   want("1- an '-I Class' registry string must be read as class I (institutional-family, not unread)", v, !v || v.tier === "institutional-family");
 
-  let k = noTickerKind("BLACKROCK INFLT PROT BOND K", { tk: null, shownType: "Mutual fund" });
+  let k = noTickerKind("VANG IS TL STK MK IP", { tk: null, shownType: "Mutual fund" });
   want("2+ all-caps abbreviated no-ticker must flag", k, k === "allcaps-abbreviated");
   k = noTickerKind("BLACKROCK TOTAL RETURN K", { tk: null, shownType: "Mutual fund" });
   want("2+ all-caps full no-ticker must flag", k, k === "allcaps-full");
@@ -408,6 +408,10 @@ async function walk() {
         const filed = String(raw.name || "");
         const w = ppl * (v / total);
         if (NATURE.test(filed) || NATURE.test(r.shownType)) continue;
+        /* MasTec's K6 row: before the 2026-12-22 K6 fix it must be a base-class
+         * FLPSX finding naming FLKSX; after it, it must publish FLKSX unflagged.
+         * Either state proves the check reaches this row; anything else fails. */
+        if (ack === MASTEC.ack && /LOW PRICED STK FND K6/i.test(filed)) pins.k6tk = r.tk || null;
         const sc = r.stock || /stock/i.test(r.shownType) && /company|employer/i.test(r.shownType) ? null : statedClassVerdict(filed, r.tk, r.star);
         if (sc) {
           const label = `1 stated-class: ${sc.tier}`;
@@ -464,7 +468,8 @@ async function walk() {
 
   /* PINS — the motivating case must be found, or the walk is broken */
   const pinFail = [];
-  if (!pins.flpsx || !/^base-class -> .*FLKSX/.test(pins.flpsx)) pinFail.push(`MasTec FLPSX (filed K6) is NOT a base-class finding naming FLKSX (got ${pins.flpsx})`);
+  const k6Fixed = pins.k6tk === "FLKSX" && !pins.flpsx;
+  if (!k6Fixed && (!pins.flpsx || !/^base-class -> .*FLKSX/.test(pins.flpsx))) pinFail.push(`MasTec FLPSX (filed K6) is NOT a base-class finding naming FLKSX (got ${pins.flpsx}; row ticker ${pins.k6tk})`);
   if (!pins.noTicker) pinFail.push("MasTec 'BLACKROCK TOTAL RETURN K' is NOT a no-ticker finding");
   if (!mastecRk) pinFail.push("MasTec is NOT a >=2-recordkeeper finding");
   if (pinFail.length) throw new Error("page-filing-check PIN FAILED:\n  " + pinFail.join("\n  "));
