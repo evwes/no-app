@@ -129,6 +129,24 @@
     }
    ]
   },
+  "PBFKX": {
+   "rows": 210,
+   "readers": 171120,
+   "plans": 210,
+   "sourceName": "Pioneer Bond Fund: Class K",
+   "filed": [
+    {
+     "n": 78,
+     "cls": "r6",
+     "name": "Victory Pioneer Bond R6"
+    },
+    {
+     "n": 33,
+     "cls": "r6",
+     "name": "VICTORY PIONEER BOND R6"
+    }
+   ]
+  },
   "VSMAX": {
    "rows": 110,
    "readers": 169412,
@@ -187,7 +205,7 @@
    "rows": 203,
    "readers": 129885,
    "plans": 199,
-   "sourceName": "iShares S&P 500 Index Fund Class K",
+   "sourceName": "iShares S&amp;P 500 Index Fund — Class K Shares",
    "filed": [
     {
      "n": 41,
@@ -205,7 +223,7 @@
    "rows": 60,
    "readers": 116399,
    "plans": 60,
-   "sourceName": "JPMorgan Equity Income Fund Class R6",
+   "sourceName": "JPMorgan Equity Income Fund — Class R6",
    "filed": [
     {
      "n": 50,
@@ -259,7 +277,7 @@
    "rows": 73,
    "readers": 75502,
    "plans": 73,
-   "sourceName": "PIMCO Total Return Fund Institutional Class",
+   "sourceName": "PIMCO Total Return Fund — Institutional",
    "filed": [
     {
      "n": 17,
@@ -295,7 +313,7 @@
    "rows": 41,
    "readers": 55864,
    "plans": 41,
-   "sourceName": "PIMCO Income Fund Institutional Class",
+   "sourceName": "PIMCO Income Fund — Institutional",
    "filed": [
     {
      "n": 11,
@@ -344,7 +362,7 @@
    "rows": 2,
    "readers": 43478,
    "plans": 2,
-   "sourceName": "MFS Mid Cap Value Fund Class R6",
+   "sourceName": "MFS Mid Cap Value Fund — R6",
    "filed": [
     {
      "n": 1,
@@ -435,24 +453,6 @@
      "n": 4,
      "cls": "inst",
      "name": "Lifestrat Consrv Grth Fd I"
-    }
-   ]
-  },
-  "PBFKX": {
-   "rows": 29,
-   "readers": 27044,
-   "plans": 29,
-   "sourceName": "Victory Pioneer Bond Fund Class R6",
-   "filed": [
-    {
-     "n": 12,
-     "cls": "k",
-     "name": "Pioneer Bond Fund Class K"
-    },
-    {
-     "n": 8,
-     "cls": "k",
-     "name": "Bond Fund Class K"
     }
    ]
   },
@@ -553,7 +553,7 @@
    "rows": 9,
    "readers": 18163,
    "plans": 9,
-   "sourceName": "T. Rowe Price Large-Cap Growth Fund I Class",
+   "sourceName": "T. Rowe Price Large-Cap Growth Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -764,7 +764,7 @@
    "rows": 5,
    "readers": 13175,
    "plans": 5,
-   "sourceName": "Vanguard Institutional Index Fund Institutional Shares",
+   "sourceName": "Vanguard Institutional Index Fund — Institutional Shares",
    "filed": [
     {
      "n": 1,
@@ -826,7 +826,7 @@
    "rows": 1,
    "readers": 11703,
    "plans": 1,
-   "sourceName": "MFS International Equity Fund Class R6",
+   "sourceName": "MFS International Equity Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -947,7 +947,7 @@
    "rows": 7,
    "readers": 9716,
    "plans": 7,
-   "sourceName": "Vanguard Equity Income Fund Admiral Shares",
+   "sourceName": "Vanguard Equity Income Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -965,7 +965,7 @@
    "rows": 11,
    "readers": 9336,
    "plans": 11,
-   "sourceName": "iShares U.S. Aggregate Bond Index Fund Class K",
+   "sourceName": "iShares U.S. Aggregate Bond Index Fund — Class K Shares",
    "filed": [
     {
      "n": 1,
@@ -1292,7 +1292,7 @@
    "rows": 1,
    "readers": 3115,
    "plans": 1,
-   "sourceName": "JPMorgan Mid Cap Growth Fund Class R6",
+   "sourceName": "JPMorgan Mid Cap Growth Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -1305,7 +1305,7 @@
    "rows": 2,
    "readers": 2938,
    "plans": 2,
-   "sourceName": "PIMCO RAE US S Fund Institutional Class",
+   "sourceName": "PIMCO RAE US Small Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -1630,7 +1630,7 @@
    "rows": 1,
    "readers": 1333,
    "plans": 1,
-   "sourceName": "T. Rowe Price Small-Cap Value Fund I Class",
+   "sourceName": "T. Rowe Price Small-Cap Value Fund, Inc. — T. Rowe Price Small-Cap Value Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -1661,7 +1661,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2045 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2045 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1679,7 +1679,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2040 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2040 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1697,7 +1697,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2035 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2035 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1715,7 +1715,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2055 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2055 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1733,7 +1733,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2050 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2050 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1751,7 +1751,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2060 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2060 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1769,7 +1769,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2030 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2030 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1787,7 +1787,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2025 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2025 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1805,7 +1805,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2065 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2065 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -1823,7 +1823,7 @@
    "rows": 3,
    "readers": 1269,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2020 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2020 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -2011,7 +2011,7 @@
    "rows": 2,
    "readers": 1162,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index Retirement Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index Retirement Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -2047,7 +2047,7 @@
    "rows": 1,
    "readers": 1111,
    "plans": 1,
-   "sourceName": "T. Rowe Price Mid-Cap Value Fund I Class",
+   "sourceName": "T. Rowe Price Mid-Cap Value Fund, Inc. — T. Rowe Price Mid-Cap Value Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -2091,7 +2091,7 @@
    "rows": 1,
    "readers": 1003,
    "plans": 1,
-   "sourceName": "Vanguard Inflation-Protected Securities Fund Admiral Shares",
+   "sourceName": "Vanguard Inflation-Protected Securities Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -2104,7 +2104,7 @@
    "rows": 1,
    "readers": 995,
    "plans": 1,
-   "sourceName": "T. Rowe Price Blue Chip Growth Fund I Class",
+   "sourceName": "T. Rowe Price Blue Chip Growth Fund, Inc. — T. Rowe Price Blue Chip Growth Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -2117,7 +2117,7 @@
    "rows": 2,
    "readers": 970,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index 2015 Fund - Premier Class",
+   "sourceName": "Fidelity Freedom Index 2015 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -2166,7 +2166,7 @@
    "rows": 2,
    "readers": 927,
    "plans": 2,
-   "sourceName": "JPMorgan Large Cap Growth Fund Class R6",
+   "sourceName": "JPMorgan Large Cap Growth Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -2241,7 +2241,7 @@
    "rows": 1,
    "readers": 703,
    "plans": 1,
-   "sourceName": "JPMorgan U.S. Equity Fund Class R6",
+   "sourceName": "JPMorgan U.S. Equity Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -2454,7 +2454,7 @@
    "rows": 1,
    "readers": 367,
    "plans": 1,
-   "sourceName": "American Funds American Balanced Fund® Class R-6",
+   "sourceName": "AMERICAN BALANCED FUND — Class R-6",
    "filed": [
     {
      "n": 1,
@@ -2576,7 +2576,7 @@
    "rows": 1,
    "readers": 299,
    "plans": 1,
-   "sourceName": "Fidelity Freedom Index 2070 - Fund Premier Class",
+   "sourceName": "Fidelity Freedom Index 2070 Fund — Premier Class",
    "filed": [
     {
      "n": 1,
@@ -2620,7 +2620,7 @@
    "rows": 1,
    "readers": 264,
    "plans": 1,
-   "sourceName": "PIMCO RealPath Blend 2035 Fund Institutional Class",
+   "sourceName": "PIMCO REALPATH Blend 2035 Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2633,7 +2633,7 @@
    "rows": 1,
    "readers": 264,
    "plans": 1,
-   "sourceName": "PIMCO RealPath Blend 2030 Fund Institutional Class",
+   "sourceName": "PIMCO REALPATH Blend 2030 Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2646,7 +2646,7 @@
    "rows": 1,
    "readers": 264,
    "plans": 1,
-   "sourceName": "PIMCO RealPath Blend 2045 Fund Institutional Class",
+   "sourceName": "PIMCO REALPATH Blend 2045 Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2659,7 +2659,7 @@
    "rows": 1,
    "readers": 264,
    "plans": 1,
-   "sourceName": "PIMCO RealPath Blend 2050 Fund Institutional Class",
+   "sourceName": "PIMCO REALPATH Blend 2050 Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2672,7 +2672,7 @@
    "rows": 1,
    "readers": 264,
    "plans": 1,
-   "sourceName": "PIMCO RealPath Blend 2040 Fund Institutional Class",
+   "sourceName": "PIMCO REALPATH Blend 2040 Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2685,7 +2685,7 @@
    "rows": 1,
    "readers": 264,
    "plans": 1,
-   "sourceName": "PIMCO RealPath Blend 2055 Fund Institutional Class",
+   "sourceName": "PIMCO REALPATH Blend 2055 Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2698,7 +2698,7 @@
    "rows": 1,
    "readers": 264,
    "plans": 1,
-   "sourceName": "PIMCO RealPath Blend Income Fund Institutional Class",
+   "sourceName": "PIMCO REALPATH Blend Income Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2841,7 +2841,7 @@
    "rows": 1,
    "readers": 213,
    "plans": 1,
-   "sourceName": "American Funds New Perspective Fund® Class R-6",
+   "sourceName": "NEW PERSPECTIVE FUND — Class R-6",
    "filed": [
     {
      "n": 1,
@@ -2945,7 +2945,7 @@
    "rows": 1,
    "readers": 182,
    "plans": 1,
-   "sourceName": "Conestoga Small Cap Institutional Class",
+   "sourceName": "Conestoga Small Cap Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -3140,7 +3140,7 @@
    "rows": 1,
    "readers": 143,
    "plans": 1,
-   "sourceName": "JPMorgan Mid Cap Value Fund Class R6",
+   "sourceName": "JPMorgan Mid Cap Value Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -3192,7 +3192,7 @@
    "rows": 1,
    "readers": 132,
    "plans": 1,
-   "sourceName": "EUPAC Fund R-6",
+   "sourceName": "EUPAC Fund — Class R-6",
    "filed": [
     {
      "n": 1,
@@ -3218,7 +3218,7 @@
    "rows": 1,
    "readers": 124,
    "plans": 1,
-   "sourceName": "T. Rowe Price Mid-Cap Growth Fund I Class",
+   "sourceName": "T. Rowe Price Mid-Cap Growth Fund, Inc. — T. Rowe Price Mid-Cap Growth Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -3257,7 +3257,7 @@
    "rows": 1,
    "readers": 117,
    "plans": 1,
-   "sourceName": "JPMorgan SmartRetirement Blend 2040 Fund Class R6",
+   "sourceName": "JPMorgan SmartRetirement* Blend 2040 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -3270,7 +3270,7 @@
    "rows": 1,
    "readers": 117,
    "plans": 1,
-   "sourceName": "JPMorgan SmartRetirement Blend 2050 Fund Class R6",
+   "sourceName": "JPMorgan SmartRetirement* Blend 2050 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -3283,7 +3283,7 @@
    "rows": 1,
    "readers": 117,
    "plans": 1,
-   "sourceName": "JPMorgan SmartRetirement Blend 2030 Fund Class R6",
+   "sourceName": "JPMorgan SmartRetirement* Blend 2030 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -3296,7 +3296,7 @@
    "rows": 1,
    "readers": 117,
    "plans": 1,
-   "sourceName": "JPMorgan SmartRetirement Blend 2055 Fund Class R6",
+   "sourceName": "JPMorgan SmartRetirement* Blend 2055 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -3309,7 +3309,7 @@
    "rows": 1,
    "readers": 117,
    "plans": 1,
-   "sourceName": "JPMorgan SmartRetirement Blend Income Fund Class R6",
+   "sourceName": "JPMorgan SmartRetirement* Blend Income Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -3322,7 +3322,7 @@
    "rows": 1,
    "readers": 117,
    "plans": 1,
-   "sourceName": "JPMorgan SmartRetirement Blend 2035 Fund Class R6",
+   "sourceName": "JPMorgan SmartRetirement* Blend 2035 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -3335,7 +3335,7 @@
    "rows": 1,
    "readers": 117,
    "plans": 1,
-   "sourceName": "JPMorgan SmartRetirement Blend 2045 Fund Class R6",
+   "sourceName": "JPMorgan SmartRetirement* Blend 2045 Fund — Class R6",
    "filed": [
     {
      "n": 1,
