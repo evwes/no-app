@@ -723,7 +723,20 @@ const FEATURE_SPECIMENS = [
 const SPECIMENS = [
   // [label, ack, assetsEOY, expect]
   ["GE Vernova (footnote letters)", "20251014171116NAL0004605680001", 8206402143,
-    { found: true, n: 17, sum: 8083350345 }],
+    { found: true, n: 17, sum: 8083350345, twin: { fullName: 0, series: 0 } }],
+  /* v219: THE SCHEDULE FILED TWICE, ONCE IN FULL. MasTec's PDF carries the
+   * recordkeeper's abbreviated 4i (which the contest publishes) AND the
+   * auditor's full-name 4i with the same values. `twinScheduleNames` pairs the
+   * two by value and adds `fullName` / `series` as identification evidence,
+   * never touching name, value or row set — so n and sum are the v218 figures.
+   * `twin` pins the counts and one named pair of each kind; the Freedom series
+   * row is the exact sum of the fourteen FIDELITY FREEDOM 20xx INSTL rows,
+   * which is the filing's own proof they are the INDEX series. */
+  ["MasTec (abbreviated + audited twin schedules)", "20260629150942NAL0011863169002", 917610978,
+    { found: true, n: 39, sum: 887836384,
+      twin: { fullName: 17, series: 14,
+        pair: ["INVESCO OPPENHEIMER DISC R6", "Invesco Discovery Fund Class R6"],
+        seriesOf: ["FIDELITY FREEDOM 2050 INSTL", "Fidelity Freedom Index Target Date Series"] } }],
   /* v100: the WRAPPED-IDENTITY class, and the only specimen here that guards
    * against publishing a fund that does not exist. Amgen wraps its collective
    * trust names across two lines, leaving "Lending*" on the value line. The
@@ -1110,11 +1123,24 @@ for (const [label, ack, assets, expect] of SPECIMENS) {
    * lineup that should never have been shown at all — Comcast's filing has no
    * 4i table and we published five rows off its Statement of Net Assets. Row
    * count and sum cannot express that; the flag can. */
-  const ok = p.found === expect.found &&
+  let ok = p.found === expect.found &&
     (expect.n === undefined || n === expect.n) &&
     (expect.sum === undefined || sum === expect.sum) &&
     (expect.stmt === undefined || !!p.stmt === expect.stmt);
-  console.log(`GATE ${ok ? "OK  " : "FAIL"} ${label}: found=${p.found} n=${n} sum=${sum}` +
+  /* v219 `twin`: counts of rows carrying `fullName` / `series`, plus named
+   * pairs. A 0/0 expectation is the counter-specimen: a filing with ONE
+   * schedule (or whose twin is the abbreviation) must gain nothing. */
+  let twinNote = "";
+  if (ok && expect.twin) {
+    const fs = p.funds || [];
+    const nF = fs.filter((f) => f.fullName).length, nS = fs.filter((f) => f.series).length;
+    let tOk = nF === expect.twin.fullName && nS === expect.twin.series;
+    if (tOk && expect.twin.pair) tOk = fs.some((f) => f.name === expect.twin.pair[0] && f.fullName === expect.twin.pair[1]);
+    if (tOk && expect.twin.seriesOf) tOk = fs.some((f) => f.name === expect.twin.seriesOf[0] && f.series === expect.twin.seriesOf[1]);
+    twinNote = ` twin=${nF}/${nS}` + (tOk ? "" : ` (expected twin=${expect.twin.fullName}/${expect.twin.series}${expect.twin.pair ? " with named pairs" : ""})`);
+    if (!tOk) ok = false;
+  }
+  console.log(`GATE ${ok ? "OK  " : "FAIL"} ${label}: found=${p.found} n=${n} sum=${sum}${twinNote}` +
     (expect.stmt === undefined ? "" : ` stmt=${!!p.stmt}`) +
     (ok ? "" : ` (expected found=${expect.found} n=${expect.n ?? "-"} sum=${expect.sum ?? "-"}${expect.stmt === undefined ? "" : ` stmt=${expect.stmt}`})`));
   if (!ok) failed++;

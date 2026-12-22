@@ -67647,3 +67647,29 @@ a contact email (403), and none is to be invented or borrowed.
 - **Wrong:** `build-data.mjs` deduped EIN|PN by the FOIA dataset year, then received date, then file order. A late filing is made on the current year's form, so it lands in the current dataset: Geisinger's plan-year-2018 filing sits in the 2025 extract beside its plan-year-2025 filing, filed the same day, and file order published 2018 (28,986 people shown; the 2025 filing has 32,497). Aimbridge published 2021. Found by the 2026-12-22 integrity audit: 901 plans / ~440K readers had a newer plan year in data we already held.
 - **Change:** rank by plan-year BEGIN date (`FORM_PLAN_YEAR_BEGIN_DATE`), then received date (an amendment of the same year wins), then dataset year. Prep-stage; no PARSER_VERSION bump — newly chosen acks are parsed as new work.
 - **Verify on the run:** Geisinger and Aimbridge show plan year 2025; mirror-gate reports the plans whose ack changed.
+
+## 2026-12-22 — v219: THE SCHEDULE FILED TWICE, ONCE IN FULL — the auditor's names were in the same PDF and thrown away
+
+**WRONG.** MasTec (650829355|002, 29,836 participants) published 39 rows from the
+recordkeeper's 30-character 4i (`INVESCO OPPENHEIMER DISC R6`, fourteen
+`FIDELITY FREEDOM 20xx INSTL`), while the auditor's schedule twenty lines up
+names the same holdings in full at the same values — and states the fourteen
+vintages as ONE row, `Fidelity Freedom Index Target Date Series` $4,674,035,
+**their exact sum**: the filing's own proof they are the INDEX series (owner
+confirmed FFOPX), where the matcher guessed the active Freedom funds.
+**CHANGE.** `twinScheduleNames` (lib-4i, called in `parse4i` after the legend
+and double-render passes) re-reads every other 4i region, pairs rows by value
+(within $1 — the two renderings round independently), unique both ways, same
+first word, and only believes a region that pairs ≥4 rows and covers ≥60% of the
+menu. It ADDS `fullName` (one-directional: the twin must be fuller, same
+vehicle, explain >half the filed words, not abbreviate one, and not explain a
+DIFFERENT row better — Transamerica's shifted value column) and `series` (≥3
+rows sharing two words summing to one twin row). Name, value and row set are
+never touched. **SIZE** (stored confident entries x local corpus, 22,268 of
+62,131 confident filings judged): **1,396 filings / 1,705,295 readers / 10,637
+rows gain `fullName`, 37 rows `series`**; a seeded draw of 40 pairs read 40/40
+the same holding. **PREVENTION.** parser-gate pins MasTec (17 / 14 plus a named
+pair of each kind) and GE Vernova at 0/0 as the single-schedule counter-specimen.
+**OPEN:** nothing consumes the fields yet. The filed name's unexplained words
+stay binding — an auditor drops classes (`Instl Pl` -> `Institutional`), so a
+consumer that swaps names launders a class, which is the Black Hills hazard.
