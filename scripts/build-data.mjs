@@ -278,6 +278,12 @@ async function scanSchH(csv, year, wantedAcks) {
     feeOther: colIndex(H, ["OTH_ADMIN_FEES_AMT", "OTHER_ADMIN_FEES_AMT"], /OTH(ER)?_ADMIN|ADMIN.*OTH(ER)?_FEES/),
     feeSalaries: colIndex(H, ["SALARIES_ALLWNC_AMT", "TOT_SALARIES_ALLWNC_AMT"], /SALARIES/),
     benefitsPaid: colIndex(H, ["TOT_DISTRIB_BNFT_AMT", "BENEFIT_PAYMENT_DIRECT_AMT"], /DISTRIB_BNFT|BENEFIT_PAYMENT/),
+    /* line 1c(8) column (b), participant loans at year end (2026-12-22,
+     * owner-reported: MasTec's page said "Participant Loans — Not stated in the
+     * audited notes" over a form reporting $20,260,287 of them). Exact name
+     * only, no regex fallback: `OTHER_LOANS_EOY_AMT` (line 1c(7)) sits beside
+     * it and a loose pattern would read the wrong loans. */
+    loansEOY: colIndex(H, ["PARTCP_LOANS_EOY_AMT"]),
   };
   console.log("columns:", JSON.stringify(col));
 
@@ -300,6 +306,7 @@ async function scanSchH(csv, year, wantedAcks) {
       feeOther: col.feeOther !== -1 ? +r[col.feeOther] || 0 : 0,
       feeSalaries: col.feeSalaries !== -1 ? +r[col.feeSalaries] || 0 : 0,
       benefitsPaid: col.benefitsPaid !== -1 ? +r[col.benefitsPaid] || 0 : 0,
+      loansEOY: col.loansEOY !== -1 ? +r[col.loansEOY] || 0 : 0,
     });
   }
   console.log(`rows: ${n}, joined: ${out.size}/${wantedAcks.size}`);
@@ -348,6 +355,10 @@ async function scanSF(csv, year) {
     // line 4 on the short form, same meaning as the full form's (see scanMainForm)
     priorSponsor: colIndex(H, ["SF_LAST_RPT_SPONS_NAME", "SF_LAST_RPT_SPONSOR_NAME"], /LAST_RPT.*SPONS.*NAME/),
     priorPlanName: colIndex(H, ["SF_LAST_RPT_PLAN_NAME"], /LAST_RPT.*PLAN_NAME/),
+    /* line 10g: "Did the plan have any participant loans? (If "Yes," enter
+     * amount as of year-end.)" — the Yes/No box and the amount. Exact names. */
+    loansInd: colIndex(H, ["SF_PARTCP_LOANS_IND"]),
+    loansEOY: colIndex(H, ["SF_PARTCP_LOANS_EOY_AMT"]),
   };
   console.log("SF columns:", JSON.stringify(col));
   console.log(`SF line 5d(1) active-at-BOY column: ${col.partActiveBOY !== -1 ? "resolved at index " + col.partActiveBOY + " (" + H[col.partActiveBOY] + ")" : "NOT FOUND — the same-instant witness is absent and every activeBOY will be 0"}`);
@@ -390,6 +401,10 @@ async function scanSF(csv, year) {
         assetsEOY: col.assetsEOY !== -1 ? +r[col.assetsEOY] || 0 : 0,
         contribEmployer: col.contribEmployer !== -1 ? +r[col.contribEmployer] || 0 : 0,
         contribParticipant: col.contribParticipant !== -1 ? +r[col.contribParticipant] || 0 : 0,
+        // an amount under a "No" box (16 plans, 2026-12-22) is a contradiction
+        // the filing does not resolve, so it is not carried as a fact
+        loansEOY: col.loansEOY !== -1 && !(col.loansInd !== -1 && String(r[col.loansInd]).trim() === "2")
+          ? +r[col.loansEOY] || 0 : 0,
       },
     });
   }
@@ -1301,7 +1316,7 @@ function titleCase(s) {
 const FIELDS = ["ein", "pn", "sponsorName", "planName", "city", "state", "zip", "businessCode",
   "planYear", "participants", "activeParticipants", "assetsBOY", "assetsEOY",
   "contribEmployer", "contribParticipant", "rollovers", "adminExpenses",
-  "filedDate", "recordkeeper", "ticker", "ack", "codes", "pyb", "partBalances", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "benefitsPaid", "mtiaAck", "sf", "shr", "pye", "feeSal", "cctVals", "partEOY", "mtiaName", "alias", "activeBOY", "cctCls"];
+  "filedDate", "recordkeeper", "ticker", "ack", "codes", "pyb", "partBalances", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "benefitsPaid", "mtiaAck", "sf", "shr", "pye", "feeSal", "cctVals", "partEOY", "mtiaName", "alias", "activeBOY", "cctCls", "loansEOY"];
 
 // pye is stored only for IRREGULAR plan years (short first/final years) —
 // blank means the year ends at the natural 12-month boundary, which keeps
@@ -1330,7 +1345,7 @@ for (const p of universe) {
     p.partBalances || 0, h.feeProf || 0, h.feeAdmin || 0, h.feeInvMgmt || 0, h.feeOther || 0, h.benefitsPaid || 0,
     p.mtiaAck || "", p.sf || 0, schR.get(p.ack) || "", irregularYearEnd(p),
     h.feeSalaries || 0, p.cctVals || "", p.partEOY || 0, p.mtiaName || "", p.alias || "",
-    p.activeBOY || 0, p.cctCls || "",
+    p.activeBOY || 0, p.cctCls || "", h.loansEOY || 0,
   ]);
 }
 rowsOut.sort((a, b) => b[12] - a[12]); // by assets desc
@@ -1396,7 +1411,7 @@ console.log(`wrote plans-all.json: ${rowsOut.length} plans, ${(Buffer.byteLength
   const DETAIL_FIELDS = ["ack", "planName", "city", "zip", "planYear", "pyb", "pye", "filedDate", "codes",
     "mtiaAck", "mtiaName", "assetsBOY", "assetsEOY", "contribEmployer", "contribParticipant", "rollovers",
     "adminExpenses", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "feeSal", "benefitsPaid",
-    "partBalances", "activeParticipants", "alias"];
+    "partBalances", "activeParticipants", "alias", "loansEOY"];
   for (const r of rowsOut) {
     const codes = g(r, "codes") || "";
     const cf = (/2R/.test(codes) ? 1 : 0) | (/2S/.test(codes) ? 2 : 0) | (/2K/.test(codes) ? 4 : 0) |
