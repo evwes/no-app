@@ -14,6 +14,7 @@ import { matchQuoteOk, vestingQuoteOk, quoteTrim, accelerationOnlyVesting, termi
 import { coverageBand, filedUnit, cleanFiledName, isParticipantLoanRow, isNamelessFundRow, hasNoFundIdentity, isLoanDescriptionRow, isLoanAnswerRow, isLoanMaturityRow, isLoanVocabularyRow, isLoanAccountRow, isDateHeaderRow, isDirectionCaptionRow, isOfficeListRow, isPageBreakCaptionRow, isLabelOnlyName, isSentenceRow, isNonIssuerCell, captionFiledType, trustShareBound, trustScheduleDMenu, isForfeitureAccountRow } from "./lib-disclose.mjs";
 import { isGenericTypeName } from "./lib-4i.mjs";
 import { rkChangeShown } from "./lib-rkshown.mjs";
+import { fmtEin, unpackXfer } from "./lib-plan-status.mjs";
 
 const BASE = "https://evwes.github.io/no-app"; // becomes the custom domain when DNS lands
 /* THE CLICKWRAP GATE (2026-12-16): the same gate.js the explorer loads, stamped
@@ -242,8 +243,19 @@ for (const r of d.plans.slice(0, TOP_N)) {
   // off the plan's OWN entry, since a trust substitution above keeps only features
   const ownEntry = shardGet("lineups", ack);
   const rkShown = rkChangeShown(g(r, "recordkeeper"), ff, ownEntry && ownEntry.featFb, new Date().toISOString(), planYear);
+  /* plan status from the form (lib-plan-status.mjs; the report's
+   * planStatusHtml says the same, with links). Text only here. */
+  const statusBits = [];
+  if (g(r, "predKey")) statusBits.push(`previously filed under EIN ${fmtEin(String(g(r, "predKey")).split("|")[0])} (Form 5500 line 4; that filing is listed separately)`);
+  else if (g(r, "priorEin")) statusBits.push(`line 4 says the last return/report was filed under EIN ${fmtEin(g(r, "priorEin"))}`);
+  if (g(r, "succKey")) statusBits.push(`continued under a new EIN, ${fmtEin(String(g(r, "succKey")).split("|")[0])} — figures here are from the older filing`);
+  if (+g(r, "finalFiling")) statusBits.push("marked as the final return/report (Part I, line B)");
+  const xto = unpackXfer(g(r, "xferTo"));
+  if (xto.length) statusBits.push(`assets and/or liabilities transferred to ${xto.map((t) => `${t.name}${t.ein ? ` (EIN ${fmtEin(t.ein)}${t.pn ? `, PN ${t.pn}` : ""})` : ""}`).join("; ")} (line 5b, which also counts spinoffs)`);
+  if (+g(r, "termRes")) statusBits.push("a resolution to terminate the plan was adopted during this or a prior plan year");
   const facts = [
     ["Plan year filed", planYear],
+    ...(statusBits.length ? [["Plan status", esc(statusBits.join("; ").replace(/^./, (c) => c.toUpperCase()))]] : []),
     ["Participants", participants.toLocaleString("en-US")],
     ["Plan assets", usdB(assets)],
     ["Recordkeeper", rkShown

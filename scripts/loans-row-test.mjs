@@ -101,7 +101,9 @@ console.log("== 2. the ingest (build-data.mjs)");
   ok(/String\(r\[col\.loansInd\]\)\.trim\(\) === "2"/.test(bd), "SF amount under a 'No' box is not carried");
   const fieldsLine = (bd.match(/const FIELDS = \[[\s\S]*?\];/) || [""])[0];
   const detailLine = (bd.match(/const DETAIL_FIELDS = \[[\s\S]*?\];/) || [""])[0];
-  ok(/"loansEOY"\]/.test(fieldsLine), "loansEOY is APPENDED to plans-all FIELDS (positional file: never inserted mid-list)");
+  // appended after the last pre-existing field; later fields (plan status,
+  // 2026-12-22) are appended after it, which is still never mid-list
+  ok(/"cctCls", "loansEOY"[\],]/.test(fieldsLine), "loansEOY is APPENDED to plans-all FIELDS (positional file: never inserted mid-list)");
   ok(/"loansEOY"/.test(detailLine), "loansEOY ships in the detail shard");
 }
 

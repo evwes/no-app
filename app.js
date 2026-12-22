@@ -3628,6 +3628,41 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
   /* Per-plan filing detail (financial lines, dates, codes, acks) lives in
    * data/plans shards keyed "EIN|PN" — fetched on expand, then the lineup
    * and fee fetches chain off the acks it carries. */
+  /* PLAN STATUS FROM THE FORM (2026-12-22, plan-change detection; the fields
+   * and the link rule are scripts/lib-plan-status.mjs, written by prep). Every
+   * sentence restates a form field and names it; none infers a merger:
+   *  - priorEin: line 4b of THIS filing names a different EIN. Stated always;
+   *    linked as "the same plan" ONLY through predKey/succKey, which prep sets
+   *    where the older row ends with the assets the newer begins with (a line 4
+   *    pointing at a PEO the employer left is NOT the same plan).
+   *  - finalFiling: Part I line B. termRes: Schedule H line 5a. xferTo: line 5b
+   *    transferees, which the form says include spinoffs. */
+  function planStatusHtml(plan) {
+    if (!plan.detailLoaded) return "";
+    const fe = (e) => { const s = String(e || ""); return /^\d{9}$/.test(s) ? s.slice(0, 2) + "-" + s.slice(2) : s; };
+    const find = (k) => (k ? (state.plans || []).find((p) => p.einRaw + "|" + p.pn === k) : null);
+    const link = (k, label) => { const p = find(k); return p ? `<a href="#plan=${encodeURIComponent(k)}">${esc(label || p.company)}</a>` : esc(label || ""); };
+    const out = [];
+    if (plan.predKey) {
+      const [e, n] = plan.predKey.split("|");
+      out.push(`<strong>Previously filed under EIN ${esc(fe(e))}</strong> (plan number ${esc(n)}) — line 4 of this filing names it, and that EIN's newest filing ends its year with the assets this one begins with. That earlier filing is listed separately: ${link(plan.predKey, "open it")}.`);
+    } else if (plan.priorEin) {
+      out.push(`Line 4 of this filing says the plan's last return/report was filed under <strong>EIN ${esc(fe(plan.priorEin))}</strong>${plan.priorPn ? `, plan number ${esc(plan.priorPn)}` : ""}.`);
+    }
+    if (plan.succKey) {
+      const [e] = plan.succKey.split("|");
+      out.push(`<strong>This plan continued under a new EIN (${esc(fe(e))}).</strong> Its next filing states on line 4 that it was previously filed under this EIN and begins its year with the assets this filing ends with — ${link(plan.succKey, "open the newer filing")}. The figures on this page are from the older one.`);
+    }
+    if (plan.finalFiling) out.push(`<strong>Marked as the final return/report</strong> (Form 5500 Part I, line B): the filer states this is the last annual report required for this plan.`);
+    const to = String(plan.xferTo || "").split("\n").filter(Boolean).map((l) => l.split("\t"));
+    if (to.length) out.push(`Assets and/or liabilities were transferred from this plan during the year to ${to.map(([name, e, n]) => {
+      const k = e && n ? e + "|" + n : "";
+      const label = `${name || "a plan"}${e ? ` (EIN ${fe(e)}${n ? `, PN ${n}` : ""})` : ""}`;
+      return k && k !== plan.einRaw + "|" + plan.pn && find(k) ? link(k, label) : esc(label);
+    }).join("; ")} — ${plan.isSF ? "as listed on the 5500-SF" : "Schedule H line 5b"}, which also counts spinoffs.`);
+    if (plan.termRes) out.push(`The filing answers <strong>Yes</strong>: a resolution to terminate the plan was adopted during this or a prior plan year.`);
+    return out.length ? `<div class="report-meta plan-status">${out.map((t) => `<p>${t}</p>`).join("")}</div>` : "";
+  }
   const detailShardCache = new Map();
   async function ensureDetail(plan) {
     if (!plan) return;
@@ -3688,6 +3723,8 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
         // schedule is one line and that line is the trust.
         plan.mtiaName = d.mtiaName || null;
         if (d.alias) plan.alias = d.alias;
+        // plan status from the form (planStatusHtml); prep drops empty fields
+        for (const f of ["finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey"]) plan[f] = d[f] || "";
         const b = plan.bits || 0;
         if ((b & 1) && d.ack) plan.lineupKey = d.ack;
         if ((b & 2048) && d.mtiaAck) plan.trustKey = d.mtiaAck;
@@ -5859,6 +5896,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
               : esc(plan.planName);
           })()}</h3>
           ${plan.alias ? `<p class="report-meta">Previously filed as <strong>${esc(plan.alias)}</strong> <span class="muted">(Form 5500 line 4 or an earlier year's filing for this EIN and plan number)</span></p>` : ""}
+          ${planStatusHtml(plan)}
           <p class="report-meta">EIN ${esc(plan.ein || "—")} · ${esc(plan.city || "—")}, ${esc(plan.state || "")} ${esc(plan.zip || "")}
             ${plan.planTypes.map((t) => `<span class="badge badge-blue">${esc(t)}</span>`).join(" ")}
             <span class="badge badge-gray">${(() => {

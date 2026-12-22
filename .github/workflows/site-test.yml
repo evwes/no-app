@@ -218,6 +218,10 @@ on:
             # twin in app.js (listed), and MasTec's notes are the fixture
             "scripts/rk-change-test.mjs", "scripts/lib-rkshown.mjs",
             "data/fixtures/rk-change.json",
+            # plan-change detection (2026-12-22): the rule, its filed pins, and
+            # the check that counts the classes daily
+            "scripts/plan-status-test.mjs", "scripts/lib-plan-status.mjs",
+            "data/fixtures/plan-status.json",
             "scripts/schc-item1-test.mjs", "scripts/schd-name-test.mjs",
             "scripts/lib-disclose.mjs", "scripts/lib-quote.mjs",
             "data/fund-facts.json", "scripts/fund-facts-check.mjs",
@@ -463,6 +467,7 @@ jobs:
           node scripts/vesting-gate-arm-test.mjs
           node scripts/vesting-entity-arm-test.mjs
           node scripts/rk-change-test.mjs
+          node scripts/plan-status-test.mjs
           node scripts/wrap-repair-test.mjs
           node scripts/roth-pairing-test.mjs
           # --quick ON PURPOSE, and the reason is the honest half of this gate:

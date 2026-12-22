@@ -112,6 +112,7 @@ function colIndex(header, candidates, regex) {
  * copy that can drift away from it. */
 import { norm, companies, curatedTickers, matchCurated } from "./match-curated.mjs";
 import { schdClassTail } from "./lib-disclose.mjs";
+import { rkApplied, continuationLinks, packXfer, normEin } from "./lib-plan-status.mjs";
 
 /* Second pass, added 2026-08-24. companies.json is a hand-built list of ~130
  * large employers, so every other sponsor shipped with no ticker at all and
@@ -192,6 +193,12 @@ async function scanMainForm(csv, year) {
      * prep run confirms them. */
     priorSponsor: colIndex(H, ["LAST_RPT_SPONS_NAME", "LAST_RPT_SPONSOR_NAME"], /LAST_RPT.*SPONS.*NAME/),
     priorPlanName: colIndex(H, ["LAST_RPT_PLAN_NAME"], /LAST_RPT.*PLAN_NAME/),
+    /* line 4b / 4d and Part I line B (2026-12-22, plan-change detection,
+     * lib-plan-status.mjs). Exact names only: a loose /EIN/ would read the
+     * sponsor's own EIN and link every plan to itself. */
+    priorEin: colIndex(H, ["LAST_RPT_SPONS_EIN"]),
+    priorPn: colIndex(H, ["LAST_RPT_PLAN_NUM"]),
+    finalInd: colIndex(H, ["FINAL_FILING_IND"]),
   };
   console.log("columns:", JSON.stringify(col));
   /* SAY WHETHER THE WITNESS RESOLVED. A column that silently reads -1 gives a
@@ -251,6 +258,9 @@ async function scanMainForm(csv, year) {
       planYearEnd: col.planYearEnd !== -1 ? r[col.planYearEnd] : "",
       priorSponsor: col.priorSponsor !== -1 ? String(r[col.priorSponsor] || "").trim() : "",
       priorPlanName: col.priorPlanName !== -1 ? String(r[col.priorPlanName] || "").trim() : "",
+      priorEin: col.priorEin !== -1 ? String(r[col.priorEin] || "").trim() : "",
+      priorPn: col.priorPn !== -1 ? String(r[col.priorPn] || "").trim() : "",
+      finalFiling: col.finalInd !== -1 && String(r[col.finalInd]).trim() === "1" ? 1 : 0,
     });
   }
   console.log(`rows: ${n}, 401(k) ≥${MIN_UNIVERSE} participants: ${out.length}`);
@@ -284,6 +294,9 @@ async function scanSchH(csv, year, wantedAcks) {
      * only, no regex fallback: `OTHER_LOANS_EOY_AMT` (line 1c(7)) sits beside
      * it and a loose pattern would read the wrong loans. */
     loansEOY: colIndex(H, ["PARTCP_LOANS_EOY_AMT"]),
+    // line 5a: "a resolution to terminate the plan was adopted during this or
+    // any prior plan year" (lib-plan-status.mjs). Exact name.
+    termRes: colIndex(H, ["RES_TERM_PLAN_ADPT_IND"]),
   };
   console.log("columns:", JSON.stringify(col));
 
@@ -307,6 +320,7 @@ async function scanSchH(csv, year, wantedAcks) {
       feeSalaries: col.feeSalaries !== -1 ? +r[col.feeSalaries] || 0 : 0,
       benefitsPaid: col.benefitsPaid !== -1 ? +r[col.benefitsPaid] || 0 : 0,
       loansEOY: col.loansEOY !== -1 ? +r[col.loansEOY] || 0 : 0,
+      termRes: col.termRes !== -1 && String(r[col.termRes]).trim() === "1" ? 1 : 0,
     });
   }
   console.log(`rows: ${n}, joined: ${out.size}/${wantedAcks.size}`);
@@ -359,6 +373,11 @@ async function scanSF(csv, year) {
      * amount as of year-end.)" — the Yes/No box and the amount. Exact names. */
     loansInd: colIndex(H, ["SF_PARTCP_LOANS_IND"]),
     loansEOY: colIndex(H, ["SF_PARTCP_LOANS_EOY_AMT"]),
+    // line 4b/4d, Part I line B and line 12a — see scanMainForm / scanSchH
+    priorEin: colIndex(H, ["SF_LAST_RPT_SPONS_EIN"]),
+    priorPn: colIndex(H, ["SF_LAST_RPT_PLAN_NUM"]),
+    finalInd: colIndex(H, ["SF_FINAL_FILING_IND"]),
+    termRes: colIndex(H, ["SF_RES_TERM_PLAN_ADPT_IND"]),
   };
   console.log("SF columns:", JSON.stringify(col));
   console.log(`SF line 5d(1) active-at-BOY column: ${col.partActiveBOY !== -1 ? "resolved at index " + col.partActiveBOY + " (" + H[col.partActiveBOY] + ")" : "NOT FOUND — the same-instant witness is absent and every activeBOY will be 0"}`);
@@ -396,7 +415,11 @@ async function scanSF(csv, year) {
       planYearEnd: col.planYearEnd !== -1 ? r[col.planYearEnd] : "",
       priorSponsor: col.priorSponsor !== -1 ? String(r[col.priorSponsor] || "").trim() : "",
       priorPlanName: col.priorPlanName !== -1 ? String(r[col.priorPlanName] || "").trim() : "",
+      priorEin: col.priorEin !== -1 ? String(r[col.priorEin] || "").trim() : "",
+      priorPn: col.priorPn !== -1 ? String(r[col.priorPn] || "").trim() : "",
+      finalFiling: col.finalInd !== -1 && String(r[col.finalInd]).trim() === "1" ? 1 : 0,
       sfH: {
+        termRes: col.termRes !== -1 && String(r[col.termRes]).trim() === "1" ? 1 : 0,
         assetsBOY: col.assetsBOY !== -1 ? +r[col.assetsBOY] || 0 : 0,
         assetsEOY: col.assetsEOY !== -1 ? +r[col.assetsEOY] || 0 : 0,
         contribEmployer: col.contribEmployer !== -1 ? +r[col.contribEmployer] || 0 : 0,
@@ -557,6 +580,31 @@ function brandOf(name) {
    * rendered as "Fid Inv Inst Ops Co" -- the same firm shown two ways. */
   for (const [re, brand] of RK_ALIASES) if (re.test(name)) return brand;
   return String(name || "").toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).slice(0, 40);
+}
+
+/* ---------- Schedule H line 5b / 5500-SF Part VII: transferee plans ----------
+ * "Enter the name, plan sponsor EIN, and PN for the transferee plan(s)" of
+ * assets and/or liabilities transferred from this plan (including spinoffs).
+ * Child tables keyed by ACK_ID, one row per transferee. Exact column names;
+ * a missing table degrades to no rows and the prep log says so. */
+async function scanXfer(year, wantedAcks) {
+  const out = new Map();
+  for (const [file, pre] of [[`F_SCH_H_PART1_${year}_Latest.zip`, ""], [`F_5500_SF_PART7_${year}_Latest.zip`, "SF_"]]) {
+    try {
+      const rows = csvRows(unzip(await download(year, file)));
+      const H = (await rows.next()).value.map((h) => h.toUpperCase().trim());
+      const c = { ack: H.indexOf("ACK_ID"), name: H.indexOf(pre + "PLAN_TRANSFER_NAME"), ein: H.indexOf(pre + "PLAN_TRANSFER_EIN"), pn: H.indexOf(pre + "PLAN_TRANSFER_PN") };
+      if (Object.values(c).some((i) => i < 0)) { console.warn(`  ${file}: columns not found ${JSON.stringify(c)}`); continue; }
+      let n = 0;
+      for await (const r of rows) {
+        if (!wantedAcks.has(r[c.ack])) continue;
+        if (!out.has(r[c.ack])) out.set(r[c.ack], []);
+        out.get(r[c.ack]).push({ name: r[c.name], ein: r[c.ein], pn: r[c.pn] }); n++;
+      }
+      console.log(`  ${file}: ${n} transferee rows on universe filings`);
+    } catch (e) { console.warn(`  ${file}: ${e.message}`); }
+  }
+  return out;
 }
 
 /* ---------- schedule R: 401(k) nondiscrimination method (line 21b) ---------- */
@@ -1188,6 +1236,7 @@ const schR = new Map();
 const feeTables = new Map(); // ack -> Sch C provider fee rows
 const item1Tables = new Map(); // ack -> Sch C Part I line 1(b) discloser names
 const schA = new Map();      // ack -> insurance commissions/fees
+const xferTo = new Map();    // ack -> [{name, ein, pn}] Sch H 5b / SF Part VII
 for (const year of YEARS) {
   const acks = new Set(universe.filter((p) => p.year === year).map((p) => p.ack));
   for (const [ack, m] of usedMtias) if (m.year === year) acks.add(ack);
@@ -1206,6 +1255,7 @@ for (const year of YEARS) {
   try {
     for (const [k, v] of await scanSchA(year, acks)) schA.set(k, v);
   } catch (e) { console.warn(`Sch A ${year}: ${e.message}`); }
+  for (const [k, v] of await scanXfer(year, acks)) xferTo.set(k, v);
 }
 
 /* Schedule D linking, reported AFTER Schedule H so the unlinkable trusts can
@@ -1316,7 +1366,10 @@ function titleCase(s) {
 const FIELDS = ["ein", "pn", "sponsorName", "planName", "city", "state", "zip", "businessCode",
   "planYear", "participants", "activeParticipants", "assetsBOY", "assetsEOY",
   "contribEmployer", "contribParticipant", "rollovers", "adminExpenses",
-  "filedDate", "recordkeeper", "ticker", "ack", "codes", "pyb", "partBalances", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "benefitsPaid", "mtiaAck", "sf", "shr", "pye", "feeSal", "cctVals", "partEOY", "mtiaName", "alias", "activeBOY", "cctCls", "loansEOY"];
+  "filedDate", "recordkeeper", "ticker", "ack", "codes", "pyb", "partBalances", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "benefitsPaid", "mtiaAck", "sf", "shr", "pye", "feeSal", "cctVals", "partEOY", "mtiaName", "alias", "activeBOY", "cctCls", "loansEOY",
+  // plan-change detection (lib-plan-status.mjs): Part I line B, Sch H 5a,
+  // line 4b/4d when it names ANOTHER EIN, Sch H 5b transferees, line-4 links
+  "finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey"];
 
 // pye is stored only for IRREGULAR plan years (short first/final years) —
 // blank means the year ends at the natural 12-month boundary, which keeps
@@ -1331,6 +1384,61 @@ function irregularYearEnd(p) {
   return pye.slice(0, 7) === natural ? "" : pye.slice(0, 7);
 }
 
+/* --- plan-change detection (2026-12-22; lib-plan-status.mjs) -------------
+ * (1) A recordkeeper change stated in the audited notes (v219 `rkChange`)
+ *     moves the PUBLISHED recordkeeper — boot list `rk`, provider filter,
+ *     search, ledger — exactly where the report already replaces it
+ *     (rkChangeShown mode "replace"). Read from the COMMITTED lineup store, so
+ *     it is the previous run's parse of the SAME ack: a filing new this run has
+ *     no entry yet and keeps the Schedule C pick until the next prep (a
+ *     one-run lag, never a guess). `featFb` (notes from a prior year's filing)
+ *     is refused inside rkChangeShown.
+ * (2) Line-4 continuation links (succKey on the older row, predKey on the
+ *     newer). Nothing is removed from the universe — that is an owner
+ *     question; the page states what line 4 says.
+ * (3) Schedule H 5b transferees, packed for the detail shard. */
+const rkPub = new Map();     // ack -> published recordkeeper after (1)
+{
+  for (const p of universe) rkPub.set(p.ack, schC.get(p.ack) || (p.mtiaAck && schC.get(p.mtiaAck)) || "");
+  const want = new Map(universe.map((p) => [p.ack, p]));
+  const today = new Date().toISOString();
+  let read = 0, withChange = 0, moved = 0, movedPpl = 0;
+  const sample = [];
+  if (existsSync("data/lineups")) for (const f of readdirSync("data/lineups")) {
+    if (!/^\d+\.json$/.test(f)) continue;
+    let S; try { S = JSON.parse(readFileSync(path.join("data/lineups", f), "utf8")); } catch { continue; }
+    for (const [ack, e] of Object.entries(S)) {
+      const p = want.get(ack);
+      if (!p || !e) continue;
+      read++;
+      if (!(e.features && e.features.rkChange)) continue;
+      withChange++;
+      const py = p.planYearBegin ? +String(p.planYearBegin).slice(0, 4) : p.year;
+      const a = rkApplied(rkPub.get(ack), e.features, e.featFb, today, py, brandOf);
+      if (!a) continue;
+      rkPub.set(ack, a.rk); moved++; movedPpl += +p.participants || 0;
+      if (sample.length < 10) sample.push(`${titleCase(p.sponsorName)}: ${a.from} -> ${a.rk}`);
+    }
+  }
+  console.log(`recordkeeper change (notes): ${withChange} of ${read} stored own-ack entries carry rkChange; published recordkeeper REPLACED on ${moved} plans / ${movedPpl.toLocaleString()} participants` +
+    (sample.length ? "\n  " + sample.join("\n  ") : ""));
+}
+const contRows = universe.map((p) => ({ key: `${p.ein}|${p.pn}`, ein: p.ein, pn: p.pn,
+  pyb: p.planYearBegin ? String(p.planYearBegin).slice(0, 7) : "", planYear: p.year,
+  assetsBOY: (p.sf ? p.sfH : (schH.get(p.ack) || {})).assetsBOY || 0, assetsEOY: (p.sf ? p.sfH : (schH.get(p.ack) || {})).assetsEOY || 0,
+  priorEin: p.priorEin, priorPn: p.priorPn, participants: +p.participants || 0 }));
+const cont = continuationLinks(contRows);
+{
+  const ppl = new Map(contRows.map((r) => [r.key, r.participants]));
+  const l4 = contRows.filter((r) => r.priorEin && String(r.priorEin).replace(/\D/g, "") !== r.ein && /\d{9}/.test(String(r.priorEin).replace(/\D/g, ""))).length;
+  console.log(`line-4 continuation: ${l4} newest filings name a prior EIN; ${cont.succ.size} older rows linked to their continuation ` +
+    `(${[...cont.succ.keys()].reduce((a, k) => a + (ppl.get(k) || 0), 0).toLocaleString()} participants on the older rows, still listed); ` +
+    `refused ${cont.refused.length} (${["assets-discontinuous", "older-not-earlier", "ambiguous"].map((w) => w + " " + cont.refused.filter((x) => x.why === w).length).join(", ")})`);
+  const fin = universe.filter((p) => p.finalFiling).length, term = universe.filter((p) => (p.sf ? p.sfH : (schH.get(p.ack) || {})).termRes).length;
+  console.log(`ended/transferred: final return/report ${fin}, termination resolution ${term}, line-5b transferees on ${universe.filter((p) => xferTo.has(p.ack)).length} plans` +
+    (fin ? "" : " — final=0 means FINAL_FILING_IND did not resolve; check the columns printed above"));
+}
+
 const rowsOut = [];
 for (const p of universe) {
   const h = p.sf ? p.sfH : (schH.get(p.ack) || {});
@@ -1340,12 +1448,17 @@ for (const p of universe) {
     p.participants, p.activeParticipants,
     h.assetsBOY || 0, h.assetsEOY || 0,
     h.contribEmployer || 0, h.contribParticipant || 0, h.rollovers || 0, h.adminExpenses || 0,
-    p.received || "", schC.get(p.ack) || (p.mtiaAck && schC.get(p.mtiaAck)) || "", p.ticker || "", p.ack, p.pensionCode || "",
+    p.received || "", rkPub.get(p.ack) || "", p.ticker || "", p.ack, p.pensionCode || "",
     p.planYearBegin ? String(p.planYearBegin).slice(0, 7) : "",
     p.partBalances || 0, h.feeProf || 0, h.feeAdmin || 0, h.feeInvMgmt || 0, h.feeOther || 0, h.benefitsPaid || 0,
     p.mtiaAck || "", p.sf || 0, schR.get(p.ack) || "", irregularYearEnd(p),
     h.feeSalaries || 0, p.cctVals || "", p.partEOY || 0, p.mtiaName || "", p.alias || "",
     p.activeBOY || 0, p.cctCls || "", h.loansEOY || 0,
+    p.finalFiling || 0, h.termRes || 0,
+    normEin(p.priorEin) && normEin(p.priorEin) !== p.ein ? normEin(p.priorEin) : "",
+    normEin(p.priorEin) && normEin(p.priorEin) !== p.ein ? String(p.priorPn || "").trim() : "",
+    xferTo.has(p.ack) ? packXfer(xferTo.get(p.ack)) : "",
+    cont.succ.get(`${p.ein}|${p.pn}`) || "", cont.pred.get(`${p.ein}|${p.pn}`) || "",
   ]);
 }
 rowsOut.sort((a, b) => b[12] - a[12]); // by assets desc
@@ -1411,7 +1524,8 @@ console.log(`wrote plans-all.json: ${rowsOut.length} plans, ${(Buffer.byteLength
   const DETAIL_FIELDS = ["ack", "planName", "city", "zip", "planYear", "pyb", "pye", "filedDate", "codes",
     "mtiaAck", "mtiaName", "assetsBOY", "assetsEOY", "contribEmployer", "contribParticipant", "rollovers",
     "adminExpenses", "feeProf", "feeAdmin", "feeInvMgmt", "feeOther", "feeSal", "benefitsPaid",
-    "partBalances", "activeParticipants", "alias", "loansEOY"];
+    "partBalances", "activeParticipants", "alias", "loansEOY",
+    "finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey"];
   for (const r of rowsOut) {
     const codes = g(r, "codes") || "";
     const cf = (/2R/.test(codes) ? 1 : 0) | (/2S/.test(codes) ? 2 : 0) | (/2K/.test(codes) ? 4 : 0) |
@@ -1533,7 +1647,7 @@ for (const c of companies) {
     pensionCode: p.pensionCode,
     businessCode: p.businessCode,
     filedDate: p.received,
-    recordkeeper: schC.get(p.ack) || "",
+    recordkeeper: rkPub.get(p.ack) || schC.get(p.ack) || "",
     assetsBOY: h.assetsBOY || null,
     assetsEOY: h.assetsEOY || null,
     contribEmployer: h.contribEmployer || null,

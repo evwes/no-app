@@ -1,0 +1,24 @@
+{
+  "_doc": "Plan-change detection pins (2026-12-22). Every value is read off the DOL EFAST2 extracts (F_5500 / F_5500_SF / F_SCH_H / F_SCH_H_PART1) for the named ACK, not off our own output. Line 4 of the Lifepoint ack was also read on the PDF (4b EIN 27-0500485, 4a LIFEPOINT HEALTH, INC.); VMware's line 5b(1) on its PDF reads BROADCOM U.S. 401(K) PLAN 20-3387670. scripts/plan-status-test.mjs.",
+  "continuation": [
+    { "why": "Lifepoint (owner example): line 4 names 27-0500485, EOY 2024 = BOY 2025 to the dollar", "link": true,
+      "older": { "key": "270500485|001", "ein": "270500485", "pn": "001", "pyb": "2024-01", "assetsBOY": 2270825015, "assetsEOY": 2575185745, "ack": "20251015145219NAL0002606467001" },
+      "newer": { "key": "201538254|001", "ein": "201538254", "pn": "001", "pyb": "2025-01", "assetsBOY": 2575185745, "assetsEOY": 2996492991, "priorEin": "270500485", "priorPn": "001", "ack": "20261015143649NAL0014267682001" } },
+    { "why": "Worldwide Machinery -> Diversified Rental: assets 0.23% apart (inside 1%)", "link": true,
+      "older": { "key": "760553666|001", "ein": "760553666", "pn": "001", "pyb": "2024-01", "assetsBOY": 1, "assetsEOY": 6635806 },
+      "newer": { "key": "394546708|001", "ein": "394546708", "pn": "001", "pyb": "2025-01", "assetsBOY": 6620281, "assetsEOY": 1, "priorEin": "760553666", "priorPn": "001" } },
+    { "why": "ADP TotalSource: RJR Maintenance's 2023 line 4 names the PEO it LEFT; the PEO plan is newer and live — never the same plan", "link": false,
+      "older": { "key": "592452823|001", "ein": "592452823", "pn": "001", "pyb": "2025-01", "assetsBOY": 1, "assetsEOY": 10706900948 },
+      "newer": { "key": "134085866|001", "ein": "134085866", "pn": "001", "pyb": "2023-01", "assetsBOY": 28625, "assetsEOY": 1, "priorEin": "592452823", "priorPn": "001" } },
+    { "why": "Principal EASE -> OneSchool: line 4 names the pooled plan, BOY 0 — an adopter leaving, not a continuation", "link": false,
+      "older": { "key": "420127290|334", "ein": "420127290", "pn": "334", "pyb": "2024-01", "assetsBOY": 1, "assetsEOY": 650877712 },
+      "newer": { "key": "201121287|002", "ein": "201121287", "pn": "002", "pyb": "2025-01", "assetsBOY": 0, "assetsEOY": 1, "priorEin": "420127290", "priorPn": "334" } }
+  ],
+  "ended": [
+    { "why": "VMware: final box, $0 EOY, 5b Broadcom U.S. 401(k) Plan", "key": "943292913|002", "ack": "20240731104223NAL0014246243001",
+      "row": { "finalFiling": 1, "assetsBOY": 4128856617, "assetsEOY": 0, "xferTo": "BROADCOM U.S. 401(K) PLAN\t203387670\t001" }, "kind": "final", "toEin": "203387670" },
+    { "why": "Medical Management International: final box but $830 left at year end", "key": "931132244|001",
+      "row": { "finalFiling": 1, "assetsBOY": 669441420, "assetsEOY": 830 }, "kind": "final-with-assets" },
+    { "why": "an ongoing plan states nothing", "row": { "assetsBOY": 5, "assetsEOY": 6 }, "kind": null }
+  ]
+}

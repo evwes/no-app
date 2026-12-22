@@ -52,6 +52,26 @@
  *   5 loans          the page says loans unknown while the store says the plan
  *                    holds participant loans. The store field does not exist
  *                    yet; the check tolerates its absence and says UNMEASURED.
+ *   6 rk-change      the audited notes state a recordkeeper change, the
+ *                    report replaces the name (rkChangeShown "replace"), and
+ *                    the PUBLISHED field — boot list, filter, search, ledger —
+ *                    still carries the outgoing firm. Prep applies the change
+ *                    (lib-plan-status rkApplied), so this should read ~0; a
+ *                    rise means the prep step stopped reaching the store.
+ *   7 two-EINs       (a) the older row of a line-4 continuation (succKey) is
+ *                    still listed as a current plan: the same plan published
+ *                    twice. Removal is an OWNER question; this counts it.
+ *                    (b) same plan name, assets continuous to 1%, different
+ *                    EIN, but line 4 is blank — a continuation the form does
+ *                    not state, so the page says nothing. Report-only.
+ *   8 ended          (a) marked final (Part I line B) yet the year ends with
+ *                    assets, so the page's $0-EOY wind-down note does not
+ *                    fire and a menu shows; (b) the page's wind-down note
+ *                    fires on $0 EOY assets while the form states no final
+ *                    box, no line-5b transferee and no termination
+ *                    resolution — the note's "terminated, merged, or moved"
+ *                    is then our inference, not the form's.
+ *                    Fields come from prep; absent fields read UNMEASURED.
  *
  * CONTROLS (a control that cannot fail is decorative): `--controls` runs one
  * must-flag and one must-not-flag case per finding type through the SAME
@@ -73,6 +93,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync, appendFileSync } 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { norm } from "./match-sec-tickers.mjs";
+import { rkApplied, continuityOk, endedStatus } from "./lib-plan-status.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
@@ -247,6 +268,25 @@ export function loansVerdict(loanAmt, features) {
   return (+loanAmt > 0) && !(features && features.loans) ? "page-unknown-filed-positive" : null;
 }
 
+/* FINDING TYPE 6 — the published recordkeeper is still the outgoing firm the
+ * notes name. Same function prep uses, so a 0 means prep reached the row. */
+export function rkBootVerdict(published, features, featFb, today, planYear) {
+  return rkApplied(published, features, featFb, today, planYear, brandOf) ? "published-is-outgoing" : null;
+}
+/* FINDING TYPE 7 */
+export function twoEinVerdict(row, other) {
+  if (row.succKey) return "older-row-still-listed";
+  if (other && !row.predKey && !other.succKey && !row.priorEin && continuityOk(other, row)) return "continuation-unstated";
+  return null;
+}
+/* FINDING TYPE 8 */
+export function endedVerdict(row) {
+  const st = endedStatus(row);
+  if (st && st.final && st.eoy > 0) return "final-with-assets";
+  if (!st && !(+row.assetsEOY > 0) && +row.assetsBOY > 0 && !row.succKey) return "zero-eoy-unstated";
+  return null;
+}
+
 /* ------------------------------------------------------------------------
  * SELFTEST — one must-flag and one must-not-flag per type.
  * ---------------------------------------------------------------------- */
@@ -307,6 +347,43 @@ export async function selftest() {
   l = loansVerdict(undefined, {});
   want("5- an absent field must read UNMEASURED (null), never clean-by-zero", l, l === null);
 
+  const mastecRkc = { rkChange: { from: "Bank of America Merrill Lynch", to: "Schwab Retirement Plan Services, Inc.", toFirm: "Schwab", toName: "Schwab",
+    fromFirms: ["Bank of America"], eff: "2025-10-01", effText: "October 1, 2025", quote: "Effective October 1, 2025, ..." } };
+  let q = rkBootVerdict("Bank of America", mastecRkc, undefined, "2026-12-22", 2025);
+  want("6+ MasTec published as Bank of America with a stated change to Schwab must flag", q, q === "published-is-outgoing");
+  q = rkBootVerdict("Schwab", mastecRkc, undefined, "2026-12-22", 2025);
+  want("6- MasTec published as Schwab (prep applied it) must NOT flag", q, q === null);
+  q = rkBootVerdict("Bank of America", mastecRkc, 2024, "2026-12-22", 2025);
+  want("6- notes from a PRIOR year's filing (featFb) must NOT flag", q, q === null);
+  q = rkBootVerdict("Bank of America", mastecRkc, undefined, "2025-06-30", 2025);
+  want("6- a change effective after 'today' must NOT flag", q, q === null);
+
+  const lpOld = { key: "270500485|001", ein: "270500485", pn: "001", pyb: "2024-01", assetsBOY: 2270825015, assetsEOY: 2575185745, succKey: "201538254|001" };
+  const lpNew = { key: "201538254|001", ein: "201538254", pn: "001", pyb: "2025-01", assetsBOY: 2575185745, assetsEOY: 2996492991, priorEin: "270500485", predKey: "270500485|001" };
+  let t7 = twoEinVerdict(lpOld);
+  want("7a+ Lifepoint's 270500485 row (succKey set) must flag older-row-still-listed", t7, t7 === "older-row-still-listed");
+  t7 = twoEinVerdict(lpNew, { ...lpOld, succKey: "" });
+  want("7- the NEWER Lifepoint row must NOT flag", t7, t7 === null);
+  const kodOld = { key: "800961989|001", ein: "800961989", pn: "001", pyb: "2024-01", assetsBOY: 1, assetsEOY: 193487394 };
+  const kodNew = { key: "320449100|001", ein: "320449100", pn: "001", pyb: "2025-01", assetsBOY: 193487394, assetsEOY: 2 };
+  t7 = twoEinVerdict(kodNew, kodOld);
+  want("7b+ Kodiak (same name, assets equal, line 4 blank) must flag continuation-unstated", t7, t7 === "continuation-unstated");
+  t7 = twoEinVerdict({ ...kodNew, assetsBOY: 150000000 }, kodOld);
+  want("7b- same name but assets 22% apart must NOT flag", t7, t7 === null);
+  t7 = twoEinVerdict({ ...kodNew, ein: "800961989" }, kodOld);
+  want("7b- same EIN is not a two-EIN case", t7, t7 === null);
+
+  let e8 = endedVerdict({ finalFiling: 1, assetsBOY: 5e6, assetsEOY: 830 });
+  want("8a+ final box with $830 at year end must flag final-with-assets", e8, e8 === "final-with-assets");
+  e8 = endedVerdict({ finalFiling: 1, assetsBOY: 4128856617, assetsEOY: 0, xferTo: "BROADCOM U.S. 401(K) PLAN\t203387670\t001" });
+  want("8- VMware (final, $0, 5b Broadcom) must NOT flag", e8, e8 === null);
+  e8 = endedVerdict({ assetsBOY: 3e6, assetsEOY: 0 });
+  want("8b+ $0 year-end assets with no final box / 5b / 5a must flag zero-eoy-unstated", e8, e8 === "zero-eoy-unstated");
+  e8 = endedVerdict({ assetsBOY: 3e6, assetsEOY: 0, termRes: 1 });
+  want("8b- a stated termination resolution must NOT flag", e8, e8 === null);
+  e8 = endedVerdict({ assetsBOY: 3e6, assetsEOY: 1e6 });
+  want("8- an ongoing plan must NOT flag", e8, e8 === null);
+
   /* the mutation control: the vocabulary must be load-bearing — strip k6 from
    * the filed name and the MasTec case must stop flagging. */
   v = statedClassVerdict("FIDELITY LOW PRICED STK FND", "FLPSX", false);
@@ -330,6 +407,8 @@ async function walk() {
   R.setPlans(d.rows.map((r) => ({ sponsorName: d.get(r, "sponsorName"), ticker: d.get(r, "ticker") })));
   const lidx = JSON.parse(readFileSync(path.join(ROOT, "lineups-index.json"), "utf8")).plans;
   const loanField = LOAN_FIELDS.find((f) => d.fields.includes(f)) || null;
+  const STATUS_FIELDS = ["finalFiling", "termRes", "priorEin", "priorPn", "xferTo", "succKey", "predKey"];
+  const hasStatus = STATUS_FIELDS.every((f) => d.fields.includes(f));
 
   const plans = [], mem = new Map(), byOwnAck = new Map();
   for (const row of d.rows) {
@@ -338,7 +417,10 @@ async function walk() {
       participants: +d.get(row, "partEOY") || +d.get(row, "participants") || 0,
       sponsorName: String(d.get(row, "sponsorName") || ""), ticker: d.get(row, "ticker"),
       recordkeeper: d.get(row, "recordkeeper") || "", assetsEOY: +d.get(row, "assetsEOY") || 0,
-      loanAmt: loanField ? d.get(row, loanField) : undefined };
+      loanAmt: loanField ? d.get(row, loanField) : undefined,
+      planName: String(d.get(row, "planName") || ""), pyb: String(d.get(row, "pyb") || ""), planYear: +d.get(row, "planYear") || 0,
+      assetsBOY: +d.get(row, "assetsBOY") || 0 };
+    for (const f of STATUS_FIELDS) p[f] = hasStatus ? (d.get(row, f) || "") : "";
     p.served = servedLineup(p, lidx);
     plans.push(p);
     if (p.served.ack) { if (!mem.has(p.served.ack)) mem.set(p.served.ack, []); mem.get(p.served.ack).push(p); }
@@ -360,12 +442,12 @@ async function walk() {
   const NATURE = /loan|brokerage|self[- ]?directed|sdba|personal choice|pcra/i;
   const pins = { flpsx: null, noTicker: false };
   let rowsSeen = 0, menus = 0;
-  const featuresOf = new Map();
+  const featuresOf = new Map(), featFbOf = new Map();
   for (const sh of readdirSync(path.join(ROOT, "data/lineups")).sort()) {
     if (!sh.endsWith(".json")) continue;
     const S = JSON.parse(readFileSync(path.join(ROOT, "data/lineups", sh), "utf8"));
     for (const [ack, e] of Object.entries(S)) {
-      if (e && byOwnAck.has(ack)) featuresOf.set(ack, e.features || null);
+      if (e && byOwnAck.has(ack)) { featuresOf.set(ack, e.features || null); if (e.featFb) featFbOf.set(ack, e.featFb); }
       const m = mem.get(ack);
       if (!m || !e || !e.confident || !Array.isArray(e.funds)) continue;
       const total = e.funds.reduce((a, f) => a + Math.max(0, +f.value || 0), 0);
@@ -438,6 +520,13 @@ async function walk() {
     for (const [ack, e] of Object.entries(JSON.parse(readFileSync(path.join(ROOT, "data/fees", sh), "utf8")))) if (e && Array.isArray(e.p)) fees.set(ack, e.p);
   }
   let mastecRk = null, loanUnknownPlans = 0, loanUnknownReaders = 0, rkPagesChecked = 0, rkPagesAgree = 0;
+  /* type 7b: rows sharing a normalised plan name under a different EIN */
+  const nmKey = (s) => String(s || "").toLowerCase().replace(/\b(inc|llc|corp|corporation|company|co|the|lp|llp|ltd)\b/g, "").replace(/[^a-z0-9]/g, "");
+  const byName = new Map();
+  for (const p of plans) { const k = nmKey(p.planName); if (k.length < 6) continue; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(p); }
+  const today = new Date().toISOString();
+  const statusPins = { lifepoint: null, vmware: null, mastecRk: null };
+  let rkChangeRows = 0;
   for (const p of plans) {
     const prov = fees.get(p.ack) || (p.mtiaAck ? fees.get(p.mtiaAck) : null);
     if (prov && !p.sf) {
@@ -461,6 +550,29 @@ async function walk() {
     }
     /* type 5 */
     const ff = featuresOf.get(p.ack) || null;
+    /* type 6 */
+    if (ff && ff.rkChange) {
+      rkChangeRows++;
+      const v6 = rkBootVerdict(p.recordkeeper, ff, featFbOf.get(p.ack), today, p.planYear);
+      if (v6) hit("6 rk-change: published recordkeeper is the outgoing firm the notes name", [p], p.key,
+        { plan: p.sponsorName, key: p.key, published: p.recordkeeper, notes: `${ff.rkChange.from} -> ${ff.rkChange.toName}`, readers: p.participants }, p.participants);
+      if (p.key === MASTEC.key) statusPins.mastecRk = p.recordkeeper + (v6 ? " (NOT applied)" : "");
+    }
+    /* types 7 and 8 */
+    if (hasStatus) {
+      const others = (byName.get(nmKey(p.planName)) || []).filter((o) => o.ein !== p.ein);
+      let v7 = twoEinVerdict(p), other = null;
+      if (!v7) for (const o of others) { if ((v7 = twoEinVerdict(p, o))) { other = o; break; } }
+      if (v7) hit(v7 === "older-row-still-listed" ? "7 two-EINs: older row of a line-4 continuation still listed as a current plan"
+        : "7 two-EINs: same name, assets continuous, line 4 blank (report-only)", [p], p.key,
+        { plan: p.sponsorName, key: p.key, other: v7 === "older-row-still-listed" ? "continues as " + p.succKey : other.key + " (" + other.sponsorName + ")", readers: p.participants }, p.participants);
+      const v8 = endedVerdict(p);
+      if (v8) hit(v8 === "final-with-assets" ? "8 ended: marked final, ends the year with assets (no wind-down note)"
+        : "8 ended: $0 year-end note fires with no final box, 5b transferee or 5a resolution", [p], p.key,
+        { plan: p.sponsorName, key: p.key, boy: p.assetsBOY, eoy: p.assetsEOY, readers: p.participants }, p.participants);
+      if (p.key === "270500485|001") statusPins.lifepoint = p.succKey || "(no succKey)";
+      if (p.key === "943292913|002") statusPins.vmware = (+p.finalFiling ? "final" : "not-final") + " / " + (String(p.xferTo).includes("203387670") ? "5b Broadcom" : "no 5b");
+    }
     if (!(ff && ff.loans)) { loanUnknownPlans++; loanUnknownReaders += p.participants; }
     const lv = loansVerdict(p.loanAmt, ff);
     if (lv) hit("5 loans: page unknown, filing states loans", [p], p.key, { plan: p.sponsorName, key: p.key, loans: p.loanAmt, readers: p.participants }, p.participants);
@@ -472,6 +584,11 @@ async function walk() {
   if (!k6Fixed && (!pins.flpsx || !/^base-class -> .*FLKSX/.test(pins.flpsx))) pinFail.push(`MasTec FLPSX (filed K6) is NOT a base-class finding naming FLKSX (got ${pins.flpsx}; row ticker ${pins.k6tk})`);
   if (!pins.noTicker) pinFail.push("MasTec 'BLACKROCK TOTAL RETURN K' is NOT a no-ticker finding");
   if (!mastecRk) pinFail.push("MasTec is NOT a >=2-recordkeeper finding");
+  /* status pins bind only once the store carries the fields: before prep
+   * writes them, and before v219 writes rkChange, they read UNMEASURED */
+  if (hasStatus && statusPins.lifepoint !== "201538254|001") pinFail.push(`Lifepoint 270500485|001 is NOT linked to its continuation 201538254|001 (got ${statusPins.lifepoint})`);
+  if (hasStatus && statusPins.vmware !== "final / 5b Broadcom") pinFail.push(`VMware 943292913|002 must read final with a 5b transfer to Broadcom 203387670 (got ${statusPins.vmware})`);
+  if (statusPins.mastecRk && statusPins.mastecRk !== "Schwab") pinFail.push(`MasTec's stored rkChange is NOT applied to the published recordkeeper (got ${statusPins.mastecRk})`);
   if (pinFail.length) throw new Error("page-filing-check PIN FAILED:\n  " + pinFail.join("\n  "));
 
   const counts = {};
@@ -480,7 +597,9 @@ async function walk() {
     universe: { plans: plans.length, servedMenus: menus, renderedRows: rowsSeen, distinctRenders: CACHE.size },
     surfaces: { report: "app.js renderRow (tab menu) over servedLineup", crawlable: "build-seo-pages prints no ticker/fee column — types 1-2 report-only; type 4 checked on p/ pages" },
     loans: loanField ? { field: loanField } : { field: null, unmeasured: true, pageUnknownPlans: loanUnknownPlans, pageUnknownReaders: loanUnknownReaders },
-    pins: { mastecFLPSX: pins.flpsx, mastecNoTicker: pins.noTicker, mastecRecordkeepers: mastecRk },
+    pins: { mastecFLPSX: pins.flpsx, mastecNoTicker: pins.noTicker, mastecRecordkeepers: mastecRk, ...statusPins },
+    planStatus: hasStatus ? { fields: true } : { fields: false, unmeasured: true },
+    rkChange: { ownEntriesWithChange: rkChangeRows },
     recordkeeperPages: { checked: rkPagesChecked, printPublishedName: rkPagesAgree },
     types: {} };
   for (const t of types) {
@@ -516,6 +635,8 @@ function printReport(rep) {
   if (rep.loans.unmeasured) console.log(`\n5 loans: UNMEASURED — plans-all.json carries none of ${LOAN_FIELDS.join("/")}. ` +
     `The page says loans unknown on ${rep.loans.pageUnknownPlans.toLocaleString()} plans / ${rep.loans.pageUnknownReaders.toLocaleString()} readers; ` +
     `how many of those FILED a loan balance cannot be said until Schedule H 1c(8) reaches the store.`);
+  if (rep.planStatus.unmeasured) console.log(`\n7/8 plan status: UNMEASURED — plans-all.json carries no finalFiling/priorEin/xferTo/succKey fields yet (written by the next prep).`);
+  console.log(`6 rk-change: ${rep.rkChange.ownEntriesWithChange} stored own-ack entries carry rkChange${rep.rkChange.ownEntriesWithChange ? "" : " — UNMEASURED until a v219+ parse is merged"}; pins: Lifepoint ${rep.pins.lifepoint}, VMware ${rep.pins.vmware}, MasTec rk ${rep.pins.mastecRk}`);
   console.log(`\nrecordkeeper findings with a crawlable page: ${rep.recordkeeperPages.checked}, of which the page prints the published name: ${rep.recordkeeperPages.printPublishedName}`);
 }
 
