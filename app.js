@@ -4526,7 +4526,19 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * published ER VALUE changes, because loans were never in the numerator. */
       if (LOAN_ROW.test(f.name || "") || isLoanDescriptionRow(f.name || "")) continue;
       total += f.value;
-      const er = (f.cit || /collective trust|pooled separate/i.test(f.type || "")) ? null : fundER(f.name);
+      /* NO FEE ESTIMATE WITHOUT EXACT IDENTITY, the card's half (2026-12-22).
+       * The table withholds a name-pattern guess unless the row resolves to an
+       * exact, non-asterisked symbol whose sourced class (where recorded) does
+       * not contradict the filed class; an average built from the guesses the
+       * table refuses would publish them again in aggregate. Same three
+       * questions, asked of the same resolver; a row that fails them still
+       * counts in `total`, so the card's own coverage gate sees the gap. */
+      const id = lookupTicker(f);
+      const idTk = id && id.tk && !id.comparable ? String(id.tk).toUpperCase() : null;
+      const idSf = idTk && typeof FUND_FACTS === "object" && FUND_FACTS ? FUND_FACTS[idTk] : null;
+      const idCls = idSf && idSf.cls ? shareClassToken(f.name) : null;
+      const idOk = !!idTk && !(idSf && idSf.cls && idCls && idCls !== idSf.cls);
+      const er = !idOk || (f.cit || /collective trust|pooled separate/i.test(f.type || "")) ? null : fundER(f.name);
       if (er != null) { matchedVal += f.value; weighted += er * f.value; matched++; }
     }
     if (!total || matchedVal / total < 0.5) return null;
@@ -5117,12 +5129,16 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * and prints the successor's OWN sourced figures under "merged into",
        * so the reader sees which class each number belongs to. */
       let mergedInto = null, liquidated = false;
+      /* set below where the symbol's own sourced class disagrees with the
+       * class the filing states; read by the estimate gate after the chain. */
+      let symbolClassConflict = false;
       if (!star && tk && typeof FUND_FACTS === "object" && FUND_FACTS) {
         let sf = FUND_FACTS[String(tk).toUpperCase()];
         if (sf && sf.into && FUND_FACTS[sf.into]) { mergedInto = sf.into; sf = FUND_FACTS[sf.into]; }
         if (sf && sf.closed) liquidated = true;
         const filedCls = sf && sf.cls ? shareClassToken(f && f.name) : null;
         const classConflict = !!(sf && sf.cls && filedCls && filedCls !== sf.cls);
+        if (classConflict) symbolClassConflict = true;
         if (!classConflict) {
           if (sf && sf.er != null) erSourced = sf;
           if (sf && sf.ytd != null && sf.ytdAsOf) ytdSourced = sf;
@@ -5223,6 +5239,30 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * classes it is quoting and says the plan's own class is unstated — it
        * never implies the plan's fee lies inside the range as a fact about the
        * plan. */
+      /* NO FEE ESTIMATE WITHOUT EXACT IDENTITY (owner-approved build,
+       * 2026-12-22). `er` is a guess read off the fund's NAME, and a guess is
+       * only an estimate OF THIS FUND when the row is known to be one
+       * registered share class: an exact (non-asterisked) symbol whose own
+       * sourced class, where one is recorded, does not contradict the class
+       * the filing states. Anywhere else the name pattern prices a family, a
+       * sibling or a different vehicle — MasTec's fourteen `FIDELITY FREEDOM
+       * 20xx INSTL` rows read 0.50% est. while the auditor's own schedule in
+       * the same filing names the Freedom INDEX series, whose 2050 class
+       * charges 0.08%. A blank is honest; a wrong number reads as knowledge
+       * (standing owner decision 2026-11-05: a fee may be withdrawn where it
+       * cannot be sourced).
+       *
+       * Read off what this block already computed — `tk` and the
+       * class-conflict flag — so it composes with however the symbol comes to
+       * be decided. There is no `!star` here on purpose: the chain above
+       * already returns `er = null` for every asterisked row (`: star ? null`),
+       * so a star conjunct would be unreachable — a guard that reads as one
+       * and is dead code. `fee-identity-test.mjs` asserts the starred case
+       * instead. A SOURCED figure is untouched: it never passes through `er`.
+       * `estWithheld` names the rows that had a guess and lost it, so the cell
+       * can say why it is blank rather than look unknown. */
+      const estIdentityExact = !!(tk && !symbolClassConflict);
+      const estWithheld = !erSourced && !liquidated && er != null && !estIdentityExact;
       let bandShown = null;
       if (!erSourced && !ytdSourced && !typeContradictsTrust
           && typeof FUND_VEHICLE_BANDS === "object" && FUND_VEHICLE_BANDS
@@ -5241,7 +5281,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       /* A LIQUIDATED fund has no current fee: the name-pattern estimate would
        * price a fund that no longer exists, so it is withdrawn (owner rule
        * 2026-11-05: a fee shown to be wrong is blanked, not kept). */
-      const erShown = erSourced ? erSourced.er : (liquidated ? null : er);
+      const erShown = erSourced ? erSourced.er : (liquidated || estWithheld ? null : er);
       if (erSourced) sourcedAny = true;
       if (ytdSourced) ytdDates.add(ytdSourced.ytdAsOf);
       /* an SEC N-PORT YTD is COMPOUNDED here from filed monthly returns, so the
@@ -5361,6 +5401,14 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
            * 0.0375% and the cell read "0.037" while its own tooltip said
            * "0.0375" — a cell disagreeing with its own receipt. Trailing zeros
            * are trimmed so 0.075 reads "0.075" and 0.26 reads "0.26". */
+          /* NO ESTIMATE WITHOUT EXACT IDENTITY: the row had a name-pattern
+           * guess and the block above withheld it. The cell says why, briefly,
+           * and AHEAD of the band arm so a withdrawn guess never makes room for
+           * a range it used to pre-empt (that trade is the owner's
+           * fee-pre-emption question; this only removes). */
+          : estWithheld ? `<span class="er-withheld" title="${symbolClassConflict
+              ? "The filing states a different share class than the symbol shown, so we cannot say which class's fee applies. We show no estimate rather than another class's price."
+              : "We could not tie this filed name to one registered share class, so a fee estimated from the name could be another fund's or another class's price. We show no estimate; your plan's 404(a)(5) fee disclosure states the real figure."}">—</span><div class="ret-asof">identity not confirmed</div>`
           : bandShown ? `<span class="er-band" title="${esc(bandShown.cls.join(", "))} of this trust publish ${bandShown.erLo === bandShown.erHi ? "" : "fees from "}${bandShown.erLo}%${bandShown.erLo === bandShown.erHi ? "" : ` to ${bandShown.erHi}%`}, as of ${esc(bandShown.erAsOf)}. This filing names the trust but not which unit class the plan holds, so its own fee is one of these and we cannot say which.">${bandShown.erLo === bandShown.erHi ? pctExact(bandShown.erLo) + "%" : pctExact(bandShown.erLo) + "–" + pctExact(bandShown.erHi) + "%"}</span>`
           : "—"}${erSourced ? `<span class="er-sourced" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own published expense ratio, as of ${esc(erSourced.erAsOf)} — the class this filing names${vehicleSchd ? ` (on its Schedule D, as ${esc(f.sdn || "")}, at this row's exact dollar value)` : ""}, not the comparable fund marked *` : (erSourced.erSec ? `Net expense ratio from the fund's prospectus filed with the SEC, effective ${esc(erSourced.erAsOf)} — not an estimate. Select the ticker for the fund's SEC filings.` : `Sourced figure, as of ${esc(erSourced.erAsOf)} — not an estimate`)}">✓</span>` : ""}</td>
         <!-- THE SIGN CARRIES THE MEANING, the colour only reinforces it: a
@@ -5551,7 +5599,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     ${retDates.size ? `<p class="fund-note"><strong>1Y / 3Y / 5Y / 10Y return.</strong> Total return over each trailing period, ${retDates.size === 1 ? `as of ${esc(isoDay([...retDates][0]))}` : `as of ${[...retDates].sort().map((d) => esc(isoDay(d))).join(" and ")}`}, read from each fund's own published figure rather than computed here — hover a figure for its horizon and the date it was read. <strong>Everything beyond 1Y is annualised</strong>: it is the average annual rate, not the change over the whole period — ten years at 10% a year is +159% cumulatively and reads as +10.00% here. A period shows nothing where the fund has not lived that long, or where we have not sourced it, and <strong>a holding whose symbol is marked * usually shows none by design</strong>: that symbol is a comparable registered fund, and the plan holds a collective trust or separate account, whose return differs from the fund's.${retVehicleAny ? " The exception is a trust whose provider publishes returns for the very unit class the filing names — those figures describe the vehicle the plan owns, and hovering one names the class." : ""}${bandAny ? " Where the filing names the trust and not the class, a RANGE is shown across the unit classes the provider publishes; the plan holds one of them and the filing does not say which." : ""} Past return is not a prediction, and a fund's return is not this plan's return — participants hold different mixes and buy at different times.</p>` : ""}
     ${sourcedAny ? `<p class="fund-note"><strong>&#10003; Sourced fee.</strong> That expense ratio was read from the fund's own published figure on the date shown when you hover it, not estimated — every other number in the column is an estimate from the fund's name, which is why the rest of the column is approximate and this one is not. The sourced figures and the page each was read from are recorded in <code>data/fund-facts.json</code>.</p>` : ""}
     ${tab === "menu" && list.filter((f) => /stable value|\bgic\b/i.test(f.type || "")).length >= 5 ? `<p class="fund-note">The many <strong>Stable value / GIC</strong> rows are one menu option, itemized: plans file each piece of the stable value fund — the insurance-company contracts that wrap it and the individual securities inside its synthetic GICs (agency pools, corporate notes, asset-backed trusts). Participants choose the stable value fund as a single option; these securities are not separate choices, which is why they carry no expense ratio or ticker.</p>` : ""}
-    ${tab === "menu" && list.some((f) => !lookupTicker(f) && !/company stock|employer (security|stock)|brokerage|stable value|\bgic\b/i.test((f.type || "") + " " + f.name)) ? `<p class="fund-note">Holdings with no ticker are ones we can't identify from the filed name alone: many are pooled vehicles — collective trusts, separate accounts — that have no ticker at all, and others are registered funds our reference table doesn't yet carry. Naming one on a guess would be worse than leaving it blank.</p>` : ""}
+    ${tab === "menu" && list.some((f) => !lookupTicker(f) && !/company stock|employer (security|stock)|brokerage|stable value|\bgic\b/i.test((f.type || "") + " " + f.name)) ? `<p class="fund-note">Holdings with no ticker are ones we can't identify from the filed name alone: many are pooled vehicles — collective trusts, separate accounts — that have no ticker at all, and others are registered funds our reference table doesn't yet carry. Naming one on a guess would be worse than leaving it blank, and for the same reason we print no estimated expense ratio beside them: a fee guessed from a name we cannot tie to one share class could be another fund's or another class's price.</p>` : ""}
     ${list.some((f) => /collective|commingled|\bcit\b/i.test(f.type || "")) ? `<p class="fund-note reg-note"><strong>Collective Investment Trusts (CITs).</strong> CITs are bank-maintained collective funds exempt from registration with the SEC under Section 3(c)(11) of the Investment Company Act of 1940. Participation is limited to eligible, tax-qualified employer-sponsored retirement plans and is not available to individual retail investors or IRAs. CITs are not insured by the FDIC, are not deposits or obligations of any bank, and may lose value. CITs often offer several unit classes with negotiated expense ratios; where a plan's unit class is not publicly reported, a ticker marked * identifies a registered mutual fund managed to a similar strategy, and no expense ratio or return is shown for it. Where a trust's provider publishes figures for the exact unit class the filing names, those figures are shown with their date.</p>` : ""}
     <p class="fund-note reg-note">Impersonal data compiled from public filings and fund sponsors' published figures, each shown with its date — not investment advice and not a recommendation of any holding. Check your plan's 404(a)(5) Participant Fee Disclosure for the exact fees and performance of your plan's share classes. <a href="terms.html">Terms</a></p>`;
   }

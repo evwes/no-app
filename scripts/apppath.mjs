@@ -193,6 +193,10 @@ ${rowBlock}
       vehicleSchd: (typeof vehicleSchd === "undefined" ? false : vehicleSchd),
       mergedInto: (typeof mergedInto === "undefined" ? null : mergedInto),
       liquidated: (typeof liquidated === "undefined" ? false : liquidated),
+      /* the identity gate on the name-pattern estimate (2026-12-22), typeof for
+       * the BEFORE side's sake like every field above */
+      estWithheld: (typeof estWithheld === "undefined" ? false : estWithheld),
+      symbolClassConflict: (typeof symbolClassConflict === "undefined" ? false : symbolClassConflict),
       /* typeof for the same reason as vehicleCls: a BEFORE side built from an
        * app.js predating the band does not declare it, and a bare reference is
        * a ReferenceError. An instrument that omits this field cannot see a

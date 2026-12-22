@@ -36,6 +36,9 @@ on:
             # already listed; the gate itself and its two instruments are new
             "scripts/stated-class-test.mjs", "scripts/stated-class-size.mjs",
             "scripts/stated-class-diff.mjs",
+            # no fee estimate without exact identity: the gate is in app.js
+            # (listed); its test and its differential are new
+            "scripts/fee-identity-test.mjs", "scripts/fee-identity-diff.mjs",
             # the Schedule D unit-class join: predicate in lib-disclose and the
             # call site in app.js are listed; the gate and its sizer are new
             "scripts/schd-join-test.mjs", "scripts/schd-join-size.mjs",
@@ -582,6 +585,12 @@ jobs:
       # alone, the app.js twin and call site, and a mutation per refusal.
       - name: A stated Institutional class publishes the Institutional symbol
         run: node scripts/stated-class-test.mjs
+      # NO FEE ESTIMATE WITHOUT EXACT IDENTITY (2026-12-22). MasTec's fourteen
+      # Freedom INSTL rows (the filing names the Index series) must be blank,
+      # an exact class must keep its estimate, a stated class contradicting
+      # the symbol's sourced class is withheld, and the card follows the table.
+      - name: A fee estimate prints only on an exact fund identity
+        run: node scripts/fee-identity-test.mjs
       # SCHEDULE D NAMES THE UNIT CLASS 4i LEAVES OUT (owner-sent, Simmons
       # Foods). The join refuses each shape reading found wrong, and the page
       # prices a stamped row only through the existing vehicle resolver.
