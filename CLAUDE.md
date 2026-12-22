@@ -747,6 +747,7 @@ costs a night.
   changed in numbers, what was found wrong and whether it is fixed or queued,
   what was MIRRORED to the live site, **what was HELD and why**, what is
   waiting on the owner, what continues during the day.
+- **REPORT TIMES TO THE OWNER IN EASTERN TIME (owner directive 2026-12-22)** — never bare UTC; convert run and schedule times (EST = UTC-5, EDT = UTC-4).
 - **ALL schedules are defined in EASTERN time.** Cron speaks only UTC, so a
   fixed UTC cron is right for eight months and silently an hour wrong for the
   rest. `scripts/et-schedule.mjs` is the single place that conversion lives;
