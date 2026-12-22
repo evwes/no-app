@@ -71,9 +71,16 @@ jobs:
             echo "main already has everything: nothing to do"; exit 0
           fi
           # site-test must be green on this exact tip (also checked for a manual dispatch)
-          concl=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/site-test.yml/runs?head_sha=$DEVTIP&per_page=1" \
-            | python3 -c 'import sys,json;r=json.load(sys.stdin)["workflow_runs"];print(r[0]["conclusion"] if r else "none")')
+          # retried: run 50939631939 (2026-12-22) failed on one EMPTY API
+          # response (JSONDecodeError), not on anything about the data
+          concl=""
+          for attempt in 1 2 3 4; do
+            body=$(curl -sS --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/site-test.yml/runs?head_sha=$DEVTIP&per_page=1" || true)
+            if concl=$(printf '%s' "$body" | python3 -c 'import sys,json;r=json.load(sys.stdin)["workflow_runs"];print(r[0]["conclusion"] if r else "none")' 2>/dev/null); then break; fi
+            concl=""; echo "attempt $attempt: unreadable API response, retrying"; sleep $((attempt * 10))
+          done
+          if [ -z "$concl" ]; then echo "::error::the runs API never returned readable JSON after 4 attempts"; exit 1; fi
           if [ "$concl" != "success" ]; then echo "site-test on $DEVTIP: $concl: not delivering"; exit 0; fi
           ALLOW='^(data/fund-facts\.json|data/fund-facts-withheld\.json|data/fund-worklist\.json|fund-facts\.js|index\.html)$'
           BASE=$(git merge-base "$DEVTIP" "$MAINTIP")
