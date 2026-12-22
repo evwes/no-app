@@ -146,6 +146,22 @@
    "status": "rejected",
    "evidence": "1,007 printed tickers with no figure (4.84M reader-slots) went unworked because the loop never measured them (2026-12-17).",
    "lesson": "What the scoreboard leaves out, the loop never works."
+  },
+  {
+   "goal": "plan_fields",
+   "claim": "plan_fields can reach 85% by parser work on the sources we already read.",
+   "status": "rejected",
+   "evidence": "2026-12-22: ledger.overall 80.26% (80.27% on 2026-12-18 through 12-21, flat). Reaching 85% needs ~+19M participant-cells. Every remaining class was measured to a ceiling or a small fragment: custodian 9.48M are short-form filers with no Schedule C and 2.27M are 99.57% no-provider-filed (11 plans / 9,685 readers addressable, 2026-11-25); match's guard ceiling leaves ~15K after v213, plus 256K in no-features; vesting's 4.26M scope-gate class is ~1.54M correct refusals and three sub-floor fragments (356K, 307K, 253K); contributions' 34.15M partial is the 2K disjunction, where only ~340K are resolvable from notes (2026-11-20); lineup's 0.88M is mostly a source gap. The sum reachable is about 3.7M cells, roughly +0.9 points, to about 81%.",
+   "lesson": "A target above the source ceiling stalls by construction; retrying parser arms cannot move it.",
+   "reopen_if": "A new source arrives (SPD/plan-document uploads for short-form filers, Schedule A carriers for custodian), or the owner changes the metric's denominator (closed plans' start-of-year headcount, 5.34M) or the target."
+  },
+  {
+   "goal": "fund_identity",
+   "claim": "funds.untickeredShare measures the fund_identity requirement.",
+   "status": "rejected",
+   "evidence": "2026-12-22, fund-identity-size.mjs over 1,782,252 published rows: 44.03% of reader-dollars unidentified, flat at 44.0% since 2026-12-18. The instrument counts a row identified only if it carries a ticker or a sourced collective-trust class, so it measures PRICE identity, not whether the row NAMES a real fund. By shown type, the unidentified share is collective trust 19.12% (named, e.g. 'Russell 1000 Index Non-Lendable Fund', but unpriced; the State Street / BlackRock part of that is the BLOCKED cit_prices goal), mutual fund 8.15%, untyped 9.56% (mostly master-trust and MFO units, e.g. Kroger, HCA), and pooled separate account 3.00%. Rows that genuinely name nothing ('Filing names no specific fund' 1.04%, managed-account aggregates 0.99%) total about 2%. So most of the 44% is a sourcing question already tracked elsewhere, and the requirement's own gap is small.",
+   "lesson": "A metric keyed on whether a row has a price cannot measure whether it has a name.",
+   "reopen_if": "The owner keeps the metric as a price-identity target (then cit_prices and CIT sourcing are its route), or a re-measure under a naming definition shows the nameless share above 30%."
   }
  ],
  "targetsApproved": "2026-12-18 — the owner kept every target as proposed."
