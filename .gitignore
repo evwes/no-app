@@ -38,3 +38,4 @@ __pycache__/
 
 # raw SEC extract: 20 MB, pipeline-internal (promoted figures live in data/fund-facts.json)
 data/sec-fund-data.json
+.claude/worktrees/
