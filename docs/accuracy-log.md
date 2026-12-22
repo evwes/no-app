@@ -67620,3 +67620,11 @@ a contact email (403), and none is to be invented or borrowed.
 - **Measured:** LP 24 -> 28 rows, ratio 0.915 -> 0.973 (rest is loans); Evans Roofing 7 -> 21, Economic Opportunity Program 19 -> 39. Two first drafts were refuted by the corpus diff and narrowed before shipping: Indiana University Foundation (house-name tails) and Registered-Investment-Company captions carrying the fund name (South Florida Surgical, Premier Mortgage) and Macon's shared account identity. Final: confidence 0 gained / 0 lost.
 - **Run 50585720594, mirrored 2026-12-20 (pages 1465).** mirror-gate refused first on the six standing degraded acks (7 plans / 6,145) — my own loss screen compared against the already-degraded v217 store and read 0; a before/after screen must ask the before side the READER was served. Repaired with ONLY_ACKS_4I. SEC 11-K agreement 89.92% -> 91.55% once the comparison's output file was made to always write.
 - **Prevention:** LP pinned in parser-gate at n=28 / $578.9M.
+
+## 2026-12-22 — trailing returns blank on ~300k rows; Schwab's daily table refuted as a source
+
+- **Wrong:** 3,171 tickers the page asserts (VINIX, RERGX, VMFXX among them) had a fee and a YTD and NO 1/3/5/10-year figure: the trailing source (Fidelity's screener) does not carry them. 297,257 published rows.
+- **Change:** `scripts/fund-facts-returns-schwab.mjs` reads the MONTH-END table (11/30/2026, without sales load) of Schwab's performance page. 3,042 tickers written. Rows with a trailing figure 497,372 -> 793,104; top-30 plans 116 -> 191 of 972.
+- **Verified:** 234 of 234 Vanguard figures equal Vanguard's own month-end API.
+- **Refuted, do not use:** Schwab's DAILY total returns (and the summary page's YTD) around December distributions: VINIX YTD 4.04% against Vanguard's 7.83% on 12/18; 1-day -2.91% on a +1.46% NAV day. SEC YTDs outrank it, but any non-SEC Schwab YTD dated in December on an equity fund is suspect.
+- **Not yet scheduled:** nothing in `fund-facts.yml` refreshes these; they stay dated 11/30 until the script is run again.
