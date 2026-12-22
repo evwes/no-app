@@ -12,7 +12,7 @@
    "ytd": 8.39,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/315911750",
-   "filedNames": 93,
+   "filedNames": 96,
    "r1y": 8.46,
    "r1yAsOf": "2026-11-30",
    "r3y": 18.63,
@@ -41,7 +41,7 @@
    "ytd": 14.16,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/316146265",
-   "filedNames": 93,
+   "filedNames": 96,
    "r1y": 13.82,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.19,
@@ -70,7 +70,7 @@
    "ytd": 12.06,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/316146182",
-   "filedNames": 93,
+   "filedNames": 96,
    "r1y": 11.41,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.62,
@@ -99,7 +99,7 @@
    "ytd": -0.42,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/316146356",
-   "filedNames": 93,
+   "filedNames": 96,
    "r1y": -0.67,
    "r1yAsOf": "2026-11-30",
    "r3y": 3.9,
@@ -128,7 +128,7 @@
    "ytd": 6.4,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/315911727",
-   "filedNames": 93,
+   "filedNames": 96,
    "r1y": 9.44,
    "r1yAsOf": "2026-11-30",
    "r3y": 15.36,
@@ -157,7 +157,7 @@
    "ytd": 7.32,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E862",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 8.33,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.2,
@@ -185,7 +185,7 @@
    "ytd": 4.94,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E888",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 5.49,
    "r1yAsOf": "2026-11-30",
    "r3y": 12.18,
@@ -213,7 +213,7 @@
    "ytd": 9.15,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/315911743",
-   "filedNames": 93,
+   "filedNames": 96,
    "r1y": 8.57,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.24,
@@ -242,7 +242,7 @@
    "ytd": 6.76,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E607",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 7.65,
    "r1yAsOf": "2026-11-30",
    "r3y": 15.27,
@@ -270,7 +270,7 @@
    "ytd": 5.59,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E508",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 6.25,
    "r1yAsOf": "2026-11-30",
    "r3y": 13.25,
@@ -298,7 +298,7 @@
    "ytd": 6.19,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E870",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 6.97,
    "r1yAsOf": "2026-11-30",
    "r3y": 14.27,
@@ -326,7 +326,7 @@
    "ytd": 7.33,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E847",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 8.34,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.21,
@@ -354,7 +354,7 @@
    "ytd": 7.33,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E839",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 8.33,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.2,
@@ -382,7 +382,7 @@
    "ytd": 4.26,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E409",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 4.7,
    "r1yAsOf": "2026-11-30",
    "r3y": 10.92,
@@ -410,7 +410,7 @@
    "ytd": 7.32,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E680",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 8.32,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.2,
@@ -435,7 +435,7 @@
    "ytd": 3.21,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E805",
-   "filedNames": 138,
+   "filedNames": 142,
    "r1y": 3.48,
    "r1yAsOf": "2026-11-30",
    "r3y": 9.04,
@@ -463,7 +463,7 @@
    "ytd": 2.87,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E102",
-   "filedNames": 183,
+   "filedNames": 188,
    "r1y": 3.08,
    "r1yAsOf": "2026-11-30",
    "r3y": 8.16,
@@ -491,7 +491,7 @@
    "ytd": 7.32,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/92202E664",
-   "filedNames": 270,
+   "filedNames": 277,
    "r1y": 8.34,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.2,
@@ -513,7 +513,7 @@
    "ytd": 8.12,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/316071109",
-   "filedNames": 48,
+   "filedNames": 50,
    "r1y": 9.96,
    "r1yAsOf": "2026-11-30",
    "r3y": 23.03,
@@ -542,7 +542,7 @@
    "ytd": 16.05,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=IWN",
-   "filedNames": 43
+   "filedNames": 44
   },
   "FIPDX": {
    "name": "Fidelity Inflation-Protected Bond Index Fund",
@@ -555,7 +555,7 @@
    "ytd": -0.33,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635T104",
-   "filedNames": 136,
+   "filedNames": 140,
    "r1y": -0.97,
    "r1yAsOf": "2026-11-30",
    "r3y": 3.63,
@@ -584,7 +584,7 @@
    "ytd": 7.16,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635V638",
-   "filedNames": 137,
+   "filedNames": 141,
    "r1y": 10.07,
    "r1yAsOf": "2026-11-30",
    "r3y": 16.24,
@@ -607,7 +607,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Mid Cap Value Fund)",
-   "filedNames": 48,
+   "filedNames": 49,
    "er": 0.81,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VVMCX",
@@ -633,7 +633,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Small Cap Growth Fund)",
-   "filedNames": 48,
+   "filedNames": 49,
    "er": 0.88,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VVSGX",
@@ -659,7 +659,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Government Money Market Fund)",
-   "filedNames": 50,
+   "filedNames": 52,
    "er": 0.42,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=SPAXX",
@@ -688,7 +688,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 92,
+   "filedNames": 94,
    "er": 0.3,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FTKFX",
@@ -714,7 +714,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.45,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FLCNX",
@@ -740,7 +740,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (International Growth Fund)",
-   "filedNames": 48,
+   "filedNames": 49,
    "er": 0.82,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VCINX",
@@ -766,7 +766,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Low-Priced Stock Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.59,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FLPSX",
@@ -795,7 +795,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 94,
+   "filedNames": 97,
    "er": 0.11,
    "erAsOf": "2026-06-30",
    "erSource": "https://www.sec.gov/Archives/edgar/data/106830/000010683026000008/0000106830-26-000008-index.htm",
@@ -821,7 +821,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 92,
+   "filedNames": 95,
    "er": 0.035,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FSPGX",
@@ -850,7 +850,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 93,
+   "filedNames": 96,
    "er": 0.6,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FOCSX",
@@ -876,7 +876,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 92,
+   "filedNames": 95,
    "er": 0.015,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FSKAX",
@@ -905,7 +905,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2040 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.59,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRDX",
@@ -933,7 +933,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 92,
+   "filedNames": 95,
    "er": 0.055,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FSGGX",
@@ -962,7 +962,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Total Bond Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.45,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FTBFX",
@@ -991,7 +991,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Blue Chip Growth Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.72,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FBGRX",
@@ -1020,7 +1020,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2045 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.6,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRKX",
@@ -1048,7 +1048,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 48,
+   "filedNames": 49,
    "er": 0.91,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VCSTX",
@@ -1074,7 +1074,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (International Value Fund)",
-   "filedNames": 48,
+   "filedNames": 49,
    "er": 0.78,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VCFVX",
@@ -1100,7 +1100,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2030 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.55,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRCX",
@@ -1128,7 +1128,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2025 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.53,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRHX",
@@ -1156,7 +1156,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2050 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.62,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRMX",
@@ -1184,7 +1184,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2035 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.58,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRJX",
@@ -1212,7 +1212,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2060 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.64,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRLX",
@@ -1240,7 +1240,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2020 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.51,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRBX",
@@ -1268,7 +1268,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2055 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.63,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRNX",
@@ -1296,7 +1296,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 92,
+   "filedNames": 95,
    "er": 0.075,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FPADX",
@@ -1325,7 +1325,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (High Yield Fund)",
-   "filedNames": 45,
+   "filedNames": 46,
    "er": 0.82,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=THYUX",
@@ -1351,7 +1351,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2015 Fund)",
-   "filedNames": 48,
+   "filedNames": 50,
    "er": 0.49,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRGX",
@@ -1379,7 +1379,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 47,
+   "filedNames": 48,
    "er": 0.63,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VCGAX",
@@ -1405,7 +1405,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2010 Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.49,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRAX",
@@ -1433,7 +1433,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Balanced Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.44,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FBALX",
@@ -1462,7 +1462,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 49,
+   "filedNames": 51,
    "er": 0.07,
    "erAsOf": "2026-06-30",
    "erSource": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000222/0000891190-26-000222-index.htm",
@@ -1488,7 +1488,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2065 Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.64,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRSJX",
@@ -1513,7 +1513,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Diversified International Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.66,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FDIVX",
@@ -1542,7 +1542,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2030 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.61,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFFEX",
@@ -1571,7 +1571,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2035 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.63,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFTHX",
@@ -1600,7 +1600,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2025 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.58,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFTWX",
@@ -1629,7 +1629,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2040 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.66,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFFFX",
@@ -1658,7 +1658,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 49,
+   "filedNames": 51,
    "er": 0.1,
    "erAsOf": "2026-06-30",
    "erSource": "https://www.sec.gov/Archives/edgar/data/106830/000010683026000008/0000106830-26-000008-index.htm",
@@ -1684,7 +1684,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Growth Company Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.69,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FDGRX",
@@ -1713,7 +1713,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Small Cap Value Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.75,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FCPVX",
@@ -1742,7 +1742,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2020 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.54,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFFDX",
@@ -1771,7 +1771,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 91,
+   "filedNames": 94,
    "er": 0.07,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FSRNX",
@@ -1800,7 +1800,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Small Cap Growth Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.86,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FCPGX",
@@ -1829,7 +1829,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2045 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.68,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFFGX",
@@ -1858,7 +1858,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2050 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.68,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFFHX",
@@ -1887,7 +1887,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (T. Rowe Price Retirement 2005 Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.49,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TRRFX",
@@ -1915,7 +1915,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2060 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.68,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FDKVX",
@@ -1944,7 +1944,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2055 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.68,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FDEEX",
@@ -1973,7 +1973,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 47,
+   "filedNames": 48,
    "er": 0.68,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VHYLX",
@@ -1999,7 +1999,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2065 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.68,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFSFX",
@@ -2025,7 +2025,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2015 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.49,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFVFX",
@@ -2054,7 +2054,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.36,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VTRIX",
@@ -2082,7 +2082,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Puritan Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.47,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FPURX",
@@ -2111,7 +2111,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 25,
+   "filedNames": 26,
    "er": 0.75,
    "erAsOf": "2026-04-29",
    "erSource": "https://www.sec.gov/Archives/edgar/data/1096903/000119312526192061/0001193125-26-192061-index.htm",
@@ -2139,7 +2139,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 69,
+   "filedNames": 71,
    "er": 0.02,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=SWPPX",
@@ -2167,7 +2167,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2010 Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.46,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFFCX",
@@ -2196,7 +2196,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 46,
+   "filedNames": 47,
    "er": 0.47,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=CPFXX",
@@ -2222,7 +2222,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Fund)",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.42,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FFIDX",
@@ -2251,7 +2251,7 @@
    "updated": "2026-12-22",
    "matchGrade": "nearest",
    "matchWhy": "sole registered class",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.157,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=SVSPX",
@@ -2279,7 +2279,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.56,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=NOLVX",
@@ -2307,7 +2307,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 47,
+   "filedNames": 48,
    "er": 0.53,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VCTPX",
@@ -2333,7 +2333,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (GLOBAL REAL ESTATE FUND)",
-   "filedNames": 47,
+   "filedNames": 48,
    "er": 0.88,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VGREX",
@@ -2359,7 +2359,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Freedom 2070 Fund)",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.68,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FRBDX",
@@ -2379,7 +2379,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.34,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VASVX",
@@ -2407,7 +2407,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "sole registered class",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.6,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FKIDX",
@@ -2433,7 +2433,7 @@
    "updated": "2026-12-22",
    "matchGrade": "subset",
    "matchWhy": "sole registered class",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.35,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=PGFCX",
@@ -2450,7 +2450,7 @@
    "updated": "2026-12-22",
    "matchGrade": "nearest",
    "matchWhy": "sole registered class",
-   "filedNames": 44,
+   "filedNames": 45,
    "er": 0.41,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FILFX",
@@ -2479,7 +2479,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "filing states the class (Fidelity Overseas Fund)",
-   "filedNames": 4,
+   "filedNames": 5,
    "er": 0.67,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FOSFX",
@@ -2508,7 +2508,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 47,
+   "filedNames": 49,
    "er": 0.05,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FMDGX",
@@ -2555,7 +2555,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VFIAX": {
    "name": "Vanguard 500 Index Fund — Admiral Shares",
@@ -2583,7 +2583,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VGWAX": {
    "name": "Vanguard Global Wellington Fund — Admiral Shares",
@@ -2634,7 +2634,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSIAX": {
    "name": "Vanguard Small-Cap Value Index Fund — Admiral Shares",
@@ -2662,7 +2662,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VTMSX": {
    "name": "Vanguard Tax-Managed Small-Cap Fund — Admiral Shares",
@@ -2716,7 +2716,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "RERGX": {
    "name": "EUPAC Fund — Class R-6",
@@ -2742,7 +2742,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RERGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RGAGX": {
    "name": "GROWTH FUND OF AMERICA — Class R-6",
@@ -2768,7 +2768,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RGAGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "LADVX": {
    "name": "LORD ABBETT DEVELOPING GROWTH FUND INC — Class R6",
@@ -2822,7 +2822,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FMGGX": {
    "name": "FRANKLIN SMALL-MID CAP GROWTH FUND — Class R6",
@@ -2874,7 +2874,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PIMIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TIREX": {
    "name": "Nuveen Real Estate Securities Select Fund — Class R6",
@@ -2928,7 +2928,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VAIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VASGX": {
    "name": "Vanguard LifeStrategy 80/20 Fund — Investor Shares",
@@ -2956,7 +2956,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VBIAX": {
    "name": "VANGUARD BALANCED INDEX FUND — Admiral Shares",
@@ -2984,7 +2984,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VBTLX": {
    "name": "Vanguard Total Bond Market Index Fund — Admiral Shares",
@@ -3012,7 +3012,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VEIRX": {
    "name": "Vanguard Equity Income Fund — Admiral Shares",
@@ -3038,7 +3038,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VEIRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VEMAX": {
    "name": "Vanguard Emerging Markets Stock Index Fund — Admiral Shares",
@@ -3066,7 +3066,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VEXAX": {
    "name": "Vanguard Extended Market Index Fund — Admiral Shares",
@@ -3094,7 +3094,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VEXRX": {
    "name": "VANGUARD EXPLORER FUND — Admiral Shares",
@@ -3120,7 +3120,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VEXRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VFTAX": {
    "name": "Vanguard FTSE Social Index Fund — Admiral Shares",
@@ -3143,7 +3143,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VFTAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VFTNX": {
    "name": "Vanguard FTSE Social Index Fund — Institutional Shares",
@@ -3169,7 +3169,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VFTNX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VGSLX": {
    "name": "Vanguard Real Estate Index Fund — Admiral Shares",
@@ -3197,7 +3197,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VIGAX": {
    "name": "Vanguard Growth Index Fund — Admiral Shares",
@@ -3225,7 +3225,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VIGIX": {
    "name": "Vanguard Growth Index Fund — Institutional Shares",
@@ -3251,7 +3251,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VIGIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VIIIX": {
    "name": "Vanguard Institutional Index Fund — Institutional Plus Shares",
@@ -3277,7 +3277,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VIIIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VINIX": {
    "name": "Vanguard Institutional Index Fund — Institutional Shares",
@@ -3303,7 +3303,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VINIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VIPIX": {
    "name": "Vanguard Inflation-Protected Securities Fund — Institutional Shares",
@@ -3329,7 +3329,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VIPIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VIVIX": {
    "name": "Vanguard Value Index Fund — Institutional Shares",
@@ -3355,7 +3355,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VIVIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VMGMX": {
    "name": "Vanguard Mid-Cap Growth Index Fund — Admiral Shares",
@@ -3383,7 +3383,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VPMAX": {
    "name": "Vanguard PRIMECAP Fund — Admiral Shares",
@@ -3411,7 +3411,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSGAX": {
    "name": "Vanguard Small-Cap Growth Index Fund — Admiral Shares",
@@ -3439,7 +3439,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSMAX": {
    "name": "Vanguard Small-Cap Index Fund — Admiral Shares",
@@ -3467,7 +3467,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VTIAX": {
    "name": "Vanguard Total International Stock Index Fund — Admiral Shares",
@@ -3495,7 +3495,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VTSAX": {
    "name": "Vanguard Total Stock Market Index Fund — Admiral Shares",
@@ -3523,7 +3523,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VVIAX": {
    "name": "Vanguard Value Index Fund — Admiral Shares",
@@ -3551,7 +3551,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VWEAX": {
    "name": "Vanguard High-Yield Corporate Fund — Admiral Shares",
@@ -3577,7 +3577,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWEAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VWENX": {
    "name": "VANGUARD WELLINGTON FUND — Admiral Shares",
@@ -3603,7 +3603,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWENX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VWIAX": {
    "name": "VANGUARD WELLESLEY INCOME FUND — Admiral Shares",
@@ -3629,7 +3629,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWIAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VWILX": {
    "name": "Vanguard International Growth Fund — Admiral Shares",
@@ -3655,7 +3655,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWILX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VWNAX": {
    "name": "Vanguard Windsor II Fund — Admiral Shares",
@@ -3681,7 +3681,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWNAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VWNEX": {
    "name": "Vanguard Windsor Fund — Admiral Shares",
@@ -3707,7 +3707,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWNEX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VWUAX": {
    "name": "Vanguard U.S. Growth Fund — Admiral Shares",
@@ -3733,7 +3733,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWUAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "BDSKX": {
    "name": "BlackRock Advantage Small Cap Core Fund — Class K",
@@ -3772,7 +3772,7 @@
    "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=BMGKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 5,
+   "filedNames": 6,
    "r1y": -9,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=BMGKX",
@@ -3842,7 +3842,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793133",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFEDX": {
    "name": "Fidelity Freedom Index 2025 Fund — Institutional Premium Class",
@@ -3871,7 +3871,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793638",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFEGX": {
    "name": "Fidelity Freedom Index 2030 Fund — Institutional Premium Class",
@@ -3900,7 +3900,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793620",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFEZX": {
    "name": "Fidelity Freedom Index 2035 Fund — Institutional Premium Class",
@@ -3929,7 +3929,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793612",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFIKX": {
    "name": "Fidelity Freedom Index 2065 Fund — Institutional Premium Class",
@@ -3955,7 +3955,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315796615",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFIZX": {
    "name": "Fidelity Freedom Index 2040 Fund — Institutional Premium Class",
@@ -3984,7 +3984,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793596",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFLDX": {
    "name": "Fidelity Freedom Index 2055 Fund — Institutional Premium Class",
@@ -4013,7 +4013,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793562",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFLEX": {
    "name": "Fidelity Freedom Index 2060 Fund — Institutional Premium Class",
@@ -4042,7 +4042,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793554",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFOLX": {
    "name": "Fidelity Freedom Index 2045 Fund — Institutional Premium Class",
@@ -4071,7 +4071,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793588",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFOPX": {
    "name": "Fidelity Freedom Index 2050 Fund — Institutional Premium Class",
@@ -4100,7 +4100,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793570",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FGTKX": {
    "name": "Fidelity Freedom 2030 Fund — Class K6",
@@ -4129,7 +4129,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793182",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FHTKX": {
    "name": "Fidelity Freedom 2040 Fund — Class K6",
@@ -4158,7 +4158,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793166",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FIWTX": {
    "name": "Fidelity Freedom Index 2020 Fund — Institutional Premium Class",
@@ -4187,7 +4187,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793646",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FVTKX": {
    "name": "Fidelity Freedom 2060 Fund — Class K6",
@@ -4216,7 +4216,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793125",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FWTKX": {
    "name": "Fidelity Freedom 2035 Fund — Class K6",
@@ -4245,7 +4245,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793174",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FZTKX": {
    "name": "Fidelity Freedom 2050 Fund — Class K6",
@@ -4274,7 +4274,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793141",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "SHSSX": {
    "name": "BLACKROCK HEALTH SCIENCES OPPORTUNITIES PORTFOLIO — Institutional",
@@ -4354,7 +4354,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSBSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSBYX": {
    "name": "State Street Target Retirement 2030 Fund — Class K",
@@ -4380,7 +4380,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSBYX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSCKX": {
    "name": "State Street Target Retirement 2035 Fund — Class K",
@@ -4406,7 +4406,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSCKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSCQX": {
    "name": "State Street Target Retirement 2040 Fund — Class K",
@@ -4432,7 +4432,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSCQX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSDEX": {
    "name": "State Street Target Retirement 2045 Fund — Class K",
@@ -4458,7 +4458,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSDEX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSDLX": {
    "name": "State Street Target Retirement 2050 Fund — Class K",
@@ -4484,7 +4484,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSDLX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSDQX": {
    "name": "State Street Target Retirement 2055 Fund — Class K",
@@ -4510,7 +4510,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSDQX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSDYX": {
    "name": "State Street Target Retirement 2060 Fund — Class K",
@@ -4536,7 +4536,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSDYX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSFEX": {
    "name": "State Street Aggregate Bond Index Fund — Class K",
@@ -4562,7 +4562,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSFEX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 4
+   "filedNames": 5
   },
   "SSFKX": {
    "name": "State Street Target Retirement 2065 Fund — Class K",
@@ -4585,7 +4585,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSFKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSFOX": {
    "name": "State Street Target Retirement Fund — Class K",
@@ -4611,7 +4611,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSFOX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSGLX": {
    "name": "State Street Global All Cap Equity ex-U.S. Index Fund — Class K",
@@ -4637,7 +4637,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSGLX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSGNX": {
    "name": "State Street Target Retirement 2070 Fund — Class K",
@@ -4654,7 +4654,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SSSYX": {
    "name": "State Street Equity 500 Index Fund — Class K",
@@ -4680,7 +4680,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=SSSYX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "WFBIX": {
    "name": "iShares U.S. Aggregate Bond Index Fund — Class K Shares",
@@ -4706,7 +4706,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=WFBIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "WFSPX": {
    "name": "iShares S&amp;P 500 Index Fund — Class K Shares",
@@ -4732,7 +4732,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=WFSPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FJTKX": {
    "name": "Fidelity Freedom 2045 Fund — Class K6",
@@ -4761,7 +4761,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793158",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFSZX": {
    "name": "Fidelity Freedom 2065 Fund — Class K6",
@@ -4787,7 +4787,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315796623",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FDTKX": {
    "name": "Fidelity Freedom 2025 Fund — Class K6",
@@ -4816,7 +4816,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793190",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FATKX": {
    "name": "Fidelity Freedom 2020 Fund — Class K6",
@@ -4845,7 +4845,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793216",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VTABX": {
    "name": "Vanguard Total International Bond Index Fund — Admiral Shares",
@@ -4873,7 +4873,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FLCOX": {
    "name": "Fidelity Large Cap Value Index Fund",
@@ -4902,7 +4902,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635V679",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VBILX": {
    "name": "Vanguard Intermediate-Term Bond Index Fund — Admiral Shares",
@@ -4930,7 +4930,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSIIX": {
    "name": "Vanguard Small-Cap Value Index Fund — Institutional Shares",
@@ -4956,7 +4956,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VSIIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FPTKX": {
    "name": "Fidelity Freedom 2015 Fund — Class K6",
@@ -4985,7 +4985,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793224",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FSNVX": {
    "name": "Fidelity Freedom 2040 Fund — Class K",
@@ -5014,7 +5014,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794743",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FSNQX": {
    "name": "Fidelity Freedom 2030 Fund — Class K",
@@ -5043,7 +5043,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794768",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FOCPX": {
    "name": "Fidelity OTC Portfolio",
@@ -5072,7 +5072,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316389105",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VGSNX": {
    "name": "Vanguard Real Estate Index Fund — Institutional Shares",
@@ -5098,7 +5098,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VGSNX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VITAX": {
    "name": "Vanguard Information Technology Index Fund — Admiral Shares",
@@ -5124,7 +5124,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VITAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FSNPX": {
    "name": "Fidelity Freedom 2025 Fund — Class K",
@@ -5153,7 +5153,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794776",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FSNOX": {
    "name": "Fidelity Freedom 2020 Fund — Class K",
@@ -5182,7 +5182,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794784",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FSNUX": {
    "name": "Fidelity Freedom 2035 Fund — Class K",
@@ -5211,7 +5211,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794750",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FSNZX": {
    "name": "Fidelity Freedom 2045 Fund — Class K",
@@ -5240,7 +5240,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794735",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FNSBX": {
    "name": "Fidelity Freedom 2050 Fund — Class K",
@@ -5269,7 +5269,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794727",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FOTKX": {
    "name": "Fidelity Freedom 2010 Fund — Class K6",
@@ -5298,7 +5298,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793232",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FRBHX": {
    "name": "Fidelity Freedom 2070 Fund — Class K6",
@@ -5318,7 +5318,7 @@
    "r1ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31579B663",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FNSDX": {
    "name": "Fidelity Freedom 2055 Fund — Class K",
@@ -5347,7 +5347,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794719",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FAGIX": {
    "name": "Fidelity Capital & Income Fund",
@@ -5376,7 +5376,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316062108",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSCPX": {
    "name": "Vanguard Small-Cap Index Fund — Institutional Plus Shares",
@@ -5402,7 +5402,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VSCPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VBMPX": {
    "name": "Vanguard Total Bond Market Index Fund — Institutional Plus Shares",
@@ -5428,7 +5428,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VBMPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FFWTX": {
    "name": "Fidelity Freedom Index 2010 Fund — Institutional Premium Class",
@@ -5457,7 +5457,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793661",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSEQX": {
    "name": "Vanguard Strategic Equity Fund — Investor Shares",
@@ -5485,7 +5485,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FIWFX": {
    "name": "Fidelity Freedom Index 2015 Fund — Institutional Premium Class",
@@ -5514,7 +5514,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793653",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FRBUX": {
    "name": "Fidelity Freedom Index 2070 Fund — Institutional Premium Class",
@@ -5534,7 +5534,7 @@
    "r1ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31579B648",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSCGX": {
    "name": "Vanguard LifeStrategy 40/60 Fund — Investor Shares",
@@ -5562,7 +5562,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VDIGX": {
    "name": "Vanguard Dividend Growth Fund — Investor Shares",
@@ -5590,7 +5590,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FNSFX": {
    "name": "Fidelity Freedom 2060 Fund — Class K",
@@ -5619,7 +5619,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794693",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FSNLX": {
    "name": "Fidelity Freedom 2015 Fund — Class K",
@@ -5648,7 +5648,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794792",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFSDX": {
    "name": "Fidelity Freedom 2065 Fund — Class K",
@@ -5674,7 +5674,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315796631",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VSMGX": {
    "name": "Vanguard LifeStrategy 60/40 Fund — Investor Shares",
@@ -5702,7 +5702,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VFIJX": {
    "name": "Vanguard GNMA Fund — Admiral Shares",
@@ -5728,7 +5728,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VFIJX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FSNKX": {
    "name": "Fidelity Freedom 2010 Fund — Class K",
@@ -5757,7 +5757,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794818",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FYTKX": {
    "name": "Fidelity Freedom Retirement Fund — Class K6",
@@ -5786,7 +5786,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793257",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FQIPX": {
    "name": "Fidelity Freedom Index 2045 Fund — Premier Class",
@@ -5809,7 +5809,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FQIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FVIPX": {
    "name": "Fidelity Freedom Index 2065 Fund — Premier Class",
@@ -5832,7 +5832,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FVIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FUIPX": {
    "name": "Fidelity Freedom Index 2060 Fund — Premier Class",
@@ -5855,7 +5855,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FUIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FRLPX": {
    "name": "Fidelity Freedom Index 2050 Fund — Premier Class",
@@ -5878,7 +5878,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FRLPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FPIPX": {
    "name": "Fidelity Freedom Index 2040 Fund — Premier Class",
@@ -5901,7 +5901,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FPIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FTYPX": {
    "name": "Fidelity Freedom Index 2055 Fund — Premier Class",
@@ -5924,7 +5924,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FTYPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FNIPX": {
    "name": "Fidelity Freedom Index 2035 Fund — Premier Class",
@@ -5947,7 +5947,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FNIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VASIX": {
    "name": "Vanguard LifeStrategy 20/80 Fund — Investor Shares",
@@ -5975,7 +5975,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VBIRX": {
    "name": "Vanguard Short-Term Bond Index Fund — Admiral Shares",
@@ -6003,7 +6003,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VCOBX": {
    "name": "Vanguard Core Bond Fund — Admiral Shares",
@@ -6029,7 +6029,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VCOBX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VCSAX": {
    "name": "Vanguard Consumer Staples Index Fund — Admiral Shares",
@@ -6055,7 +6055,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VCSAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VEMPX": {
    "name": "Vanguard Extended Market Index Fund — Institutional Plus Shares",
@@ -6081,7 +6081,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VEMPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VENAX": {
    "name": "Vanguard Energy Index Fund — Admiral Shares",
@@ -6107,7 +6107,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VENAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VMCPX": {
    "name": "Vanguard Mid-Cap Index Fund — Institutional Plus Shares",
@@ -6133,7 +6133,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VMCPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VSGDX": {
    "name": "Vanguard Short-Term Federal Fund — Admiral Shares",
@@ -6159,7 +6159,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VSGDX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VSGIX": {
    "name": "Vanguard Small-Cap Growth Index Fund — Institutional Shares",
@@ -6185,7 +6185,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VSGIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VTAPX": {
    "name": "Vanguard Short-Term Inflation-Protected Securities Index Fund — Admiral Shares",
@@ -6213,7 +6213,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VTPSX": {
    "name": "Vanguard Total International Stock Index Fund — Institutional Plus Shares",
@@ -6239,7 +6239,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VTPSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VTWAX": {
    "name": "Vanguard Total World Stock Index Fund — Admiral Shares",
@@ -6267,7 +6267,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VUIAX": {
    "name": "Vanguard Utilities Index Fund — Admiral Shares",
@@ -6293,7 +6293,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VUIAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAPCX": {
    "name": "Fidelity International Capital Appreciation K6 Fund",
@@ -6319,7 +6319,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31618H366",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FATYX": {
    "name": "Fidelity Freedom Index 2020 Fund — Premier II Class",
@@ -6336,7 +6336,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FATZX": {
    "name": "Fidelity Freedom Index 2025 Fund — Premier II Class",
@@ -6353,7 +6353,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAUYX": {
    "name": "Fidelity Freedom Index 2030 Fund — Premier II Class",
@@ -6370,7 +6370,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAVNX": {
    "name": "Fidelity Freedom Index 2035 Fund — Premier II Class",
@@ -6387,7 +6387,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAVOX": {
    "name": "Fidelity Freedom Index 2040 Fund — Premier II Class",
@@ -6404,7 +6404,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAVPX": {
    "name": "Fidelity Freedom Index 2045 Fund — Premier II Class",
@@ -6421,7 +6421,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAVQX": {
    "name": "Fidelity Freedom Index 2050 Fund — Premier II Class",
@@ -6438,7 +6438,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAVRX": {
    "name": "Fidelity Freedom Index 2055 Fund — Premier II Class",
@@ -6455,7 +6455,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAVUX": {
    "name": "Fidelity Freedom Index 2060 Fund — Premier II Class",
@@ -6472,7 +6472,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FBIIX": {
    "name": "Fidelity International Bond Index Fund",
@@ -6498,7 +6498,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635T732",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FBNDX": {
    "name": "Fidelity Investment Grade Bond Fund",
@@ -6527,7 +6527,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316146109",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FCYPX": {
    "name": "Fidelity Freedom Index 2010 Fund — Premier Class",
@@ -6550,7 +6550,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FCYPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FECGX": {
    "name": "Fidelity Small Cap Growth Index Fund",
@@ -6576,7 +6576,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635T781",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FEMKX": {
    "name": "Fidelity Emerging Markets Fund",
@@ -6605,7 +6605,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315910869",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FEQIX": {
    "name": "Fidelity Equity-Income Fund",
@@ -6634,7 +6634,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316138106",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFGZX": {
    "name": "Fidelity Freedom Index Retirement Fund — Institutional Premium Class",
@@ -6663,7 +6663,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315793687",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFYPX": {
    "name": "Fidelity Freedom Index 2015 Fund — Premier Class",
@@ -6686,7 +6686,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FFYPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FGKFX": {
    "name": "Fidelity Growth Company K6 Fund",
@@ -6712,7 +6712,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316200781",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FGOVX": {
    "name": "Fidelity Government Income Fund",
@@ -6741,7 +6741,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316172105",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FIGRX": {
    "name": "Fidelity International Discovery Fund",
@@ -6770,7 +6770,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315910208",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FIMVX": {
    "name": "Fidelity Mid Cap Value Index Fund",
@@ -6796,7 +6796,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635T799",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FISVX": {
    "name": "Fidelity Small Cap Value Index Fund",
@@ -6822,7 +6822,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635T773",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FKIPX": {
    "name": "Fidelity Freedom Index 2020 Fund — Premier Class",
@@ -6845,7 +6845,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FKIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FLIPX": {
    "name": "Fidelity Freedom Index 2025 Fund — Premier Class",
@@ -6868,7 +6868,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FLIPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FMCSX": {
    "name": "Fidelity Mid-Cap Stock Fund",
@@ -6897,7 +6897,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316128404",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FMKPX": {
    "name": "Fidelity Freedom Index 2030 Fund — Premier Class",
@@ -6920,7 +6920,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FMKPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FNCMX": {
    "name": "Fidelity Nasdaq Composite Index Fund",
@@ -6949,7 +6949,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315912709",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FNKFX": {
    "name": "Fidelity Mid-Cap Stock K6 Fund",
@@ -6975,7 +6975,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315911529",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FNSHX": {
    "name": "Fidelity Freedom Retirement Fund — Class K",
@@ -7004,7 +7004,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315794834",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FRBEX": {
    "name": "Fidelity Freedom 2070 Fund — Class K",
@@ -7024,7 +7024,7 @@
    "r1ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31579B671",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FWWFX": {
    "name": "Fidelity Worldwide Fund",
@@ -7053,7 +7053,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315910505",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VRGWX": {
    "name": "Vanguard Russell 1000 Growth Index Fund — Institutional Shares",
@@ -7079,7 +7079,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VRGWX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VFSUX": {
    "name": "Vanguard Short-Term Investment-Grade Fund — Admiral Shares",
@@ -7105,7 +7105,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VFSUX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VESGX": {
    "name": "Vanguard Global ESG Select Stock Fund — Admiral Shares",
@@ -7128,7 +7128,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VESGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VEVFX": {
    "name": "Vanguard Explorer Value Fund — Investor Shares",
@@ -7156,7 +7156,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VHCIX": {
    "name": "Vanguard Health Care Index Fund — Admiral Shares",
@@ -7182,7 +7182,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VHCIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VGHAX": {
    "name": "Vanguard Health Care Fund — Admiral Shares",
@@ -7208,7 +7208,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VGHAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VHYAX": {
    "name": "Vanguard High Dividend Yield Index Fund — Admiral Shares",
@@ -7236,7 +7236,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VLCAX": {
    "name": "Vanguard Large-Cap Index Fund — Admiral Shares",
@@ -7264,7 +7264,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VBAIX": {
    "name": "VANGUARD BALANCED INDEX FUND — Institutional Shares",
@@ -7316,7 +7316,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VMIAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VTIFX": {
    "name": "Vanguard Total International Bond Index Fund — Institutional Shares",
@@ -7368,7 +7368,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VGIAX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VSTCX": {
    "name": "Vanguard Strategic Small-Cap Equity Fund — Investor Shares",
@@ -7396,7 +7396,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VGSTX": {
    "name": "Vanguard Star Fund — Investor Shares",
@@ -7452,7 +7452,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FISMX": {
    "name": "Fidelity International Small Cap Fund",
@@ -7481,7 +7481,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315910737",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FMAGX": {
    "name": "Fidelity Magellan Fund",
@@ -7510,7 +7510,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316184100",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FITLX": {
    "name": "Fidelity U.S. Sustainability Index Fund",
@@ -7536,7 +7536,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635V398",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FFNOX": {
    "name": "Fidelity Multi-Asset Index Fund",
@@ -7565,7 +7565,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31634R109",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FNSOX": {
    "name": "Fidelity Short-Term Bond Index Fund",
@@ -7591,7 +7591,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635V273",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FRESX": {
    "name": "Fidelity Real Estate Investment Portfolio",
@@ -7620,7 +7620,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316138205",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FSCRX": {
    "name": "Fidelity Small Cap Discovery Fund",
@@ -7649,7 +7649,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315912600",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FDRXX": {
    "name": "Fidelity Government Cash Reserves",
@@ -7678,7 +7678,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316067107",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 5
+   "filedNames": 6
   },
   "FATVX": {
    "name": "Fidelity Freedom Index 2015 Fund — Premier II Class",
@@ -7695,7 +7695,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FATQX": {
    "name": "Fidelity Freedom Index Retirement Fund — Premier II Class",
@@ -7712,7 +7712,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FTHRX": {
    "name": "Fidelity Intermediate Bond Fund",
@@ -7741,7 +7741,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315912105",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FATUX": {
    "name": "Fidelity Freedom Index 2010 Fund — Premier II Class",
@@ -7758,7 +7758,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAVWX": {
    "name": "Fidelity Freedom Index 2070 Fund — Premier II Class",
@@ -7775,7 +7775,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FUAMX": {
    "name": "Fidelity Intermediate Treasury Bond Index Fund",
@@ -7804,7 +7804,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635V257",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FRBWX": {
    "name": "Fidelity Freedom Index 2070 Fund — Premier Class",
@@ -7821,7 +7821,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FKEMX": {
    "name": "Fidelity Emerging Markets Fund — Class K",
@@ -7867,7 +7867,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FAPIX": {
    "name": "Fidelity Freedom Index Retirement Fund — Premier Class",
@@ -7890,7 +7890,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FAPIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FIPFX": {
    "name": "Fidelity Freedom Index 2050 Fund — Investor Class",
@@ -8820,7 +8820,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/31635V232",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FQIFX": {
    "name": "Fidelity Freedom Index 2025 Fund — Investor Class",
@@ -9092,7 +9092,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VFIUX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VFWAX": {
    "name": "Vanguard FTSE All-World ex-US Index Fund — Admiral Shares",
@@ -9148,7 +9148,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VINAX": {
    "name": "Vanguard Industrials Index Fund — Admiral Shares",
@@ -9200,7 +9200,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VITSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VMGRX": {
    "name": "Vanguard Mid-Cap Growth Fund — Investor Shares",
@@ -9254,7 +9254,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VSMPX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VTMFX": {
    "name": "Vanguard Tax-Managed Balanced Fund — Admiral Shares",
@@ -9439,7 +9439,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "DFFVX": {
    "name": "U.S. Targeted Value Portfolio - Institutional Class",
@@ -9465,7 +9465,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFFVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFREX": {
    "name": "DFA REAL ESTATE SECURITIES PORTFOLIO - INSTITUTIONAL CLASS",
@@ -9491,7 +9491,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFREX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFSTX": {
    "name": "U.S. SMALL CAP PORTFOLIO - INSTITUTIONAL CLASS",
@@ -9517,7 +9517,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFSTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFSVX": {
    "name": "U.S. SMALL CAP VALUE PORTFOLIO - INSTITUTIONAL CLASS",
@@ -9543,7 +9543,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFSVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DODFX": {
    "name": "Dodge & Cox International Stock Fund — Class I",
@@ -9571,7 +9571,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "DODGX": {
    "name": "Dodge & Cox Stock Fund — Class I",
@@ -9599,7 +9599,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "DODIX": {
    "name": "Dodge & Cox Income Fund — Class I",
@@ -9627,7 +9627,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "HACAX": {
    "name": "Harbor Capital Appreciation Fund — Institutional Class",
@@ -9655,7 +9655,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "HSNVX": {
    "name": "THE HARTFORD STRATEGIC INCOME FUND — Class R6",
@@ -9707,7 +9707,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JCBUX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JCPUX": {
    "name": "JPMorgan Core Plus Bond Fund — Class R6",
@@ -9733,7 +9733,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JCPUX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JLGMX": {
    "name": "JPMorgan Large Cap Growth Fund — Class R6",
@@ -9759,7 +9759,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JLGMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JMGMX": {
    "name": "JPMorgan Mid Cap Growth Fund — Class R6",
@@ -9785,7 +9785,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JMGMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JMVYX": {
    "name": "JPMorgan Mid Cap Value Fund — Class R6",
@@ -9811,7 +9811,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JMVYX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JUEMX": {
    "name": "JPMorgan U.S. Equity Fund — Class R6",
@@ -9837,7 +9837,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JUEMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MDIZX": {
    "name": "MFS International Diversification Fund — R6",
@@ -9860,7 +9860,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MDIZX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MEIKX": {
    "name": "MFS Value Fund — R6",
@@ -9886,7 +9886,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MEIKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MGRDX": {
    "name": "MFS International Growth Fund — R6",
@@ -9912,7 +9912,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MGRDX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MVCKX": {
    "name": "MFS Mid Cap Value Fund — R6",
@@ -9938,7 +9938,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MVCKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MWTIX": {
    "name": "TCW METWEST TOTAL RETURN BOND FUND — Class I",
@@ -9966,7 +9966,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "OIEJX": {
    "name": "JPMorgan Equity Income Fund — Class R6",
@@ -9992,7 +9992,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=OIEJX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "OTCKX": {
    "name": "MFS Mid Cap Growth Fund — R6",
@@ -10018,7 +10018,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=OTCKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PRRIX": {
    "name": "PIMCO Real Return Fund — Institutional",
@@ -10044,7 +10044,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PRRIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PTTRX": {
    "name": "PIMCO Total Return Fund — Institutional",
@@ -10070,7 +10070,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PTTRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RBFGX": {
    "name": "BOND FUND OF AMERICA — Class R-6",
@@ -10096,7 +10096,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RBFGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFDTX": {
    "name": "American Funds 2025 Target Date Retirement Income Fund — Class R-6",
@@ -10122,7 +10122,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFDTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFETX": {
    "name": "American Funds 2030 Target Date Retirement Fund — Class R-6",
@@ -10148,7 +10148,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFETX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFFTX": {
    "name": "American Funds 2035 Target Date Retirement Fund — Class R-6",
@@ -10174,7 +10174,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFFTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFGTX": {
    "name": "American Funds 2040 Target Date Retirement Fund — Class R-6",
@@ -10200,7 +10200,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFGTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFHTX": {
    "name": "American Funds 2045 Target Date Retirement Fund — Class R-6",
@@ -10226,7 +10226,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFHTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFITX": {
    "name": "American Funds 2050 Target Date Retirement Fund — Class R-6",
@@ -10252,7 +10252,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFITX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFJTX": {
    "name": "American Funds 2015 Target Date Retirement Income Fund — Class R-6",
@@ -10278,7 +10278,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFJTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFKTX": {
    "name": "American Funds 2055 Target Date Retirement Fund — Class R-6",
@@ -10304,7 +10304,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFKTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFTTX": {
    "name": "American Funds 2010 Target Date Retirement Income Fund — Class R-6",
@@ -10330,7 +10330,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFTTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFUTX": {
    "name": "American Funds 2060 Target Date Retirement Fund — Class R-6",
@@ -10356,7 +10356,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFUTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFVTX": {
    "name": "American Funds 2065 Target Date Retirement Fund — Class R-6",
@@ -10379,7 +10379,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFVTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RLBGX": {
    "name": "AMERICAN BALANCED FUND — Class R-6",
@@ -10405,7 +10405,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RLBGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RNPGX": {
    "name": "NEW PERSPECTIVE FUND — Class R-6",
@@ -10431,7 +10431,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RNPGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RNWGX": {
    "name": "NEW WORLD FUND INC — Class R-6",
@@ -10457,7 +10457,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RNWGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RPMGX": {
    "name": "T. Rowe Price Mid-Cap Growth Fund, Inc.",
@@ -10485,7 +10485,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "RRCTX": {
    "name": "American Funds 2020 Target Date Retirement Income Fund — Class R-6",
@@ -10511,7 +10511,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RRCTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RWMGX": {
    "name": "Washington Mutual Investors Fund — R-6",
@@ -10537,7 +10537,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RWMGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRBCX": {
    "name": "T. Rowe Price Blue Chip Growth Fund, Inc.",
@@ -10565,7 +10565,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "TRFHX": {
    "name": "T. Rowe Price Retirement 2030 Fund-I Class",
@@ -10585,7 +10585,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRFHX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRHDX": {
    "name": "T. Rowe Price Retirement 2040 Fund-I Class",
@@ -10605,7 +10605,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRHDX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRJLX": {
    "name": "T. Rowe Price Retirement 2050 Fund-I Class",
@@ -10625,7 +10625,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRJLX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRLGX": {
    "name": "T. Rowe Price Large-Cap Growth Fund-I Class",
@@ -10651,7 +10651,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRLGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VEVRX": {
    "name": "Victory Sycamore Established Value Fund — Class R6",
@@ -10677,7 +10677,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VEVRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "WFPRX": {
    "name": "Allspring Special Mid Cap Value Fund — Class R6",
@@ -10703,7 +10703,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=WFPRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRLNX": {
    "name": "T. Rowe Price Retirement 2060 Fund-I Class",
@@ -10723,7 +10723,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRLNX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRIKX": {
    "name": "T. Rowe Price Retirement 2045 Fund-I Class",
@@ -10743,7 +10743,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRIKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRDBX": {
    "name": "T. Rowe Price Retirement 2020 Fund-I Class",
@@ -10763,7 +10763,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRDBX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRJMX": {
    "name": "T. Rowe Price Retirement 2055 Fund-I Class",
@@ -10783,7 +10783,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRJMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRFJX": {
    "name": "T. Rowe Price Retirement 2035 Fund-I Class",
@@ -10803,7 +10803,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRFJX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFBFX": {
    "name": "American Funds 2070 Target Date Retirement Fund — Class R-6",
@@ -10820,7 +10820,7 @@
    "returnBasis": "annualised",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TREHX": {
    "name": "T. Rowe Price Retirement 2025 Fund-I Class",
@@ -10840,7 +10840,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TREHX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TBCIX": {
    "name": "T. Rowe Price Blue Chip Growth Fund, Inc. — T. Rowe Price Blue Chip Growth Fund-I Class",
@@ -10866,7 +10866,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TBCIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RMFGX": {
    "name": "AMERICAN MUTUAL FUND — Class R-6",
@@ -10892,7 +10892,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RMFGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MFEKX": {
    "name": "MFS Growth Fund — R6",
@@ -10918,7 +10918,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MFEKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "AMDVX": {
    "name": "MID CAP VALUE FUND — R6 Class",
@@ -10944,7 +10944,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=AMDVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRMCX": {
    "name": "T. Rowe Price Mid-Cap Value Fund, Inc.",
@@ -10972,7 +10972,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "HRAUX": {
    "name": "Carillon Eagle Mid Cap Growth Fund — Class R-6",
@@ -10998,7 +10998,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=HRAUX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "ASVDX": {
    "name": "SMALL CAP VALUE FUND — R6 Class",
@@ -11024,7 +11024,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=ASVDX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "ESPRX": {
    "name": "Allspring Special Small Cap Value Fund — Class R6",
@@ -11050,7 +11050,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=ESPRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRUBX": {
    "name": "T. Rowe Price Retirement 2015 Fund-I Class",
@@ -11070,7 +11070,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRUBX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MIEIX": {
    "name": "MFS International Equity Fund — Class R6",
@@ -11096,7 +11096,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MIEIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PRVIX": {
    "name": "T. Rowe Price Small-Cap Value Fund, Inc. — T. Rowe Price Small-Cap Value Fund-I Class",
@@ -11122,7 +11122,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PRVIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRRIX": {
    "name": "T. Rowe Price Retirement Balanced Fund",
@@ -11150,7 +11150,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "TRMOX": {
    "name": "T. Rowe Price Retirement 2065 Fund-I Class",
@@ -11170,7 +11170,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRMOX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRPUX": {
    "name": "T. Rowe Price Retirement 2010 Fund-I Class",
@@ -11190,7 +11190,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRPUX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RWIGX": {
    "name": "CAPITAL WORLD GROWTH & INCOME FUND — Class R-6",
@@ -11216,7 +11216,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RWIGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "ANODX": {
    "name": "SMALL CAP GROWTH FUND — R6 Class",
@@ -11242,7 +11242,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=ANODX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FRCSX": {
    "name": "FRANKLIN SMALL CAP VALUE FUND — Class R6",
@@ -11268,7 +11268,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FRCSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFISX": {
    "name": "INTERNATIONAL SMALL COMPANY PORTFOLIO - INSTITUTIONAL CLASS",
@@ -11294,7 +11294,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFISX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "AASRX": {
    "name": "American Beacon Small Cap Value Fund — R6 Class",
@@ -11317,7 +11317,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=AASRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLYIX": {
    "name": "Nuveen Lifecycle Index 2035 Fund — Class R6",
@@ -11343,7 +11343,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLYIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLZIX": {
    "name": "Nuveen Lifecycle Index 2040 Fund — Class R6",
@@ -11369,7 +11369,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLZIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLXIX": {
    "name": "Nuveen Lifecycle Index 2045 Fund — Class R6",
@@ -11397,7 +11397,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "TLHIX": {
    "name": "Nuveen Lifecycle Index 2030 Fund — Class R6",
@@ -11423,7 +11423,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLHIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TTIIX": {
    "name": "Nuveen Lifecycle Index 2055 Fund — Class R6",
@@ -11449,7 +11449,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TTIIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JHBSX": {
    "name": "John Hancock Bond Fund — Class R6",
@@ -11475,7 +11475,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JHBSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RPTIX": {
    "name": "T. Rowe Price Mid-Cap Growth Fund, Inc. — T. Rowe Price Mid-Cap Growth Fund-I Class",
@@ -11501,7 +11501,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RPTIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLLIX": {
    "name": "Nuveen Lifecycle Index 2050 Fund — Class R6",
@@ -11529,7 +11529,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "UBVFX": {
    "name": "Undiscovered Managers Behavioral Value Fund — Class R6",
@@ -11555,7 +11555,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=UBVFX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLQIX": {
    "name": "Nuveen Lifecycle Index 2025 Fund — Class R6",
@@ -11581,7 +11581,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLQIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TVIIX": {
    "name": "Nuveen Lifecycle Index 2060 Fund — Class R6",
@@ -11607,7 +11607,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TVIIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFIVX": {
    "name": "DFA INTERNATIONAL VALUE PORTFOLIO- INSTITUTIONAL CLASS",
@@ -11633,7 +11633,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFIVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JVMRX": {
    "name": "John Hancock Disciplined Value Mid Cap Fund — Class R6",
@@ -11659,7 +11659,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JVMRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PRWCX": {
    "name": "T. Rowe Price Capital Appreciation Fund",
@@ -11687,7 +11687,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PCSMX": {
    "name": "SmallCap Growth Fund I — R-6",
@@ -11713,7 +11713,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PCSMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLWIX": {
    "name": "Nuveen Lifecycle Index 2020 Fund — Class R6",
@@ -11739,7 +11739,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLWIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRAJX": {
    "name": "T. Rowe Price Retirement 2005 Fund-I Class",
@@ -11759,7 +11759,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRAJX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TFITX": {
    "name": "Nuveen Lifecycle Index 2065 Fund — Class R6",
@@ -11782,7 +11782,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TFITX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JGSMX": {
    "name": "JPMorgan Small Cap Growth Fund — Class R6",
@@ -11808,7 +11808,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JGSMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFCEX": {
    "name": "Emerging Markets Core Equity 2 Portfolio — Institutional Class",
@@ -11834,7 +11834,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFCEX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RLLGX": {
    "name": "SMALLCAP WORLD FUND INC — Class R-6",
@@ -11860,7 +11860,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RLLGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VGINX": {
    "name": "JPMorgan U.S. Value Fund — Class R6",
@@ -11886,7 +11886,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VGINX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TROSX": {
    "name": "T. Rowe Price Overseas Stock Fund",
@@ -11914,7 +11914,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "DFLVX": {
    "name": "U.S. LARGE CAP VALUE PORTFOLIO - INSTITUTIONAL CLASS",
@@ -11940,7 +11940,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFLVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "APHKX": {
    "name": "Artisan International Value Fund — Institutional Shares",
@@ -11966,7 +11966,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=APHKX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "AVFIX": {
    "name": "American Beacon Small Cap Value Fund — R5 Class",
@@ -11994,7 +11994,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "CSZIX": {
    "name": "Cohen & Steers Real Estate Securities Fund — Class Z",
@@ -12020,7 +12020,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=CSZIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFEMX": {
    "name": "EMERGING MARKETS PORTFOLIO - INSTITUTIONAL CLASS",
@@ -12046,7 +12046,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFEMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFEVX": {
    "name": "EMERGING MARKETS VALUE PORTFOLIO - INSTITUTIONAL CLASS",
@@ -12072,7 +12072,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFEVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DGEIX": {
    "name": "GLOBAL EQUITY PORTFOLIO - INSTITUTIONAL CLASS",
@@ -12098,7 +12098,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DGEIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FSMLX": {
    "name": "FRANKLIN SMALL CAP GROWTH FUND — Class R6",
@@ -12124,7 +12124,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FSMLX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "FTIEX": {
    "name": "Fidelity Total International Equity Fund",
@@ -12153,7 +12153,7 @@
    "r10ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/315910299",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "HGXVX": {
    "name": "Hartford Global Impact Fund — Class R6",
@@ -12176,7 +12176,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=HGXVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "IHOVX": {
    "name": "THE HARTFORD INTERNATIONAL OPPORTUNITIES FUND — Class R6",
@@ -12202,7 +12202,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=IHOVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "IIBZX": {
    "name": "Voya Intermediate Bond Fund — Class R6",
@@ -12228,7 +12228,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=IIBZX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JDVWX": {
    "name": "John Hancock Disciplined Value Fund — Class R6",
@@ -12254,7 +12254,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JDVWX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MEFZX": {
    "name": "MassMutual Mid Cap Growth Fund — Class I",
@@ -12280,7 +12280,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MEFZX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "NDVVX": {
    "name": "MFS New Discovery Value Fund — R6",
@@ -12306,7 +12306,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=NDVVX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "OAKIX": {
    "name": "Oakmark International Fund — Investor Class",
@@ -12334,7 +12334,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "OTCFX": {
    "name": "T. Rowe Price Small-Cap Stock Fund, Inc.",
@@ -12362,7 +12362,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PAAIX": {
    "name": "PIMCO All Asset Fund — Institutional",
@@ -12388,7 +12388,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PAAIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PDGIX": {
    "name": "T. Rowe Price Dividend Growth Fund, Inc. — T. Rowe Price Dividend Growth Fund-I Class",
@@ -12414,7 +12414,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PDGIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PFRSX": {
    "name": "Real Estate Securities Fund — R-6",
@@ -12440,7 +12440,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PFRSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PHIYX": {
    "name": "PIMCO High Yield Fund — Institutional",
@@ -12466,7 +12466,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PHIYX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PIRMX": {
    "name": "PIMCO Inflation Response Multi-Asset Fund — Institutional",
@@ -12492,7 +12492,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PIRMX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PMJIX": {
    "name": "PIMCO RAE US Small Fund — Institutional Class",
@@ -12518,7 +12518,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PMJIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PRBLX": {
    "name": "Parnassus Core Equity Fund — Investor Shares",
@@ -12546,7 +12546,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PRDGX": {
    "name": "T. Rowe Price Dividend Growth Fund, Inc.",
@@ -12574,7 +12574,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PRHSX": {
    "name": "T. Rowe Price Health Sciences Fund, Inc.",
@@ -12602,7 +12602,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PRILX": {
    "name": "Parnassus Core Equity Fund — Institutional Shares",
@@ -12630,7 +12630,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PRSVX": {
    "name": "T. Rowe Price Small-Cap Value Fund, Inc.",
@@ -12658,7 +12658,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PRWAX": {
    "name": "T. Rowe Price All-Cap Opportunities Fund",
@@ -12686,7 +12686,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "RCWGX": {
    "name": "Capital World Bond Fund — Class R-6",
@@ -12712,7 +12712,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RCWGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RFNGX": {
    "name": "AMERICAN FUNDS FUNDAMENTAL INVESTORS — Class R-6",
@@ -12738,7 +12738,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RFNGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RGVGX": {
    "name": "U.S. Government Securities Fund — Class R-6",
@@ -12764,7 +12764,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RGVGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RILFX": {
    "name": "AMERICAN FUNDS INFLATION LINKED BOND FUND — Class R-6",
@@ -12790,7 +12790,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RILFX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RITGX": {
    "name": "AMERICAN HIGH INCOME TRUST — Class R-6",
@@ -12816,7 +12816,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RITGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "SWISX": {
    "name": "Schwab International Index Fund",
@@ -12844,7 +12844,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "SWTSX": {
    "name": "Schwab Total Stock Market Index Fund",
@@ -12872,7 +12872,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "TCOIX": {
    "name": "Nuveen Lifecycle 2040 Fund — Class R6",
@@ -12898,7 +12898,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TCOIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TCRIX": {
    "name": "Nuveen Lifecycle 2030 Fund — Class R6",
@@ -12924,7 +12924,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TCRIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TCWIX": {
    "name": "Nuveen Lifecycle 2020 Fund — Class R6",
@@ -12950,7 +12950,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TCWIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TCYIX": {
    "name": "Nuveen Lifecycle 2025 Fund — Class R6",
@@ -12976,7 +12976,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TCYIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TFTIX": {
    "name": "Nuveen Lifecycle 2050 Fund — Class R6",
@@ -13002,7 +13002,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TFTIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLFIX": {
    "name": "Nuveen Lifecycle Index 2015 Fund — Class R6",
@@ -13028,7 +13028,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLFIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLTIX": {
    "name": "Nuveen Lifecycle Index 2010 Fund — Class R6",
@@ -13054,7 +13054,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLTIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TLXNX": {
    "name": "Nuveen Lifecycle 2060 Fund — Class R6",
@@ -13080,7 +13080,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TLXNX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRMIX": {
    "name": "T. Rowe Price Mid-Cap Value Fund, Inc. — T. Rowe Price Mid-Cap Value Fund-I Class",
@@ -13106,7 +13106,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRMIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TROIX": {
    "name": "T. Rowe Price Overseas Stock Fund-I Class",
@@ -13132,7 +13132,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TROIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRSSX": {
    "name": "T. Rowe Price Institutional Small-Cap Stock Fund",
@@ -13158,7 +13158,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRSSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TTFIX": {
    "name": "Nuveen Lifecycle 2045 Fund — Class R6",
@@ -13184,7 +13184,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TTFIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TTRIX": {
    "name": "Nuveen Lifecycle 2055 Fund — Class R6",
@@ -13212,7 +13212,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "VCGEX": {
    "name": "Emerging Economies Fund",
@@ -13238,7 +13238,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VCGEX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TCNIX": {
    "name": "Nuveen Lifecycle 2015 Fund — Class R6",
@@ -13265,7 +13265,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TCNIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TCTIX": {
    "name": "Nuveen Lifecycle 2010 Fund — Class R6",
@@ -13292,7 +13292,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TCTIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TCIIX": {
    "name": "Nuveen Lifecycle 2035 Fund — Class R6",
@@ -13319,7 +13319,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TCIIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TRJWX": {
    "name": "T. Rowe Price Retirement Balanced Fund-I Class",
@@ -13340,7 +13340,7 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TRJWX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TSFTX": {
    "name": "Nuveen Lifecycle 2065 Fund — Class R6",
@@ -13364,7 +13364,7 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=TSFTX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JNYAX": {
    "name": "JPMorgan SmartRetirement* Blend 2050 Fund — Class R6",
@@ -14510,7 +14510,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PRNHX": {
    "name": "T. Rowe Price New Horizons Fund, Inc.",
@@ -14538,7 +14538,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "NRGSX": {
    "name": "Neuberger Genesis Fund — Class R6",
@@ -14564,7 +14564,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=NRGSX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PRFDX": {
    "name": "T. Rowe Price Equity Income Fund",
@@ -14592,7 +14592,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "FUFRX": {
    "name": "FRANKLIN UTILITIES FUND — Class R6",
@@ -14618,7 +14618,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FUFRX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "RIRGX": {
    "name": "Capital Income Builder — Class R-6",
@@ -14644,7 +14644,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RIRGX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JEMWX": {
    "name": "JPMorgan Emerging Markets Equity Fund — Class R6",
@@ -14670,7 +14670,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JEMWX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "JSVUX": {
    "name": "JPMorgan Small Cap Value Fund — Class R6",
@@ -14696,7 +14696,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=JSVUX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "MVCHX": {
    "name": "MFS Mid Cap Value Fund — R3",
@@ -14722,7 +14722,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MVCHX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "DFVEX": {
    "name": "U.S. VECTOR EQUITY PORTFOLIO - INSTITUTIONAL CLASS",
@@ -14748,7 +14748,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DFVEX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "PHYFX": {
    "name": "High Yield Fund — R-6",
@@ -14774,7 +14774,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PHYFX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "OGGYX": {
    "name": "JPMorgan Government Bond Fund — Class R6",
@@ -14800,7 +14800,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=OGGYX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "TILIX": {
    "name": "Nuveen Large Cap Growth Index Fund — Class R6",
@@ -14828,7 +14828,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "PRGFX": {
    "name": "T. Rowe Price Growth Stock Fund, Inc.",
@@ -14856,7 +14856,7 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener).",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "TSBIX": {
    "name": "Nuveen Core Impact Bond Fund — Class R6",
@@ -16438,7 +16438,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PHYQX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "ERASX": {
    "name": "Eaton Vance Atlanta Capital SMID-Cap Fund Class R6",
@@ -92425,7 +92425,7 @@
    "r5ySource": "https://fundresearch.fidelity.com/mutual-funds/summary/316345834",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 3
+   "filedNames": 4
   },
   "HISVX": {
    "name": "Harbor Small Cap Value Fund Investor Class",
@@ -237544,7 +237544,7 @@
    "updated": "2026-12-22",
    "matchGrade": "subset",
    "matchWhy": "sole registered class",
-   "filedNames": 39,
+   "filedNames": 40,
    "er": 0.39,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=CGGG",
@@ -247148,13 +247148,13 @@
   },
   "BKLC": {
    "name": "BNY Mellon US Large Cap Core Equity ETF",
-   "updated": "2026-12-16",
+   "updated": "2026-12-22",
    "er": 0,
-   "erAsOf": "2026-02-27",
-   "erSource": "https://fundresearch.fidelity.com/mutual-funds/summary/09661T107",
-   "ytd": 10.01,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1493580/000094040026038310/0000940400-26-038310-index.htm",
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=BKLC",
+   "ytd": 8.39,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=BKLC",
    "r1y": 11.68,
    "r1yAsOf": "2026-10-31",
    "r3y": 23.7,
@@ -247164,7 +247164,10 @@
    "returnBasis": "annualised",
    "inception": "2020-04-07",
    "source": "https://fundresearch.fidelity.com/mutual-funds/summary/09661T107",
-   "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF."
+   "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF.",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1
   },
   "FDL": {
    "name": "First Trust Morningstar Dividend Leaders Index Fund",
@@ -262926,13 +262929,13 @@
   },
   "EFAV": {
    "name": "iShares MSCI EAFE Min Vol Factor ETF",
-   "updated": "2026-12-16",
+   "updated": "2026-12-22",
    "er": 0.21,
    "erAsOf": "2026-11-23",
    "erSource": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526472414/0001193125-26-472414-index.htm",
-   "ytd": 9.73,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1100663/000100472626008858/0001004726-26-008858-index.htm",
+   "ytd": 12.02,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=EFAV",
    "r1y": 17.72,
    "r1yAsOf": "2026-10-31",
    "r3y": 18.32,
@@ -262944,7 +262947,10 @@
    "returnBasis": "annualised",
    "inception": "2011-10-18",
    "source": "https://fundresearch.fidelity.com/mutual-funds/summary/46429B689",
-   "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF."
+   "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF.",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1
   },
   "NVIR": {
    "name": "Horizon Kinetics Energy Remediation ETF",
@@ -266997,10 +267003,10 @@
   },
   "FHLC": {
    "name": "Fidelity MSCI Health Care Index ETF",
-   "updated": "2026-12-16",
+   "updated": "2026-12-22",
    "er": 0.084,
-   "erAsOf": "2025-11-29",
-   "erSource": "https://fundresearch.fidelity.com/mutual-funds/summary/316092600",
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FHLC",
    "r1y": 28.93,
    "r1yAsOf": "2026-10-31",
    "r3y": 16.66,
@@ -267013,9 +267019,12 @@
    "inception": "2013-10-21",
    "source": "https://fundresearch.fidelity.com/mutual-funds/summary/316092600",
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF.",
-   "ytd": 6.78,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/945908/000141036826097243/0001410368-26-097243-index.htm"
+   "ytd": 19.68,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FHLC",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1
   },
   "BAPR": {
    "name": "Innovator U.S. Equity Buffer ETF&trade; - April",
@@ -289922,14 +289931,14 @@
    "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF."
   },
   "TDTT": {
-   "name": "Northern Trust iBoxx 3-Year Target Duration TIPS ETF",
-   "updated": "2026-12-16",
+   "name": "FlexShares iBoxx 3-Year Target Duration TIPS Index Fund",
+   "updated": "2026-12-22",
    "er": 0.18,
    "erAsOf": "2026-08-14",
    "erSource": "https://www.sec.gov/Archives/edgar/data/1491978/000119312526352141/0001193125-26-352141-index.htm",
-   "ytd": 1.52,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1491978/000207169126023453/0002071691-26-023453-index.htm",
+   "ytd": 1.22,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=TDTT",
    "r1y": 2.06,
    "r1yAsOf": "2026-10-31",
    "r3y": 5.08,
@@ -289941,7 +289950,10 @@
    "returnBasis": "annualised",
    "inception": "2011-09-19",
    "source": "https://fundresearch.fidelity.com/mutual-funds/summary/33939L506",
-   "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF."
+   "note": "Read from POST /fund-screener/api/search/v1/funds (Fidelity screener), investmentTypeCode ETF.",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1
   },
   "PFFD": {
    "name": "Global X U.S. Preferred ETF",
@@ -338783,7 +338795,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VBTIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VSCIX": {
    "name": "Vanguard Small-Cap Index Fund — Institutional Shares",
@@ -338809,7 +338821,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VSCIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VMCIX": {
    "name": "Vanguard Mid-Cap Index Fund — Institutional Shares",
@@ -338835,7 +338847,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VMCIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VTSNX": {
    "name": "Vanguard Total International Stock Index Fund — Institutional Shares",
@@ -338861,7 +338873,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VTSNX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "VIEIX": {
    "name": "Vanguard Extended Market Index Fund — Institutional Shares",
@@ -338887,7 +338899,7 @@
    "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VIEIX",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 1
+   "filedNames": 2
   },
   "OANIX": {
    "name": "Oakmark International Fund — Institutional Class",
@@ -338920,7 +338932,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.39,
    "erAsOf": "2025-12-23",
    "erSource": "https://www.sec.gov/Archives/edgar/data/929523/000119312525330752/0001193125-25-330752-index.htm",
@@ -338946,7 +338958,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.02,
    "erAsOf": "2026-04-28",
    "erSource": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000059/0000923202-26-000059-index.htm",
@@ -338972,7 +338984,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.05,
    "erAsOf": "2026-02-27",
    "erSource": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/0001193125-26-077485-index.htm",
@@ -338998,7 +339010,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.54,
    "erAsOf": "2025-12-23",
    "erSource": "https://www.sec.gov/Archives/edgar/data/793159/000119312525330745/0001193125-25-330745-index.htm",
@@ -339024,7 +339036,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.32,
    "erAsOf": "2026-01-28",
    "erSource": "https://www.sec.gov/Archives/edgar/data/932471/000119312526024961/0001193125-26-024961-index.htm",
@@ -339818,7 +339830,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.82,
    "erAsOf": "2026-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=REREX",
@@ -355464,7 +355476,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.41,
    "erAsOf": "2026-04-22",
    "erSource": "https://www.sec.gov/Archives/edgar/data/29440/000119312526169303/0001193125-26-169303-index.htm",
@@ -355484,7 +355496,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.33,
    "erAsOf": "2026-04-22",
    "erSource": "https://www.sec.gov/Archives/edgar/data/29440/000119312526169303/0001193125-26-169303-index.htm",
@@ -355504,7 +355516,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.51,
    "erAsOf": "2026-04-22",
    "erSource": "https://www.sec.gov/Archives/edgar/data/29440/000119312526169303/0001193125-26-169303-index.htm",
@@ -387239,7 +387251,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 1.09,
    "erAsOf": "2025-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=OWLSX",
@@ -387265,7 +387277,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 1.13,
    "erAsOf": "2025-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=OWSMX",
@@ -387291,7 +387303,7 @@
    "updated": "2026-12-22",
    "matchGrade": "exact",
    "matchWhy": "named on the command line",
-   "filedNames": 2,
+   "filedNames": 3,
    "er": 0.91,
    "erAsOf": "2025-11-30",
    "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=OWCIX",
@@ -407846,12 +407858,12 @@
   },
   "DCPYX": {
    "name": "BNY Mellon Core Plus Fund — Class Y",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000195447&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": -0.3,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1635295/000094040026038294/0000940400-26-038294-index.htm",
+   "ytd": -0.76,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DCPYX",
    "r1y": -0.93,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DCPYX",
@@ -407864,7 +407876,13 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DCPYX",
    "r10y": 2.53,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DCPYX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DCPYX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.4,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DCPYX"
   },
   "GTCEX": {
    "name": "Strategic Equity Portfolio",
@@ -407877,12 +407895,12 @@
   },
   "MQLJX": {
    "name": "MFS Limited Maturity Fund — R4",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000006746&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 1.3,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/63075/000207169126023471/0002071691-26-023471-index.htm",
+   "ytd": 1.85,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=MQLJX",
    "r1y": 2.08,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MQLJX",
@@ -407895,16 +407913,22 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MQLJX",
    "r10y": 2.69,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MQLJX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=MQLJX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.42,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=MQLJX"
   },
   "FHKAX": {
    "name": "Fidelity China Region Fund — Fidelity Advisor China Region Fund: Class A",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000064261&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 27.87,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/744822/000003540226006128/0000035402-26-006128-index.htm",
+   "ytd": 7.52,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FHKAX",
    "r1y": 17.18,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FHKAX",
@@ -407917,7 +407941,13 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FHKAX",
    "r10y": 11.8,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FHKAX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FHKAX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 1.17,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FHKAX"
   },
   "DLHRX": {
    "name": "BNY Mellon High Yield Fund — Class I",
@@ -407977,12 +408007,12 @@
   },
   "EQIIX": {
    "name": "Allspring Emerging Markets Equity Advantage Fund — Institutional Class",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000114592&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 19.97,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1081400/000141036826097443/0001410368-26-097443-index.htm",
+   "ytd": 12.09,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=EQIIX",
    "r1y": 15.25,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=EQIIX",
@@ -407995,16 +408025,22 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=EQIIX",
    "r10y": 7.81,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=EQIIX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=EQIIX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 1.11,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=EQIIX"
   },
   "DVRJX": {
    "name": "MFS Global Alternative Strategy Fund — R3",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000054217&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 2.53,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/764719/000207169126023474/0002071691-26-023474-index.htm",
+   "ytd": 4.15,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DVRJX",
    "r1y": 4.67,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DVRJX",
@@ -408017,7 +408053,13 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DVRJX",
    "r10y": 5.29,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DVRJX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=DVRJX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 1.3,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=DVRJX"
   },
   "WESJX": {
    "name": "William Blair Emerging Markets Small Cap Growth Fund — Class R6",
@@ -408049,12 +408091,12 @@
   },
   "RGNAX": {
    "name": "American Funds Growth and Income Portfolio — Class R-1",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000111710&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 7.86,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1537151/000119312526404877/0001193125-26-404877-index.htm",
+   "ytd": 4.26,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=RGNAX",
    "r1y": 4.35,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RGNAX",
@@ -408067,7 +408109,13 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RGNAX",
    "r10y": 9.45,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RGNAX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=RGNAX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 1.42,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=RGNAX"
   },
   "ASIJX": {
    "name": "MULTISECTOR INCOME FUND — R5 Class",
@@ -408180,12 +408228,12 @@
   },
   "NWWJX": {
    "name": "Nationwide Investor Destinations Moderate Fund — Institutional Service Class",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000137832&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 7.65,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1048702/000207169126021650/0002071691-26-021650-index.htm",
+   "ytd": 4.93,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=NWWJX",
    "er": 0.62,
    "erAsOf": "2026-02-19",
    "erSource": "https://www.sec.gov/Archives/edgar/data/1048702/000119312526059582/0001193125-26-059582-index.htm",
@@ -408201,7 +408249,10 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=NWWJX",
    "r10y": 7.47,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=NWWJX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=NWWJX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1
   },
   "SAMKX": {
    "name": "SA U.S. Core Market Fund",
@@ -408345,12 +408396,12 @@
   },
   "FIQJX": {
    "name": "Fidelity International Small Cap Opportunities Fund — Fidelity Advisor International Small Cap Opportunities Fund: Class Z",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000205031&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 5.53,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/744822/000003540226006197/0000035402-26-006197-index.htm",
+   "ytd": 0.46,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FIQJX",
    "r1y": 2.59,
    "r1yAsOf": "2026-11-30",
    "r1ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FIQJX",
@@ -408360,7 +408411,13 @@
    "r3ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FIQJX",
    "r5y": 2.58,
    "r5yAsOf": "2026-11-30",
-   "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FIQJX"
+   "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=FIQJX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.88,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=FIQJX"
   },
   "DHSIX": {
    "name": "Diamond Hill Small Cap Fund Class I",
@@ -408526,12 +408583,12 @@
   },
   "VWIUX": {
    "name": "Vanguard Intermediate-Term Tax-Exempt Fund — Admiral Shares",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000007954&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 0.21,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/225997/000022599726000377/0000225997-26-000377-index.htm",
+   "ytd": 0.52,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=VWIUX",
    "er": 0.09,
    "erAsOf": "2026-02-27",
    "erSource": "https://www.sec.gov/Archives/edgar/data/225997/000119312526077486/0001193125-26-077486-index.htm",
@@ -408547,7 +408604,10 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWIUX",
    "r10y": 2.59,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWIUX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=VWIUX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1
   },
   "JTLAX": {
    "name": "Multimanager Lifestyle Aggressive Portfolio — CLASS R5",
@@ -408682,12 +408742,12 @@
   },
   "PJIQX": {
    "name": "PGIM JENNISON GLOBAL EQUITY INCOME FUND — Class R6",
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=C000095829&type=&dateb=&owner=include&count=40",
    "note": "Created from SEC data (N-PORT / prospectus Risk/Return) for a ticker the page already prints; name from the SEC registry.",
-   "ytd": 16.77,
-   "ytdAsOf": "2026-07-31",
-   "ytdSource": "https://www.sec.gov/Archives/edgar/data/1035018/000094040026038885/0000940400-26-038885-index.htm",
+   "ytd": 12.62,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=PJIQX",
    "er": 0.8,
    "erAsOf": "2025-12-22",
    "erSource": "https://www.sec.gov/Archives/edgar/data/1035018/000119312525328925/0001193125-25-328925-index.htm",
@@ -408703,7 +408763,10 @@
    "r5ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PJIQX",
    "r10y": 10.66,
    "r10yAsOf": "2026-11-30",
-   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PJIQX"
+   "r10ySource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/performance.asp?symbol=PJIQX",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1
   },
   "FIVFX": {
    "name": "Fidelity International Capital Appreciation Fund",
