@@ -4,10 +4,10 @@
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
   "MEIKX": {
-   "rows": 493,
-   "readers": 648424,
-   "plans": 471,
-   "sourceName": "MFS Value Fund Class R6",
+   "rows": 492,
+   "readers": 648297,
+   "plans": 470,
+   "sourceName": "MFS Value Fund — R6",
    "filed": [
     {
      "n": 75,
@@ -25,7 +25,7 @@
    "rows": 77,
    "readers": 346532,
    "plans": 77,
-   "sourceName": "Vanguard Wellington Fund Admiral Shares",
+   "sourceName": "VANGUARD WELLINGTON FUND — Admiral Shares",
    "filed": [
     {
      "n": 52,
@@ -76,9 +76,9 @@
    ]
   },
   "MWTIX": {
-   "rows": 37,
-   "readers": 206784,
-   "plans": 37,
+   "rows": 38,
+   "readers": 207586,
+   "plans": 38,
    "sourceName": "TCW METWEST TOTAL RETURN BOND FUND — Class I",
    "filed": [
     {
@@ -147,24 +147,6 @@
     }
    ]
   },
-  "VTIAX": {
-   "rows": 50,
-   "readers": 159827,
-   "plans": 50,
-   "sourceName": "Vanguard Total International Stock Index Fund — Admiral Shares",
-   "filed": [
-    {
-     "n": 6,
-     "cls": "inst",
-     "name": "Institutional Shares Vanguard Total International Stock Index"
-    },
-    {
-     "n": 3,
-     "cls": "investor",
-     "name": "Vanguard Total International Stock Index Fund Investor Shares"
-    }
-   ]
-  },
   "VFIAX": {
    "rows": 116,
    "readers": 155697,
@@ -183,10 +165,28 @@
     }
    ]
   },
+  "VTIAX": {
+   "rows": 49,
+   "readers": 148196,
+   "plans": 49,
+   "sourceName": "Vanguard Total International Stock Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 6,
+     "cls": "inst",
+     "name": "Institutional Shares Vanguard Total International Stock Index"
+    },
+    {
+     "n": 3,
+     "cls": "investor",
+     "name": "Vanguard Total International Stock Index Fund Investor Shares"
+    }
+   ]
+  },
   "WFSPX": {
-   "rows": 204,
-   "readers": 130747,
-   "plans": 200,
+   "rows": 203,
+   "readers": 129885,
+   "plans": 199,
    "sourceName": "iShares S&P 500 Index Fund Class K",
    "filed": [
     {
@@ -203,7 +203,7 @@
   },
   "OIEJX": {
    "rows": 60,
-   "readers": 116405,
+   "readers": 116399,
    "plans": 60,
    "sourceName": "JPMorgan Equity Income Fund Class R6",
    "filed": [
@@ -313,7 +313,7 @@
    "rows": 32,
    "readers": 54331,
    "plans": 32,
-   "sourceName": "Vanguard International Growth Fund Admiral Shares",
+   "sourceName": "Vanguard International Growth Fund — Admiral Shares",
    "filed": [
     {
      "n": 32,
@@ -384,6 +384,24 @@
     }
    ]
   },
+  "PFGKX": {
+   "rows": 35,
+   "readers": 38634,
+   "plans": 35,
+   "sourceName": "Pioneer Fundamental Growth Fund: Class K",
+   "filed": [
+    {
+     "n": 21,
+     "cls": "r6",
+     "name": "Victory Pioneer Fundamental Growth R6"
+    },
+    {
+     "n": 3,
+     "cls": "r6",
+     "name": "Victory Pioneer Fundamental Growth Fund Class R6"
+    }
+   ]
+  },
   "VASGX": {
    "rows": 43,
    "readers": 36040,
@@ -399,24 +417,6 @@
      "n": 6,
      "cls": "inst",
      "name": "Vanguard Life Strategy Growth FD I"
-    }
-   ]
-  },
-  "PFGKX": {
-   "rows": 33,
-   "readers": 35858,
-   "plans": 33,
-   "sourceName": "Pioneer Fundamental Growth Fund: Class K",
-   "filed": [
-    {
-     "n": 21,
-     "cls": "r6",
-     "name": "Victory Pioneer Fundamental Growth R6"
-    },
-    {
-     "n": 3,
-     "cls": "r6",
-     "name": "Victory Pioneer Fundamental Growth Fund Class R6"
     }
    ]
   },
@@ -460,7 +460,7 @@
    "rows": 3,
    "readers": 25468,
    "plans": 3,
-   "sourceName": "PGIM High Yield Fund- Class R6",
+   "sourceName": "PGIM HIGH YIELD FUND — Class R6",
    "filed": [
     {
      "n": 3,
@@ -531,28 +531,10 @@
     }
    ]
   },
-  "BCOIX": {
-   "rows": 28,
-   "readers": 19582,
-   "plans": 28,
-   "sourceName": "Baird Core Plus Bond Fund — Institutional",
-   "filed": [
-    {
-     "n": 10,
-     "cls": "investor",
-     "name": "Baird Core Plus Bond Fund Class Investor"
-    },
-    {
-     "n": 2,
-     "cls": "investor",
-     "name": "Baird Core Plus Bond Fund - Investor Class"
-    }
-   ]
-  },
   "NWKDX": {
-   "rows": 9,
-   "readers": 18864,
-   "plans": 9,
+   "rows": 8,
+   "readers": 18678,
+   "plans": 8,
    "sourceName": "Nationwide Geneva Small Cap Growth Fund — Institutional Service Class",
    "filed": [
     {
@@ -643,7 +625,7 @@
    "rows": 2,
    "readers": 16691,
    "plans": 2,
-   "sourceName": "T. Rowe Price Retirement 2015 Fund I Class",
+   "sourceName": "T. Rowe Price Retirement 2015 Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -796,6 +778,24 @@
     }
    ]
   },
+  "BCOIX": {
+   "rows": 26,
+   "readers": 12310,
+   "plans": 26,
+   "sourceName": "Baird Core Plus Bond Fund — Institutional",
+   "filed": [
+    {
+     "n": 8,
+     "cls": "investor",
+     "name": "Baird Core Plus Bond Fund Class Investor"
+    },
+    {
+     "n": 2,
+     "cls": "investor",
+     "name": "Baird Core Plus Bond Fund - Investor Class"
+    }
+   ]
+  },
   "FLIFX": {
    "rows": 1,
    "readers": 11710,
@@ -893,7 +893,7 @@
    "rows": 2,
    "readers": 10227,
    "plans": 2,
-   "sourceName": "Nuveen Lifecycle Index 2030 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2030 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -911,7 +911,7 @@
    "rows": 2,
    "readers": 10227,
    "plans": 2,
-   "sourceName": "Nuveen Lifecycle Index 2025 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2025 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -929,7 +929,7 @@
    "rows": 2,
    "readers": 10227,
    "plans": 2,
-   "sourceName": "Nuveen Lifecycle Index 2020 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2020 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -1014,7 +1014,7 @@
    "rows": 2,
    "readers": 8220,
    "plans": 2,
-   "sourceName": "Nuveen Lifecycle Index 2055 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2055 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -1032,7 +1032,7 @@
    "rows": 2,
    "readers": 8220,
    "plans": 2,
-   "sourceName": "Nuveen Lifecycle Index 2060 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2060 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -1050,7 +1050,7 @@
    "rows": 2,
    "readers": 8220,
    "plans": 2,
-   "sourceName": "Nuveen Lifecycle Index 2035 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2035 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -1524,7 +1524,7 @@
    "rows": 1,
    "readers": 1634,
    "plans": 1,
-   "sourceName": "T. Rowe Price Retirement 2055 Fund I Class",
+   "sourceName": "T. Rowe Price Retirement 2055 Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -1537,7 +1537,7 @@
    "rows": 1,
    "readers": 1634,
    "plans": 1,
-   "sourceName": "T. Rowe Price Retirement 2020 Fund I Class",
+   "sourceName": "T. Rowe Price Retirement 2020 Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -2254,7 +2254,7 @@
    "rows": 1,
    "readers": 621,
    "plans": 1,
-   "sourceName": "JPMorgan Core Bond Fund Class R6",
+   "sourceName": "JPMorgan Core Bond Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -2345,7 +2345,7 @@
    "rows": 1,
    "readers": 446,
    "plans": 1,
-   "sourceName": "T. Rowe Price Retirement 2030 Fund I Class",
+   "sourceName": "T. Rowe Price Retirement 2030 Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -2358,7 +2358,7 @@
    "rows": 1,
    "readers": 446,
    "plans": 1,
-   "sourceName": "T. Rowe Price Retirement 2045 Fund I Class",
+   "sourceName": "T. Rowe Price Retirement 2045 Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -2397,7 +2397,7 @@
    "rows": 1,
    "readers": 402,
    "plans": 1,
-   "sourceName": "JPMorgan Core Plus Bond Fund Class R6",
+   "sourceName": "JPMorgan Core Plus Bond Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -2436,7 +2436,7 @@
    "rows": 2,
    "readers": 379,
    "plans": 2,
-   "sourceName": "Vanguard FTSE Social Index Fund Admiral Shares",
+   "sourceName": "Vanguard FTSE Social Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -2563,7 +2563,7 @@
    "rows": 1,
    "readers": 300,
    "plans": 1,
-   "sourceName": "Nuveen Lifecycle Index 2040 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2040 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -2711,7 +2711,7 @@
    "rows": 1,
    "readers": 260,
    "plans": 1,
-   "sourceName": "T. Rowe Price Retirement 2035 Fund I Class",
+   "sourceName": "T. Rowe Price Retirement 2035 Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -2932,7 +2932,7 @@
    "rows": 1,
    "readers": 183,
    "plans": 1,
-   "sourceName": "T. Rowe Price Retirement 2005 Fund I Class",
+   "sourceName": "T. Rowe Price Retirement 2005 Fund-I Class",
    "filed": [
     {
      "n": 1,
@@ -3166,7 +3166,7 @@
    "rows": 1,
    "readers": 135,
    "plans": 1,
-   "sourceName": "MFS International Growth Fund Class R6",
+   "sourceName": "MFS International Growth Fund — R6",
    "filed": [
     {
      "n": 1,
