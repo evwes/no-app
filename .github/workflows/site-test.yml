@@ -41,6 +41,11 @@ on:
             "scripts/schd-join-test.mjs", "scripts/schd-join-size.mjs",
             # the comparable guard: which SEC comparables name the wrong class/fund
             "scripts/lib-comparable-guard.mjs", "scripts/comparable-guard-test.mjs",
+            # the page-vs-filing check's CONTROLS (the full walk is its own daily
+            # workflow). It slices CLASS_HINTS from match-sec-tickers.mjs and
+            # RK_BRANDS from build-data.mjs and reads the SEC registry, so all
+            # three can break a control and are listed here.
+            "scripts/page-filing-check.mjs", "scripts/build-data.mjs", "sec-funds.json",
             # the Schedule D row-name join: its gate and its differential
             "scripts/schd-rowname-test.mjs", "scripts/schd-name-diff.mjs",
             # the RSI eval: golden set, cached texts, harness, baseline
@@ -604,6 +609,13 @@ jobs:
       # the symbol's, a descriptor-only registry series, AF's Growth Portfolio.
       - name: A comparable symbol is refused where it names another class or fund
         run: node scripts/comparable-guard-test.mjs
+      # THE PAGE-VS-FILING CHECK'S CONTROLS (2026-12-22): one must-flag and one
+      # must-not-flag per finding type (MasTec's K6-shown-as-FLPSX, its two
+      # code-15 recordkeepers, an abbreviated no-ticker row, a 40% menu, a
+      # filed loan balance). Fast mode only; the full walk runs daily in
+      # page-filing-check.yml.
+      - name: The page-vs-filing check's controls fire, and its negatives hold
+        run: node scripts/page-filing-check.mjs --controls
       # SCHEDULE D NAMES A ROW THE SCHEDULE OF ASSETS LEFT UNNAMED (2026-12-15):
       # one exact-dollar match, shown only where the row names no fund or only
       # its trustee, and never fed to the ticker or fee resolvers.

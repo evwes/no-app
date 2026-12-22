@@ -1,0 +1,58 @@
+name: Page-vs-filing consistency check
+
+# Owner directive 2026-12-22. Every other check compares TOTALS or COUNTS; this
+# one compares the PAGE against its own FILING, row by row, through app.js's own
+# renderRow (scripts/page-filing-check.mjs). Daily on the dev branch; it commits
+# its report and one history line, and goes RED when any finding type's readers
+# rose more than 5% over the previous line — a rise is either new data arriving
+# wrong or a change that made the page disagree with more filings.
+#
+# The commit carries the CI-skip directive (the bracketed token, only in the
+# commit command below, never in prose) for the same reason fund-facts.yml's
+# does: docs/** is not in site-test's paths, but the directive keeps a
+# report-only commit from ever creating a run that races a session's pushes.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * *"   # 06:17 Eastern (EST) / 07:17 (EDT)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: page-filing-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/wampo-401k-live-nx1t4o
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Controls (one must-flag and one must-not-flag per finding type)
+        run: node scripts/page-filing-check.mjs --controls
+      - name: Walk every plan and every published row (pins MasTec)
+        env:
+          NODE_OPTIONS: --max-old-space-size=6000
+        run: node scripts/page-filing-check.mjs --json --top 15
+      - name: Commit the report and the history line to the dev branch
+        run: |
+          git config user.name "wampo-data-bot"
+          git config user.email "noreply@anthropic.com"
+          git add docs/page-filing-check.json docs/page-filing-history.jsonl
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -qm "Page-vs-filing check: daily report [skip ci]"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin claude/wampo-401k-live-nx1t4o && git push -q origin HEAD:claude/wampo-401k-live-nx1t4o && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+      - name: Fail when a finding type's readers rose more than 5%
+        run: node scripts/page-filing-check.mjs --history-gate
