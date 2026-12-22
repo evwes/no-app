@@ -70,10 +70,12 @@ tryM("funds.unexplainedSlots", () => {
 });
 
 /* fund_identity: no daily instrument yet — reported, not invented */
-tryM("funds.untickeredShare", () => {
+tryM("funds.namelessShare", () => {
   if (FAST) throw new Error("--fast: fund-identity walk skipped");
   const r = JSON.parse(execFileSync("node", [`${ROOT}/scripts/fund-identity-size.mjs`, "--json"], { encoding: "utf8", maxBuffer: 1 << 26, timeout: 2400000 }));
-  return r.untickeredShare;
+  // the price measure is kept as a tracked number; the goal measures naming
+  m["funds.untickeredShare"] = r.untickeredShare;
+  return r.namelessShare;
 });
 
 /* independent_agreement: the 11-K cross-check's last result */

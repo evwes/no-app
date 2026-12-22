@@ -40,12 +40,12 @@
   {
    "id": "fund_identity",
    "requirement": "Fund rows name a real fund; rows that name nothing or a category are either resolved from a filing or labelled as such.",
-   "metric": "funds.untickeredShare",
+   "metric": "funds.namelessShare",
    "direction": "down",
    "acceptance": {
     "max": 0.3
    },
-   "note": "No instrument yet measures this daily; it reads unmeasured until one exists, which is itself a finding the cycle must act on."
+   "note": "Owner decision 2026-12-22 (\"measure by name\"): the metric is the reader-dollar share of rows that name NO specific fund — the page's 'Filing names no specific fund' rows plus bare category names (isGenericTypeName). Price identity (ticker or sourced trust class) is still recorded as funds.untickeredShare but is not this goal; its CIT part is the cit_prices goal."
   },
   {
    "id": "independent_agreement",
@@ -161,7 +161,8 @@
    "status": "rejected",
    "evidence": "2026-12-22, fund-identity-size.mjs over 1,782,252 published rows: 44.03% of reader-dollars unidentified, flat at 44.0% since 2026-12-18. The instrument counts a row identified only if it carries a ticker or a sourced collective-trust class, so it measures PRICE identity, not whether the row NAMES a real fund. By shown type, the unidentified share is collective trust 19.12% (named, e.g. 'Russell 1000 Index Non-Lendable Fund', but unpriced; the State Street / BlackRock part of that is the BLOCKED cit_prices goal), mutual fund 8.15%, untyped 9.56% (mostly master-trust and MFO units, e.g. Kroger, HCA), and pooled separate account 3.00%. Rows that genuinely name nothing ('Filing names no specific fund' 1.04%, managed-account aggregates 0.99%) total about 2%. So most of the 44% is a sourcing question already tracked elsewhere, and the requirement's own gap is small.",
    "lesson": "A metric keyed on whether a row has a price cannot measure whether it has a name.",
-   "reopen_if": "The owner keeps the metric as a price-identity target (then cit_prices and CIT sourcing are its route), or a re-measure under a naming definition shows the nameless share above 30%."
+   "reopen_if": "The owner keeps the metric as a price-identity target (then cit_prices and CIT sourcing are its route), or a re-measure under a naming definition shows the nameless share above 30%.",
+   "resolution": "2026-12-22: the owner chose to measure by name; metric switched to funds.namelessShare."
   }
  ],
  "targetsApproved": "2026-12-18 — the owner kept every target as proposed."

@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { buildRenderer } from "./apppath.mjs";
 import { loadPlans } from "./lib-schema.mjs";
 import { servedLineup } from "./lib-ledger.mjs";
+import { isGenericTypeName } from "./lib-4i.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
@@ -45,6 +46,14 @@ if (mem.size < 1000) throw new Error(`only ${mem.size} served menus — servedLi
 
 const NATURE = /loan|brokerage|self[- ]?directed|sdba|personal choice|pcra/i;
 let idW = 0, unW = 0, natW = 0, rows = 0;
+/* NAMELESS (owner decision 2026-12-22, "measure by name"): the contract's
+ * fund_identity goal is about whether a row NAMES a fund, not whether it is
+ * priced. A row is nameless when the page shows it as naming no specific fund,
+ * or its filed name is a bare category ("Mutual funds", "Common collective
+ * trusts"). Managed-account aggregates name what they are and are not counted.
+ * Same denominator as the price measure, which is still printed. */
+let namelessW = 0;
+const NAMELESS_TYPE = /names no specific fund/i;
 const byType = new Map(), byName = new Map();
 const CACHE = new Map();
 for (const sh of readdirSync(`${ROOT}/data/lineups`)) {
@@ -65,6 +74,7 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`)) {
       const w = ppl * (v / total);
       const type = String(r.shownType || raw.type || "—");
       if (NATURE.test(String(raw.name || "")) || NATURE.test(type)) { natW += w; continue; }
+      if (NAMELESS_TYPE.test(type) || isGenericTypeName(String(raw.name || "").trim()) || isGenericTypeName(String(r.name || "").trim())) namelessW += w;
       const identified = !!r.tk || !!r.vehicleCls || !!r.band
         || !!(r.erSourced && r.erSourced.cls) || !!(r.ytdSourced && r.ytdSourced.cls);
       const t = byType.get(type) || { id: 0, un: 0 };
@@ -78,10 +88,12 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`)) {
   }
 }
 const share = unW / (idW + unW);
-const res = { rows, untickeredShare: +share.toFixed(4), identifiedW: Math.round(idW), unidentifiedW: Math.round(unW), excludedByNatureW: Math.round(natW) };
+const nameless = namelessW / (idW + unW);
+const res = { rows, namelessShare: +nameless.toFixed(4), untickeredShare: +share.toFixed(4), identifiedW: Math.round(idW), unidentifiedW: Math.round(unW), excludedByNatureW: Math.round(natW) };
 if (argv.includes("--json")) { console.log(JSON.stringify(res)); process.exit(0); }
 console.log(`fund-identity: ${rows.toLocaleString()} published rows; reader-dollars UNIDENTIFIED ${(share * 100).toFixed(2)}% ` +
   `(loans / brokerage windows left out: ${(natW / (idW + unW + natW) * 100).toFixed(1)}% of all)`);
+console.log(`fund-identity: rows naming NO specific fund (nameless or a bare category): ${(nameless * 100).toFixed(2)}% of reader-dollars`);
 console.log("\n  by shown type (share of all identifiable reader-dollars):");
 for (const [t, x] of [...byType].sort((a, b) => (b[1].un + b[1].id) - (a[1].un + a[1].id)).slice(0, 12))
   console.log(`    ${t.slice(0, 34).padEnd(34)} unidentified ${(x.un / (idW + unW) * 100).toFixed(2).padStart(6)}%   identified ${(x.id / (idW + unW) * 100).toFixed(2).padStart(6)}%`);
