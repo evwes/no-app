@@ -1100,6 +1100,15 @@ try {
      * docs/accuracy-log.md 2026-10-09. */
     if (st.e === "pdftotext") exFail++;
   }
+  /* KEEP-BEST (2026-12-22): fetch-4i refused to overwrite these acks' stored
+   * menus with a worse parse of the same filing (scripts/lib-keepbest.mjs).
+   * NAME EVERY ONE — a kept ack is a read this run did not trust, and the
+   * keep is only correct while the stored menu is the better reading of the
+   * filing. WARN, not HIGH: the store lost nothing. */
+  const kept = acks.filter(([, st]) => st.e === "kept-best");
+  console.log(`\n== KEEP-BEST: ${kept.length} acks kept their stored lineup over a worse re-read of the same filing`);
+  for (const [ack, st] of kept.slice(0, 200)) console.log(`  ${ack} keep#${st.kb || 1}: ${st.kbw || "?"}`);
+  if (kept.length) flag("warn", "kept-best", `${kept.length} acks kept their stored lineup over a worse re-read (listed under KEEP-BEST above): ${kept.slice(0, 8).map(([a]) => a).join(" ")}`);
   const [topPv, topN] = [...pvCount].sort((a, b) => b[1] - a[1])[0] || [0, 0];
   const topShare = acks.length ? topN / acks.length : 1;
   const dlShare = acks.length ? dlFail / acks.length : 0;

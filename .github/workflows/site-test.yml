@@ -231,6 +231,10 @@ on:
             # exists and is wired into no workflow.
             "scripts/merge-4i.mjs", "scripts/noun-repair-test.mjs",
             "scripts/cusip-repair-test.mjs",
+            # the keep-best rule fetch-4i applies before overwriting a stored
+            # lineup; its test reads the six degraded acks from a fixture
+            "scripts/lib-keepbest.mjs", "scripts/keep-best-test.mjs",
+            "data/fixtures/keep-best-six.json",
             "plans-list.json", "plans-index.json", "map-points.json"]
   workflow_dispatch:
 
@@ -450,6 +454,7 @@ jobs:
           node scripts/vesting-entity-arm-test.mjs
           node scripts/wrap-repair-test.mjs
           node scripts/roth-pairing-test.mjs
+          node scripts/keep-best-test.mjs
           # --quick ON PURPOSE, and the reason is the honest half of this gate:
           # sections 6 and 7 (the byte-identical corpus equivalence and the
           # seven mutations) read /tmp/wampo-corpus, which a CI clone does not

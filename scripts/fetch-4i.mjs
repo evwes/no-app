@@ -10,11 +10,12 @@
  *
  * Requires pdftotext (poppler-utils). Runs in GitHub Actions.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync, createWriteStream, statSync, unlinkSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, createWriteStream, statSync, unlinkSync, renameSync, readdirSync, rmSync } from "node:fs";
 import { execFileSync, execFile } from "node:child_process";
 import { pipeline } from "node:stream/promises";
 import path from "node:path";
 import { parse4i, extractPlanFeatures, indexFlags, classifyDocument, PARSER_VERSION } from "./lib-4i.mjs";
+import { keepBestDecision } from "./lib-keepbest.mjs";
 
 /* OCR fallback: ~half the "no 4i section" filings have a SCANNED auditor
  * attachment (zero extractable text) and many others have broken font
@@ -395,7 +396,16 @@ async function download(url, dest) {
     signal: AbortSignal.timeout(60000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  await pipeline(res.body, createWriteStream(dest));
+  /* 2026-12-22: write to a .part file and rename, and check the length the
+   * server declared. A stream that dies mid-body used to leave a partial PDF
+   * at `dest`, which the size>0 test above would then serve as a complete
+   * download to any later read of the same ack. */
+  const part = dest + ".part";
+  await pipeline(res.body, createWriteStream(part));
+  const want = +res.headers.get("content-length") || 0;
+  const got = statSync(part).size;
+  if (want && got !== want) { try { unlinkSync(part); } catch { /* ignore */ } throw new Error(`short body ${got}/${want}`); }
+  renameSync(part, dest);
   return true;
 }
 
@@ -521,8 +531,32 @@ let fbAbsentLogged = 0;  // plans we served from a prior year for which the map 
 const failCounts = {};
 
 const delta = { status: {}, entries: {} };
+/* KEEP-BEST (2026-12-22) — scripts/lib-keepbest.mjs carries the rule and why.
+ * A worse parse of the SAME filing than the stored one does not overwrite it:
+ * the stored entry and its features stay exactly as they are (absent from
+ * delta.entries = keep, at merge), and the ack is stamped pv 0 /
+ * e "kept-best" / kb <count> / kbw <why> so the next run retries it. Every
+ * kept ack is printed by name, here and by audit-data in the merge job.
+ * KEEP_BEST_4I=0 disables it. */
+const KEEP_BEST_OFF = process.env.KEEP_BEST_4I === "0";
 function record(plan, entry, features) {
   if (features) entry.features = features;
+  const stored = buckets[shardOf(plan.ack)][plan.ack];
+  const prevMeta = status.plans[plan.ack];
+  const kb = keepBestDecision(plan.ack, stored, prevMeta, entry, { disabled: KEEP_BEST_OFF });
+  if (kb && kb.keep) {
+    const meta = { ...(prevMeta || { ov: 0, c: 1, s: 0 }), pv: 0, e: "kept-best", kb: kb.n, kbw: kb.why };
+    status.plans[plan.ack] = meta;
+    delta.status[plan.ack] = meta;
+    failCounts["kept-best"] = (failCounts["kept-best"] || 0) + 1;
+    console.log(`KEPT-BEST ${plan.ack} ${plan.label || ""}: ${kb.why} — stored lineup kept, will retry (keep ${kb.n})`);
+    summary.push(`${plan.label || plan.ack}: kept the stored lineup over a worse re-read (${kb.why})`);
+    return;
+  }
+  if (kb && kb.expired) {
+    failCounts["kept-best-expired"] = (failCounts["kept-best-expired"] || 0) + 1;
+    console.log(`KEPT-BEST EXPIRED ${plan.ack} ${plan.label || ""}: ${kb.why} — kept on ${prevMeta && prevMeta.kb} consecutive runs with no proof the read differs, so the new parse now lands`);
+  }
   const meta = { pv: PARSER_VERSION, ov: OCR_VERSION, c: entry.confident ? 1 : 0, s: entry.sdba ? 1 : 0, ...(entry.dx ? { dx: entry.dx } : {}), ...(entry.rw !== undefined ? { rw: entry.rw } : {}), ...(entry.rt !== undefined ? { rt: entry.rt } : {}), ...(entry.ds ? { ds: entry.ds } : {}), ...(features ? { f: 1 } : {}), ...(entry.error ? { e: entry.error } : {}), ...(entry.fb ? { fb: entry.fb } : {}), ...(entry.featFb ? { ffb: entry.featFb } : {}), ...(entry.trustPtr ? { tp: 1 } : {}) };
   status.plans[plan.ack] = meta;
   delta.status[plan.ack] = meta;
@@ -618,6 +652,7 @@ function isConfident(parsed) {
 async function analyzePdf(ack, plan, tag) {
   const dest = path.join(WORK, ack + ".pdf");
   await download(pdfUrl(ack), dest);
+  const pdfBytes = statSync(dest).size;
   let text;
   try {
     text = execFileSync("pdftotext", ["-layout", "-q", dest, "-"], {
@@ -794,7 +829,12 @@ async function analyzePdf(ack, plan, tag) {
    * Costs one regex pass over text already in memory; answers "does the
    * FILING contain a schedule?" which `dx` (what the PARSER did) never can. */
   const docShape = classifyDocument(text).code;
-  return { parsed, features, usedOcr, docShape };
+  /* `rd` = what this run READ: PDF bytes and non-whitespace characters of the
+   * base pdftotext text (OCR excluded — it re-rolls by design). The keep-best
+   * rule compares it against the stored entry's to tell a different READ from
+   * a different JUDGMENT. */
+  const rd = { b: pdfBytes, t: text.replace(/\s+/g, "").length };
+  return { parsed, features, usedOcr, docShape, rd };
 }
 
 // feature groups: a value and its quote are ONE unit — mixing a base-text
@@ -948,6 +988,7 @@ for (const plan of work) {
     continue;
   }
   let { parsed, features, usedOcr, docShape } = a;
+  let readRd = a.rd || null; // follows `parsed` if a prior-year schedule is adopted below
   // notes read from a prior-year filing get labelled with their year, because
   // a match formula can change between plan years. keptFeatures are the stored
   // ones from this plan's own newest filing — newer than the fallback's, so
@@ -1134,6 +1175,7 @@ for (const plan of work) {
         } else if (b.parsed.found && isConfident(b.parsed) && !(parsed.found && isConfident(parsed))) {
           parsed = b.parsed;
           usedOcr = b.usedOcr;
+          readRd = b.rd || null;
           fbUsed = cand;
           fbFailed = false;   // an earlier candidate's failure is moot once one works
         } else if (!(parsed.found && isConfident(parsed)) && !trustHeld) {
@@ -1227,7 +1269,7 @@ for (const plan of work) {
     // features rescued from a prior-year filing must say so: a match formula
     // can change between plan years, and the reader is entitled to know which
     // year's notes they are reading
-    record(plan, { confident: false, error: "no-section", funds: [], ...diagnose(parsed, false, plan.assetsEOY), ...(docShape ? { ds: docShape } : {}), ...(featFb ? { featFb, ...(featFbAck ? { fbAck: featFbAck } : {}) } : {}) }, features);
+    record(plan, { confident: false, error: "no-section", funds: [], ...diagnose(parsed, false, plan.assetsEOY), ...(docShape ? { ds: docShape } : {}), ...(featFb ? { featFb, ...(featFbAck ? { fbAck: featFbAck } : {}) } : {}), ...(readRd ? { rd: readRd } : {}) }, features);
     continue;
   }
   const ratio = parsed.ratio || 0;
@@ -1258,6 +1300,7 @@ for (const plan of work) {
     ...(fbUsed ? { fbAck: fbUsed.a } : {}),
     ...(parsed.trustPtr ? { trustPtr: 1 } : {}),
     ...(parsed.cut ? { cut: parsed.cut } : {}),
+    ...(readRd ? { rd: readRd } : {}),
     source: fbUsed
       ? `Schedule H line 4i attachment from the plan's ${fbUsed.y} filing — the newest filing's public copy ${fbNoCopy ? "has been withdrawn from the EFAST2 public bucket" : fbPrimaryWhy === "aggregate" ? "reports its investments only by asset class or as a trust interest, not as holdings" : fbPrimaryWhy === "band" ? "carries a schedule that could not be reconciled to the plan's reported assets" : "has no readable schedule"}${usedOcr ? "; digitized from scanned pages via OCR" : ""}`
       : `Schedule H line 4i attachment, plan year ${plan.planYear} filing${usedOcr ? " (digitized from scanned pages via OCR)" : ""}`,
