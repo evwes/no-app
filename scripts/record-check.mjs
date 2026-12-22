@@ -95,35 +95,13 @@ const CLAIMS = [
         (h.newest !== h.mode ? " — a re-parse excursion that self-clears, see the derivation note in this file" : "")
       : "docs/coverage-history.jsonl `high`"; })(),
   },
-  {
-    label: "universe plans",
-    pin: "plans / 119,994,218 participants / overall",
-    read: () => { const m = /\*\*([\d,]+) plans \/ [\d,]+ participants \/ overall/.exec(flat); return m && num(m[1]); },
-    derive: () => trail.plans,
-    note: "the trail's `plans`",
-  },
-  {
-    label: "ledger scalar (overall %)",
-    pin: "participants / overall",
-    read: () => { const m = /participants \/ overall ([\d.]+)%/.exec(flat); return m && Number(m[1]); },
-    derive: () => ledger.overall,
-    note: "docs/ledger-history.jsonl `overall` on the newest line",
-  },
-  {
-    label: "lineup overshoot (menus)",
-    pin: "is a DOL refresh, not a regression",
-    /* the sentence is a HISTORY ("366 -> 764 -> 679"), so take the LAST value:
-     * a regex pinned to exactly two figures reported UNREADABLE the moment a
-     * third was appended, which is the right failure but a needless one. */
-    read: () => {
-      const m = /`overshoot` ([\d,]+(?:\s*->\s*[\d,]+)*) is a DOL refresh/.exec(flat);
-      if (!m) return null;
-      const seq = m[1].split("->").map((x) => num(x.trim()));
-      return seq[seq.length - 1];
-    },
-    derive: () => trail.overshoot,
-    note: "the trail's `overshoot`",
-  },
+  /* REMOVED 2026-12-22 (owner decision): "universe plans", "ledger scalar"
+   * and "lineup overshoot". Each pinned a figure every data refresh moves, so
+   * the claim went red on the next refresh and was hand-corrected again — four
+   * red site-test runs 2026-12-20..22 alone. CLAUDE.md no longer writes those
+   * figures; it points at ledger-report.mjs and the trails. A claim belongs
+   * here only when its number is STABLE between refreshes, like the modal
+   * HIGH baseline above. */
 ];
 
 let bad = 0, checked = 0;

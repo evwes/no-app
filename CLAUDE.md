@@ -1366,8 +1366,10 @@ participant-weighted scalar and the addressable gap per field; it is DERIVED and
 must never be copied forward. Re-derived 2026-12-05 after adopting main's ten
 days of ingest across the owner's pause — **`pv` 215**, which clears the
 partial-store gate:
-**115,775 plans / 119,994,218 participants / overall 80.26%**, 80,163,443
-participant-cells addressable, with addressable gaps below.
+the universe, participants and overall scalar are NOT written here any more
+(owner decision 2026-12-22): every data refresh moved them and turned
+site-test red on a stale sentence. Read them from `ledger-report.mjs` or the
+last line of `docs/ledger-history.jsonl`; the gaps below are as last measured.
 ***AND THE SCALAR ROSE 80.14 -> 80.26 WITH NO AGENT WORK AT ALL***, which is
 worth more than the 0.12 it moved: the eleven-day pause ran the pipeline and
 nothing else, so that rise is the DURABLE layer ingesting fresh filings — 134
@@ -1879,10 +1881,11 @@ because most carry a refuted route that must not be rebuilt.
   consultant, advisor or broker as the recordkeeper, of which ~36 are
   unarguable (an accountant is never a recordkeeper). The fix needs no new
   source and moves up to ~2,200 published names.
-- **`overshoot` 366 -> 764 -> 679 -> 683 -> 675 -> 669 -> 668 is a DOL refresh, not a
-  regression** (668 after the plan-year dedupe fix 2026-12-22; 669 after v216-v218; 675 read 2026-12-05 off main's ingest, with no parser change
-  between — which is the entry's own claim demonstrated once more, in the
-  downward direction this time)
+- **`overshoot` moves with DOL refreshes and is not a regression by itself** —
+  it has read 366, 764, 679, 683, 675, 669 and 668 across 2026-11/12, including
+  moves with no parser change at all. The current figure is the trail's
+  `overshoot` key; it is no longer written here (owner decision 2026-12-22),
+  because a hand-typed figure turned site-test red on every refresh.
   (764 attributed 2026-11-05 at `PARSER_VERSION` 204; v205's re-parse took it to
   679 / 762,169 readers, withdrawing junk rather than fixing the cause; **v206
   took it to 683 / 762,739 readers**, a +4 the v206 arm cannot have caused since
