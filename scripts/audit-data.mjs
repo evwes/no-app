@@ -1290,8 +1290,27 @@ try {
     const c = { confident, match: covTot.match, vesting: covTot.vesting, lineups: covTot.lineup, entries };
     const d = (k, pv) => { const x = c[k] - pv; return `${k} ${x >= 0 ? "+" : ""}${x}`; };
     verdictNote = [d("confident", p.confident), d("match", p.match), d("vesting", p.vesting), d("lineups", p.lineups)].join(", ");
+    /* OWNER-APPROVED REMOVALS ARE NOT A REGRESSION (2026-12-22). When prep
+     * drops the older listing of an EIN continuation (data/plans/
+     * continuations.json), merge purges that listing's lineup entry, so
+     * `confident` falls by exactly the confident entries those listings owned
+     * — 597 on the first run, which tripped this gate and blocked the commit.
+     * Count them against the PRE-merge status (git HEAD) and credit them back;
+     * every other loss still counts. A missing map or git read credits 0. */
+    let removedConf = 0;
+    try {
+      const cont = JSON.parse(readFileSync("data/plans/continuations.json", "utf8")).removed || {};
+      const gone = new Set(Object.values(cont).map((v) => v && v.ack).filter(Boolean));
+      if (gone.size) {
+        const { execFileSync } = await import("node:child_process");
+        const prev = JSON.parse(execFileSync("git", ["show", "HEAD:lineups-status.json"], { encoding: "utf8", maxBuffer: 1 << 28 })).plans || {};
+        const now = JSON.parse(readFileSync("lineups-status.json", "utf8")).plans || {};
+        for (const a of gone) if (prev[a] && prev[a].c && !(now[a] && now[a].c)) removedConf++;
+      }
+    } catch (e) { console.log(`  (continuation credit not computed: ${String(e.message).slice(0, 80)})`); }
+    if (removedConf) console.log(`  confident delta credits ${removedConf} entries purged because their plan was REMOVED as the older listing of an EIN continuation (data/plans/continuations.json)`);
     const regress = [];
-    if (c.confident - p.confident < -200) regress.push(`confident ${c.confident - p.confident}`);
+    if (c.confident - p.confident + removedConf < -200) regress.push(`confident ${c.confident - p.confident} (${removedConf} of it approved continuation removals)`);
     if (c.match - p.match < -150) regress.push(`match ${c.match - p.match}`);
     if (c.vesting - p.vesting < -150) regress.push(`vesting ${c.vesting - p.vesting}`);
     if (regress.length)
