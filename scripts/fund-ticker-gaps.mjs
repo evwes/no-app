@@ -48,6 +48,7 @@ if (have.size < 1000) throw new Error(`fund-facts.json read ${have.size} entries
  * day's budget rotating through the stalest figures. */
 const STALE_DAYS = 3;
 const today = new Date();
+const lastMonthEnd = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 0)).toISOString().slice(0, 10);
 const staleAsOf = (tk) => {
   const e = (FF.funds || FF)[tk] || {};
   if (!e.ytdAsOf) return "none";
@@ -55,8 +56,13 @@ const staleAsOf = (tk) => {
    * source; it no longer does for returns, so it ages like any other) */
   // 2026-12-22: SEC figures are no longer exempt — the owner chose "prefer
   // newest month-end", and an N-PORT YTD runs months behind by construction
-  const age = (today - new Date(e.ytdAsOf + "T00:00:00Z")) / 86400000;
-  return age > STALE_DAYS ? e.ytdAsOf : null;
+  /* 2026-12-22: YTDs are MONTH-END figures now ("use YTD from the last
+   * month"), so a figure is stale only when it predates the latest month-end.
+   * The old "> 3 days" test listed every 11-30 figure as stale on 12-04 and
+   * spent the day's 900 fetches re-reading pages that cannot have changed —
+   * run 51035869331 fetched 900 and converted 14 SEC figures. */
+  if (STALE_DAYS && e.ytdAsOf >= lastMonthEnd) return null;
+  return e.ytdAsOf;
 };
 const R = buildRenderer({ appjs: path.join(ROOT, "app.js") });
 const d = loadPlans();
@@ -102,4 +108,4 @@ const stale = [...GAP.values()].filter((g) => g.stale)
 const list = [...missing, ...stale];
 writeFileSync(out, JSON.stringify({ generated: new Date().toISOString(), rowsWalked: rows, tickers: list }, null, 0));
 const tot = (xs) => `${xs.length} tickers / ${xs.reduce((a, g) => a + g.rows, 0)} rows / ${xs.reduce((a, g) => a + g.slots, 0).toLocaleString()} reader-slots`;
-console.log(`fund-ticker-gaps: never sourced ${tot(missing)}; stale YTD (> ${STALE_DAYS} days) ${tot(stale)} (walked ${rows} rows)`);
+console.log(`fund-ticker-gaps: never sourced ${tot(missing)}; stale YTD (before ${lastMonthEnd}) ${tot(stale)} (walked ${rows} rows)`);
