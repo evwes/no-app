@@ -3662,6 +3662,8 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
         plan.assetsYoY = d.assetsBOY && d.assetsEOY ? +(((d.assetsEOY / d.assetsBOY) - 1) * 100).toFixed(1) : null;
         plan.activeParticipants = d.activeParticipants || 0;
         plan.partBalances = d.partBalances || 0;
+        // participant loans at year end: Sch H line 1c(8) / 5500-SF line 10g
+        plan.loansEOY = d.loansEOY || 0;
         // same null semantics as mergePlan (prep omits zero fields)
         plan.flows = {
           benefitsM: d.benefitsPaid ? d.benefitsPaid / 1e6 : null,
@@ -4330,9 +4332,20 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       rows.push(`<div class="feat-block"><div class="feat-row"><span>Eligibility</span>${label}</div>
         ${ff.eligibilityText ? `<div class="feat-blurb">“${esc(ff.eligibilityText)}”</div>` : ""}</div>`);
     }
+    /* THE FORM STATES LOANS OUTSTANDING AS A NUMBER, AND THE NOTES ARE NOT THE
+     * ONLY WITNESS (2026-12-22, owner-reported on MasTec: "Not stated in the
+     * audited notes" over a Schedule H reporting $20,260,287 of participant
+     * loans). A positive amount is a fact about the filing; a zero or absent
+     * one is NOT "not offered" — a plan can permit loans with none outstanding
+     * — so it leaves the row exactly as it was. */
+    const loanAmt = plan.loansEOY > 0
+      ? `${money(plan.loansEOY / 1e6)} at year end (${plan.isSF ? "Form 5500-SF line 10g" : "Schedule H line 1c(8)"})`
+      : "";
     rows.push(ff.loans
-      ? `<div class="feat-row"><span>Participant Loans</span><span class="feat-on">✓ Permitted</span></div>`
-      : `<div class="feat-row"><span>Participant Loans</span><span class="feat-unknown">— ${esc(why)}</span></div>`);
+      ? `<div class="feat-row"><span>Participant Loans</span><span class="feat-on">✓ Permitted${loanAmt ? " — " + esc(loanAmt.replace(" at year end", " outstanding at year end")) : ""}</span></div>`
+      : loanAmt
+        ? `<div class="feat-row"><span>Participant Loans</span><span class="feat-on">✓ Loans outstanding — ${esc(loanAmt)}</span></div>`
+        : `<div class="feat-row"><span>Participant Loans</span><span class="feat-unknown">— ${esc(why)}</span></div>`);
     // ESPPs are IRC §423 stock plans, not retirement plans — they never
     // appear in any Form 5500; say so instead of implying it's pending
     rows.push(`<div class="feat-row"><span>ESPP</span><span class="feat-unknown">— Not in retirement filings (source: SEC, planned)</span></div>`);

@@ -151,6 +151,10 @@ on:
             # (both listed). Listed itself so an edit to the gate can start the
             # job that runs it.
             "scripts/trailing-render-test.mjs",
+            # the Participant Loans row's gate, 2026-12-22 — it slices the row
+            # from app.js (listed) and asserts the exact Sch H 1c(8) / SF 10g
+            # columns in build-data.mjs, so both it and that file can start it.
+            "scripts/loans-row-test.mjs", "scripts/build-data.mjs",
             # GATES THAT RAN IN NO JOB A CHANGE TO THEM COULD START.
             # Each of these is run by build-data.yml, whose paths filter is
             # deliberately the six files that justify a 1.5-to-4-hour re-parse
@@ -502,6 +506,8 @@ jobs:
       # produces now and the committed one.
       - name: Trailing returns — annualised, dated, and refused where they would mislead
         run: node scripts/trailing-render-test.mjs
+      - name: Participant loans — the form's year-end amount, never zero as "not offered"
+        run: node scripts/loans-row-test.mjs
       - name: Map view — draws, filters, and never misplaces a plan
         run: node scripts/map-test.mjs
       - name: Map zoom, pan and the dot card — marks shrink, drag slides, a dot names its plan
