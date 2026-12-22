@@ -67628,3 +67628,10 @@ a contact email (403), and none is to be invented or borrowed.
 - **Verified:** 234 of 234 Vanguard figures equal Vanguard's own month-end API.
 - **Refuted, do not use:** Schwab's DAILY total returns (and the summary page's YTD) around December distributions: VINIX YTD 4.04% against Vanguard's 7.83% on 12/18; 1-day -2.91% on a +1.46% NAV day. SEC YTDs outrank it, but any non-SEC Schwab YTD dated in December on an equity fund is suspect.
 - **Not yet scheduled:** nothing in `fund-facts.yml` refreshes these; they stay dated 11/30 until the script is run again.
+
+## 2026-12-22 — Fund YTD switched to MONTH-END (owner directive); trailing returns scheduled; refresh outage fixed
+
+- **Wrong:** the daily fund-facts job failed every run 2026-12-16..21 (VLTCX trailing returns written with no per-field source; one checker refusal failed the whole job). And the daily YTD misreads December distributions: Schwab's daily figure read VINIX 4.04% on 12/18 against Vanguard's 7.83%.
+- **Change:** each trailing return carries its own source. Owner directive: "use YTD from the last month". Schwab now publishes the header YTD dated by its own "As of <month-end> Prospectus" date (never the quote date); Fidelity publishes `mp.cumulativeTotalReturns.ytd` dated `mp.asOfDate`. `mayReplace` gains a rule: a month-end figure replaces any daily one and a daily figure never replaces a month-end one. SEC N-PORT figures were already month-end and still outrank all. Trailing returns (fund-facts-returns-schwab.mjs) now run daily over `fund-trailing-gaps.mjs` (entries older than the last month-end, stalest first, cap 1,000).
+- **Not yet:** Vanguard/T. Rowe trust-class vehicles (fund-vehicles-refresh.mjs, ~476 YTDs) still read a daily figure.
+- **Prevention:** fund-facts-extract-test and the fidelity selftest now assert the month-end figure is taken and the daily one refused, in both directions.

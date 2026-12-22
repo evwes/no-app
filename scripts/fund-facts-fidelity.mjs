@@ -82,8 +82,12 @@ export function figuresFrom(rec) {
   const er = num(ef.netXpnsRatio), erAsOf = iso(ef.netXpnsDate);
   if (er != null && erAsOf && er >= 0 && er <= 3) { out.er = er; out.erAsOf = erAsOf; }
 
-  /* THE DAILY FIGURE, NEVER mp.cumulativeTotalReturns.ytd */
-  const ytd = num(dp.cumulativeTotalReturnsYTD), ytdAsOf = iso(dp.asOfDate);
+  /* THE MONTH-END FIGURE (owner directive 2026-12-22: "use YTD from the last
+   * month — most of these are updated monthly, and will be more accurate than
+   * to the day"). The daily series misreads December distributions (VINIX read
+   * 4.04% on 12/18 against Vanguard's 7.83%), and a month-end figure is what
+   * the funds themselves publish. mp.asOfDate is that month-end. */
+  const ytd = num((mp.cumulativeTotalReturns || {}).ytd), ytdAsOf = iso(mp.asOfDate);
   if (ytd != null && ytdAsOf && ytd >= -100 && ytd <= 500) { out.ytd = ytd; out.ytdAsOf = ytdAsOf; }
 
   /* A TRAILING RETURN LONGER THAN THE FUND'S LIFE IS REFUSED HERE, not only by
@@ -118,6 +122,12 @@ export function figuresFrom(rec) {
 export function mayReplace(oldAsOf, oldSrc, newAsOf, newSrc) {
   if (!oldAsOf) return true;
   if (!newAsOf) return false;
+  /* MONTH-END OUTRANKS DAILY (owner directive 2026-12-22). A daily figure
+   * never replaces a month-end one, and a month-end figure replaces any daily
+   * one, whatever their dates. */
+  const me = (d) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + 1); return t.getUTCDate() === 1; };
+  if (me(oldAsOf) && !me(newAsOf)) return false;
+  if (me(newAsOf) && !me(oldAsOf)) return true;
   const host = (u) => { try { return new URL(u).host; } catch { return String(u || ""); } };
   /* THE SEC FIGURE OUTRANKS EVERY OTHER SOURCE (owner directive 2026-12-16:
    * "always show SEC figure"). An N-PORT YTD is months older than a daily one
@@ -160,7 +170,9 @@ if (IS_MAIN && process.argv.includes("--selftest")) {
     ["ticker", f.tk === "ZZTEST"],
     ["name HTML stripped", f.name === "Zed® Index Fund"],
     ["er + its own prospectus date", f.er === 0.015 && f.erAsOf === "2026-04-29"],
-    ["ytd is the DAILY figure, not the 11.75 month-end one", f.ytd === 11.53 && f.ytdAsOf === "2026-11-13"],
+    ["ytd is the MONTH-END figure (owner 2026-12-22), not the 11.53 daily one", f.ytd === 11.75 && f.ytdAsOf === "2026-10-31"],
+    ["month-end outranks a NEWER daily figure", mayReplace("2026-12-18", "https://b.com/y", "2026-11-30", "https://b.com/y") === true],
+    ["a daily figure never replaces a month-end one", mayReplace("2026-11-30", "https://b.com/y", "2026-12-18", "https://b.com/y") === false],
     ["trailing carry the month-end date", f.r10y === 15.43 && f.r10yAsOf === "2026-10-31"],
     ["inception", f.inception === "1988-02-17"],
     ["source is cusip-keyed", f.src.endsWith("/000000000")],
@@ -179,11 +191,11 @@ if (IS_MAIN && process.argv.includes("--selftest")) {
   ];
   let bad = 0;
   for (const [what, ok] of cases) { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) bad++; }
-  /* the trap, stated as its own case: a record whose ONLY ytd is month-end
-   * must yield no ytd at all rather than falling back to it */
-  const noDaily = figuresFrom({ ...rec, dailyPerformance: {} });
-  const ok = noDaily.ytd === undefined;
-  console.log(`${ok ? "ok  " : "FAIL"} no daily block -> NO ytd (never the month-end fallback)`);
+  /* and the converse: with no MONTHLY block there is no month-end YTD, and
+   * the daily figure must not stand in for it */
+  const noMonthly = figuresFrom({ ...rec, bestAvailableMonthlyPerformance: {} });
+  const ok = noMonthly.ytd === undefined;
+  console.log(`${ok ? "ok  " : "FAIL"} no monthly block -> NO ytd (never the daily fallback)`);
   if (!ok) bad++;
   /* the young-fund refusal, with a POSITIVE control beside it so the test
    * cannot pass by refusing everything */

@@ -297,6 +297,12 @@ function extract(text, url, now = etNow()) {
    * because the merge below keeps the stored entry when nothing is written,
    * the reader keeps the last SETTLED close rather than watching a cell go
    * blank: this withdraws a non-final figure, it does not withdraw an answer. */
+  /* MONTH-END YTD (owner directive 2026-12-22). The header YTD is the
+   * prospectus-strip figure dated by "As of <month-end> Prospectus" — the same
+   * date as the expense ratio — so it is written with THAT date, never the
+   * quote date (the 2026-11-13 mislabelling). The daily detail figure is kept
+   * for the report only. */
+  if (out._headerYtd != null && erDate && out._headerYtd !== +chgPct) { out.ytd = out._headerYtd; out.ytdAsOf = erDate; return out; }
   if (ytd != null && ytdDate && ytdDate >= now.day && now.min < SETTLED_AFTER_ET) {
     out._unsettled = ytdDate;
     return out;

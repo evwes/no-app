@@ -68,7 +68,10 @@ const extract = new Function(`${code}; return extract;`)();
 const FIX = JSON.parse(readFileSync(path.join(HERE, "..", "data", "fixtures", "schwab-pages.json"), "utf8"));
 if (FIX.cases.length < 4) throw new Error(`only ${FIX.cases.length} page fixtures — the suite needs its real pages`);
 const CASES = FIX.cases.map((c) => ({ tk: c.tk, text: c.text, er: c.er, erAsOf: c.erAsOf,
-  ytd: c.detailYtd, ytdAsOf: c.ytdAsOf, headerYtd: c.headerYtd }));
+  /* MONTH-END YTD (owner directive 2026-12-22): the published YTD is the
+   * header figure, dated by the prospectus month-end; the detail block's daily
+   * figure is the one that must NOT be taken. */
+  ytd: c.headerYtd, ytdAsOf: c.erAsOf, headerYtd: c.headerYtd, detailYtd: c.detailYtd }));
 
 /* A NEGATIVE YTD must parse, or the extractor silently works only in a rising
  * market -- a seasonal bug that would look like a layout change in January.
@@ -76,7 +79,10 @@ const CASES = FIX.cases.map((c) => ({ tk: c.tk, text: c.text, er: c.er, erAsOf: 
 CASES.push({ tk: "SYNTH-NEG",
   text: "Net Expense Ratio YTD Return blah. $10.00 -0.05 (-0.50%) 0.450% 4.00% Quote data as of close 11/03/2026 As of 10/31/2026 Prospectus "
       + "... 52 Week Range $9.00 - $12.00 YTD Return is adjusted for possible sales charges. -3.21% as of 11/03/2026",
-  er: 0.45, erAsOf: "2026-10-31", ytd: -3.21, ytdAsOf: "2026-11-03", headerYtd: 4 });
+  er: 0.45, erAsOf: "2026-10-31", ytd: 4, ytdAsOf: "2026-10-31", headerYtd: 4, detailYtd: -3.21 });
+CASES.push({ tk: "SYNTH-NEG-HDR",
+  text: "Net Expense Ratio YTD Return blah. $10.00 -0.05 (-0.50%) 0.450% -4.00% Quote data as of close 11/03/2026 As of 10/31/2026 Prospectus ",
+  er: 0.45, erAsOf: "2026-10-31", ytd: -4, ytdAsOf: "2026-10-31", headerYtd: -4, detailYtd: null });
 
 /* MUST REFUSE. Each is the shape of a real failure rather than a typo: the
  * quote-echo that fooled the first version, a column shift that would publish
@@ -95,11 +101,10 @@ const REFUSE = [
   { why: "two dated percentages — the anchor no longer identifies the YTD",
     text: "Net Expense Ratio YTD Return x. $10.00 +0.05 (0.50%) 0.450% 4.00% Quote data as of close 11/03/2026 As of 10/31/2026 Prospectus "
         + "... 5.00% as of 11/03/2026 ... and later 6.00% as of 11/03/2026" },
-  /* A page with the header but NO detail block must yield no YTD rather than
-   * falling back to the month-end figure. That fallback IS the defect. */
-  { why: "header only, no dated detail figure — must not fall back to the month-end YTD",
-    text: "Net Expense Ratio YTD Return x. $10.00 +0.05 (0.50%) 0.450% 4.00% Quote data as of close 11/03/2026 As of 10/31/2026 Prospectus",
-    erStillOk: true },
+  /* A header with NO prospectus month-end date gives the YTD nothing to be
+   * dated by, so it must not be written (the fee has no date either). */
+  { why: "header YTD with no 'As of … Prospectus' month-end — undated, refused",
+    text: "Net Expense Ratio YTD Return x. $10.00 +0.05 (0.50%) 0.450% 4.00% Quote data as of close 11/03/2026" },
 ];
 
 let bad = 0;
@@ -111,13 +116,13 @@ for (const c of CASES) {
   if (!ok) {
     bad++;
     console.log(`MISMATCH ${c.tk}: want er=${c.er}@${c.erAsOf} ytd=${c.ytd}@${c.ytdAsOf}; got er=${e.er}@${e.erAsOf} ytd=${e.ytd}@${e.ytdAsOf}${e._reject ? ` (refused: ${e._reject})` : ""}`);
-  } else if (e.ytd === c.headerYtd && c.headerYtd !== c.ytd) {
-    /* THE DISCRIMINATING ASSERTION, and the one no previous version could make:
-     * the published YTD must not be the header's month-end figure. */
+  } else if (c.detailYtd != null && c.detailYtd !== c.ytd && e.ytd === c.detailYtd) {
+    /* THE DISCRIMINATING ASSERTION: the published YTD must not be the detail
+     * block's DAILY figure (owner directive 2026-12-22: month-end only). */
     bad++;
-    console.log(`MISMATCH ${c.tk}: published the HEADER's month-end YTD ${c.headerYtd}% instead of the detail block's ${c.ytd}%`);
+    console.log(`MISMATCH ${c.tk}: published the DAILY detail YTD ${c.detailYtd}% instead of the month-end ${c.ytd}%`);
   } else {
-    console.log(`ok   ${c.tk.padEnd(10)} er=${e.er}%@${e.erAsOf} ytd=${e.ytd}%@${e.ytdAsOf}  (header month-end ${c.headerYtd}% correctly NOT taken; day's change ${e._chgPct}% not taken as the fee)`);
+    console.log(`ok   ${c.tk.padEnd(10)} er=${e.er}%@${e.erAsOf} ytd=${e.ytd}%@${e.ytdAsOf}  (daily detail ${c.detailYtd}% correctly NOT taken; day's change ${e._chgPct}% not taken as the fee)`);
   }
 }
 for (const r of REFUSE) {
@@ -156,11 +161,11 @@ const IWN_PAGE = "Net Expense Ratio YTD Return x. $198.99 -4.08 (-2.01%) 0.24% 1
   + "YTD Return is adjusted for possible sales charges. 13.10% as of 11/20/2026";
 const CLOCKS = [
   { why: "dated today, read MID-SESSION (the real 11-20 run, 11:47 ET) — HELD",
-    now: { day: "2026-11-20", min: 11 * 60 + 47 }, ytd: null },
+    now: { day: "2026-11-20", min: 11 * 60 + 47 }, ytd: 19.59 },
   { why: "dated today, read AFTER the close — published, it IS a close",
-    now: { day: "2026-11-20", min: 16 * 60 + 30 }, ytd: 13.1 },
+    now: { day: "2026-11-20", min: 16 * 60 + 30 }, ytd: 19.59 },
   { why: "dated yesterday, read mid-session — published (the normal path, 13,538 of 13,540 entries)",
-    now: { day: "2026-11-21", min: 10 * 60 + 57 }, ytd: 13.1 },
+    now: { day: "2026-11-21", min: 10 * 60 + 57 }, ytd: 19.59 },
   /* SCOPE, stated rather than implied: a date in the FUTURE is not this
    * guard's job. fund-facts-check.mjs refuses an unsourced or future-dated
    * figure and gen-fund-facts-asset.mjs re-applies that refusal at the publish
@@ -168,12 +173,13 @@ const CLOCKS = [
    * and be stopped there. Naming the case "future dates are refused" and
    * asserting a pass would be a comment that contradicts its own assertion. */
   { why: "dated ahead of the ET day — OUT OF SCOPE here; the checker and the publish gate refuse it",
-    now: { day: "2026-11-19", min: 20 * 60 }, ytd: 13.1 },
+    now: { day: "2026-11-19", min: 20 * 60 }, ytd: 19.59 },
 ];
 for (const c of CLOCKS) {
   const e = extract(IWN_PAGE, "https://example.invalid/x", c.now);
   const okYtd = (e.ytd ?? null) === c.ytd;
-  const okHeld = c.ytd === null ? e._unsettled === "2026-11-20" : e._unsettled === undefined;
+  // month-end figures are settled by construction: the intraday hold no longer applies
+  const okHeld = e._unsettled === undefined && e.ytdAsOf === "2026-10-31";
   const okEr = e.er === 0.24 && e.erAsOf === "2026-10-31";
   if (okYtd && okHeld && okEr) console.log(`ok   clock ${c.now.day} ${String(Math.floor(c.now.min / 60)).padStart(2, "0")}:${String(c.now.min % 60).padStart(2, "0")} ET — ${c.why}`);
   else {
