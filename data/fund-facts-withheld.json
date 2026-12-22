@@ -43,7 +43,7 @@
    "rows": 100,
    "readers": 253601,
    "plans": 100,
-   "sourceName": "Vanguard Total Bond Market Index Fund Admiral Shares",
+   "sourceName": "Vanguard Total Bond Market Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 45,
@@ -61,7 +61,7 @@
    "rows": 65,
    "readers": 209225,
    "plans": 62,
-   "sourceName": "Oakmark International Fund Investor Class",
+   "sourceName": "Oakmark International Fund — Investor Class",
    "filed": [
     {
      "n": 19,
@@ -79,7 +79,7 @@
    "rows": 37,
    "readers": 206784,
    "plans": 37,
-   "sourceName": "TCW MetWest Total Return Bond Fund Class I",
+   "sourceName": "TCW METWEST TOTAL RETURN BOND FUND — Class I",
    "filed": [
     {
      "n": 5,
@@ -97,7 +97,7 @@
    "rows": 57,
    "readers": 180384,
    "plans": 57,
-   "sourceName": "Vanguard Morningstar Total Stock Market Index Fund Admiral Shares",
+   "sourceName": "Vanguard Total Stock Market Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 21,
@@ -115,7 +115,7 @@
    "rows": 91,
    "readers": 179077,
    "plans": 91,
-   "sourceName": "Vanguard Morningstar Mid-Cap Index Fund Admiral Shares",
+   "sourceName": "Vanguard Mid-Cap Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 36,
@@ -133,7 +133,7 @@
    "rows": 110,
    "readers": 169412,
    "plans": 110,
-   "sourceName": "Vanguard Morningstar Small-Cap Index Fund Admiral Shares",
+   "sourceName": "Vanguard Small-Cap Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 40,
@@ -151,7 +151,7 @@
    "rows": 50,
    "readers": 159827,
    "plans": 50,
-   "sourceName": "Vanguard Total International Stock Index Fund Admiral Shares",
+   "sourceName": "Vanguard Total International Stock Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 6,
@@ -169,7 +169,7 @@
    "rows": 116,
    "readers": 155697,
    "plans": 116,
-   "sourceName": "Vanguard 500 Index Fund Admiral Shares",
+   "sourceName": "Vanguard 500 Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 52,
@@ -241,7 +241,7 @@
    "rows": 36,
    "readers": 76751,
    "plans": 36,
-   "sourceName": "Vanguard Extended Market Index Fund Admiral Shares",
+   "sourceName": "Vanguard Extended Market Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 15,
@@ -326,7 +326,7 @@
    "rows": 26,
    "readers": 43730,
    "plans": 26,
-   "sourceName": "Dodge & Cox Income Fund Class I",
+   "sourceName": "Dodge & Cox Income Fund — Class I",
    "filed": [
     {
      "n": 2,
@@ -384,6 +384,24 @@
     }
    ]
   },
+  "VASGX": {
+   "rows": 43,
+   "readers": 36040,
+   "plans": 43,
+   "sourceName": "Vanguard LifeStrategy 80/20 Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 8,
+     "cls": "inst",
+     "name": "Vanguard Life Strategy Growth Fd I"
+    },
+    {
+     "n": 6,
+     "cls": "inst",
+     "name": "Vanguard Life Strategy Growth FD I"
+    }
+   ]
+  },
   "PFGKX": {
    "rows": 33,
    "readers": 35858,
@@ -399,6 +417,24 @@
      "n": 3,
      "cls": "r6",
      "name": "Victory Pioneer Fundamental Growth Fund Class R6"
+    }
+   ]
+  },
+  "VSCGX": {
+   "rows": 27,
+   "readers": 27561,
+   "plans": 27,
+   "sourceName": "Vanguard LifeStrategy 40/60 Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 5,
+     "cls": "inst",
+     "name": "Vanguard Lifestrat Consrv Grth Fd I"
+    },
+    {
+     "n": 4,
+     "cls": "inst",
+     "name": "Lifestrat Consrv Grth Fd I"
     }
    ]
   },
@@ -446,11 +482,29 @@
     }
    ]
   },
+  "VASIX": {
+   "rows": 30,
+   "readers": 22866,
+   "plans": 30,
+   "sourceName": "Vanguard LifeStrategy 20/80 Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 6,
+     "cls": "inst",
+     "name": "Vanguard Life Strategy Income FD I"
+    },
+    {
+     "n": 4,
+     "cls": "inst",
+     "name": "VANGUARD LIFE STRATEGY INCOME FD I"
+    }
+   ]
+  },
   "DODGX": {
    "rows": 9,
    "readers": 20887,
    "plans": 9,
-   "sourceName": "Dodge & Cox Stock Fund Class I",
+   "sourceName": "Dodge & Cox Stock Fund — Class I",
    "filed": [
     {
      "n": 2,
@@ -481,7 +535,7 @@
    "rows": 28,
    "readers": 19582,
    "plans": 28,
-   "sourceName": "Baird Core Plus Bond Fund Institutional Class",
+   "sourceName": "Baird Core Plus Bond Fund — Institutional",
    "filed": [
     {
      "n": 10,
@@ -535,7 +589,7 @@
    "rows": 8,
    "readers": 17999,
    "plans": 8,
-   "sourceName": "Dodge & Cox International Stock Fund Class I",
+   "sourceName": "Dodge & Cox International Stock Fund — Class I",
    "filed": [
     {
      "n": 1,
@@ -564,6 +618,24 @@
      "n": 1,
      "cls": "r5",
      "name": "R5 Vanguard Explorer Adm"
+    }
+   ]
+  },
+  "VSMGX": {
+   "rows": 31,
+   "readers": 17720,
+   "plans": 31,
+   "sourceName": "Vanguard LifeStrategy 60/40 Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 11,
+     "cls": "inst",
+     "name": "Vanguard LifeStrat Mod Grw I"
+    },
+    {
+     "n": 5,
+     "cls": "inst",
+     "name": "Vanguard Life Strat Mod Growth Fund I"
     }
    ]
   },
@@ -607,7 +679,7 @@
    "rows": 35,
    "readers": 15884,
    "plans": 35,
-   "sourceName": "Vanguard PRIMECAP Fund Admiral Shares",
+   "sourceName": "Vanguard PRIMECAP Fund — Admiral Shares",
    "filed": [
     {
      "n": 24,
@@ -625,7 +697,7 @@
    "rows": 14,
    "readers": 15599,
    "plans": 14,
-   "sourceName": "Harbor Capital Appreciation Fund Institutional Class",
+   "sourceName": "Harbor Capital Appreciation Fund — Institutional Class",
    "filed": [
     {
      "n": 4,
@@ -643,7 +715,7 @@
    "rows": 1,
    "readers": 14849,
    "plans": 1,
-   "sourceName": "American Beacon Small Cap Value Fund Class R5",
+   "sourceName": "American Beacon Small Cap Value Fund — R5 Class",
    "filed": [
     {
      "n": 1,
@@ -692,7 +764,7 @@
    "rows": 3,
    "readers": 13184,
    "plans": 3,
-   "sourceName": "Vanguard Morningstar Small-Cap Value Index Fund Admiral Shares",
+   "sourceName": "Vanguard Small-Cap Value Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -728,7 +800,7 @@
    "rows": 1,
    "readers": 11710,
    "plans": 1,
-   "sourceName": "Fidelity Freedom Index 2015 Fund - Investor Class",
+   "sourceName": "Fidelity Freedom Index 2015 Fund — Investor Class",
    "filed": [
     {
      "n": 1,
@@ -741,7 +813,7 @@
    "rows": 1,
    "readers": 11710,
    "plans": 1,
-   "sourceName": "Fidelity Freedom® Index 2010 Fund Investor Class",
+   "sourceName": "Fidelity Freedom Index 2010 Fund — Investor Class",
    "filed": [
     {
      "n": 1,
@@ -767,7 +839,7 @@
    "rows": 3,
    "readers": 11055,
    "plans": 3,
-   "sourceName": "Vanguard Real Estate Index Fund Admiral Shares",
+   "sourceName": "Vanguard Real Estate Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -781,11 +853,29 @@
     }
    ]
   },
+  "VMGRX": {
+   "rows": 12,
+   "readers": 10904,
+   "plans": 12,
+   "sourceName": "Vanguard Mid-Cap Growth Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "admiral",
+     "name": "Vanguard Mid-Cap Growth Admiral"
+    },
+    {
+     "n": 2,
+     "cls": "r6",
+     "name": "Vanguard Mid Cap Growth R6"
+    }
+   ]
+  },
   "TLXIX": {
    "rows": 3,
    "readers": 10527,
    "plans": 3,
-   "sourceName": "Nuveen Lifecycle Index 2045 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2045 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -893,7 +983,7 @@
    "rows": 1,
    "readers": 8341,
    "plans": 1,
-   "sourceName": "Parnassus Core Equity Fund - Investor Shares",
+   "sourceName": "Parnassus Core Equity Fund — Investor Shares",
    "filed": [
     {
      "n": 1,
@@ -906,7 +996,7 @@
    "rows": 2,
    "readers": 8220,
    "plans": 2,
-   "sourceName": "Nuveen Lifecycle Index 2050 Fund (R6)",
+   "sourceName": "Nuveen Lifecycle Index 2050 Fund — Class R6",
    "filed": [
     {
      "n": 1,
@@ -978,7 +1068,7 @@
    "rows": 8,
    "readers": 8179,
    "plans": 8,
-   "sourceName": "Baird Aggregate Bond Fund Class Institutional",
+   "sourceName": "Baird Aggregate Bond Fund — Institutional",
    "filed": [
     {
      "n": 3,
@@ -1076,7 +1166,7 @@
    "rows": 7,
    "readers": 4476,
    "plans": 7,
-   "sourceName": "Vanguard Morningstar Value Index Fund Admiral Shares",
+   "sourceName": "Vanguard Value Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -1094,7 +1184,7 @@
    "rows": 2,
    "readers": 4456,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index Retirement Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index Retirement Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1130,7 +1220,7 @@
    "rows": 3,
    "readers": 3523,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2020 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2020 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1177,6 +1267,24 @@
      "n": 1,
      "cls": "r6",
      "name": "Pioneer Fund Class R6"
+    }
+   ]
+  },
+  "VDIGX": {
+   "rows": 3,
+   "readers": 3157,
+   "plans": 3,
+   "sourceName": "Vanguard Dividend Growth Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Vanguard Dividend Growth Investor Class A Fund"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Institutional Class Vanguard Dividend Growth Fund"
     }
    ]
   },
@@ -1242,6 +1350,19 @@
     }
    ]
   },
+  "VGSTX": {
+   "rows": 1,
+   "readers": 2692,
+   "plans": 1,
+   "sourceName": "Vanguard Star Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Fund Institutional Shares Vanguard STAR Fund"
+    }
+   ]
+  },
   "DFSTX": {
    "rows": 6,
    "readers": 2604,
@@ -1296,6 +1417,24 @@
     }
    ]
   },
+  "VSTCX": {
+   "rows": 5,
+   "readers": 2231,
+   "plans": 5,
+   "sourceName": "Vanguard Strategic Small-Cap Equity Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "2,168.155 Vanguard Strategic Small-Cap Equity I"
+    },
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Vanguard Strategic Small-Cap Equity Inv"
+    }
+   ]
+  },
   "AHIVX": {
    "rows": 1,
    "readers": 2003,
@@ -1313,7 +1452,7 @@
    "rows": 4,
    "readers": 1824,
    "plans": 4,
-   "sourceName": "Fidelity Freedom Index 2030 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2030 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1331,7 +1470,7 @@
    "rows": 4,
    "readers": 1759,
    "plans": 4,
-   "sourceName": "Vanguard Morningstar Growth Index Fund Admiral Shares",
+   "sourceName": "Vanguard Growth Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -1349,7 +1488,7 @@
    "rows": 3,
    "readers": 1688,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2025 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2025 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1438,6 +1577,19 @@
     }
    ]
   },
+  "VEVFX": {
+   "rows": 2,
+   "readers": 1461,
+   "plans": 2,
+   "sourceName": "Vanguard Explorer Value Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "z",
+     "name": "Value Fund Class Z Vanguard Explorer Fund"
+    }
+   ]
+  },
   "PEQKX": {
    "rows": 5,
    "readers": 1452,
@@ -1460,7 +1612,7 @@
    "rows": 3,
    "readers": 1354,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2050 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2050 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1702,7 +1854,7 @@
    "rows": 3,
    "readers": 1226,
    "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2060 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2060 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1720,7 +1872,7 @@
    "rows": 1,
    "readers": 1210,
    "plans": 1,
-   "sourceName": "Vanguard Developed Markets Index Fund Admiral Shares",
+   "sourceName": "Vanguard Developed Markets Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -1729,11 +1881,29 @@
     }
    ]
   },
+  "VSEQX": {
+   "rows": 3,
+   "readers": 1193,
+   "plans": 3,
+   "sourceName": "Vanguard Strategic Equity Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "admiral",
+     "name": "Admiral Shares Vanguard Strategic Equity Fund"
+    },
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Vanguard Strategic Equity Inv Admiral"
+    }
+   ]
+  },
   "FFOLX": {
    "rows": 2,
    "readers": 1174,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index 2045 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2045 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1751,7 +1921,7 @@
    "rows": 2,
    "readers": 1174,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index 2040 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2040 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1769,7 +1939,7 @@
    "rows": 2,
    "readers": 1174,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index 2035 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2035 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1787,7 +1957,7 @@
    "rows": 2,
    "readers": 1174,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index 2055 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2055 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1805,7 +1975,7 @@
    "rows": 2,
    "readers": 1174,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index 2065 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2065 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -1823,7 +1993,7 @@
    "rows": 2,
    "readers": 1174,
    "plans": 2,
-   "sourceName": "Fidelity Freedom Index 2070 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2070 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -2014,7 +2184,7 @@
    "rows": 1,
    "readers": 906,
    "plans": 1,
-   "sourceName": "Fidelity Freedom Index 2015 Fund - Institutional Premium Class",
+   "sourceName": "Fidelity Freedom Index 2015 Fund — Institutional Premium Class",
    "filed": [
     {
      "n": 1,
@@ -2027,7 +2197,7 @@
    "rows": 1,
    "readers": 902,
    "plans": 1,
-   "sourceName": "Vanguard Morningstar Mid-Cap Value Index Fund Admiral Shares",
+   "sourceName": "Vanguard Mid-Cap Value Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -2053,7 +2223,7 @@
    "rows": 2,
    "readers": 786,
    "plans": 2,
-   "sourceName": "Vanguard Morningstar Mid-Cap Growth Index Fund Admiral Shares",
+   "sourceName": "Vanguard Mid-Cap Growth Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -2123,7 +2293,7 @@
    "rows": 1,
    "readers": 565,
    "plans": 1,
-   "sourceName": "Fidelity Freedom 2045 Fund - Class K6",
+   "sourceName": "Fidelity Freedom 2045 Fund — Class K6",
    "filed": [
     {
      "n": 1,
@@ -2136,7 +2306,7 @@
    "rows": 1,
    "readers": 537,
    "plans": 1,
-   "sourceName": "Fidelity Freedom Index 2055 Fund - Investor Class",
+   "sourceName": "Fidelity Freedom Index 2055 Fund — Investor Class",
    "filed": [
     {
      "n": 1,
@@ -2162,7 +2332,7 @@
    "rows": 1,
    "readers": 454,
    "plans": 1,
-   "sourceName": "Vanguard Morningstar Small-Cap Growth Index Fund Admiral Shares",
+   "sourceName": "Vanguard Small-Cap Growth Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -2297,7 +2467,7 @@
    "rows": 1,
    "readers": 365,
    "plans": 1,
-   "sourceName": "Fidelity Freedom 2055 Fund - Class K6",
+   "sourceName": "Fidelity Freedom 2055 Fund — Class K6",
    "filed": [
     {
      "n": 1,
@@ -2375,7 +2545,7 @@
    "rows": 2,
    "readers": 301,
    "plans": 2,
-   "sourceName": "Vanguard Balanced Index Fund Admiral Shares",
+   "sourceName": "VANGUARD BALANCED INDEX FUND — Admiral Shares",
    "filed": [
     {
      "n": 1,
@@ -2419,7 +2589,7 @@
    "rows": 2,
    "readers": 289,
    "plans": 2,
-   "sourceName": "Principal Real Estate Securities Fund Institutional Class",
+   "sourceName": "Real Estate Securities Fund — Institutional Class",
    "filed": [
     {
      "n": 1,
@@ -2645,7 +2815,7 @@
    "rows": 1,
    "readers": 224,
    "plans": 1,
-   "sourceName": "Fidelity Freedom Index Retirement Fund - Investor Class",
+   "sourceName": "Fidelity Freedom Index Retirement Fund — Investor Class",
    "filed": [
     {
      "n": 1,
@@ -2684,7 +2854,7 @@
    "rows": 1,
    "readers": 211,
    "plans": 1,
-   "sourceName": "Nuveen Small Cap Blend Index Fund (R6)",
+   "sourceName": "Nuveen Small Cap Blend Index Fund — Class R6",
    "filed": [
     {
      "n": 1,
