@@ -1646,6 +1646,11 @@ derived.*** A replacement goes through `data/fund-facts.json` via the
 never from memory. Where a figure IS sourced it outranks the estimate — that
 shipped 2026-11-05 and 92 funds are live.
 **The direction is one-way: this licenses REMOVING a claim, never adding one.**
+**EXCEPT, by owner decision 2026-12-22 ("show sourced fees"): a row that newly
+resolves to an EXACT (non-comparable) ticker shows that class's SOURCED fee
+from `data/fund-facts.json`** — first applied to the abbreviated-name matcher
+ship (28,614 rows / 17.8M reader-slots). An estimate on a newly matched row,
+or any fee on a comparable (asterisked) row, is still not licensed.
 A ship that would newly PUBLISH a fee where the page shows none is a different
 decision and is still the owner's.
 
