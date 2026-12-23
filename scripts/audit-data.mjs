@@ -837,6 +837,49 @@ try {
   else if (aggBig > 0)
     flag("warn", "folded-aggregate", `${aggBig} published menus (${aggBigPpl.toLocaleString()} participants) hide >=30% of themselves inside a parser-made aggregate row: ${worstAgg.slice(0, 3).map((x) => x[1]).join("; ")}`);
 
+  /* v220: NOTE TEXT, THE FILING's OWN EIN, AND A FOLD THAT SWALLOWED A FUND —
+   * three row-correctness classes the SEC 11-K cross-check found, each a
+   * published holding that is not one, and each invisible to every sum here
+   * (the fold preserves the sum; the junk rows are small). Counted every
+   * refresh so a class closed at v220 cannot return unnoticed:
+   *   noteRow   a row `isNoteFragmentRowName` refuses (wrapped loan-rate
+   *             tail, a note sentence quoting money, a bare statement caption)
+   *             OR whose VALUE is the plan's own EIN (9 digits or the last 7)
+   *   smaFund   a `Managed account holdings` row whose folded positions name a
+   *             unitized STOCK FUND, an ESOP allocation status, or a
+   *             TARGET-DATE vintage — a menu option inside the "sleeve". */
+  try {
+    const { isNoteFragmentRowName } = await import("./lib-4i.mjs");
+    const einsOf = new Map();
+    for (const r of d.plans) for (const a of [g(r, "ack"), g(r, "mtiaAck")]) if (a) {
+      const s = einsOf.get(a) || new Set(); s.add(String(g(r, "ein")).padStart(9, "0")); einsOf.set(a, s);
+    }
+    const SMA_FUND = /\bstock\s+fund\b|^(?:non[- ]?)?participant[- ]directed$|^(?:un)?allocated$|\b(?:target\s+(?:date|retirement|solution)|lifecycle|life\s?path|freedom)\b.*\b20[0-7][05]\b/i;
+    let noteRow = 0, notePpl = 0, smaFund = 0, smaPpl = 0;
+    const worstNote = [], worstSma = [];
+    for (const [ack, e] of Object.entries(entriesByAckCov)) {
+      if (!e || !e.confident || !Array.isArray(e.funds)) continue;
+      const row = byAck.get(ack);
+      const ppl = row ? (g(row, "partEOY") || g(row, "participants") || 0) : (memb.get(ack) || { ppl: 0 }).ppl;
+      const who = row ? g(row, "sponsorName") : ((trusts.get(ack) || {}).name || ack);
+      const eins = [...(einsOf.get(ack) || [])];
+      const bad = e.funds.filter((f) => {
+        const v = Math.round(+f.value || 0);
+        return isNoteFragmentRowName(f.name) || (v > 0 && eins.some((x) => v === +x || (+x.slice(2) >= 10000 && v === +x.slice(2))));
+      });
+      if (bad.length) { noteRow++; notePpl += ppl; worstNote.push([ppl, `${who} ${ppl.toLocaleString()}p "${String(bad[0].name).slice(0, 30)}" $${Math.round(+bad[0].value || 0).toLocaleString()}`]); }
+      const agg = e.funds.find((f) => /^Managed account holdings \(\d+ positions?\)$/.test(String(f.name || "")));
+      const inner = agg && Array.isArray(e.sma) ? e.sma.filter((f) => SMA_FUND.test(String(f.name || "").trim())) : [];
+      if (inner.length) { smaFund++; smaPpl += ppl; worstSma.push([ppl, `${who} ${ppl.toLocaleString()}p ${agg.name} holds "${String(inner[0].name).slice(0, 34)}"`]); }
+    }
+    worstNote.sort((a, b) => b[0] - a[0]); worstSma.sort((a, b) => b[0] - a[0]);
+    auditCoverage.noteRow = noteRow; auditCoverage.noteRowPpl = notePpl;
+    auditCoverage.smaFund = smaFund; auditCoverage.smaFundPpl = smaPpl;
+    console.log(`== NOTE-TEXT / EIN ROWS: ${noteRow} published menus (${notePpl.toLocaleString()} participants); FUND INSIDE A MANAGED-ACCOUNT FOLD: ${smaFund} (${smaPpl.toLocaleString()} participants) — both must fall to ~0 once v220 is the store's pv`);
+    if (noteRow) flag("warn", "note-text-row", `${noteRow} published menus carry a note-text row or a row valued at the plan's own EIN: ${worstNote.slice(0, 4).map((x) => x[1]).join("; ")}`);
+    if (smaFund) flag("warn", "sma-fund-fold", `${smaFund} published "Managed account holdings" rows fold a stock fund, an ESOP allocation status or a target-date vintage: ${worstSma.slice(0, 4).map((x) => x[1]).join("; ")}`);
+  } catch (err) { console.warn("note-text / sma-fund check skipped: " + err.message); }
+
   /* IDENTIFIED-ROW SHARE — the fee column's coverage, which had never been
    * printed in any unit until 2026-09-15.
    *
