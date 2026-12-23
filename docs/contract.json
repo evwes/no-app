@@ -173,6 +173,14 @@
    "lesson": "A metric keyed on whether a row has a price cannot measure whether it has a name.",
    "reopen_if": "The owner keeps the metric as a price-identity target (then cit_prices and CIT sourcing are its route), or a re-measure under a naming definition shows the nameless share above 30%.",
    "resolution": "2026-12-22: the owner chose to measure by name; metric switched to funds.namelessShare."
+  },
+  {
+   "goal": "fund_figures",
+   "claim": "The daily new-funds sourcing step (fund-ticker-gaps --new-only -> fund-facts-issuer) closes funds.unexplainedSlots as fast as the page adds tickers.",
+   "status": "active",
+   "evidence": "2026-12-23: verdict read STALLED at 8,020,633 slots (2026-12-22: 205,951). Not a stalled route but a denominator step: funds.neverSourced 262 -> 1,098, because the 2026-12-22 abbreviated-name matcher ship made the page assert ~836 new exact tickers (top: LSSNX 646,573 slots, NERNX, VITNX, GSFTX, OAZIX, the T. Rowe Retirement R series). The verdict's walk ran on de17d9d, BEFORE fund-facts.yml's 16:04Z commit 5a9642b; against that commit 602 of the 939 non-stock tickers / 7,269,931 slots now carry a sourced fee or YTD (Schwab page, as of 2026-11-30), leaving 337 tickers / 750,702 slots, led by Fidelity Advisor classes (FIKHX, FHEAX, FANIX, FATIX) and SSBOX. The stall rule cannot tell a flat metric from one that stepped up and is falling, since both are 'no improvement across the last runs'.",
+   "lesson": "A goal whose denominator a ship can enlarge reads STALLED on the day the ship lands; check what moved the count before questioning the route.",
+   "reopen_if": "funds.unexplainedSlots is still above ~750,000 after two more daily fund-facts runs, or the Fidelity Advisor residual does not move (then Fidelity's screener step, not the Schwab route, is the question)."
   }
  ],
  "targetsApproved": "2026-12-18 — the owner kept every target as proposed."
