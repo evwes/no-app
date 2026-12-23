@@ -1088,6 +1088,47 @@ const SPECIMENS = [
   // "holding" until v75
   ["Westlie Motor (rounded second rendering)", "20250821150052NAL0002159299001", 11337379,
     { found: true, n: 18, sum: 11308642 }],
+  /* v220: SEVERAL FUNDS SUMMED UNDER ONE NAME — found by the SEC 11-K
+   * cross-check, which tags each vintage separately. `names` must appear,
+   * `noNames` must not, `maxRow` bounds the largest row (a merge returns as a
+   * row above it). Every dollar was present before, so n/sum alone moved
+   * little; the fabricated row is what these assert. */
+  // the vintage wraps BELOW its value line ("…Retirement ** $ 136,060" / "2020
+  // Trust" / blank): twelve trusts summed into $2,157,874,000
+  ["v220 ConocoPhillips (name wraps below its value line)", "20260713132200NAL0000302272001", 7844774970,
+    { found: true, n: 44, sum: 7761127000, maxRow: 1058562000,
+      names: ["Vanguard Target Retirement 2030 Trust", "Vanguard Target Retirement Income Trust"],
+      noNames: ["Vanguard Target Retirement"] }],
+  // "The Vanguard Group Collective Trust - Vanguard Target Retirement 2030
+  // Trust I": the type-phrase cut kept the house, thirteen trusts summed
+  ["v220 BellRing (house + type + dash + fund, one cell)", "20260708130721NAL0016356643002", 60359860,
+    { found: true, n: 31, sum: 59941593, maxRow: 10947946,
+      names: ["Vanguard Target Retirement 2030 Trust I"], noNames: ["The Vanguard Group"] }],
+  // the group's FIRST row carries no identity, so v216's pairwise proof never
+  // fired and the LifePath vintages summed into "Blend of stocks, fixed income"
+  ["v220 FirstEnergy (shared category description, head row without identity)", "20260728160852NAL0019747153001", 4216225284,
+    { found: true, n: 78, sum: 4090218781, maxRow: 864768717,
+      names: ["BLACKROCK LIFEPATH INDEX 2030 FUND W", "DODGE & COX INTERNATIONAL FUND CLASS X"] }],
+  // the auditor's two-up letterhead: "Ernst & Young LLP   Tel: +1 212 773 3000"
+  // in a thousands region published $3,000,000 and $6,350,000 holdings
+  ["v220 S&P Global (letterhead phone/fax as holdings)", "20261008143513NAL0033980419001", 6381194000,
+    { found: true, n: 30, sum: 6286374000, noNames: ["Ernst & Young LLP", "One Manhattan West"] }],
+  /* COUNTER-SPECIMENS — what v220 must NOT change. Applied Industrial's
+   * `LARGE CORE STOCK FUND` is a white-label menu option (the filing lists
+   * its four underlying funds beneath it and the option at their sum);
+   * Renasant files short names with the house in column (b) and the same fund
+   * across managed sleeves, which DO sum; Amgen's managed account itemizes
+   * `Amphenol Corporation Class A` under `Common and Preferred Stock` and H-E-B
+   * its partnerships under `NON-PUBLICLY TRADED LPs` — deliberate roll-ups an
+   * unguarded group proof split into 17 and 47 published securities. */
+  ["v220 control: Applied Industrial white-label options", "20260617135239NAL0002893008001", 935908846,
+    { found: true, n: 33, sum: 926877867, names: ["LARGE CORE STOCK FUND", "LARGE GROWTH STOCK FUND"] }],
+  ["v220 control: Renasant short names, sleeves sum", "20260624170152NAL0010186784001", 387525228,
+    { found: true, n: 48, sum: 345548000, maxRow: 26082000 }],
+  ["v220 control: Amgen managed-account roll-up stays one row", "20261008142254NAL0016178787001", 8956404644,
+    { found: true, n: 24, sum: 8911871043, names: ["Common and Preferred Stock"] }],
+  ["v220 control: H-E-B partnership roll-up stays one row", "20261012174537NAL0003178993001", 5083060496,
+    { found: true, n: 34, sum: 4970271935, names: ["NON-PUBLICLY TRADED LPs"] }],
 ];
 
 const work = mkdtempSync(path.join(tmpdir(), "gate-"));
@@ -1140,7 +1181,21 @@ for (const [label, ack, assets, expect] of SPECIMENS) {
     twinNote = ` twin=${nF}/${nS}` + (tOk ? "" : ` (expected twin=${expect.twin.fullName}/${expect.twin.series}${expect.twin.pair ? " with named pairs" : ""})`);
     if (!tOk) ok = false;
   }
-  console.log(`GATE ${ok ? "OK  " : "FAIL"} ${label}: found=${p.found} n=${n} sum=${sum}${twinNote}` +
+  /* v220 `names` / `noNames` / `maxRow`: a merge keeps n and sum plausible and
+   * shows up only as a row that is in no filing — so name it. */
+  let nameNote = "";
+  if (ok && (expect.names || expect.noNames || expect.maxRow)) {
+    const fs = p.funds || [];
+    const have = new Set(fs.map((f) => String(f.name)));
+    const miss = (expect.names || []).filter((x) => !have.has(x));
+    const bad = (expect.noNames || []).filter((x) => have.has(x));
+    const mx = Math.max(0, ...fs.map((f) => +f.value || 0));
+    if (miss.length) nameNote += ` MISSING ${JSON.stringify(miss)}`;
+    if (bad.length) nameNote += ` FORBIDDEN ${JSON.stringify(bad)}`;
+    if (expect.maxRow && mx > expect.maxRow) nameNote += ` maxRow ${mx} > ${expect.maxRow}`;
+    if (nameNote) ok = false;
+  }
+  console.log(`GATE ${ok ? "OK  " : "FAIL"} ${label}: found=${p.found} n=${n} sum=${sum}${twinNote}${nameNote}` +
     (expect.stmt === undefined ? "" : ` stmt=${!!p.stmt}`) +
     (ok ? "" : ` (expected found=${expect.found} n=${expect.n ?? "-"} sum=${expect.sum ?? "-"}${expect.stmt === undefined ? "" : ` stmt=${expect.stmt}`})`));
   if (!ok) failed++;
