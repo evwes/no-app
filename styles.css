@@ -420,6 +420,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 20px 48px; }
 .num { color: var(--text-secondary); }
 
 .sample-note { margin: 14px 0 4px; font-size: 13px; color: var(--warn); }
+.report-problem { margin: 6px 0 4px; font-size: 13px; }
 
 /* CTA + footer */
 .cta-card {

@@ -78,6 +78,23 @@ tryM("funds.namelessShare", () => {
   return r.namelessShare;
 });
 
+/* ticker_correctness (owner directive 2026-12-22): fund rows whose published
+ * EXACT ticker is a different share class than the one the filing states, as
+ * counted daily by scripts/page-filing-check.mjs (docs/page-filing-check.json,
+ * committed by .github/workflows/page-filing-check.yml). Only the tiers where
+ * the stated class IS registered count — the "-unregistered" tiers are weaker
+ * evidence and are tracked, not scored. A report older than 3 days is a dead
+ * instrument, so the metric reads unmeasured rather than stale. */
+tryM("tickers.wrongClassRows", () => {
+  const r = JSON.parse(readFileSync(`${ROOT}/docs/page-filing-check.json`, "utf8"));
+  const age = (Date.now() - Date.parse(r.generated)) / 86400000;
+  if (!(age <= 3)) throw new Error(`page-filing-check report is ${age.toFixed(1)} days old`);
+  const t = r.types || {};
+  const rows = (k) => (t[k] && t[k].rows) || 0;
+  m["tickers.wrongClassReaders"] = ((t["1 stated-class: base-class"] || {}).readers || 0) + ((t["1 stated-class: contradicts"] || {}).readers || 0);
+  return rows("1 stated-class: base-class") + rows("1 stated-class: contradicts");
+});
+
 /* independent_agreement: the 11-K cross-check's last result */
 tryM("k11.agreeShare", () => {
   const r = JSON.parse(readFileSync(`${ROOT}/docs/sec-11k-compare.json`, "utf8"));

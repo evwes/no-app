@@ -6060,7 +6060,41 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       ${feeSection(plan)}
 
       <p class="sample-note">${plan.dataStatus === "filed" ? "ⓘ" : "⚠"} ${sourceNote}</p>
+      ${reportProblemLink(plan)}
     </div>`;
+  }
+
+  /* REPORT A PROBLEM. Every defect a reader finds on one plan is a CLASS
+   * (CLAUDE.md, owner directive 2026-12-22), so the report carries a
+   * prefilled GitHub issue naming the plan by EIN|PN and plan year. Only
+   * public filing identifiers go in the link — nothing about the reader. */
+  function reportProblemLink(plan) {
+    if (plan.dataStatus !== "filed" || !plan.einRaw) return "";
+    const key = plan.einRaw + "|" + plan.pn;
+    const page = location.origin + location.pathname + "#plan=" + encodeURIComponent(key);
+    const title = `Data problem: ${plan.company} (${key})`;
+    const body = [
+      `Plan: ${plan.planName}`,
+      `Sponsor: ${plan.company}`,
+      `EIN|PN: ${key}`,
+      `Plan year: ${plan.planYear || "?"}`,
+      `Page: ${page}`,
+      "",
+      "What looks wrong? (tick any that apply)",
+      "- [ ] Recordkeeper / custodian",
+      "- [ ] Employer match or vesting",
+      "- [ ] Contribution types (pre-tax / Roth / after-tax / brokerage)",
+      "- [ ] Fund list (missing, extra or misnamed fund)",
+      "- [ ] Ticker, expense ratio or return",
+      "- [ ] Assets, participants or other figures",
+      "- [ ] Other",
+      "",
+      "What does it say, and what should it say? A link to the source (plan document, 11-K, filing page) helps.",
+      "",
+    ].join("\n");
+    const href = "https://github.com/evwes/no-app/issues/new?title=" + encodeURIComponent(title)
+      + "&body=" + encodeURIComponent(body);
+    return `<p class="report-problem"><a href="${esc(href)}" target="_blank" rel="noopener">Report a problem with this plan's data</a> <span class="muted">(opens a GitHub issue; needs a GitHub account)</span></p>`;
   }
 
   /* ---- table -------------------------------------------------------------- */

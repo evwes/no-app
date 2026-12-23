@@ -48,6 +48,16 @@
    "note": "Owner decision 2026-12-22 (\"measure by name\"): the metric is the reader-dollar share of rows that name NO specific fund — the page's 'Filing names no specific fund' rows plus bare category names (isGenericTypeName). Price identity (ticker or sourced trust class) is still recorded as funds.untickeredShare but is not this goal; its CIT part is the cit_prices goal."
   },
   {
+   "id": "ticker_correctness",
+   "requirement": "A fund row never shows another share class's ticker as if it were exact: where the filing states a class that is registered, the published ticker is that class, an asterisked comparable, or blank.",
+   "metric": "tickers.wrongClassRows",
+   "direction": "down",
+   "acceptance": {
+    "max": 10
+   },
+   "note": "Owner directive 2026-12-22 (accuracy plan item 3). Counted daily by scripts/page-filing-check.mjs: stated-class tiers 'base-class' + 'contradicts' (the stated class is registered for the fund). First measured 2026-12-22 at 7,692 rows / 11.4M readers before the merge-time ticker decision; the agent's re-measure after it read 7 rows, all where the filer's own printed symbol disagrees with its class word. Target 10 proposed by the session; changing it is the owner's."
+  },
+  {
    "id": "independent_agreement",
    "requirement": "Published fund menus agree with an independent copy of the same schedule (the SEC Form 11-K's tagged schedule of assets), and every disagreement has been read and classified.",
    "metric": "k11.agreeShare",
