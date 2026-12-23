@@ -5505,14 +5505,15 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
            * "0.0375" — a cell disagreeing with its own receipt. Trailing zeros
            * are trimmed so 0.075 reads "0.075" and 0.26 reads "0.26". */
           /* NO ESTIMATE WITHOUT EXACT IDENTITY: the row had a name-pattern
-           * guess and the block above withheld it. The cell says why, briefly,
-           * and AHEAD of the band arm so a withdrawn guess never makes room for
-           * a range it used to pre-empt (that trade is the owner's
-           * fee-pre-emption question; this only removes). */
+           * guess and the block above withheld it. A SOURCED range for the
+           * trust family outranks that blank (owner decision 2026-12-22, "show
+           * sourced range"): the range is published per class and dated, so it
+           * is a true statement where the withdrawn guess was not. Only where
+           * no range exists does the cell say why it is blank. */
+          : bandShown ? `<span class="er-band" title="${esc(bandShown.cls.join(", "))} of this trust publish ${bandShown.erLo === bandShown.erHi ? "" : "fees from "}${bandShown.erLo}%${bandShown.erLo === bandShown.erHi ? "" : ` to ${bandShown.erHi}%`}, as of ${esc(bandShown.erAsOf)}. This filing names the trust but not which unit class the plan holds, so its own fee is one of these and we cannot say which.">${bandShown.erLo === bandShown.erHi ? pctExact(bandShown.erLo) + "%" : pctExact(bandShown.erLo) + "–" + pctExact(bandShown.erHi) + "%"}</span>`
           : estWithheld ? `<span class="er-withheld" title="${symbolClassConflict
               ? "The filing states a different share class than the symbol shown, so we cannot say which class's fee applies. We show no estimate rather than another class's price."
               : "We could not tie this filed name to one registered share class, so a fee estimated from the name could be another fund's or another class's price. We show no estimate; your plan's 404(a)(5) fee disclosure states the real figure."}">—</span><div class="ret-asof">identity not confirmed</div>`
-          : bandShown ? `<span class="er-band" title="${esc(bandShown.cls.join(", "))} of this trust publish ${bandShown.erLo === bandShown.erHi ? "" : "fees from "}${bandShown.erLo}%${bandShown.erLo === bandShown.erHi ? "" : ` to ${bandShown.erHi}%`}, as of ${esc(bandShown.erAsOf)}. This filing names the trust but not which unit class the plan holds, so its own fee is one of these and we cannot say which.">${bandShown.erLo === bandShown.erHi ? pctExact(bandShown.erLo) + "%" : pctExact(bandShown.erLo) + "–" + pctExact(bandShown.erHi) + "%"}</span>`
           : "—"}${erSourced ? `<span class="er-sourced" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own published expense ratio, as of ${esc(erSourced.erAsOf)} — the class this filing names${vehicleSchd ? ` (on its Schedule D, as ${esc(f.sdn || "")}, at this row's exact dollar value)` : ""}, not the comparable fund marked *` : (erSourced.erSec ? `Net expense ratio from the fund's prospectus filed with the SEC, effective ${esc(erSourced.erAsOf)} — not an estimate. Select the ticker for the fund's SEC filings.` : `Sourced figure, as of ${esc(erSourced.erAsOf)} — not an estimate`)}">✓</span>` : ""}</td>
         <!-- THE SIGN CARRIES THE MEANING, the colour only reinforces it: a
              reader who cannot distinguish the two colours still reads +12.73%
