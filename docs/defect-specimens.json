@@ -1327,6 +1327,55 @@
    "fixed": "v219",
    "sponsor": "MasTec, Inc.",
    "was": "published 'Bank of America' (Merrill $990,513 out-scored Schwab $15,550, both coded 15) while the notes say 'Effective October 1, 2025, the Plan's trustee, custodian and recordkeeper was changed from Bank of America Merrill Lynch ... to Schwab'; v219 stores features.rkChange and the page shows Schwab"
+  },
+  {
+   "ack": "20260702092049NAL0014613409001",
+   "class": "index-number-in-wrapped-name",
+   "fixed": "v220",
+   "sponsor": "The Northern Trust Company",
+   "was": "'Northern Trust Collective S&P 500' read as a $500 holding, so '3,324,485  Index Fund*  ... 1,056,355,076' lost its name and the $1.06B S&P 500 fund (plus S&P 400, $173M) vanished from a CONFIDENT menu at ratio 0.665; v220 reads a one-space comma-less number followed by a nameless value line as part of the name"
+  },
+  {
+   "ack": "20260717133549NAL0004615795001",
+   "class": "index-number-in-wrapped-name",
+   "fixed": "v220",
+   "sponsor": "BCB Community Bank",
+   "was": "'Voya ... | BlackRock LifePath Index 2030' / 'Company  1,657,330': the vintage read as $2,030 on a laid-out line (v130 spares only single-cell lines) and four LifePath vintages were dropped; v220 takes the next line's value onto the laid-out row"
+  },
+  {
+   "ack": "20260715081429NAL0003596050001",
+   "class": "name-printed-below-value",
+   "fixed": "v220",
+   "sponsor": "Spire Services Inc.",
+   "was": "value on a cell's first line, identity on its second: BlackRock Equity Index M ($122,411,304) vanished and three names sat one row off on other funds' money; v220 reads the wrap as one cell when the description's open parenthesis is closed under it"
+  },
+  {
+   "ack": "20260623090836NAL0005393027001",
+   "class": "legend-code-two-letters",
+   "fixed": "v220",
+   "sponsor": "Balchem Corporation",
+   "was": "Empower legend code '1P1495A' (two letters) dropped as residue before applyLegend could name it: Guaranteed Income Fund $21,014,053 missing at ratio 0.845"
+  },
+  {
+   "ack": "20260601142019NAL0012101219001",
+   "class": "legend-code-two-letters",
+   "fixed": "v220",
+   "sponsor": "Flushing Bank",
+   "was": "nineteen '1P0797A'-shaped legend codes dropped, 8 of 27 holdings published CONFIDENT at ratio 0.506"
+  },
+  {
+   "ack": "20261015090308NAL0012999426001",
+   "class": "legend-code-page-penalty",
+   "fixed": "v220",
+   "sponsor": "Valve & Actuation Services",
+   "was": "the -0.35 code-page penalty applied to a page the LEGEND fully names, so a page-broken 25-row fragment (0.699) would have beaten the complete 31-code page (0.988); baseline published a 1.304x double render"
+  },
+  {
+   "ack": "20261005125337NAL0022750561001",
+   "class": "initialism-identity-type-description",
+   "fixed": "v220",
+   "sponsor": "Lincoln National Corporation",
+   "was": "(OCR) 'LNC | Common stock | 140,687,355' and 'LNL | Investment contract - at contract value | 404,468,759' named by the bare 3-letter identity and dropped by the 4-character floor; $545M missing at ratio 0.85"
   }
  ]
 }
