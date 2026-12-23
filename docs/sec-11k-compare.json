@@ -9,14 +9,61 @@
  "notFlat": 76,
  "few": 7,
  "usable": 380,
- "sameYear": 367,
- "agree": 342,
- "partial": 23,
- "disagree": 2,
+ "sameYear": 366,
+ "agree": 353,
+ "partial": 13,
+ "disagree": 0,
  "otherYear": 11,
  "scaled": 1,
- "aggCredited": 12,
+ "aggCredited": 14,
  "rescue": [
+  {
+   "plan": "231483991|224",
+   "name": "Enviri Corporation",
+   "ppl": 2709,
+   "state": "withheld",
+   "ourYear": "2025",
+   "k11Year": "2025",
+   "nK": 31,
+   "nOurs": 3,
+   "url": "https://www.sec.gov/Archives/edgar/data/2104052/000210405226000120/nvri-20260618.htm",
+   "k11Total": 88118000,
+   "oursTotal": 5861000,
+   "top": [
+    [
+     11116000,
+     "T Rowe Price Retirement 2035 Fund | Mutual fund"
+    ],
+    [
+     9588000,
+     "New York Life Investments Winslow Large Cap Growth Fund | Mutual fund"
+    ],
+    [
+     8624000,
+     "Vanguard Institutional Index Fund | Mutual fund"
+    ],
+    [
+     7840000,
+     "T Rowe Price Retirement 2025 Fund | Mutual fund"
+    ],
+    [
+     7181000,
+     "T Rowe Price Retirement 2040 Fund | Mutual fund"
+    ],
+    [
+     6959000,
+     "T Rowe Price Retirement 2030 Fund | Mutual fund"
+    ],
+    [
+     6709000,
+     "T Rowe Price Retirement 2055 Fund | Mutual fund"
+    ],
+    [
+     5614000,
+     "T Rowe Price Retirement 2045 Fund | Mutual fund"
+    ]
+   ]
+  },
   {
    "plan": "942156203|002",
    "name": "Westamerica Bancorporation",
@@ -206,11 +253,12 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 64,
-   "nOurs": 19,
+   "nOurs": 28,
    "url": "https://www.sec.gov/Archives/edgar/data/820027/000082002726000033/amp-20251231.htm",
    "k11Total": 3857689312,
    "oursTotal": 3857689312,
-   "matchedShare": 0.808
+   "aggCredited": 92546658,
+   "matchedShare": 1
   },
   {
    "plan": "250851535|002",
@@ -346,11 +394,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 497,
-   "nOurs": 63,
+   "nOurs": 64,
    "url": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000273/t-20260622.htm",
    "k11Total": 2354285000,
    "oursTotal": 2347083000,
-   "matchedShare": 0.82
+   "matchedShare": 0.969
   },
   {
    "plan": "751743247|002",
@@ -459,11 +507,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 13,
-   "nOurs": 12,
+   "nOurs": 13,
    "url": "https://www.sec.gov/Archives/edgar/data/9326/000000932626000022/bcpc-20260616.htm",
    "k11Total": 146132919,
-   "oursTotal": 125111420,
-   "matchedShare": 0.856
+   "oursTotal": 146125473,
+   "matchedShare": 1
   },
   {
    "plan": "350160610|030",
@@ -557,11 +605,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 28,
-   "nOurs": 24,
+   "nOurs": 28,
    "url": "https://www.sec.gov/Archives/edgar/data/1228454/000119312526287806/d119000d11k.htm",
    "k11Total": 21488206,
-   "oursTotal": 18385680,
-   "matchedShare": 0.856
+   "oursTotal": 21488206,
+   "matchedShare": 1
   },
   {
    "plan": "870634302|001",
@@ -585,11 +633,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 27,
-   "nOurs": 19,
+   "nOurs": 31,
    "url": "https://www.sec.gov/Archives/edgar/data/1772016/000177201626000018/brbr-20260623.htm",
    "k11Total": 58899672,
    "oursTotal": 59941593,
-   "matchedShare": 0.443
+   "matchedShare": 1
   },
   {
    "plan": "221867895|001",
@@ -1146,11 +1194,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 43,
-   "nOurs": 33,
+   "nOurs": 44,
    "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000024/cop-20260623.htm",
    "k11Total": 7725862000,
    "oursTotal": 7761127000,
-   "matchedShare": 0.721
+   "matchedShare": 1
   },
   {
    "plan": "330459135|001",
@@ -1188,10 +1236,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 34,
-   "nOurs": 33,
+   "nOurs": 32,
    "url": "https://www.sec.gov/Archives/edgar/data/928658/000143774926022017/cvti20251231_11k.htm",
    "k11Total": 84935107,
-   "oursTotal": 86289835,
+   "oursTotal": 82766268,
    "matchedShare": 0.974
   },
   {
@@ -1216,10 +1264,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 26,
-   "nOurs": 29,
+   "nOurs": 28,
    "url": "https://www.sec.gov/Archives/edgar/data/849395/000119312526286960/d63771d11k.htm",
    "k11Total": 4545684104,
-   "oursTotal": 4782585223,
+   "oursTotal": 4725734907,
    "matchedShare": 1
   },
   {
@@ -1583,11 +1631,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 1077,
-   "nOurs": 77,
+   "nOurs": 80,
    "url": "https://www.sec.gov/Archives/edgar/data/827052/000082705226000051/eix-20260625.htm",
    "k11Total": 7977887000,
    "oursTotal": 7610107000,
-   "matchedShare": 0.769
+   "matchedShare": 0.889
   },
   {
    "plan": "760697621|001",
@@ -1686,20 +1734,6 @@
    "k11Total": 272206000,
    "oursTotal": 281130000,
    "matchedShare": 1
-  },
-  {
-   "plan": "231483991|224",
-   "name": "Enviri Corporation",
-   "ppl": 2709,
-   "state": "published",
-   "ourYear": "2025",
-   "k11Year": "2025",
-   "nK": 31,
-   "nOurs": 3,
-   "url": "https://www.sec.gov/Archives/edgar/data/2104052/000210405226000120/nvri-20260618.htm",
-   "k11Total": 88118000,
-   "oursTotal": 5861000,
-   "matchedShare": 0.048
   },
   {
    "plan": "231702594|005",
@@ -1919,11 +1953,12 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 319,
-   "nOurs": 74,
+   "nOurs": 79,
    "url": "https://www.sec.gov/Archives/edgar/data/1031296/000103129626000100/fe-20260626.htm",
    "k11Total": 4156383821,
-   "oursTotal": 4095285423,
-   "matchedShare": 0.673
+   "oursTotal": 4090218781,
+   "aggCredited": 50077167,
+   "matchedShare": 1
   },
   {
    "plan": "391833695|004",
@@ -1961,11 +1996,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 27,
-   "nOurs": 8,
+   "nOurs": 27,
    "url": "https://www.sec.gov/Archives/edgar/data/923139/000092313926000014/ffic-20251231x11k.htm",
    "k11Total": 132202000,
-   "oursTotal": 68548999,
-   "matchedShare": 0.519
+   "oursTotal": 132200868,
+   "matchedShare": 1
   },
   {
    "plan": "940479804|061",
@@ -2102,10 +2137,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 36,
-   "nOurs": 19,
+   "nOurs": 18,
    "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000138/gev-20260625.htm",
    "k11Total": 10670436598,
-   "oursTotal": 9317820411,
+   "oursTotal": 9317819598,
    "matchedShare": 0.873
   },
   {
@@ -2144,10 +2179,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 35,
-   "nOurs": 36,
+   "nOurs": 35,
    "url": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000194/gl-20260626.htm",
    "k11Total": 288909325,
-   "oursTotal": 289689729,
+   "oursTotal": 288909325,
    "matchedShare": 1
   },
   {
@@ -2592,10 +2627,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 1052,
-   "nOurs": 41,
+   "nOurs": 40,
    "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000043/hrs-20260629.htm",
    "k11Total": 16752906000,
-   "oursTotal": 19432048000,
+   "oursTotal": 19155188000,
    "aggCredited": 1210223000,
    "matchedShare": 1
   },
@@ -2649,11 +2684,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 31,
-   "nOurs": 30,
+   "nOurs": 31,
    "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000045/lnc-20260625.htm",
    "k11Total": 3840911940,
-   "oursTotal": 3335330718,
-   "matchedShare": 0.858
+   "oursTotal": 3840911940,
+   "matchedShare": 1
   },
   {
    "plan": "061249050|334",
@@ -3153,10 +3188,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 24,
-   "nOurs": 25,
+   "nOurs": 24,
    "url": "https://www.sec.gov/Archives/edgar/data/70145/000007014526000023/nfg-20260625.htm",
    "k11Total": 487832558,
-   "oursTotal": 503018337,
+   "oursTotal": 500551566,
    "matchedShare": 0.916
   },
   {
@@ -3167,10 +3202,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 24,
-   "nOurs": 25,
+   "nOurs": 24,
    "url": "https://www.sec.gov/Archives/edgar/data/70145/000007014526000025/nfg-20260625.htm",
    "k11Total": 146750523,
-   "oursTotal": 153029217,
+   "oursTotal": 151002774,
    "matchedShare": 0.889
   },
   {
@@ -3195,10 +3230,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 37,
-   "nOurs": 26,
+   "nOurs": 25,
    "url": "https://www.sec.gov/Archives/edgar/data/356309/000035630926000035/njr-20260624.htm",
    "k11Total": 392060794,
-   "oursTotal": 394437259,
+   "oursTotal": 392060794,
    "matchedShare": 0.907
   },
   {
@@ -3237,10 +3272,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 28,
-   "nOurs": 28,
+   "nOurs": 26,
    "url": "https://www.sec.gov/Archives/edgar/data/1282637/000128263726000012/neu-20251231.htm",
    "k11Total": 594028471,
-   "oursTotal": 457601951,
+   "oursTotal": 394626133,
    "matchedShare": 0.664
   },
   {
@@ -3322,11 +3357,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 31,
-   "nOurs": 29,
+   "nOurs": 31,
    "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000040/ntrs-20260624.htm",
    "k11Total": 3732255892,
-   "oursTotal": 2503023531,
-   "matchedShare": 0.671
+   "oursTotal": 3732255892,
+   "matchedShare": 1
   },
   {
    "plan": "760475815|001",
@@ -4179,10 +4214,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 41,
-   "nOurs": 32,
+   "nOurs": 30,
    "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000036/spgi-20260625.htm",
    "k11Total": 5948262000,
-   "oursTotal": 6295724000,
+   "oursTotal": 6286374000,
    "matchedShare": 0.868
   },
   {
@@ -4347,11 +4382,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 27,
-   "nOurs": 26,
+   "nOurs": 27,
    "url": "https://www.sec.gov/Archives/edgar/data/1126956/000119312526282811/sr-20251231.htm",
    "k11Total": 760079576,
-   "oursTotal": 637668272,
-   "matchedShare": 0.839
+   "oursTotal": 760079576,
+   "matchedShare": 1
   },
   {
    "plan": "881769617|005",
@@ -4795,11 +4830,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 31,
-   "nOurs": 30,
+   "nOurs": 31,
    "url": "https://www.sec.gov/Archives/edgar/data/101382/000119312526280968/umbf-20251231.htm",
    "k11Total": 968362616,
-   "oursTotal": 947013833,
-   "matchedShare": 0.978
+   "oursTotal": 968362616,
+   "matchedShare": 1
   },
   {
    "plan": "420644327|004",
@@ -4823,10 +4858,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 28,
-   "nOurs": 28,
+   "nOurs": 23,
    "url": "https://www.sec.gov/Archives/edgar/data/920427/000119312526271096/unty-20251231.htm",
    "k11Total": 24696030,
-   "oursTotal": 24696030,
+   "oursTotal": 24676133,
    "matchedShare": 1
   },
   {
@@ -5020,10 +5055,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 32,
-   "nOurs": 30,
+   "nOurs": 29,
    "url": "https://www.sec.gov/Archives/edgar/data/936528/000093652826000051/wfsl-20260618.htm",
    "k11Total": 258170415,
-   "oursTotal": 245759398,
+   "oursTotal": 244097792,
    "matchedShare": 0.945
   },
   {
@@ -5265,5 +5300,5 @@
    "matchedShare": 1
   }
  ],
- "generated": "2026-12-23T04:06:10.119Z"
+ "generated": "2026-12-23T15:50:19.938Z"
 }

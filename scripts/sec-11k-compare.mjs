@@ -137,7 +137,14 @@ const PINS = [
   ["541345888|002", (r) => r.scaled === 1000, "CACI's thousands-stated 11-K is rescaled"],
   ["591995548|004", (r) => r.aggCredited > 0, "Danaher's managed-account total is credited"],
   ["362678171|002", (r) => !r.aggCredited && r.matchedShare < 0.9, "Old Republic's EMPLOYER STOCK labelled managed account stays a miss"],
-  ["133180631|001", (r) => !r.aggCredited && r.matchedShare < 0.9, "Ameriprise's TRUSTS labelled managed account stay a miss"],
+  /* v220 split Ameriprise's Voya Target Solution trusts out of the managed-
+   * account fold, so they now match the 11-K row for row and only real
+   * securities are credited: it must AGREE. (Until v220 this pin asserted it
+   * stayed a miss, which described the defect rather than the rule.) */
+  ["133180631|001", (r) => r.matchedShare >= 0.9, "Ameriprise agrees once its trusts are their own rows (v220)"],
+  // SCE's unmatched 11-K holdings are SEPARATE MANAGED ACCOUNTS (fund-shaped),
+  // so its managed-account rows must not be credited against them
+  ["951240335|002", (r) => !r.aggCredited, "SCE's separately managed accounts are not credited as itemized securities"],
 ];
 for (const [k, ok, what] of PINS) {
   const r = res.rows.find((z) => z.plan === k);
