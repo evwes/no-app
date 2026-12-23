@@ -277,7 +277,10 @@ jobs:
     needs: [prep, parse]
     if: always() && needs.prep.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 60, not 30 (2026-12-22): the merge-time ticker decision (lib-ticker-
+    # decision) adds ~15 min of CPU, and run 51223276303's merge was cut off
+    # at exactly 30:17 with nothing committed.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
