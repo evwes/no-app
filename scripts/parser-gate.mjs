@@ -1120,6 +1120,41 @@ const SPECIMENS = [
   // "holding" until v75
   ["Westlie Motor (rounded second rendering)", "20250821150052NAL0002159299001", 11337379,
     { found: true, n: 18, sum: 11308642 }],
+  /* v220 — FOUR WAYS A CONFIDENT MENU DROPPED A HOLDING THE FILING LISTS, each
+   * found by the SEC 11-K cross-check rather than by anything here, because
+   * every one published at a ratio the confidence band accepts. Each sum is
+   * the filing's own 4i total less loans, to the dollar or the cent. */
+  // `Northern Trust Collective S&P 500` / `3,324,485  Index Fund*  …  1,056,355,076`:
+  // the `500` read as a $500 holding and the $1.06B row lost its name (was 29r @ 0.665)
+  ["Northern Trust (index number in a wrapped name)", "20260702092049NAL0014613409001", 3763780191,
+    { found: true, n: 31, sum: 3732255892 }],
+  // value on the cell's FIRST line, identity on its second: three names sat
+  // one row off and BlackRock Equity Index M ($122M) vanished (was 26r @ 0.821)
+  ["Spire (name printed below its value)", "20260715081429NAL0003596050001", 776989280,
+    { found: true, n: 27, sum: 760079576 }],
+  // Empower legend code `1P1495A` has two letters and was dropped as residue (was 12r @ 0.845)
+  ["Balchem (two-letter legend code)", "20260623090836NAL0005393027001", 148038151,
+    { found: true, n: 13, sum: 146125473 }],
+  // same template, nineteen `1P0797A`-shaped codes: 8 of 27 holdings shown (was 8r @ 0.506)
+  ["Flushing Bank (legend codes, 19 of 27 rows)", "20260601142019NAL0012101219001", 135553002,
+    { found: true, n: 27, sum: 132200868 }],
+  // `… BlackRock LifePath Index 2030` / `Company   1,657,330`: four vintages lost (was 24r @ 0.842)
+  ["BCB Community Bank (vintage, value on the wrap line)", "20260717133549NAL0004615795001", 21848048,
+    { found: true, n: 28, sum: 21488206 }],
+  /* v220 COUNTER-SPECIMENS — what the new arms must NOT do. Power Design
+   * (above) is the legend-page one and it fired during development: an
+   * outright exemption let its legend page beat the named 4i at a near tie.
+   * Top Gun: `VANGUARD INTERNATIONAL GROWTH` / `ADM  Registered Investment
+   * Company  15,101` is an Admiral wrap, and the initialism arm must not
+   * publish `ADM Registered Investment Company` (it did, before the
+   * share-class refusal). Acuity: `Master Trust Balances  No. 067  No. 070`
+   * over a four-column note table must not be read as a wrapped name — it
+   * turned two $70 junk rows into $12.6M and $11.1M ones before the
+   * plan-number refusal. Both pin the baseline parse exactly. */
+  ["Top Gun (ADM is a share class, not an issuer)", "20251015170525NAL0006859216001", 2903758,
+    { found: true, n: 23, sum: 2796048 }],
+  ["Acuity (No. 070 is a plan number, not a name)", "20261014102028NAL0002695683001", 671986341,
+    { found: true, n: 20, sum: 443535835 }],
 ];
 
 const work = mkdtempSync(path.join(tmpdir(), "gate-"));

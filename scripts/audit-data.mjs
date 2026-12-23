@@ -787,6 +787,40 @@ try {
   auditCoverage.overshoot = over;
   auditCoverage.overshootPpl = overPpl;
 
+  /* THE OTHER SIDE OF THE BAND: A CONFIDENT MENU THAT DOES NOT ADD UP TO THE
+   * PLAN (2026-12-23, the SEC 11-K cross-check). `isConfident` accepts a menu
+   * at ratio 0.45 with five rows, so a schedule that DROPPED its largest
+   * holding publishes as confidently as one that kept it: The Northern Trust
+   * Company sat at 0.67 without its $1.06B S&P 500 fund, Flushing Bank at 0.51
+   * with 8 of 27 holdings, Lincoln National at 0.85 without $545M. Every one
+   * was found by an outside source, because no check here looked below 1.0.
+   * Below 0.9 also lives honest absence (receivables, a prior-year fallback
+   * judged against current assets, a trust interest held elsewhere), so this
+   * is a CONDITION count and not a defect count — WARN, never HIGH, and it
+   * must FALL from the baseline written here: 2,155 menus / 4,053,470
+   * participants at < 0.9x, measured 2026-12-23 on the v219 store. */
+  let under = 0, underPpl = 0;
+  const worstUnder = [];
+  for (const [ack, e] of Object.entries(entriesByAckCov)) {
+    if (!e || !e.confident || !Array.isArray(e.funds) || !e.funds.length) continue;
+    const row = byAck.get(ack);
+    if (!row) continue;
+    const schH = g(row, "assetsEOY") || 0;
+    if (schH < 1e6) continue;
+    const sum = e.funds.reduce((a, x) => a + (+x.value || 0), 0);
+    if (sum >= schH * 0.9) continue;
+    const ppl = g(row, "partEOY") || g(row, "participants") || 0;
+    under++; underPpl += ppl;
+    worstUnder.push([ppl, `${g(row, "sponsorName")} ${ppl.toLocaleString()}p ${(sum / schH).toFixed(2)}x`]);
+  }
+  worstUnder.sort((a, b) => b[0] - a[0]);
+  const UNDER_BASELINE = 2155;
+  auditCoverage.undershoot = under;
+  auditCoverage.undershootPpl = underPpl;
+  console.log(`== LINEUP UNDERSHOOT: ${under} confident menus sum to <0.9x plan assets (${underPpl.toLocaleString()} participants; baseline ${UNDER_BASELINE} measured 2026-12-23, must fall)`);
+  if (under > 0)
+    flag("warn", "lineup-undershoot", `${under} confident lineups (${underPpl.toLocaleString()} participants) sum to <0.9x the plan's Schedule H assets (baseline ${UNDER_BASELINE}) — a holding the filing lists may be missing: ${worstUnder.slice(0, 4).map((x) => x[1]).join("; ")}`);
+
   /* A PARSER-MADE ROW CARRYING MOST OF A MENU IS A CLAIM ABOUT THE FILING'S
    * STRUCTURE, NOT A HOLDING (2026-09-17).
    *

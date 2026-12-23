@@ -2347,7 +2347,7 @@ const LOAN_SECURITY = /\b(?:funds?|trusts?|index|idx|portfolios?|equit(?:y|ies)|
  * is ever computed. `minimum`/`annual` were deliberately NOT added for exactly
  * that reason: they are the only words standing between Cruz's group annuity
  * and deletion. A vocabulary rule is widened one inflection at a time. */
-const LOAN_VOCAB = /\b(?:interest|interests|rate|rates|ranging|ranged|range|ranges|from|to|through|thru|during|highest|lowest|various|varying|varied|maturity|maturities|maturing|matures|mature|date|dates|due|at|and|or|with|per|annum|collateral|collateraliz\w+|secured|by|participant\w*|account|accounts|balance|balances|loan|loans|promissory|repaid|repayment|payable|payments?|vested|plan|plans|the|of|a|an|over|up|between|years?|months?|approximately|monthly|quarterly|weekly|bi-?weekly|payroll|deduction|deductions|january|february|march|april|may|june|july|august|september|october|november|december)\b/gi;
+const LOAN_VOCAB = /\b(?:interest|interests|rate|rates|ranging|ranged|range|ranges|from|to|through|thru|during|highest|lowest|various|varying|varied|maturity|maturities|maturing|matures|mature|date|dates|due|at|and|or|with|per|annum|collateral|collateraliz\w+|secured|by|participant\w*|particpant\w*|account|accounts|balance|balances|loan|loans|promissory|repaid|repayment|payable|payments?|vested|plan|plans|the|of|a|an|over|up|between|years?|months?|approximately|monthly|quarterly|weekly|bi-?weekly|payroll|deduction|deductions|january|february|march|april|may|june|july|august|september|october|november|december)\b/gi;
 /* v135: IS THIS NAME PROSE RATHER THAN A HOLDING?
  *
  * Two shapes, both measured on published lineups before shipping:
@@ -3249,7 +3249,8 @@ export function parseRows(section, opts = {}) {
     ? /\$?\s*([0-9][0-9,]*(?:\.\d{1,2})?)\s*$/
     : /\$?\s*([0-9][0-9,]{2,})(?:\.\d{1,2})?\s*$/;
 
-  for (const raw of section) {
+  for (let li = 0; li < section.length; li++) {
+    const raw = section[li];
     // leading "*" is the party-in-interest marker on holding rows — drop it
     // before matching so starred holdings aren't mistaken for footnotes.
     // trailing "**" (assets >5% of plan) hides the line-terminal value, and
@@ -3631,6 +3632,98 @@ export function parseRows(section, opts = {}) {
       if (TRACE_ROWS) console.error("[buf+]", lead, JSON.stringify(t.slice(0, 70)), "n=" + nameBuf.length);
       if (nameBuf.length > 3) nameBuf = nameBuf.slice(-3);
       continue;
+    }
+    /* v220: THE NUMBER INSIDE A NAME, ON A LAID-OUT LINE, WHEN THE REAL VALUE
+     * IS ON THE NEXT ONE. v130 above spares a vintage only on a line with no
+     * column structure and only for 1900-2100, so two shapes still lost the
+     * holding:
+     *
+     *   Northern Trust Collective S&P 500
+     *   3,324,485       Index Fund*        438,749,966     1,056,355,076
+     *
+     *   Voya Retirement Insurance and Annuity    BlackRock LifePath Index 2030
+     *   Company                                                   1,657,330
+     *
+     * `500` / `2030` read as a $500 / $2,030 holding, the buffer cleared, and
+     * the real row behind it was left naming `3,324,485` or `Company` — both
+     * dropped. The Northern Trust Company lost its largest holding ($1.06B)
+     * and its S&P 400 fund ($173M) from a CONFIDENT menu at ratio 0.67; BCB
+     * Community Bank lost four LifePath vintages. The witness is the pair: a
+     * comma-less 3-4 digit number glued to a word by ONE space (a value column
+     * is never one space from its name) AND a next line that carries a
+     * comma-grouped value but no name of its own (a share count, a type
+     * phrase, `Company`). Then this line is the name and the next is the row. */
+    if (!opts.smallValues && +vm[1].replace(/,/g, "") < 10000 && !vm[0].includes(",") && !/\$/.test(vm[0]) &&
+        /[A-Za-z&][A-Za-z&.]* [1-9]\d{2,3}$/.test(t) && /[a-z]{3}/i.test(t.slice(0, t.length - vm[0].length)) &&
+        /* a plan / page / column number is not part of a fund's name
+         * (`Master Trust Balances   No. 067   No. 070`, Acuity's note table) */
+        !/(?:^|\s)(?:no\.?|nos?\.|number|#|plan|page|pn|line|col\.?|column)\s+\d+$/i.test(t) &&
+        t.split(/\s{3,}/).filter(Boolean).length <= 2) {
+      let nx = "", nj = -1;
+      for (let j = li + 1; j < section.length && j <= li + 2; j++) if (String(section[j]).trim()) { nx = String(section[j]); nj = j; break; }
+      const nt = nx.trim().replace(/^(?:[*^†‡]+|#(?=\s))\s*/, "").replace(/\s*[*^†‡]{1,3}\s*$/, "");
+      const nvm = nt.match(/\$?\s*([0-9]{1,3}(?:,[0-9]{3})+)(?:\.\d{1,2})?\s*$/);
+      /* a 4i row carries at most shares, cost and value; four money columns
+       * on the next line is a statement or note table, not this row's wrap */
+      if (nvm && (nt.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?/g) || []).length <= 3) {
+        const resid = nt.slice(0, nvm.index).replace(/[$*^†‡]/g, " ")
+          .replace(/(?:^|\s)\(?[\d][\d,.]*\)?(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+        const weak = !/^total\b/i.test(resid) &&
+          (!resid || typeOnly(resid) || (resid.split(" ").length <= 2 && !isHouseName(resid) && !/\d/.test(resid)));
+        /* A LAID-OUT line (identity | description) is the whole row but its
+         * value: take the next line's value onto it and consume that line, so
+         * the identity and description keep their columns. The next line's
+         * own text joins the DESCRIPTION only when it sits under it; under
+         * the identity it is that cell's wrap (`Company`), which names the
+         * issuer and not the fund. A single-cell line is a wrapped name, and
+         * the next line is the row: buffer it, as v130 does. */
+        if (weak && t.split(/\s{3,}/).filter(Boolean).length >= 2) {
+          const nRaw = nx.replace(/\t/g, "    ");
+          const dStart = (() => { const m = /\S\s{3,}(?=\S)/.exec(rawNorm); return m ? m.index + m[0].length : -1; })();
+          const rStart = resid ? nRaw.indexOf(resid.split(" ")[0]) : -1;
+          const glue = resid && dStart >= 0 && rStart >= dStart - 2 ? " " + resid : "";
+          t = t + glue + "   " + nvm[0].trim();
+          vm = t.match(valueRe);
+          li = nj;
+          if (!vm) continue;
+        } else if (weak) {
+          if (t.replace(/\s+/g, " ").length < 90) nameBuf.push(mkBuf(t, lead, rawNorm));
+          if (nameBuf.length > 3) nameBuf = nameBuf.slice(-3);
+          continue;
+        }
+      }
+    }
+    /* v220: THE NAME PRINTED BELOW ITS VALUE. A template that centres a
+     * multi-line cell vertically puts the value on the cell's FIRST line and
+     * the identity on its SECOND (Spire Services, PN 009):
+     *
+     *                          Common / Collective Trust (1,941,508.023   122,411,304
+     *     BlackRock Equity Index M                         units)
+     *
+     * The value line's identity column is empty, so the row was named by its
+     * description — `Common / Collective Trust (1,941,508.023`, type-only,
+     * dropped — and `BlackRock Equity Index M units)` entered the buffer and
+     * named the NEXT holding's value. Three rows shifted one place: a $122M
+     * holding vanished and two names sat on other funds' money. The witness
+     * is the cell itself: the description opens a parenthesis the value line
+     * does not close, and the next line closes it UNDER the description column
+     * while carrying an identity of its own LEFT of it and no value. That is
+     * one cell wrapped, read as the filer laid it out. */
+    {
+      const pre = t.slice(0, t.length - vm[0].length);
+      if (/\([^)]*$/.test(pre) && lead >= 12) {
+        const nx = li + 1 < section.length ? String(section[li + 1]).replace(/\t/g, "    ") : "";
+        const cellsN = [...nx.matchAll(/\S(?:.*?\S)?(?=\s{3,}|\s*$)/g)].map((m) => ({ s: m[0], at: m.index }));
+        if (cellsN.length >= 2 && !valueRe.test(nx.trim()) && cellsN[0].at <= lead - 10 &&
+            /\)\s*$/.test(cellsN[cellsN.length - 1].s) && cellsN[cellsN.length - 1].at >= lead - 2 &&
+            !/\(/.test(cellsN[cellsN.length - 1].s) && /[a-z]{3}/i.test(cellsN[0].s) && !typeOnly(cellsN[0].s)) {
+          t = `${cellsN[0].s.replace(/^[*^]\s*/, "")}   ${pre.trim()} ${cellsN.slice(1).map((c) => c.s).join(" ")}   ${vm[0].trim()}`;
+          vm = t.match(valueRe);
+          nameBuf = [];
+          li += 1;
+          if (!vm) continue;
+        }
+      }
     }
     if (TRACE_ROWS) console.error("[val ]", lead, JSON.stringify(t.slice(0, 70)), "buf=" + nameBuf.length);
 
@@ -4268,8 +4361,47 @@ export function parseRows(section, opts = {}) {
         }
       }
     }
+    /* v220: A LEGEND CODE IS NOT RESIDUE WHEN THE FILING'S LEGEND DEFINES IT.
+     * Empower's coded template names a non-ticker option `1P1495A` — the
+     * letters P and A, two, so the residue guard below dropped it as a
+     * "9.50 percent" fragment before applyLegend could name it. Balchem lost
+     * its $21,014,053 Guaranteed Income Fund that way; Flushing Bank lost
+     * nineteen of 27 holdings (every `1P0797A`-shaped PGIM / separate-account
+     * code) and published the eight ticker-shaped survivors at ratio 0.51.
+     * Kept only when the LEGEND names the code, so an undefined code is still
+     * residue and applyLegend never has to publish a bare code. OCR's trailing
+     * `.`/`,` (`1P0804A.`) is shed so the key matches the legend's. */
+    {
+      const lc = name.trim().replace(/[.,;:]+$/, "");
+      if (opts.legend && LEGEND_CODE.test(lc) && opts.legend.has(lc)) name = lc;
+    }
     // Drop non-name residue like "9.50 percent" (wrapped loan-rate lines)
-    if (name.replace(/\bpercent\b|\bto\b/gi, "").replace(/[^a-z]/gi, "").length < 3) continue;
+    if (!(opts.legend && opts.legend.has(name)) &&
+        name.replace(/\bpercent\b|\bto\b/gi, "").replace(/[^a-z]/gi, "").length < 3) continue;
+    /* v220: AN INITIALISM IDENTITY BESIDE A TYPE-ONLY DESCRIPTION IS ONE NAME.
+     * Lincoln National files `LNC | Common stock | 140,687,355` and
+     * `LNL | Investment contract — at contract value | 404,468,759`: the
+     * description is type-only, so the identity won, and a three-letter
+     * identity then failed the four-character floor below — $545M, 14% of the
+     * plan, gone from a CONFIDENT menu at ratio 0.85. The floor exists for
+     * fragments; an all-capitals 2-3 letter identity beside a real type phrase
+     * is the filer's own abbreviation of the issuer, so the row keeps both
+     * columns exactly as filed. Nothing is invented: both halves are the
+     * filing's text, and a row with no such description still drops. */
+    /* Two refusals, both read off the replay. A share-class token is not an
+     * issuer: `VANGUARD INTERNATIONAL GROWTH` / `ADM  Registered Investment
+     * Company` is an Admiral wrap whose first line the section-header rule
+     * took, and composing it published `ADM Registered Investment Company`.
+     * And a bare CLASS LABEL (`Mutual Fund`, `Common stock`) names no
+     * holding — except beside the SPONSOR's own initialism, where `LNC |
+     * Common stock` is the employer's stock as the filer itself names it. */
+    if (name.length < 4 && /^[A-Z]{2,3}$/.test(name.trim()) && name.trim() === nc &&
+        !/^(?:ADM|ADV|INV|INS|INST|SVC|RET|CL|CLS|SER|TR|FD|IDX|IX|PL|PLN)$/.test(nc) &&
+        dClean && typeOnly(dClean) && dClean.replace(/[^a-z]/gi, "").length >= 8 &&
+        (!isGenericTypeName(dClean) || (opts.sponsorInit && nc === opts.sponsorInit)) &&
+        !/\d{3,}/.test(dClean) && dClean.length <= 60) {
+      name = `${nc} ${dClean}`.replace(/\s+/g, " ").trim();
+    }
     if (!name || name.length < 4) continue;
     // date fragments assembled from wrapped heading lines
     if (/(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}\b/i.test(name)) continue;
@@ -4401,7 +4533,7 @@ export function parseRows(section, opts = {}) {
      * "maturing at various dates through October 2034", "from participants
      * ranging from..."). The loan row itself is excluded by type; these are
      * its runaway continuation lines, and they name nothing. */
-    if (/^(?:from participants|maturing at various|various maturity|interest rates? ranging|bearing interest at|range from \d{4}|collateralized by|secured by participants|with various maturity)/i.test(name)) { nameBuf = []; continue; }
+    if (/^(?:from participants|maturing at various|various maturity|(?:interest )?rates? ranging|bearing interest at|range from \d{4}|collateralized by|secured by participants|with various maturity)/i.test(name)) { nameBuf = []; continue; }
     /* v131: THE SAME CLASS, UNANCHORED — and it is 6,937 published plans /
      * 12.7M participants, not the 758 rows v70 could see. The guard above is
      * anchored at the start of the name, and a loan row's description arrives
@@ -5524,6 +5656,14 @@ const isSourceSplit = (rows) => {
  * agrees with the old one on documents the old one already answered. */
 function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed = false) {
   const lines = text.split("\n");
+  /* v220: the filing's own LEGEND, read once, so parseRows can keep a coded
+   * row whose code the legend defines (see the residue guard there). */
+  const legend = /^[ \t]*LEGEND[ \t]*$/m.test(text) ? legendMap(text) : null;
+  /* ...and the sponsor's initialism (`Lincoln National Corporation` -> LNC),
+   * the one witness that a 3-letter identity beside `Common stock` is the
+   * employer's own stock. */
+  const sponsorInit = String(sponsorName || "").replace(/[^A-Za-z\s&]/g, " ").split(/\s+/)
+    .filter((w) => w && !/^(?:the|of|and|&)$/i.test(w)).slice(0, 4).map((w) => w[0].toUpperCase()).join("");
   const headRe = /(schedule\s+h.{0,40}line\s*4i|schedule\s+of\s+assets\s*\(held|schedule\s+of\s+assets\s+held)/i;
   const endRe = /(line\s*4j|acquired\s+and\s+disposed|signature of)/i;
   // an SMA's attached security-level statement follows the 4i table and its
@@ -5805,8 +5945,8 @@ function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed 
     // merged clusters mention millions in prose, and small-value mode on a
     // full-dollar table fabricates rows (Ecolab/Baxter/GM/Comcast verified
     // regressing before this split)
-    const variants = [{ parsed: parseRows(region, { sharesLast, gainLast }), scales: [1, ...(marked ? [1000] : [])] }];
-    if (markedM) variants.push({ parsed: parseRows(region, { sharesLast, gainLast, smallValues: true }), scales: [1e6] });
+    const variants = [{ parsed: parseRows(region, { sharesLast, gainLast, legend, sponsorInit }), scales: [1, ...(marked ? [1000] : [])] }];
+    if (markedM) variants.push({ parsed: parseRows(region, { sharesLast, gainLast, smallValues: true, legend, sponsorInit }), scales: [1e6] });
     /* v74: the single-render view of each variant competes as its own
      * candidate (see parseRows' hardFunds). It only differs where a region
      * repeats names, and it only wins where that repetition was inflating the
@@ -6047,7 +6187,34 @@ function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed 
       // have no spaces and carry digits; real names have spaces, and pure
       // ticker menus (VFIAX) have no digits — both stay unpenalized.
       const codeish = judged.filter((f) => /^[A-Z0-9][A-Z0-9-]{3,9}$/.test(f.name.trim()) && /\d/.test(f.name)).length;
-      const isCodePage = judged.length >= 5 && codeish / judged.length >= 0.6;
+      /* v220: ...unless the filing's own LEGEND names those codes. Then
+       * applyLegend publishes the legend's names, the page is a complete
+       * reading of the schedule, and the -0.35 only hands the win to a
+       * fragment of the named rendition (Valve & Actuation: its named 4i
+       * breaks across a page into 25 + 6 rows, and the 25 at ratio 0.699 beat
+       * the 31-code page at 0.988). `unreadableShare` still breaks a TIE
+       * toward the named rendition, as v143 intends. */
+      const legendNamed = legend ? judged.filter((f) => legend.has(f.name.trim())).length : 0;
+      const codePage = judged.length >= 5 && codeish / judged.length >= 0.6;
+      /* only a PURE code page is relieved: a region that also carries the
+       * named rendition's tail (Santiam Memorial, Fuelcomm) is a double
+       * render, and relieving it let it win at 1.02-1.07x. And relieved, not
+       * exempted: at a near tie the named rendition must still win (Power
+       * Design's named 4i at 0.951 against its legend page at 0.992 — the
+       * page bleeds a named row and an unlegended code into its region), so
+       * the legend page wins only where the named one is clearly short. */
+      const legendPage = codePage && codeish / judged.length >= 0.9 && legendNamed / codeish >= 0.9;
+      const isCodePage = codePage && !legendPage;
+      /* A region holding a code page in DOLLARS beside the named rendition in
+       * THOUSANDS is a double render whose second copy is invisible in the
+       * sum (Stifel Financial: 27 codes + 26 named rows at 1/1000th, read at
+       * ratio 0.990, out-scored the named 4i at x1000). Three named rows that
+       * are coded rows' values / 1000 make it one; it is penalised as a
+       * code page, so the named rendition keeps winning. */
+      const codeVals = judged.filter((f) => /^[A-Z0-9][A-Z0-9-]{3,9}$/.test(f.name.trim()) && /\d/.test(f.name)).map((f) => +f.value || 0);
+      const kTwins = codeVals.length >= 3 ? judged.filter((f) => !(/^[A-Z0-9][A-Z0-9-]{3,9}$/.test(f.name.trim()) && /\d/.test(f.name)) &&
+        codeVals.some((c) => Math.abs(c / 1000 - (+f.value || 0)) <= 1)).length : 0;
+      const thousandsTwin = kTwins >= 3;
       /* v73: the provider-TOTAL test used to run only on the WINNER, where
        * all it could do was withhold confidence after the damage was done.
        * Producers Rice Mill filed a clean 21-fund schedule AND a
@@ -6074,7 +6241,7 @@ function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed 
         const score = -closeness + Math.min(pFunds.length, 40) * 0.005
           + (isSummary && closeness < 0.5 ? 0.1 : 0)
           - (isStatement ? 0.35 : 0)
-          - (isCodePage ? 0.35 : 0)
+          - (isCodePage || thousandsTwin ? 0.35 : legendPage ? 0.12 : 0)
           - (isProvPage ? 0.35 : 0)
           - houseShare(judged) * 0.35
           - unreadableShare(judged) * 0.04
@@ -7249,14 +7416,19 @@ export function twinScheduleNames(funds, text) {
  * legend was read the same way, which is the honest outcome — no guessing at
  * a code the filing did not define. Two-column legends are split on a run of
  * three or more spaces before the next code. */
-const LEGEND_CODE = /^[1I][A-Z0-9]{4,7}$/;
+/* v220: a hyphen is a code character too — Graco's employer stock is
+ * `1ER-GGG` in both the coded table and its legend, and a code the legend
+ * names but this pattern refuses publishes as the bare code. */
+const LEGEND_CODE = /^[1I][A-Z0-9](?:[A-Z0-9]|-(?=[A-Z0-9])){3,7}$/;
 function legendMap(text) {
   const at = text.search(/^[ \t]*LEGEND[ \t]*$/m);
   if (at < 0) return null;
   const map = new Map();
-  const pair = /(?:^|\s{2,})([1I][A-Z0-9]{4,7})\s{2,}(\S(?:.*?\S)?)(?=\s{3,}[1I][A-Z0-9]{4,7}\s{2,}|\s*$)/g;
+  const C = "[1I][A-Z0-9](?:[A-Z0-9]|-(?=[A-Z0-9])){3,7}";
+  const pair = new RegExp(`(?:^|\\s{2,})(${C})\\s{2,}(\\S(?:.*?\\S)?)(?=\\s{3,}${C}\\s{2,}|\\s*$)`, "g");
+  const lead = new RegExp(`^\\s*(?:${C})\\s{2,}\\S`);
   for (const line of text.slice(at).split("\n")) {
-    if (!/^\s*(?:[1I][A-Z0-9]{4,7})\s{2,}\S/.test(line)) continue;
+    if (!lead.test(line)) continue;
     let m;
     pair.lastIndex = 0;
     while ((m = pair.exec(line))) {
@@ -7448,6 +7620,54 @@ function collapseDoubleRender(out, assetsEOY) {
       const [s, l] = DR_TIGHT(a.name).length <= DR_TIGHT(b.name).length ? [a, b] : [b, a];
       if (DR_TIGHT(l.name) !== DR_TIGHT(s.name) + String(Math.round(a.value))) continue;
       drop.add(l);
+    }
+  }
+
+  /* ARM D (v220) — a CODE-PAGE menu carrying a stray row of the named
+   * rendition at the identical dollar value. v220 lets a page the LEGEND
+   * names win, and the region it wins with can begin a line or two inside the
+   * named schedule: Maui Oil published `Stable Value Fund E` beside the
+   * legend's `Galliard Stable Return Fund E`, both $842,941. Only where the
+   * menu is overwhelmingly legend-made, and only a named row with no code of
+   * its own whose exact value a coded row already carries. */
+  {
+    const coded = rows.filter((r) => r.code);
+    if (coded.length >= 5 && coded.length / rows.length >= 0.8) {
+      const vals = new Set(coded.filter((r) => !drop.has(r)).map((r) => r.value));
+      for (const r of rows) if (!r.code && !drop.has(r) && r.value >= 1000 && vals.has(r.value)) drop.add(r);
+    }
+  }
+
+  /* ARM E (v220) — the same, printed IN THOUSANDS: Stifel Financial's
+   * region holds its legend page in cents AND its named 4i in thousands, and
+   * once the legend codes stopped being dropped as residue the region read
+   * 53 rows — 27 real, 26 of them the named twins at 1/1000th. A named row
+   * whose value is a coded row's value / 1000 (to the rounding) is that
+   * twin; three such pairs make the rendition, never one. */
+  {
+    const coded = rows.filter((r) => r.code && !drop.has(r));
+    if (coded.length >= 3) {
+      const twins = [];
+      const used = new Set();
+      for (const r of rows) {
+        if (r.code || drop.has(r)) continue;
+        const c = coded.find((x) => !used.has(x) && Math.abs(x.value / 1000 - r.value) <= 1);
+        if (c) { used.add(c); twins.push(r); }
+      }
+      if (twins.length >= 3) {
+        for (const r of twins) drop.add(r);
+        /* with the rendition established, its leftovers go too: a contract-
+         * value twin of a fair-value coded row (within 2%), or a thousands
+         * row equal to two coded rows summed (`Self-Directed Brokerage
+         * Account` 20,621 = Empower SDB + SDB Roth) */
+        for (const r of rows) {
+          if (r.code || drop.has(r)) continue;
+          const v = r.value * 1000;
+          const one = coded.some((x) => Math.abs(x.value - v) <= 0.02 * x.value);
+          const two = !one && coded.some((x, i) => coded.some((y, j) => j > i && Math.abs(x.value + y.value - v) <= Math.max(1000, 0.001 * v)));
+          if (one || two) drop.add(r);
+        }
+      }
     }
   }
 
