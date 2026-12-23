@@ -33,6 +33,10 @@ import { servedLineup } from "./lib-ledger.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2];
+/* --new-only: the DAILY run (owner directive 2026-12-23: "monthly returns on
+ * the 5th business day, new funds daily") lists only tickers with NO entry;
+ * re-reading stale ones is the monthly refresh's job. */
+const NEW_ONLY = process.argv.includes("--new-only");
 if (!out) throw new Error("usage: fund-ticker-gaps.mjs <out.json>");
 
 const FF = JSON.parse(readFileSync(`${ROOT}/data/fund-facts.json`, "utf8"));
@@ -96,7 +100,7 @@ for (const sh of readdirSync(`${ROOT}/data/lineups`)) {
       if (!r || !r.tk || r.star) continue;
       if (!/^[A-Z]{4,5}$/.test(r.tk)) continue;     // a symbol, not a CUSIP or a stock fragment
       const stale = have.has(r.tk) ? staleAsOf(r.tk) : null;
-      if (have.has(r.tk) && !stale) continue;
+      if (have.has(r.tk) && (!stale || NEW_ONLY)) continue;
       const g = GAP.get(r.tk) || { tk: r.tk, rows: 0, slots: 0, ex: r.name, stale, type: String(r.shownType || raw.type || "") };
       g.rows++; g.slots += ppl; GAP.set(r.tk, g);
     }

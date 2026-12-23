@@ -61,6 +61,7 @@
  *
  * Exit 0 when the lag is within tolerance, 1 when it is not or a read failed.
  */
+import { maxMonthlyAge } from "./lib-business-day.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -89,7 +90,16 @@ const MAX_LAG = Number(arg("--max-lag", "3"));
  * Monday adds one more. Hence 5. `--max-age` overrides it; the weekend floor
  * is asserted in the selftest, so the justification is checked rather than
  * remembered. */
-const MAX_AGE = Number(arg("--max-age", "5"));
+/* AND SINCE 2026-12-23 THE REFRESH IS MONTHLY (owner: "monthly returns on the
+ * 5th business day, new funds daily"), so the weekend argument above no longer
+ * sets the number — it described a DAILY refresh. Under a monthly one, just
+ * before month M+1's refresh readers still see the figure for the end of month
+ * M-1, by construction. `maxMonthlyAge` computes that worst case off the same
+ * business-day calendar the schedule uses (41 days, 2026-2030), and the slack
+ * is the mirror lag (MAX_LAG) plus one day of cron lateness. A missed monthly
+ * refresh pushes the age past this within about a week, which is the arm's
+ * job: seeing the refresh die. */
+const MAX_AGE = Number(arg("--max-age", String(maxMonthlyAge(5) + MAX_LAG + 1)));
 const TODAY = arg("--today", new Date().toISOString().slice(0, 10));
 
 const show = (ref, file) =>
@@ -246,8 +256,10 @@ function selftest() {
   /* With SEC month-end figures excluded the daily-sourced remainder is ~1,400
    * (2026-12-17), so this arm's own floor is 1,000, not the asset's 5,000. */
   say(dated >= 1000, `calendar: ${dated.toLocaleString()} dated entries to judge the weekend claim on`);
-  say(weekend === 0,
-    `calendar: ${weekend} of ${dated.toLocaleString()} figures are dated on a ${DOW[6]}/${DOW[0]} — 0 is what makes MAX_AGE=${MAX_AGE} a floor-plus-slack rather than a guess`);
+  /* informational since the monthly refresh: a month-end figure may fall on a
+   * weekend, and MAX_AGE no longer rests on the weekend claim */
+  console.log(`  info  calendar: ${weekend} of ${dated.toLocaleString()} non-SEC figures are dated on a ${DOW[6]}/${DOW[0]}`);
+  say(MAX_AGE >= maxMonthlyAge(5), `tolerance: MAX_AGE=${MAX_AGE} covers the ${maxMonthlyAge(5)}-day worst case of a 5th-business-day monthly refresh`);
 
   console.log(bad ? `\nselftest: ${bad} control(s) FAILED` : "\nselftest: all controls pass");
   return bad ? 1 : 0;

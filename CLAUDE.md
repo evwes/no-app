@@ -355,6 +355,13 @@ official Form 5500 instructions in `docs/form5500-instructions-2025.txt`
   **0.008% to 0.19%**, disagreeing on 41 of 44 classes. A disagreement is a
   ticker question for a share class of ONE fund; it is not for a family whose
   price varies by unit class, where a flat guess simply cannot track the tier.
+- **SUPERSEDED 2026-12-23 (owner): RETURNS AND FEES ARE REFRESHED MONTHLY ON
+  THE 5th US-MARKET BUSINESS DAY (Eastern, NYSE holidays —
+  `scripts/lib-business-day.mjs`); NEW FUNDS ARE ADDED DAILY.** The job still
+  fires daily at 03:00 ET and its `when` step decides; on other days only
+  `fund-ticker-gaps.mjs --new-only` runs. `fundfacts-delivery`'s age tolerance
+  is now DERIVED from that calendar (41-day worst case + lag + 1 = 45).
+  The daily history below is kept as the record of how it got here.
 - **THE YTD IS REFRESHED DAILY AT 3 AM EASTERN (owner directive 2026-11-14),
   AND CITs AND TICKERS ARE TWO DIFFERENT STEPS.** `fund-facts.yml` runs
   `0 8 * * *` (03:00 ET under EST — **re-check at the 2026-03-08 transition**
