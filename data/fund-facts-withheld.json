@@ -1,84 +1,30 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
-  "MEIKX": {
-   "rows": 492,
-   "readers": 648297,
-   "plans": 470,
-   "sourceName": "MFS Value Fund — R6",
+  "CDDYX": {
+   "rows": 292,
+   "readers": 262647,
+   "plans": 292,
+   "sourceName": "Columbia Dividend Income Fund Institutional 3 Class",
    "filed": [
     {
      "n": 75,
-     "cls": "r3",
-     "name": "MFS Value R3"
+     "cls": "i3",
+     "name": "Columbia Dividend Income I3"
     },
     {
-     "n": 46,
-     "cls": "r4",
-     "name": "MFS Value Fund Class R4"
-    }
-   ]
-  },
-  "VWENX": {
-   "rows": 77,
-   "readers": 346532,
-   "plans": 77,
-   "sourceName": "VANGUARD WELLINGTON FUND — Admiral Shares",
-   "filed": [
-    {
-     "n": 52,
-     "cls": "investor",
-     "name": "Vanguard Wellington Fund Investor Shares"
-    },
-    {
-     "n": 8,
-     "cls": "investor",
-     "name": "Wellington Fund Investor Shares"
-    }
-   ]
-  },
-  "VBTLX": {
-   "rows": 100,
-   "readers": 253601,
-   "plans": 100,
-   "sourceName": "Vanguard Total Bond Market Index Fund — Admiral Shares",
-   "filed": [
-    {
-     "n": 45,
-     "cls": "investor",
-     "name": "Vanguard Total Bond Market Index Fund Investor Shares"
-    },
-    {
-     "n": 12,
-     "cls": "investor",
-     "name": "Total Bond Market Index Fund Investor Shares"
-    }
-   ]
-  },
-  "OAKIX": {
-   "rows": 65,
-   "readers": 209225,
-   "plans": 62,
-   "sourceName": "Oakmark International Fund — Investor Class",
-   "filed": [
-    {
-     "n": 19,
-     "cls": "r6",
-     "name": "Oakmark International R6"
-    },
-    {
-     "n": 7,
-     "cls": "r6",
-     "name": "OAKMARK INTL R6"
+     "n": 62,
+     "cls": "i3",
+     "name": "COLUMBIA DIVIDEND INCOME I3"
     }
    ]
   },
   "MWTIX": {
-   "rows": 38,
-   "readers": 207586,
-   "plans": 38,
+   "rows": 36,
+   "readers": 205991,
+   "plans": 36,
    "sourceName": "TCW METWEST TOTAL RETURN BOND FUND — Class I",
    "filed": [
     {
@@ -93,46 +39,10 @@
     }
    ]
   },
-  "VTSAX": {
-   "rows": 57,
-   "readers": 180384,
-   "plans": 57,
-   "sourceName": "Vanguard Total Stock Market Index Fund — Admiral Shares",
-   "filed": [
-    {
-     "n": 21,
-     "cls": "investor",
-     "name": "Vanguard Total Stock Market Index Fund Investor Shares"
-    },
-    {
-     "n": 4,
-     "cls": "investor",
-     "name": "Total Stock Market Index Fund Investor Shares"
-    }
-   ]
-  },
-  "VIMAX": {
-   "rows": 91,
-   "readers": 179077,
-   "plans": 91,
-   "sourceName": "Vanguard Mid-Cap Index Fund — Admiral Shares",
-   "filed": [
-    {
-     "n": 36,
-     "cls": "investor",
-     "name": "Vanguard Mid-Cap Index Fund Investor Shares"
-    },
-    {
-     "n": 6,
-     "cls": "investor",
-     "name": "Mid-Cap Index Fund Investor Shares"
-    }
-   ]
-  },
   "PBFKX": {
-   "rows": 210,
-   "readers": 171120,
-   "plans": 210,
+   "rows": 225,
+   "readers": 183068,
+   "plans": 225,
    "sourceName": "Pioneer Bond Fund: Class K",
    "filed": [
     {
@@ -147,75 +57,39 @@
     }
    ]
   },
-  "VSMAX": {
-   "rows": 110,
-   "readers": 169412,
-   "plans": 110,
-   "sourceName": "Vanguard Small-Cap Index Fund — Admiral Shares",
+  "VIMAX": {
+   "rows": 36,
+   "readers": 147118,
+   "plans": 36,
+   "sourceName": "Vanguard Mid-Cap Index Fund — Admiral Shares",
    "filed": [
     {
-     "n": 40,
-     "cls": "investor",
-     "name": "Vanguard Small-Cap Index Fund Investor Shares"
+     "n": 2,
+     "cls": "signal",
+     "name": "Vanguard Mid-Cap Index Fund Signal Shares"
     },
     {
-     "n": 12,
-     "cls": "investor",
-     "name": "Small-Cap Index Fund Investor Shares"
+     "n": 2,
+     "cls": "signal",
+     "name": "Mid Cap Index Signal"
     }
    ]
   },
   "VFIAX": {
-   "rows": 116,
-   "readers": 155697,
-   "plans": 116,
+   "rows": 47,
+   "readers": 120969,
+   "plans": 47,
    "sourceName": "Vanguard 500 Index Fund — Admiral Shares",
    "filed": [
     {
-     "n": 52,
-     "cls": "investor",
-     "name": "Vanguard 500 Index Fund Investor Shares"
-    },
-    {
-     "n": 5,
+     "n": 6,
      "cls": "signal",
      "name": "Vanguard 500 Index Fund Signal"
-    }
-   ]
-  },
-  "VTIAX": {
-   "rows": 49,
-   "readers": 148196,
-   "plans": 49,
-   "sourceName": "Vanguard Total International Stock Index Fund — Admiral Shares",
-   "filed": [
-    {
-     "n": 6,
-     "cls": "inst",
-     "name": "Institutional Shares Vanguard Total International Stock Index"
     },
     {
-     "n": 3,
-     "cls": "investor",
-     "name": "Vanguard Total International Stock Index Fund Investor Shares"
-    }
-   ]
-  },
-  "WFSPX": {
-   "rows": 203,
-   "readers": 129885,
-   "plans": 199,
-   "sourceName": "iShares S&amp;P 500 Index Fund — Class K Shares",
-   "filed": [
-    {
-     "n": 41,
-     "cls": "inst",
-     "name": "iShares S&P 500 Index Instl"
-    },
-    {
-     "n": 25,
-     "cls": "inst",
-     "name": "ISHARES S&P 500 INDEX I"
+     "n": 4,
+     "cls": "signal",
+     "name": "Vanguard 500 Index Signal"
     }
    ]
   },
@@ -237,57 +111,93 @@
     }
    ]
   },
-  "VWNAX": {
-   "rows": 66,
-   "readers": 115695,
-   "plans": 66,
-   "sourceName": "Vanguard Windsor II Fund — Admiral Shares",
+  "COFYX": {
+   "rows": 73,
+   "readers": 84272,
+   "plans": 73,
+   "sourceName": "Columbia Contrarian Core Fund Institutional 3 Class",
    "filed": [
     {
-     "n": 48,
-     "cls": "investor",
-     "name": "Vanguard Windsor II Fund Investor Shares"
+     "n": 32,
+     "cls": "i3",
+     "name": "Columbia Contrarian Core I3"
     },
     {
      "n": 10,
-     "cls": "investor",
-     "name": "Windsor II Fund Investor Shares"
+     "cls": "i3",
+     "name": "COLUMBIA CONTRARIAN CORE - I3"
     }
    ]
   },
-  "VEXAX": {
-   "rows": 36,
-   "readers": 76751,
+  "MEIKX": {
+   "rows": 37,
+   "readers": 78671,
    "plans": 36,
-   "sourceName": "Vanguard Extended Market Index Fund — Admiral Shares",
-   "filed": [
-    {
-     "n": 15,
-     "cls": "investor",
-     "name": "Vanguard Extended Market Index Fund Investor Shares"
-    },
-    {
-     "n": 6,
-     "cls": "investor",
-     "name": "Extended Market Index Fund Investor Shares"
-    }
-   ]
-  },
-  "PTTRX": {
-   "rows": 73,
-   "readers": 75502,
-   "plans": 73,
-   "sourceName": "PIMCO Total Return Fund — Institutional",
+   "sourceName": "MFS Value Fund — R6",
    "filed": [
     {
      "n": 17,
      "cls": "a",
-     "name": "PIMCO Total Return Fund Class A"
+     "name": "MFS VAL FD CL A GM"
     },
     {
-     "n": 9,
-     "cls": "a",
-     "name": "PIMCO Total Return Fund - Class A"
+     "n": 3,
+     "cls": "r5",
+     "name": "MEIKX - MFS Value Fund Class R5"
+    }
+   ]
+  },
+  "COSYX": {
+   "rows": 116,
+   "readers": 77946,
+   "plans": 116,
+   "sourceName": "Columbia Overseas Value Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 57,
+     "cls": "i3",
+     "name": "Columbia Overseas Value I3"
+    },
+    {
+     "n": 26,
+     "cls": "i3",
+     "name": "COLUMBIA OVERSEAS VALUE I3"
+    }
+   ]
+  },
+  "CBDYX": {
+   "rows": 73,
+   "readers": 65300,
+   "plans": 73,
+   "sourceName": "Columbia Balanced Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 45,
+     "cls": "i3",
+     "name": "Columbia Balanced I3"
+    },
+    {
+     "n": 10,
+     "cls": "i3",
+     "name": "COLUMBIA BALANCED FUND - I3"
+    }
+   ]
+  },
+  "VSMAX": {
+   "rows": 48,
+   "readers": 59549,
+   "plans": 48,
+   "sourceName": "Vanguard Small-Cap Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 6,
+     "cls": "signal",
+     "name": "Vanguard Small Cap Index Signal"
+    },
+    {
+     "n": 4,
+     "cls": "signal",
+     "name": "Small Cap Index Signal"
     }
    ]
   },
@@ -310,9 +220,9 @@
    ]
   },
   "PIMIX": {
-   "rows": 41,
-   "readers": 55864,
-   "plans": 41,
+   "rows": 39,
+   "readers": 55279,
+   "plans": 39,
    "sourceName": "PIMCO Income Fund — Institutional",
    "filed": [
     {
@@ -340,10 +250,64 @@
     }
    ]
   },
+  "CXXRX": {
+   "rows": 47,
+   "readers": 47297,
+   "plans": 47,
+   "sourceName": "Columbia Small Cap Index Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 24,
+     "cls": "i2",
+     "name": "Columbia Small Cap Index I2"
+    },
+    {
+     "n": 9,
+     "cls": "i2",
+     "name": "COLUMBIA SMALL CAP INDEX I2"
+    }
+   ]
+  },
+  "CPXRX": {
+   "rows": 38,
+   "readers": 46690,
+   "plans": 38,
+   "sourceName": "Columbia Mid Cap Index Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 18,
+     "cls": "i2",
+     "name": "Columbia Mid Cap Index I2"
+    },
+    {
+     "n": 6,
+     "cls": "i2",
+     "name": "COLUMBIA MID CAP INDEX I2"
+    }
+   ]
+  },
+  "MVCKX": {
+   "rows": 3,
+   "readers": 43819,
+   "plans": 3,
+   "sourceName": "MFS Mid Cap Value Fund — R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r5",
+     "name": "MVCKX - MFS MID CAP VALUE FUND CL R5"
+    },
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "Fund Class R MFS Mid Cap Value Fund Class R6"
+    }
+   ]
+  },
   "DODIX": {
-   "rows": 26,
-   "readers": 43730,
-   "plans": 26,
+   "rows": 23,
+   "readers": 41235,
+   "plans": 23,
    "sourceName": "Dodge & Cox Income Fund — Class I",
    "filed": [
     {
@@ -355,24 +319,6 @@
      "n": 2,
      "cls": "investor",
      "name": "Dodge & Cox Income Investor"
-    }
-   ]
-  },
-  "MVCKX": {
-   "rows": 2,
-   "readers": 43478,
-   "plans": 2,
-   "sourceName": "MFS Mid Cap Value Fund — R6",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r5",
-     "name": "MVCKX - MFS MID CAP VALUE FUND CL R5"
-    },
-    {
-     "n": 1,
-     "cls": "r5",
-     "name": "MVCKX - MFS Mid Cap Value Fund Cl R5"
     }
    ]
   },
@@ -403,9 +349,9 @@
    ]
   },
   "PFGKX": {
-   "rows": 35,
-   "readers": 38634,
-   "plans": 35,
+   "rows": 36,
+   "readers": 38869,
+   "plans": 36,
    "sourceName": "Pioneer Fundamental Growth Fund: Class K",
    "filed": [
     {
@@ -420,10 +366,28 @@
     }
    ]
   },
+  "VTIAX": {
+   "rows": 19,
+   "readers": 36761,
+   "plans": 19,
+   "sourceName": "Vanguard Total International Stock Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "signal",
+     "name": "Total Intl Stock Index Signal"
+    },
+    {
+     "n": 3,
+     "cls": "signal",
+     "name": "Vanguard Total Intl Stock Index Signal"
+    }
+   ]
+  },
   "VASGX": {
-   "rows": 43,
-   "readers": 36040,
-   "plans": 43,
+   "rows": 42,
+   "readers": 35658,
+   "plans": 42,
    "sourceName": "Vanguard LifeStrategy 80/20 Fund — Investor Shares",
    "filed": [
     {
@@ -438,10 +402,46 @@
     }
    ]
   },
+  "CSGYX": {
+   "rows": 56,
+   "readers": 30816,
+   "plans": 56,
+   "sourceName": "Columbia Small Cap Growth Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 35,
+     "cls": "i3",
+     "name": "Columbia Small Cap Growth I3"
+    },
+    {
+     "n": 12,
+     "cls": "i3",
+     "name": "COLUMBIA SMALL CAP GROWTH I3"
+    }
+   ]
+  },
+  "NWKDX": {
+   "rows": 10,
+   "readers": 28070,
+   "plans": 10,
+   "sourceName": "Nationwide Geneva Small Cap Growth Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Geneva SmCap Gr Instl"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Geneva Small Cap Growth Fund Instl"
+    }
+   ]
+  },
   "VSCGX": {
-   "rows": 27,
-   "readers": 27561,
-   "plans": 27,
+   "rows": 26,
+   "readers": 27179,
+   "plans": 26,
    "sourceName": "Vanguard LifeStrategy 40/60 Fund — Investor Shares",
    "filed": [
     {
@@ -456,16 +456,70 @@
     }
    ]
   },
-  "PHYQX": {
+  "VBTLX": {
+   "rows": 20,
+   "readers": 26956,
+   "plans": 20,
+   "sourceName": "Vanguard Total Bond Market Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 6,
+     "cls": "signal",
+     "name": "Vanguard Total Bond Market Index Signal"
+    },
+    {
+     "n": 2,
+     "cls": "inst",
+     "name": "Vanguard Total Bond Market Index I"
+    }
+   ]
+  },
+  "PTRQX": {
    "rows": 3,
-   "readers": 25468,
+   "readers": 25663,
    "plans": 3,
+   "sourceName": "PGIM TOTAL RETURN BOND FUND — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Portfolio Class A PGIM Total Return Bond Fund R6"
+    },
+    {
+     "n": 1,
+     "cls": "r5",
+     "name": "R5 PGIM Total Return Bond Fund R6"
+    }
+   ]
+  },
+  "PHYQX": {
+   "rows": 4,
+   "readers": 25652,
+   "plans": 4,
    "sourceName": "PGIM HIGH YIELD FUND — Class R6",
    "filed": [
     {
      "n": 3,
      "cls": "q",
      "name": "PHYQX - Prudential High Yield Cl Q"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Fund Class I PGIM High Yield Fund Class R6"
+    }
+   ]
+  },
+  "NDVVX": {
+   "rows": 1,
+   "readers": 25091,
+   "plans": 1,
+   "sourceName": "MFS New Discovery Value Fund — R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Class A. MFS New Discovery Value fund R6"
     }
    ]
   },
@@ -500,10 +554,36 @@
     }
    ]
   },
+  "VBITX": {
+   "rows": 1,
+   "readers": 20899,
+   "plans": 1,
+   "sourceName": "Vanguard Short-Term Bond Index Fund — Institutional Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "is",
+     "name": "Vanguard Short-Term Bond Index Fund Class IS"
+    }
+   ]
+  },
+  "PRILX": {
+   "rows": 1,
+   "readers": 20766,
+   "plans": 1,
+   "sourceName": "Parnassus Core Equity Fund — Institutional Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "is",
+     "name": "PARNASSUS CORE EQUITY FUND CLASS IS"
+    }
+   ]
+  },
   "DODGX": {
-   "rows": 9,
-   "readers": 20887,
-   "plans": 9,
+   "rows": 8,
+   "readers": 20505,
+   "plans": 8,
    "sourceName": "Dodge & Cox Stock Fund — Class I",
    "filed": [
     {
@@ -513,39 +593,44 @@
     },
     {
      "n": 1,
-     "cls": "k",
-     "name": "Dodge & Cox Stock Fund #k"
+     "cls": "admiral",
+     "name": "Fund Admiral Dodge & Cox Stock Fund Class"
     }
    ]
   },
-  "CBDYX": {
-   "rows": 1,
-   "readers": 20301,
-   "plans": 1,
-   "sourceName": "Columbia Balanced Fund Institutional 3 Class",
+  "WFSPX": {
+   "rows": 33,
+   "readers": 18427,
+   "plans": 33,
+   "sourceName": "iShares S&amp;P 500 Index Fund — Class K Shares",
    "filed": [
     {
-     "n": 1,
-     "cls": "y",
-     "name": "CBDYX - Columbia Balanced Y"
+     "n": 11,
+     "cls": "service",
+     "name": "iShares S&P 500 Index Service"
+    },
+    {
+     "n": 6,
+     "cls": "service",
+     "name": "iShares S&P 500 Idx Service"
     }
    ]
   },
-  "NWKDX": {
-   "rows": 8,
-   "readers": 18678,
-   "plans": 8,
-   "sourceName": "Nationwide Geneva Small Cap Growth Fund — Institutional Service Class",
+  "VEIRX": {
+   "rows": 9,
+   "readers": 18182,
+   "plans": 9,
+   "sourceName": "Vanguard Equity Income Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
-     "cls": "inst",
-     "name": "Nationwide Geneva Small Cap Growth Fund Instl"
+     "cls": "r6",
+     "name": "Retirement Fund Class R6 Vanguard Equity Income Fund Admiral"
     },
     {
      "n": 1,
-     "cls": "inst",
-     "name": "Nationwide Geneva Small Cap Growth Institutional"
+     "cls": "r6",
+     "name": "Growth & Income R6 Vanguard Equity Income Admiral"
     }
    ]
   },
@@ -586,9 +671,9 @@
    ]
   },
   "VEXRX": {
-   "rows": 12,
-   "readers": 17863,
-   "plans": 12,
+   "rows": 13,
+   "readers": 17979,
+   "plans": 13,
    "sourceName": "VANGUARD EXPLORER FUND — Admiral Shares",
    "filed": [
     {
@@ -600,6 +685,24 @@
      "n": 1,
      "cls": "r5",
      "name": "R5 Vanguard Explorer Adm"
+    }
+   ]
+  },
+  "DFFVX": {
+   "rows": 13,
+   "readers": 17914,
+   "plans": 13,
+   "sourceName": "U.S. Targeted Value Portfolio - Institutional Class",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "us",
+     "name": "Institutional Class US Targeted Value Portfolio, Institutional"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Dimensional U.S. Targeted Value"
     }
    ]
   },
@@ -639,6 +742,24 @@
     }
    ]
   },
+  "OAKIX": {
+   "rows": 10,
+   "readers": 16667,
+   "plans": 10,
+   "sourceName": "Oakmark International Fund — Investor Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "e",
+     "name": "BHFT Harris Oakmark International Class E"
+    },
+    {
+     "n": 1,
+     "cls": "service",
+     "name": "Oakmark International Service"
+    }
+   ]
+  },
   "VUSXX": {
    "rows": 17,
    "readers": 16517,
@@ -657,77 +778,41 @@
     }
    ]
   },
-  "VPMAX": {
-   "rows": 35,
-   "readers": 15884,
-   "plans": 35,
-   "sourceName": "Vanguard PRIMECAP Fund — Admiral Shares",
+  "CAAIX": {
+   "rows": 1,
+   "readers": 15883,
+   "plans": 1,
+   "sourceName": "Ariel Appreciation Fund Institutional Class",
    "filed": [
     {
-     "n": 24,
-     "cls": "investor",
-     "name": "Vanguard PRIMECAP Fund Investor Shares"
-    },
-    {
-     "n": 5,
-     "cls": "investor",
-     "name": "PRIMECAP Fund Investor Shares"
-    }
-   ]
-  },
-  "HACAX": {
-   "rows": 14,
-   "readers": 15599,
-   "plans": 14,
-   "sourceName": "Harbor Capital Appreciation Fund — Institutional Class",
-   "filed": [
-    {
-     "n": 4,
-     "cls": "investor",
-     "name": "Harbor Capital Appreciation Fund Investor Class"
-    },
-    {
-     "n": 2,
-     "cls": "r",
-     "name": "Harbor Capital Appreciation CL R"
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Ariel Appreciation Fund Institutional"
     }
    ]
   },
   "AVFIX": {
-   "rows": 1,
-   "readers": 14849,
-   "plans": 1,
+   "rows": 2,
+   "readers": 15024,
+   "plans": 2,
    "sourceName": "American Beacon Small Cap Value Fund — R5 Class",
    "filed": [
     {
      "n": 1,
      "cls": "inst",
      "name": "AVFIX - American Beacon Small Cap Val Instl"
-    }
-   ]
-  },
-  "DFFVX": {
-   "rows": 17,
-   "readers": 14243,
-   "plans": 17,
-   "sourceName": "U.S. Targeted Value Portfolio - Institutional Class",
-   "filed": [
-    {
-     "n": 2,
-     "cls": "us",
-     "name": "Institutional Class US Targeted Value Portfolio, Institutional"
     },
     {
      "n": 1,
      "cls": "r6",
-     "name": "Class R6 Dimensional U.S. Targeted Value"
+     "name": "R6 American Beacon Small Cap Value R5"
     }
    ]
   },
   "PCBKX": {
-   "rows": 15,
-   "readers": 13953,
-   "plans": 14,
+   "rows": 16,
+   "readers": 14418,
+   "plans": 15,
    "sourceName": "Pioneer Balanced ESG Fund: Class K",
    "filed": [
     {
@@ -739,6 +824,24 @@
      "n": 2,
      "cls": "r6",
      "name": "Victory Pioneer Balanced Fund Class R6"
+    }
+   ]
+  },
+  "CDDRX": {
+   "rows": 15,
+   "readers": 13895,
+   "plans": 15,
+   "sourceName": "Columbia Dividend Income Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "i2",
+     "name": "COLUMBIA DIVIDEND INCOME I2"
+    },
+    {
+     "n": 3,
+     "cls": "i2",
+     "name": "Dividend Income I2"
     }
    ]
   },
@@ -778,21 +881,21 @@
     }
    ]
   },
-  "BCOIX": {
-   "rows": 26,
-   "readers": 12310,
-   "plans": 26,
-   "sourceName": "Baird Core Plus Bond Fund — Institutional",
+  "VTSAX": {
+   "rows": 14,
+   "readers": 11772,
+   "plans": 14,
+   "sourceName": "Vanguard Total Stock Market Index Fund — Admiral Shares",
    "filed": [
     {
-     "n": 8,
-     "cls": "investor",
-     "name": "Baird Core Plus Bond Fund Class Investor"
+     "n": 2,
+     "cls": "signal",
+     "name": "Vanguard Total Stock Market Index Signal"
     },
     {
      "n": 2,
-     "cls": "investor",
-     "name": "Baird Core Plus Bond Fund - Investor Class"
+     "cls": "inst",
+     "name": "Total Stock Market Index Admiral Institutional"
     }
    ]
   },
@@ -835,6 +938,24 @@
     }
    ]
   },
+  "CEKYX": {
+   "rows": 25,
+   "readers": 11590,
+   "plans": 25,
+   "sourceName": "Columbia Emerging Markets Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 9,
+     "cls": "i3",
+     "name": "Columbia Emerging Markets Fund I3"
+    },
+    {
+     "n": 9,
+     "cls": "i3",
+     "name": "COLUMBIA EMERGING MKTS - I3"
+    }
+   ]
+  },
   "VGSLX": {
    "rows": 3,
    "readers": 11055,
@@ -853,21 +974,21 @@
     }
    ]
   },
-  "VMGRX": {
-   "rows": 12,
-   "readers": 10904,
-   "plans": 12,
-   "sourceName": "Vanguard Mid-Cap Growth Fund — Investor Shares",
+  "CMVYX": {
+   "rows": 17,
+   "readers": 10963,
+   "plans": 17,
+   "sourceName": "Columbia Select Mid Cap Value Fund Institutional 3 Class",
    "filed": [
     {
-     "n": 3,
-     "cls": "admiral",
-     "name": "Vanguard Mid-Cap Growth Admiral"
+     "n": 5,
+     "cls": "i3",
+     "name": "Columbia Select Mid Cap Value I3"
     },
     {
      "n": 2,
-     "cls": "r6",
-     "name": "Vanguard Mid Cap Growth R6"
+     "cls": "i3",
+     "name": "Select Mid Cap Value Fund Class I3"
     }
    ]
   },
@@ -886,6 +1007,24 @@
      "n": 1,
      "cls": "inst",
      "name": "TLXIX - TIAA-CREF Lifecycle Index 2045 Fund Inst"
+    }
+   ]
+  },
+  "HWDVX": {
+   "rows": 2,
+   "readers": 10396,
+   "plans": 2,
+   "sourceName": "The Hartford World Bond Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r5",
+     "name": "Class R-5 Hartford World Bond; R6"
+    },
+    {
+     "n": 1,
+     "cls": "z",
+     "name": "Class z World Bond Fund Class R6 R"
     }
    ]
   },
@@ -943,52 +1082,57 @@
     }
    ]
   },
-  "VEIRX": {
-   "rows": 7,
-   "readers": 9716,
-   "plans": 7,
-   "sourceName": "Vanguard Equity Income Fund — Admiral Shares",
+  "CHYYX": {
+   "rows": 20,
+   "readers": 9886,
+   "plans": 20,
+   "sourceName": "Columbia High Yield Bond Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 7,
+     "cls": "i3",
+     "name": "Columbia High Yield Bond Fund I3"
+    },
+    {
+     "n": 6,
+     "cls": "i3",
+     "name": "Columbia High Yield Bond Fd I3"
+    }
+   ]
+  },
+  "CUTRX": {
+   "rows": 9,
+   "readers": 8421,
+   "plans": 9,
+   "sourceName": "Columbia U.S. Treasury Index Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "i2",
+     "name": "COLUMBIA US TREASURY IDX I2"
+    },
+    {
+     "n": 3,
+     "cls": "i2",
+     "name": "Columbia US Treasury Idx I2"
+    }
+   ]
+  },
+  "DFSTX": {
+   "rows": 6,
+   "readers": 8295,
+   "plans": 6,
+   "sourceName": "U.S. SMALL CAP PORTFOLIO - INSTITUTIONAL CLASS",
    "filed": [
     {
      "n": 1,
-     "cls": "r6",
-     "name": "Retirement Fund Class R6 Vanguard Equity Income Fund Admiral"
+     "cls": "admiral",
+     "name": "Fund Admiral Shares DFA US Small Cap Fund"
     },
     {
      "n": 1,
      "cls": "r6",
-     "name": "Growth & Income R6 Vanguard Equity Income Admiral"
-    }
-   ]
-  },
-  "WFBIX": {
-   "rows": 11,
-   "readers": 9336,
-   "plans": 11,
-   "sourceName": "iShares U.S. Aggregate Bond Index Fund — Class K Shares",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "ISHARES U.S. Aggregate Bond Index Inst"
-    },
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "ISHARES U.S. AGGREGATE BOND INDEX INST"
-    }
-   ]
-  },
-  "PRBLX": {
-   "rows": 1,
-   "readers": 8341,
-   "plans": 1,
-   "sourceName": "Parnassus Core Equity Fund — Investor Shares",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r1",
-     "name": "Class R1 Parnassus Core Equity Investor"
+     "name": "Fund Class R-6 DFA U.S. Small Cap Portfolio"
     }
    ]
   },
@@ -1064,21 +1208,21 @@
     }
    ]
   },
-  "BAGIX": {
-   "rows": 8,
-   "readers": 8179,
-   "plans": 8,
-   "sourceName": "Baird Aggregate Bond Fund — Institutional",
+  "HACAX": {
+   "rows": 6,
+   "readers": 7840,
+   "plans": 6,
+   "sourceName": "Harbor Capital Appreciation Fund — Institutional Class",
    "filed": [
     {
-     "n": 3,
-     "cls": "investor",
-     "name": "Baird Aggregate Bond Fund Class Investor"
+     "n": 2,
+     "cls": "r",
+     "name": "Harbor Capital Appreciation CL R"
     },
     {
      "n": 1,
-     "cls": "r5",
-     "name": "Bond R5 Class Baird Aggregate Bond Class Institutional"
+     "cls": "r6",
+     "name": "Retirement Fund Class R6 Harbor Capital Appreciation Fund"
     }
    ]
   },
@@ -1101,13 +1245,13 @@
    ]
   },
   "PSMKX": {
-   "rows": 7,
-   "readers": 7186,
-   "plans": 7,
+   "rows": 8,
+   "readers": 7455,
+   "plans": 8,
    "sourceName": "Pioneer Select Mid Cap Growth Fund: Class K",
    "filed": [
     {
-     "n": 3,
+     "n": 4,
      "cls": "r6",
      "name": "Victory Pioneer Select Mid Cap Growth R6"
     },
@@ -1115,6 +1259,109 @@
      "n": 1,
      "cls": "r6",
      "name": "Victory Pioneer Select Mid Cap Growth R6 Fund"
+    }
+   ]
+  },
+  "CMDYX": {
+   "rows": 22,
+   "readers": 7367,
+   "plans": 22,
+   "sourceName": "Columbia Mid Cap Index Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 9,
+     "cls": "i3",
+     "name": "Columbia Mid Cap Index I3"
+    },
+    {
+     "n": 8,
+     "cls": "i3",
+     "name": "COLUMBIA MID CAP INDEX I3"
+    }
+   ]
+  },
+  "PTTRX": {
+   "rows": 12,
+   "readers": 6880,
+   "plans": 12,
+   "sourceName": "PIMCO Total Return Fund — Institutional",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "BHFT PIMCO Total Return Class A"
+    },
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Fund Class K PIMCO Total Return"
+    }
+   ]
+  },
+  "CSVYX": {
+   "rows": 10,
+   "readers": 6838,
+   "plans": 10,
+   "sourceName": "Columbia Small Cap Value Discovery Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 5,
+     "cls": "i3",
+     "name": "Columbia Small Cap Value Discovery I3"
+    },
+    {
+     "n": 3,
+     "cls": "i3",
+     "name": "Columbia Small Cap Value Discovery Fund I3"
+    }
+   ]
+  },
+  "PIEKX": {
+   "rows": 10,
+   "readers": 6059,
+   "plans": 10,
+   "sourceName": "Pioneer International Equity Fund: Class K",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "r6",
+     "name": "Victory Pioneer Intl Eq R6 Fd"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Intl Equity R6"
+    }
+   ]
+  },
+  "CSBYX": {
+   "rows": 3,
+   "readers": 6056,
+   "plans": 3,
+   "sourceName": "Columbia Short Term Bond Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "i3",
+     "name": "Columbia Short Term Bond I3"
+    }
+   ]
+  },
+  "MLLHX": {
+   "rows": 2,
+   "readers": 6036,
+   "plans": 2,
+   "sourceName": "MFS Lifetime Income Fund — R3",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Class I MFS Lifetime Income Class R3"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Class I Mfs Lifetime Income Class R3"
     }
    ]
   },
@@ -1128,6 +1375,60 @@
      "n": 2,
      "cls": "z",
      "name": "Global Equity Institutional Z"
+    }
+   ]
+  },
+  "CCFYX": {
+   "rows": 3,
+   "readers": 5897,
+   "plans": 3,
+   "sourceName": "Columbia Commodity Strategy Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Commodity Strategy Fund I3"
+    },
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Commodity Strategy I3"
+    }
+   ]
+  },
+  "FUIPX": {
+   "rows": 4,
+   "readers": 5876,
+   "plans": 4,
+   "sourceName": "Fidelity Freedom Index 2060 Fund — Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R-6 Freedom Index 2060 Fund Premier"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Freedom Index 2060 Fund - Premier I"
+    }
+   ]
+  },
+  "HLMIX": {
+   "rows": 4,
+   "readers": 5864,
+   "plans": 4,
+   "sourceName": "Harding Loevner International Equity Portfolio — Institutional",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "z",
+     "name": "HARDING LOEVNER INTL EQ INST Z"
+    },
+    {
+     "n": 1,
+     "cls": "z",
+     "name": "HARDING LOEVNER INTERNATIONAL EQ INSTL Z"
     }
    ]
   },
@@ -1145,9 +1446,9 @@
    ]
   },
   "CSRIX": {
-   "rows": 4,
-   "readers": 5414,
-   "plans": 4,
+   "rows": 5,
+   "readers": 5589,
+   "plans": 5,
    "sourceName": "Cohen & Steers Institutional Realty Shares",
    "filed": [
     {
@@ -1162,10 +1463,28 @@
     }
    ]
   },
+  "VEXAX": {
+   "rows": 9,
+   "readers": 5530,
+   "plans": 9,
+   "sourceName": "Vanguard Extended Market Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "inst",
+     "name": "Vanguard Extended Market Index I"
+    },
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Vanguard Extended Market Index Class A"
+    }
+   ]
+  },
   "VVIAX": {
-   "rows": 7,
-   "readers": 4476,
-   "plans": 7,
+   "rows": 8,
+   "readers": 4943,
+   "plans": 8,
    "sourceName": "Vanguard Value Index Fund — Admiral Shares",
    "filed": [
     {
@@ -1177,6 +1496,78 @@
      "n": 1,
      "cls": "k",
      "name": "Value Index Adm Fund k"
+    }
+   ]
+  },
+  "CPHUX": {
+   "rows": 11,
+   "readers": 4863,
+   "plans": 11,
+   "sourceName": "Columbia Strategic Income Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 5,
+     "cls": "i3",
+     "name": "Columbia Strategic Income I3"
+    },
+    {
+     "n": 4,
+     "cls": "i3",
+     "name": "COLUMBIA STRATEGIC INCOME I3"
+    }
+   ]
+  },
+  "VTMGX": {
+   "rows": 2,
+   "readers": 4674,
+   "plans": 2,
+   "sourceName": "Vanguard Developed Markets Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Fund Class K Developed Markets Index Fund Admiral"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Fd Instl Cl Vanguard Developed Mkts Idx Fd Adm"
+    }
+   ]
+  },
+  "CTHRX": {
+   "rows": 4,
+   "readers": 4646,
+   "plans": 4,
+   "sourceName": "Columbia Global Technology Growth Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Technology Growth I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Global Technology Grow th Fund Class I2"
+    }
+   ]
+  },
+  "BCOIX": {
+   "rows": 7,
+   "readers": 4624,
+   "plans": 7,
+   "sourceName": "Baird Core Plus Bond Fund — Institutional",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "r6",
+     "name": "Fund Class R6 Baird Core Plus Bond Fund Class"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Mutual R6 Baird Core Plus Bond"
     }
    ]
   },
@@ -1198,6 +1589,60 @@
     }
    ]
   },
+  "CMGYX": {
+   "rows": 7,
+   "readers": 4301,
+   "plans": 7,
+   "sourceName": "Columbia Select Mid Cap Growth Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "i3",
+     "name": "Columbia Select Mid Cap Growth Fund I3"
+    },
+    {
+     "n": 2,
+     "cls": "i3",
+     "name": "COLUMBIA SELECT MID CAP GR I3"
+    }
+   ]
+  },
+  "CSPYX": {
+   "rows": 10,
+   "readers": 4290,
+   "plans": 10,
+   "sourceName": "Columbia Small Cap Index Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 7,
+     "cls": "i3",
+     "name": "Columbia Small Cap Index I3"
+    },
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Small Cap Index Fd I3"
+    }
+   ]
+  },
+  "JMGMX": {
+   "rows": 2,
+   "readers": 4179,
+   "plans": 2,
+   "sourceName": "JPMorgan Mid Cap Growth Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "j",
+     "name": "Institutional Premium Class J.P. Morgan Mid Cap Growth Fund Class R6"
+    },
+    {
+     "n": 1,
+     "cls": "jp",
+     "name": "Class JP Morgan Mid Cap Growth Class R6"
+    }
+   ]
+  },
   "PMFKX": {
    "rows": 3,
    "readers": 3872,
@@ -1213,6 +1658,55 @@
      "n": 1,
      "cls": "r6",
      "name": "Multi-Asset Income Fund Class R6"
+    }
+   ]
+  },
+  "PMJIX": {
+   "rows": 4,
+   "readers": 3758,
+   "plans": 4,
+   "sourceName": "PIMCO RAE US Small Fund — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "b",
+     "name": "PIMCO RAE US Small Fund Institutional Class b"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "R6 PIMCO RAE US Small Instl"
+    }
+   ]
+  },
+  "COFRX": {
+   "rows": 12,
+   "readers": 3622,
+   "plans": 12,
+   "sourceName": "Columbia Contrarian Core Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 7,
+     "cls": "i2",
+     "name": "Columbia Contrarian Core I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Contrarian Core - I2"
+    }
+   ]
+  },
+  "CEBYX": {
+   "rows": 2,
+   "readers": 3572,
+   "plans": 2,
+   "sourceName": "Columbia Emerging Markets Bond Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "i3",
+     "name": "Columbia Emerging Markets Bond I3"
     }
    ]
   },
@@ -1234,6 +1728,24 @@
     }
    ]
   },
+  "WAPSX": {
+   "rows": 3,
+   "readers": 3501,
+   "plans": 3,
+   "sourceName": "Western Asset Core Plus Bond Fund — Class IS",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Western Asset Core Plus Bond Instl I"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Core Plus Bond Fund Institutional Class"
+    }
+   ]
+  },
   "PCSMX": {
    "rows": 2,
    "readers": 3369,
@@ -1249,6 +1761,55 @@
      "n": 1,
      "cls": "inst",
      "name": "PCSMX - Principal SmallCap Growth Fund I"
+    }
+   ]
+  },
+  "PCLIX": {
+   "rows": 1,
+   "readers": 3338,
+   "plans": 1,
+   "sourceName": "PIMCO CommoditiesPLUS Strategy Fund — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R-6 PIMCO Commodities Plus Strategy Instl"
+    }
+   ]
+  },
+  "NWXPX": {
+   "rows": 3,
+   "readers": 3335,
+   "plans": 3,
+   "sourceName": "Nationwide International Index Fund — Institutional Service Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Nationwide Intrnatnl Idx Inst"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "International Index Instl"
+    }
+   ]
+  },
+  "GVMXX": {
+   "rows": 4,
+   "readers": 3333,
+   "plans": 4,
+   "sourceName": "State Street Institutional U.S. Government Money Market Fund — Premier Class",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "inst",
+     "name": "Institutional US Government Money Market Premier Fund"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Instl US Govt Money Market Premier a"
     }
    ]
   },
@@ -1270,70 +1831,93 @@
     }
    ]
   },
-  "VDIGX": {
-   "rows": 3,
-   "readers": 3157,
-   "plans": 3,
-   "sourceName": "Vanguard Dividend Growth Fund — Investor Shares",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "a",
-     "name": "Vanguard Dividend Growth Investor Class A Fund"
-    },
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "Institutional Class Vanguard Dividend Growth Fund"
-    }
-   ]
-  },
-  "JMGMX": {
-   "rows": 1,
-   "readers": 3115,
-   "plans": 1,
-   "sourceName": "JPMorgan Mid Cap Growth Fund — Class R6",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "jp",
-     "name": "Class JP Morgan Mid Cap Growth Class R6"
-    }
-   ]
-  },
-  "PMJIX": {
+  "CSCRX": {
    "rows": 2,
-   "readers": 2938,
+   "readers": 3179,
    "plans": 2,
-   "sourceName": "PIMCO RAE US Small Fund — Institutional Class",
+   "sourceName": "Columbia Small Cap Growth Fund Institutional 2 Class",
    "filed": [
     {
      "n": 1,
-     "cls": "b",
-     "name": "PIMCO RAE US Small Fund Institutional Class b"
+     "cls": "i2",
+     "name": "Columbia Small Cap Growth I2"
     },
     {
      "n": 1,
-     "cls": "af",
-     "name": "Pimco Rae Us Small Instl Class Af"
+     "cls": "i2",
+     "name": "Columbia Small Cap Growth Fund I2"
     }
    ]
   },
-  "NWXPX": {
+  "CSRYX": {
+   "rows": 5,
+   "readers": 3114,
+   "plans": 5,
+   "sourceName": "Columbia Select Large Cap Value Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "i3",
+     "name": "Columbia Select Large Cap Value I3"
+    },
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Select Large Cap Value Fund Class I3"
+    }
+   ]
+  },
+  "PGEKX": {
+   "rows": 4,
+   "readers": 3046,
+   "plans": 4,
+   "sourceName": "Pioneer Global Sustainable Equity Fund: Class K",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "r6",
+     "name": "Victory Pioneer Glbl Equity R6"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Victory Pioneer Global Equity Fund Class R6"
+    }
+   ]
+  },
+  "VWENX": {
    "rows": 2,
-   "readers": 2919,
+   "readers": 2969,
    "plans": 2,
-   "sourceName": "Nationwide International Index Fund — Institutional Service Class",
+   "sourceName": "VANGUARD WELLINGTON FUND — Admiral Shares",
    "filed": [
     {
      "n": 1,
-     "cls": "inst",
-     "name": "International Index Instl"
+     "cls": "k6",
+     "name": "Class K6 Vanguard Wellington Fund"
     },
     {
      "n": 1,
      "cls": "inst",
-     "name": "Nationwide International Index Fund - Institutional Class"
+     "name": "Institutional Class Vanguard Wellington Fund"
+    }
+   ]
+  },
+  "CGTUX": {
+   "rows": 12,
+   "readers": 2878,
+   "plans": 12,
+   "sourceName": "Columbia Global Technology Growth Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 5,
+     "cls": "i3",
+     "name": "Columbia Global Technology Growth I3"
+    },
+    {
+     "n": 2,
+     "cls": "i3",
+     "name": "Global Technology Growth Fund Class I3"
     }
    ]
   },
@@ -1350,6 +1934,19 @@
     }
    ]
   },
+  "VWNAX": {
+   "rows": 1,
+   "readers": 2692,
+   "plans": 1,
+   "sourceName": "Vanguard Windsor II Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Stock Index Fund Institutional Shares Vanguard Windsor II Fund"
+    }
+   ]
+  },
   "VGSTX": {
    "rows": 1,
    "readers": 2692,
@@ -1363,46 +1960,131 @@
     }
    ]
   },
-  "DFSTX": {
-   "rows": 6,
-   "readers": 2604,
-   "plans": 6,
-   "sourceName": "U.S. SMALL CAP PORTFOLIO - INSTITUTIONAL CLASS",
+  "CECYX": {
+   "rows": 4,
+   "readers": 2660,
+   "plans": 4,
+   "sourceName": "Columbia Large Cap Enhanced Core Fund Institutional 3 Class",
    "filed": [
     {
-     "n": 1,
-     "cls": "admiral",
-     "name": "Fund Admiral Shares DFA US Small Cap Fund"
+     "n": 2,
+     "cls": "i3",
+     "name": "Columbia Large Cap Enhanced Core I3"
     },
     {
      "n": 1,
-     "cls": "r6",
-     "name": "Fund Class R-6 DFA U.S. Small Cap Portfolio"
+     "cls": "i3",
+     "name": "Large Cap Enhanced Core Class I3"
     }
    ]
   },
-  "PGEKX": {
-   "rows": 2,
-   "readers": 2439,
-   "plans": 2,
-   "sourceName": "Pioneer Global Sustainable Equity Fund: Class K",
+  "CTIVX": {
+   "rows": 5,
+   "readers": 2616,
+   "plans": 5,
+   "sourceName": "Columbia Strategic Income Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "i2",
+     "name": "COLUMBIA STRATEGIC INCOME I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Strategic Income I2"
+    }
+   ]
+  },
+  "VSGDX": {
+   "rows": 1,
+   "readers": 2495,
+   "plans": 1,
+   "sourceName": "Vanguard Short-Term Federal Fund — Admiral Shares",
    "filed": [
     {
      "n": 1,
-     "cls": "r6",
-     "name": "Victory Pioneer Global Equity Fund Class R6"
+     "cls": "inst",
+     "name": "Class I Vanguard Short-Term Federal Adm"
+    }
+   ]
+  },
+  "VDIGX": {
+   "rows": 2,
+   "readers": 2323,
+   "plans": 2,
+   "sourceName": "Vanguard Dividend Growth Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Institutional Class Vanguard Dividend Growth Fund"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Institutional Fund Vanguard Dividend Growth"
+    }
+   ]
+  },
+  "CEVYX": {
+   "rows": 5,
+   "readers": 2285,
+   "plans": 5,
+   "sourceName": "Columbia Global Value Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "i3",
+     "name": "Columbia Global Value I3"
+    },
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "COLUMBIA GLOBAL VALUE I3"
+    }
+   ]
+  },
+  "CTBYX": {
+   "rows": 7,
+   "readers": 2239,
+   "plans": 7,
+   "sourceName": "Columbia Total Return Bond Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 4,
+     "cls": "i3",
+     "name": "Columbia Total Return Bond I3"
+    },
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "COLUMBIA TOTAL RETURN BOND I3"
+    }
+   ]
+  },
+  "VIGAX": {
+   "rows": 4,
+   "readers": 2062,
+   "plans": 4,
+   "sourceName": "Vanguard Growth Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Vanguard Growth Index Adm k"
     },
     {
      "n": 1,
      "cls": "r6",
-     "name": "GLOBAL EQUITY R6"
+     "name": "Balanced Class R6 Vanguard Growth Index Admiral"
     }
    ]
   },
   "DFEVX": {
-   "rows": 4,
-   "readers": 2268,
-   "plans": 4,
+   "rows": 3,
+   "readers": 2041,
+   "plans": 3,
    "sourceName": "EMERGING MARKETS VALUE PORTFOLIO - INSTITUTIONAL CLASS",
    "filed": [
     {
@@ -1412,26 +2094,39 @@
     },
     {
      "n": 1,
-     "cls": "r6",
-     "name": "Emerging Markets Value Fund Class R6"
+     "cls": "a",
+     "name": "Value Class A Lazard Emerging Markets"
     }
    ]
   },
-  "VSTCX": {
-   "rows": 5,
-   "readers": 2231,
-   "plans": 5,
-   "sourceName": "Vanguard Strategic Small-Cap Equity Fund — Investor Shares",
+  "VPMAX": {
+   "rows": 3,
+   "readers": 2023,
+   "plans": 3,
+   "sourceName": "Vanguard PRIMECAP Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "investor",
+     "name": "Admiral Shares Vanguard PRIMECAP Fund Investor"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Fund Inst'l Shares Vanguard PRIMECAP Core"
+    }
+   ]
+  },
+  "FMCDX": {
+   "rows": 1,
+   "readers": 2014,
+   "plans": 1,
+   "sourceName": "Fidelity Advisor Stock Selector Mid Cap Fund — Class A",
    "filed": [
     {
      "n": 1,
      "cls": "inst",
-     "name": "2,168.155 Vanguard Strategic Small-Cap Equity I"
-    },
-    {
-     "n": 1,
-     "cls": "admiral",
-     "name": "Admiral Vanguard Strategic Small-Cap Equity Inv"
+     "name": "FIDELITY ADV STOCK SEL MID I"
     }
    ]
   },
@@ -1445,6 +2140,37 @@
      "n": 1,
      "cls": "r6",
      "name": "American Century High Income R6 (AHIVX)"
+    }
+   ]
+  },
+  "RNWGX": {
+   "rows": 6,
+   "readers": 1937,
+   "plans": 6,
+   "sourceName": "NEW WORLD FUND INC — Class R-6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Class K American Funds New World R6"
+    },
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "American Funds New World Fund Class R- 6"
+    }
+   ]
+  },
+  "PBCKX": {
+   "rows": 1,
+   "readers": 1827,
+   "plans": 1,
+   "sourceName": "Principal Blue Chip Fund Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "is",
+     "name": "Principal Blue Chip Fund Institutional Class IS"
     }
    ]
   },
@@ -1466,21 +2192,57 @@
     }
    ]
   },
-  "VIGAX": {
-   "rows": 4,
-   "readers": 1759,
-   "plans": 4,
-   "sourceName": "Vanguard Growth Index Fund — Admiral Shares",
+  "SLVIX": {
+   "rows": 2,
+   "readers": 1824,
+   "plans": 2,
+   "sourceName": "Columbia Select Large Cap Value Fund Institutional 2 Class",
    "filed": [
     {
      "n": 1,
-     "cls": "k",
-     "name": "Vanguard Growth Index Adm k"
+     "cls": "i2",
+     "name": "Columbia Select Large Cap Value Fund I2"
     },
     {
      "n": 1,
-     "cls": "inst",
-     "name": "Vanguard Growth Index -Admiral 1DC-INC Dodge & Cox Income Fund - I"
+     "cls": "i2",
+     "name": "Select Large Cap Value I2"
+    }
+   ]
+  },
+  "WFBIX": {
+   "rows": 2,
+   "readers": 1802,
+   "plans": 2,
+   "sourceName": "iShares U.S. Aggregate Bond Index Fund — Class K Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "y",
+     "name": "Class Y iShares U.S. Aggregate Bond Index"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 iShares U.S. Aggregate Bond Index"
+    }
+   ]
+  },
+  "COSSX": {
+   "rows": 5,
+   "readers": 1800,
+   "plans": 5,
+   "sourceName": "Columbia Overseas Value Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "i2",
+     "name": "Columbia Overseas Value I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Overseas Value Fund I2"
     }
    ]
   },
@@ -1499,6 +2261,32 @@
      "n": 1,
      "cls": "a",
      "name": "Fidelity Frdm Idx 2025 Fund Instl Prem Class a"
+    }
+   ]
+  },
+  "SCMIX": {
+   "rows": 2,
+   "readers": 1681,
+   "plans": 2,
+   "sourceName": "Columbia Seligman Technology and Information Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "i2",
+     "name": "Columbia Seligman Technology & Information I2"
+    }
+   ]
+  },
+  "CTBRX": {
+   "rows": 1,
+   "readers": 1641,
+   "plans": 1,
+   "sourceName": "Columbia Total Return Bond Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Total Return Bond Fund I2"
     }
    ]
   },
@@ -1546,34 +2334,34 @@
     }
    ]
   },
-  "CPXRX": {
-   "rows": 1,
-   "readers": 1634,
-   "plans": 1,
-   "sourceName": "Columbia Mid Cap Index Fund Institutional 2 Class",
+  "RSEYX": {
+   "rows": 7,
+   "readers": 1556,
+   "plans": 7,
+   "sourceName": "Columbia Global Value Fund Institutional 2 Class",
    "filed": [
     {
-     "n": 1,
-     "cls": "r5",
-     "name": "Mid Cap Index R5 (CPXRX)"
-    }
-   ]
-  },
-  "DFCEX": {
-   "rows": 4,
-   "readers": 1484,
-   "plans": 4,
-   "sourceName": "Emerging Markets Core Equity 2 Portfolio — Institutional Class",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "a",
-     "name": "Emerging Markets Core Equity 2 Portfolio Inst Class a"
+     "n": 5,
+     "cls": "i2",
+     "name": "Columbia Global Value I2"
     },
     {
      "n": 1,
-     "cls": "r6",
-     "name": "R6 Dimensional Emerging Markets Core Equity 2"
+     "cls": "i2",
+     "name": "Value Fund I2"
+    }
+   ]
+  },
+  "CDOYX": {
+   "rows": 5,
+   "readers": 1553,
+   "plans": 5,
+   "sourceName": "Columbia Dividend Opportunity Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 5,
+     "cls": "i3",
+     "name": "Columbia Dividend Opportunity I3"
     }
    ]
   },
@@ -1608,6 +2396,24 @@
     }
    ]
   },
+  "VEMAX": {
+   "rows": 4,
+   "readers": 1442,
+   "plans": 4,
+   "sourceName": "Vanguard Emerging Markets Stock Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "inst",
+     "name": "Vanguard Emerging Mkts Stock I"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "VANGUARD EMERGING MKTS STOCK I"
+    }
+   ]
+  },
   "FFOPX": {
    "rows": 3,
    "readers": 1354,
@@ -1639,21 +2445,34 @@
     }
    ]
   },
-  "PIEKX": {
-   "rows": 5,
-   "readers": 1317,
-   "plans": 5,
-   "sourceName": "Pioneer International Equity Fund: Class K",
+  "PMFPX": {
+   "rows": 1,
+   "readers": 1296,
+   "plans": 1,
+   "sourceName": "MidCap S&P 400 Index Fund — R-5",
    "filed": [
     {
      "n": 1,
-     "cls": "r6",
-     "name": "Intl Equity R6"
+     "cls": "inst",
+     "name": "Index Class I Principal Midcap S&P 400 Index R5"
+    }
+   ]
+  },
+  "BAGIX": {
+   "rows": 2,
+   "readers": 1286,
+   "plans": 2,
+   "sourceName": "Baird Aggregate Bond Fund — Institutional",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r5",
+     "name": "Bond R5 Class Baird Aggregate Bond Class Institutional"
     },
     {
      "n": 1,
      "cls": "r6",
-     "name": "Victory Pioneer International Equity Fund R6"
+     "name": "Growth R6 Fund Baird Aggregate Bond Fund"
     }
    ]
   },
@@ -1747,24 +2566,6 @@
     }
    ]
   },
-  "FUIPX": {
-   "rows": 3,
-   "readers": 1269,
-   "plans": 3,
-   "sourceName": "Fidelity Freedom Index 2060 Fund — Premier Class",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "Freedom Index 2060 Fund - Premier I"
-    },
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "Freedom Index 2060 Premier I"
-    }
-   ]
-  },
   "FMKPX": {
    "rows": 3,
    "readers": 1269,
@@ -1837,6 +2638,42 @@
     }
    ]
   },
+  "VMGMX": {
+   "rows": 3,
+   "readers": 1253,
+   "plans": 3,
+   "sourceName": "Vanguard Mid-Cap Growth Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "y",
+     "name": "International Small Cap Fund Class Y Vanguard Mid-Cap Growth Index Admiral"
+    },
+    {
+     "n": 1,
+     "cls": "i1",
+     "name": "MID-CAP GROWTH INDEX ADMIRAL SHARES - I1"
+    }
+   ]
+  },
+  "RSHRX": {
+   "rows": 3,
+   "readers": 1246,
+   "plans": 3,
+   "sourceName": "Columbia High Yield Bond Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "i2",
+     "name": "COLUMBIA HIGH YIELD BOND I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia High Yield Bond Fund - Class I2"
+    }
+   ]
+  },
   "RGAEX": {
    "rows": 1,
    "readers": 1244,
@@ -1847,6 +2684,24 @@
      "n": 1,
      "cls": "an",
      "name": "Funds Growth Fund of America; R-4 Class an"
+    }
+   ]
+  },
+  "CLXRX": {
+   "rows": 4,
+   "readers": 1229,
+   "plans": 4,
+   "sourceName": "Columbia Large Cap Index Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 3,
+     "cls": "i2",
+     "name": "Columbia Large Cap Index I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Large Cap Index Fund - Class I2"
     }
    ]
   },
@@ -1868,34 +2723,34 @@
     }
    ]
   },
-  "VTMGX": {
+  "GSFTX": {
    "rows": 1,
-   "readers": 1210,
+   "readers": 1212,
    "plans": 1,
-   "sourceName": "Vanguard Developed Markets Index Fund — Admiral Shares",
+   "sourceName": "Columbia Dividend Income Fund Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Income Fund R6 Dividend Income Fund Institutional Class"
+    }
+   ]
+  },
+  "FCTKX": {
+   "rows": 2,
+   "readers": 1200,
+   "plans": 2,
+   "sourceName": "Fidelity Freedom 2055 Fund — Class K6",
    "filed": [
     {
      "n": 1,
      "cls": "inst",
-     "name": "Fd Instl Cl Vanguard Developed Mkts Idx Fd Adm"
-    }
-   ]
-  },
-  "VSEQX": {
-   "rows": 3,
-   "readers": 1193,
-   "plans": 3,
-   "sourceName": "Vanguard Strategic Equity Fund — Investor Shares",
-   "filed": [
-    {
-     "n": 2,
-     "cls": "admiral",
-     "name": "Admiral Shares Vanguard Strategic Equity Fund"
+     "name": "Freedom 2055 K6 i"
     },
     {
      "n": 1,
-     "cls": "admiral",
-     "name": "Vanguard Strategic Equity Inv Admiral"
+     "cls": "r6",
+     "name": "Class R6 Fidelity Freedom 2055 Fund Class K6"
     }
    ]
   },
@@ -2007,6 +2862,24 @@
     }
    ]
   },
+  "VGINX": {
+   "rows": 2,
+   "readers": 1168,
+   "plans": 2,
+   "sourceName": "JPMorgan U.S. Value Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k6",
+     "name": "Class K6 J.P. Morgan US Value R6"
+    },
+    {
+     "n": 1,
+     "cls": "k6",
+     "name": "Class K6 JPMorgan US Value Fund R6"
+    }
+   ]
+  },
   "FAPIX": {
    "rows": 2,
    "readers": 1162,
@@ -2022,6 +2895,24 @@
      "n": 1,
      "cls": "a",
      "name": "Fidelity Freedom Index Retirement Fund - Premier Class a"
+    }
+   ]
+  },
+  "CLREX": {
+   "rows": 2,
+   "readers": 1134,
+   "plans": 2,
+   "sourceName": "Columbia Balanced Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Balanced Fund I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Balanced I2"
     }
    ]
   },
@@ -2056,21 +2947,29 @@
     }
    ]
   },
-  "RNWGX": {
-   "rows": 4,
-   "readers": 1108,
-   "plans": 4,
-   "sourceName": "NEW WORLD FUND INC — Class R-6",
+  "ICSFX": {
+   "rows": 1,
+   "readers": 1104,
+   "plans": 1,
+   "sourceName": "INVESCO COMSTOCK FUND — Class R6",
    "filed": [
     {
      "n": 1,
-     "cls": "r",
-     "name": "American Funds New World Fund Class R- 6"
-    },
+     "cls": "select",
+     "name": "Invesco Comstock Select"
+    }
+   ]
+  },
+  "JHBSX": {
+   "rows": 1,
+   "readers": 1074,
+   "plans": 1,
+   "sourceName": "John Hancock Bond Fund — Class R6",
+   "filed": [
     {
      "n": 1,
-     "cls": "as",
-     "name": "American Funds New World Fund Clas s R6"
+     "cls": "k",
+     "name": "Fund Class K John Hancock Bond R6 Fund"
     }
    ]
   },
@@ -2113,6 +3012,24 @@
     }
    ]
   },
+  "CEKRX": {
+   "rows": 3,
+   "readers": 978,
+   "plans": 3,
+   "sourceName": "Columbia Emerging Markets Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Emerging Markets Fund I2"
+    },
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Emerging Markets Fund Class I2"
+    }
+   ]
+  },
   "FFYPX": {
    "rows": 2,
    "readers": 970,
@@ -2144,24 +3061,6 @@
     }
    ]
   },
-  "DFLVX": {
-   "rows": 2,
-   "readers": 946,
-   "plans": 2,
-   "sourceName": "U.S. LARGE CAP VALUE PORTFOLIO - INSTITUTIONAL CLASS",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r6",
-     "name": "Fund Class R-6 DFA U.S. Large Cap Value"
-    },
-    {
-     "n": 1,
-     "cls": "r6",
-     "name": "US Large Cap Value I R6"
-    }
-   ]
-  },
   "JLGMX": {
    "rows": 2,
    "readers": 927,
@@ -2177,6 +3076,19 @@
      "n": 1,
      "cls": "jp",
      "name": "Fund Institutional Premium Class JP Morgan Large Cap Growth R6"
+    }
+   ]
+  },
+  "ALLIX": {
+   "rows": 1,
+   "readers": 909,
+   "plans": 1,
+   "sourceName": "AB LARGE CAP GROWTH FUND INC — Class I",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 AB Large Cap Growth Fund Class I"
     }
    ]
   },
@@ -2206,34 +3118,202 @@
     }
    ]
   },
-  "GVMXX": {
-   "rows": 2,
-   "readers": 807,
-   "plans": 2,
-   "sourceName": "State Street Institutional U.S. Government Money Market Fund — Premier Class",
+  "UBVFX": {
+   "rows": 1,
+   "readers": 883,
+   "plans": 1,
+   "sourceName": "Undiscovered Managers Behavioral Value Fund — Class R6",
    "filed": [
     {
-     "n": 2,
-     "cls": "inst",
-     "name": "Institutional US Government Money Market Premier Fund"
+     "n": 1,
+     "cls": "s",
+     "name": "Undisc Managers Behav Val Fd Cls R6"
     }
    ]
   },
-  "VMGMX": {
-   "rows": 2,
-   "readers": 786,
-   "plans": 2,
-   "sourceName": "Vanguard Mid-Cap Growth Index Fund — Admiral Shares",
+  "MFEHX": {
+   "rows": 1,
+   "readers": 871,
+   "plans": 1,
+   "sourceName": "MFS Growth Fund — R3",
    "filed": [
     {
      "n": 1,
-     "cls": "y",
-     "name": "International Small Cap Fund Class Y Vanguard Mid-Cap Growth Index Admiral"
+     "cls": "r5",
+     "name": "R5 MFS Growth R3"
+    }
+   ]
+  },
+  "CCOYX": {
+   "rows": 3,
+   "readers": 869,
+   "plans": 3,
+   "sourceName": "Columbia Seligman Technology and Information Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Seligman Technology & Information Fund Cl I3"
     },
     {
      "n": 1,
-     "cls": "i1",
-     "name": "MID-CAP GROWTH INDEX ADMIRAL SHARES - I1"
+     "cls": "i3",
+     "name": "Technology and Information Fund I3"
+    }
+   ]
+  },
+  "CAIRX": {
+   "rows": 1,
+   "readers": 834,
+   "plans": 1,
+   "sourceName": "Columbia Acorn International Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Acorn International I2"
+    }
+   ]
+  },
+  "PJGQX": {
+   "rows": 1,
+   "readers": 810,
+   "plans": 1,
+   "sourceName": "PGIM JENNISON MID-CAP GROWTH FUND — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Class K PGIM Jennison Mid Cap Growth R6"
+    }
+   ]
+  },
+  "FNGLX": {
+   "rows": 1,
+   "readers": 805,
+   "plans": 1,
+   "sourceName": "Fidelity Advisor Freedom 2060 Fund — Class K6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "z",
+     "name": "Class Z Fidelity Advisor Freedom 2060 Fund Class K6"
+    }
+   ]
+  },
+  "CKKRX": {
+   "rows": 1,
+   "readers": 780,
+   "plans": 1,
+   "sourceName": "Columbia Income Builder Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Income Builder Fund I2"
+    }
+   ]
+  },
+  "VUIAX": {
+   "rows": 2,
+   "readers": 741,
+   "plans": 2,
+   "sourceName": "Vanguard Utilities Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Portfolio Class R-6 Vanguard Utilities Index Fund Admiral"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 Vanguard Utilities Index Fund Admiral"
+    }
+   ]
+  },
+  "PEIYX": {
+   "rows": 2,
+   "readers": 736,
+   "plans": 2,
+   "sourceName": "PUTNAM LARGE CAP VALUE FUND — CLASS Y SHARES",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Portfolio Class I Putnam Large Cap Value Fund Class Y"
+    },
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Class A Putnam Large Cap Value Fund Class Y"
+    }
+   ]
+  },
+  "BCOSX": {
+   "rows": 2,
+   "readers": 731,
+   "plans": 2,
+   "sourceName": "Baird Core Plus Bond Fund Class Investor",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Class I Baird Core Plus Bond Fund Class Investor"
+    },
+    {
+     "n": 1,
+     "cls": "k6",
+     "name": "Class K6 Baird Core Plus Bond Inv"
+    }
+   ]
+  },
+  "PRRIX": {
+   "rows": 2,
+   "readers": 724,
+   "plans": 2,
+   "sourceName": "PIMCO Real Return Fund — Institutional",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "- R6 Pimco Real Rtn Inst"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 PIMCO Real Return Fund Institutional Class"
+    }
+   ]
+  },
+  "CRBYX": {
+   "rows": 2,
+   "readers": 721,
+   "plans": 2,
+   "sourceName": "Columbia Acorn Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Class i3 Shares"
+    },
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "ACORN I3"
+    }
+   ]
+  },
+  "JDMNX": {
+   "rows": 1,
+   "readers": 714,
+   "plans": 1,
+   "sourceName": "Janus Henderson Enterprise Fund — Class N",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Janus Henderson Enterprise Fund Class N"
     }
    ]
   },
@@ -2250,6 +3330,24 @@
     }
    ]
   },
+  "VBIAX": {
+   "rows": 3,
+   "readers": 653,
+   "plans": 3,
+   "sourceName": "VANGUARD BALANCED INDEX FUND — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Vanguard Balanced Index Fund Admiral Shares i"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Vanguard Balanced Idx Adm i"
+    }
+   ]
+  },
   "JCBUX": {
    "rows": 1,
    "readers": 621,
@@ -2263,6 +3361,32 @@
     }
    ]
   },
+  "RPFDX": {
+   "rows": 1,
+   "readers": 599,
+   "plans": 1,
+   "sourceName": "T. Rowe Price Target 2065 Fund-I Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "t",
+     "name": "Class T. Rowe Price Target 2065 Fund I Class"
+    }
+   ]
+  },
+  "FNSDX": {
+   "rows": 1,
+   "readers": 594,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom 2055 Fund — Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 Fidelity Freedom 2055 Class K"
+    }
+   ]
+  },
   "DISVX": {
    "rows": 1,
    "readers": 590,
@@ -2273,6 +3397,19 @@
      "n": 1,
      "cls": "admiral",
      "name": "Admiral Shares DFA International Small Cap Value"
+    }
+   ]
+  },
+  "CQTRX": {
+   "rows": 1,
+   "readers": 581,
+   "plans": 1,
+   "sourceName": "Columbia Thermostat Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Thermostat Fund I2"
     }
    ]
   },
@@ -2302,6 +3439,71 @@
     }
    ]
   },
+  "FOTKX": {
+   "rows": 1,
+   "readers": 556,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom 2010 Fund — Class K6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R-6 Freedom 2010 K6"
+    }
+   ]
+  },
+  "RDDTX": {
+   "rows": 1,
+   "readers": 555,
+   "plans": 1,
+   "sourceName": "American Funds 2025 Target Date Retirement Income Fund — Class R-4",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Fund Class A American Funds 2025 Trgt Date Retire R4"
+    }
+   ]
+  },
+  "RDHTX": {
+   "rows": 1,
+   "readers": 555,
+   "plans": 1,
+   "sourceName": "American Funds 2045 Target Date Retirement Fund — Class R-4",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Class A American Funds 2045 Trgt Date Retire R4"
+    }
+   ]
+  },
+  "AAIEX": {
+   "rows": 1,
+   "readers": 553,
+   "plans": 1,
+   "sourceName": "American Beacon International Equity Fund — R5 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "R6 American Beacon Intl Equity R5"
+    }
+   ]
+  },
+  "CIBYX": {
+   "rows": 1,
+   "readers": 538,
+   "plans": 1,
+   "sourceName": "Columbia Income Builder Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Income Builder I3"
+    }
+   ]
+  },
   "FDEWX": {
    "rows": 1,
    "readers": 537,
@@ -2325,6 +3527,107 @@
      "n": 1,
      "cls": "r6",
      "name": "Victory Pioneer Core Equity R6"
+    }
+   ]
+  },
+  "SCPZX": {
+   "rows": 1,
+   "readers": 518,
+   "plans": 1,
+   "sourceName": "Carillon Reams Core Plus Bond Fund Class I",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 Carillon Reams Core Plus Bond Fund Class I"
+    }
+   ]
+  },
+  "DFLVX": {
+   "rows": 1,
+   "readers": 514,
+   "plans": 1,
+   "sourceName": "U.S. LARGE CAP VALUE PORTFOLIO - INSTITUTIONAL CLASS",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R-6 DFA U.S. Large Cap Value"
+    }
+   ]
+  },
+  "RFITX": {
+   "rows": 2,
+   "readers": 511,
+   "plans": 2,
+   "sourceName": "American Funds 2050 Target Date Retirement Fund — Class R-6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "American Funds 2050 Target Date Retirement Class R 6"
+    },
+    {
+     "n": 1,
+     "cls": "z",
+     "name": "Class Z 2050 Target Date Retirement Fund Class R-6"
+    }
+   ]
+  },
+  "DFCEX": {
+   "rows": 2,
+   "readers": 499,
+   "plans": 2,
+   "sourceName": "Emerging Markets Core Equity 2 Portfolio — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "R6 Dimensional Emerging Markets Core Equity 2"
+    },
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 DFA Emerging Markets Core Equity 2"
+    }
+   ]
+  },
+  "CGFYX": {
+   "rows": 1,
+   "readers": 498,
+   "plans": 1,
+   "sourceName": "Columbia Cornerstone Growth Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Cornerstone Growth I3"
+    }
+   ]
+  },
+  "JLGPX": {
+   "rows": 1,
+   "readers": 495,
+   "plans": 1,
+   "sourceName": "JPMorgan Large Cap Growth Fund — Class R3",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 JPMorgan Large Cap Growth Class R3"
+    }
+   ]
+  },
+  "FPTKX": {
+   "rows": 1,
+   "readers": 477,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom 2015 Fund — Class K6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Fidelity Freedom 2015 Fund Class K6"
     }
    ]
   },
@@ -2367,6 +3670,32 @@
     }
    ]
   },
+  "POSAX": {
+   "rows": 1,
+   "readers": 446,
+   "plans": 1,
+   "sourceName": "Principal Global Real Estate Securities Fund Class A",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Principal Global Real Estate Sec A i"
+    }
+   ]
+  },
+  "NRGSX": {
+   "rows": 1,
+   "readers": 438,
+   "plans": 1,
+   "sourceName": "Neuberger Genesis Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "CLASS I3 NEUBERGER GENESIS R6"
+    }
+   ]
+  },
   "JAKIX": {
    "rows": 1,
    "readers": 424,
@@ -2380,6 +3709,55 @@
     }
    ]
   },
+  "VMGRX": {
+   "rows": 2,
+   "readers": 424,
+   "plans": 2,
+   "sourceName": "Vanguard Mid-Cap Growth Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 Vanguard Mid-Cap Growth"
+    },
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Vanguard Mid-Cap Growth"
+    }
+   ]
+  },
+  "RFUTX": {
+   "rows": 2,
+   "readers": 421,
+   "plans": 2,
+   "sourceName": "American Funds 2060 Target Date Retirement Fund — Class R-6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r",
+     "name": "American Funds 2060 Target Date Retirement Class R 6"
+    },
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Fund Class I American Funds 2060 Trgt Date Retire R6"
+    }
+   ]
+  },
+  "CMGVX": {
+   "rows": 1,
+   "readers": 418,
+   "plans": 1,
+   "sourceName": "Columbia Select Mid Cap Growth Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Select Mid Cap Growth Fund I2"
+    }
+   ]
+  },
   "AUIAX": {
    "rows": 1,
    "readers": 406,
@@ -2390,6 +3768,32 @@
      "n": 1,
      "cls": "ab",
      "name": "Class AB Equity Income Fund Class A"
+    }
+   ]
+  },
+  "CSMUX": {
+   "rows": 1,
+   "readers": 405,
+   "plans": 1,
+   "sourceName": "Carillon Scout Mid Cap Fund — Class R-6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Class K Carillon Scout Mid Cap Fund Class R6"
+    }
+   ]
+  },
+  "HCAIX": {
+   "rows": 1,
+   "readers": 404,
+   "plans": 1,
+   "sourceName": "Harbor Capital Appreciation Fund Investor Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "as",
+     "name": "Harbor Capital Appreciation Fund - Investor Clas"
     }
    ]
   },
@@ -2419,6 +3823,37 @@
     }
    ]
   },
+  "WACSX": {
+   "rows": 1,
+   "readers": 396,
+   "plans": 1,
+   "sourceName": "Western Asset Core Bond Fund — Class IS",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Western Asset Core Bond Institutional"
+    }
+   ]
+  },
+  "CRRYX": {
+   "rows": 2,
+   "readers": 393,
+   "plans": 2,
+   "sourceName": "Columbia Small Cap Value and Inflection Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Small Cap Value And Inflection I3"
+    },
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Small Cap Value & Inflection - I3"
+    }
+   ]
+  },
   "RBAIX": {
    "rows": 1,
    "readers": 391,
@@ -2429,6 +3864,24 @@
      "n": 1,
      "cls": "r6",
      "name": "Class R6 T. Rowe Price Balanced Fund - I"
+    }
+   ]
+  },
+  "VSTCX": {
+   "rows": 2,
+   "readers": 387,
+   "plans": 2,
+   "sourceName": "Vanguard Strategic Small-Cap Equity Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Vanguard Strategic Small-Cap Equity Inv"
+    },
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Shares Vanguard Strategic Small-Cap Equity"
     }
    ]
   },
@@ -2450,6 +3903,19 @@
     }
    ]
   },
+  "FAGCX": {
+   "rows": 1,
+   "readers": 376,
+   "plans": 1,
+   "sourceName": "Fidelity Advisor Growth Opportunities Fund — Class I",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Fidelity Advisor Growth Opportunities Fund - Cla"
+    }
+   ]
+  },
   "RLBGX": {
    "rows": 1,
    "readers": 367,
@@ -2460,19 +3926,6 @@
      "n": 1,
      "cls": "es",
      "name": "American Funds Balanced Fund Classes R-6 Mutual funds"
-    }
-   ]
-  },
-  "FCTKX": {
-   "rows": 1,
-   "readers": 365,
-   "plans": 1,
-   "sourceName": "Fidelity Freedom 2055 Fund — Class K6",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "Freedom 2055 K6 i"
     }
    ]
   },
@@ -2515,6 +3968,32 @@
     }
    ]
   },
+  "CVERX": {
+   "rows": 1,
+   "readers": 338,
+   "plans": 1,
+   "sourceName": "Columbia Select Mid Cap Value Fund Institutional 2 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i2",
+     "name": "Columbia Select Mid Cap Value Class I2 Shares"
+    }
+   ]
+  },
+  "CBBZX": {
+   "rows": 1,
+   "readers": 337,
+   "plans": 1,
+   "sourceName": "AB RELATIVE VALUE FUND, INC. — Class Z",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "ab",
+     "name": "Portfolio Institutional Class AB Relative Value Fund Class Z"
+    }
+   ]
+  },
   "NWXRX": {
    "rows": 1,
    "readers": 335,
@@ -2525,6 +4004,32 @@
      "n": 1,
      "cls": "inst",
      "name": "Nationwide Small Cap Index Inst"
+    }
+   ]
+  },
+  "WFMIX": {
+   "rows": 1,
+   "readers": 335,
+   "plans": 1,
+   "sourceName": "Allspring Special Mid Cap Value Fund — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R-6 Allspring Special Mid Cap Value Fund Class Inst"
+    }
+   ]
+  },
+  "VFINX": {
+   "rows": 1,
+   "readers": 331,
+   "plans": 1,
+   "sourceName": "Vanguard 500 Index Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "a",
+     "name": "Vanguard 500 Index Fund Investor Class A"
     }
    ]
   },
@@ -2541,21 +4046,29 @@
     }
    ]
   },
-  "VBIAX": {
-   "rows": 2,
-   "readers": 301,
-   "plans": 2,
-   "sourceName": "VANGUARD BALANCED INDEX FUND — Admiral Shares",
+  "HSNTX": {
+   "rows": 1,
+   "readers": 321,
+   "plans": 1,
+   "sourceName": "THE HARTFORD STRATEGIC INCOME FUND — CLASS R5",
    "filed": [
     {
      "n": 1,
      "cls": "inst",
-     "name": "Vanguard Balanced Index Fund Admiral Shares i"
-    },
+     "name": "Class I Hartford Strategic Income Fund Class R5"
+    }
+   ]
+  },
+  "LAUVX": {
+   "rows": 1,
+   "readers": 319,
+   "plans": 1,
+   "sourceName": "Lord Abbett Income Fund — Class R6",
+   "filed": [
     {
      "n": 1,
-     "cls": "inst",
-     "name": "Vanguard Balanced Idx Adm i"
+     "cls": "r4",
+     "name": "Class R4 Lord Abbett Income Fund Class R6"
     }
    ]
   },
@@ -2572,6 +4085,19 @@
     }
    ]
   },
+  "CRIYX": {
+   "rows": 1,
+   "readers": 300,
+   "plans": 1,
+   "sourceName": "Columbia Select Corporate Income Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Select Corporate Income Fund;I3"
+    }
+   ]
+  },
   "FRBWX": {
    "rows": 1,
    "readers": 299,
@@ -2582,6 +4108,19 @@
      "n": 1,
      "cls": "a",
      "name": "Fidelity Freedom Index 2070 Fund - Premier Class a"
+    }
+   ]
+  },
+  "PRHIX": {
+   "rows": 1,
+   "readers": 298,
+   "plans": 1,
+   "sourceName": "T. Rowe Price High Yield Fund, Inc. — T. Rowe Price High Yield Fund-I Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 T. Rowe Price High Yield I Class"
     }
    ]
   },
@@ -2603,6 +4142,19 @@
     }
    ]
   },
+  "NCRLX": {
+   "rows": 1,
+   "readers": 282,
+   "plans": 1,
+   "sourceName": "Neuberger Core Bond Fund I Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "is",
+     "name": "Core Bond Fund Class IS"
+    }
+   ]
+  },
   "NWXQX": {
    "rows": 1,
    "readers": 280,
@@ -2613,6 +4165,32 @@
      "n": 1,
      "cls": "inst",
      "name": "NATIONWIDE MID CAP MARKET INDEX INSTL"
+    }
+   ]
+  },
+  "VGHAX": {
+   "rows": 1,
+   "readers": 276,
+   "plans": 1,
+   "sourceName": "Vanguard Health Care Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R-6 Vanguard Health Care Fund Admiral"
+    }
+   ]
+  },
+  "VSEQX": {
+   "rows": 2,
+   "readers": 275,
+   "plans": 2,
+   "sourceName": "Vanguard Strategic Equity Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 2,
+     "cls": "admiral",
+     "name": "Admiral Shares Vanguard Strategic Equity Fund"
     }
    ]
   },
@@ -2720,6 +4298,19 @@
     }
    ]
   },
+  "JSAIX": {
+   "rows": 1,
+   "readers": 258,
+   "plans": 1,
+   "sourceName": "JPMorgan SmartRetirement 2045 Fund — CLASS R5",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R-6 JPMorgan SmartRetirement 2045 R5"
+    }
+   ]
+  },
   "DFREX": {
    "rows": 1,
    "readers": 258,
@@ -2782,6 +4373,58 @@
      "n": 1,
      "cls": "r6",
      "name": "Victory Pioneer Multi-Asset Ultrashort Income Fund Class R6"
+    }
+   ]
+  },
+  "FEURX": {
+   "rows": 1,
+   "readers": 238,
+   "plans": 1,
+   "sourceName": "First Eagle Gold Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "y",
+     "name": "Class Y First Eagle Gold Fund Class R6"
+    }
+   ]
+  },
+  "CBDIX": {
+   "rows": 1,
+   "readers": 238,
+   "plans": 1,
+   "sourceName": "Calvert Bond Fund Class I",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Calvert Bond Fund Class I"
+    }
+   ]
+  },
+  "HRAUX": {
+   "rows": 1,
+   "readers": 238,
+   "plans": 1,
+   "sourceName": "Carillon Eagle Mid Cap Growth Fund — Class R-6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r4",
+     "name": "Class R4 Carillon Eagle Mid Cap Growth R6"
+    }
+   ]
+  },
+  "MXYKX": {
+   "rows": 1,
+   "readers": 236,
+   "plans": 1,
+   "sourceName": "Empower T. Rowe Price Mid Cap Growth Fund — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "R6 Empower T. Rowe Price Mid Cap GR Inst"
     }
    ]
   },
@@ -2850,6 +4493,19 @@
     }
    ]
   },
+  "ANAZX": {
+   "rows": 1,
+   "readers": 212,
+   "plans": 1,
+   "sourceName": "AB GLOBAL BOND FUND, INC. — Class Z",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "ab",
+     "name": "Fund Institutional Class AB Global Bond Fund Class Z"
+    }
+   ]
+  },
   "TISBX": {
    "rows": 1,
    "readers": 211,
@@ -2876,6 +4532,19 @@
     }
    ]
   },
+  "PTSHX": {
+   "rows": 1,
+   "readers": 208,
+   "plans": 1,
+   "sourceName": "PIMCO Short-Term Fund — Institutional",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund R-6 PIMCO Short-Term Fund Instl."
+    }
+   ]
+  },
   "TROIX": {
    "rows": 1,
    "readers": 207,
@@ -2886,6 +4555,19 @@
      "n": 1,
      "cls": "r6",
      "name": "Class R6 T. Rowe Price Overseas Stock Fund - Class I"
+    }
+   ]
+  },
+  "VMIAX": {
+   "rows": 1,
+   "readers": 207,
+   "plans": 1,
+   "sourceName": "Vanguard Materials Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Class K Shares Vanguard Materials Index Fund Admiral"
     }
    ]
   },
@@ -2915,6 +4597,58 @@
     }
    ]
   },
+  "LCCAX": {
+   "rows": 1,
+   "readers": 198,
+   "plans": 1,
+   "sourceName": "Columbia Contrarian Core Fund Class A",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r4",
+     "name": "Fund Class R4 Contrarian Core Fund Class A"
+    }
+   ]
+  },
+  "DFEMX": {
+   "rows": 1,
+   "readers": 192,
+   "plans": 1,
+   "sourceName": "EMERGING MARKETS PORTFOLIO - INSTITUTIONAL CLASS",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "is",
+     "name": "Emerging Markets Portfolio, Class IS"
+    }
+   ]
+  },
+  "PAAIX": {
+   "rows": 1,
+   "readers": 191,
+   "plans": 1,
+   "sourceName": "PIMCO All Asset Fund — Institutional",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 PIMCO All Asset Fund Institutional"
+    }
+   ]
+  },
+  "DCZRX": {
+   "rows": 1,
+   "readers": 188,
+   "plans": 1,
+   "sourceName": "Nomura Small Cap Core Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Class K Nomura Small Cap Core Fund Class R6"
+    }
+   ]
+  },
   "SSBIX": {
    "rows": 1,
    "readers": 186,
@@ -2925,6 +4659,71 @@
      "n": 1,
      "cls": "r6",
      "name": "Class R6 State Street Balanced Index Fund"
+    }
+   ]
+  },
+  "APHKX": {
+   "rows": 1,
+   "readers": 186,
+   "plans": 1,
+   "sourceName": "Artisan International Value Fund — Institutional Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Artisan Intl Val Inst"
+    }
+   ]
+  },
+  "MXUGX": {
+   "rows": 1,
+   "readers": 186,
+   "plans": 1,
+   "sourceName": "Empower Multi-Sector Bond Fund — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "R6 Empower Multi-Sector Bond Inst"
+    }
+   ]
+  },
+  "FSNVX": {
+   "rows": 1,
+   "readers": 185,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom 2040 Fund — Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 (A) Fidelity Freedom 2040 Fund – Class K"
+    }
+   ]
+  },
+  "FSNOX": {
+   "rows": 1,
+   "readers": 184,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom 2020 Fund — Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 Fidelity Freedom 2020 Fund Class K"
+    }
+   ]
+  },
+  "NERNX": {
+   "rows": 1,
+   "readers": 183,
+   "plans": 1,
+   "sourceName": "Loomis Sayles Core Plus Bond Fund — Class N",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Class R6 Loomis Sayles Core Plus Bond Fund Class N"
     }
    ]
   },
@@ -3019,19 +4818,6 @@
     }
    ]
   },
-  "RFITX": {
-   "rows": 1,
-   "readers": 176,
-   "plans": 1,
-   "sourceName": "American Funds 2050 Target Date Retirement Fund — Class R-6",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r",
-     "name": "American Funds 2050 Target Date Retirement Class R 6"
-    }
-   ]
-  },
   "RFGTX": {
    "rows": 1,
    "readers": 176,
@@ -3042,19 +4828,6 @@
      "n": 1,
      "cls": "r",
      "name": "American Funds 2040 Target Date Retirement Class R 6"
-    }
-   ]
-  },
-  "RFUTX": {
-   "rows": 1,
-   "readers": 176,
-   "plans": 1,
-   "sourceName": "American Funds 2060 Target Date Retirement Fund — Class R-6",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r",
-     "name": "American Funds 2060 Target Date Retirement Class R 6"
     }
    ]
   },
@@ -3110,29 +4883,81 @@
     }
    ]
   },
-  "TWMIX": {
+  "CLEYX": {
    "rows": 1,
-   "readers": 156,
+   "readers": 162,
    "plans": 1,
-   "sourceName": "American Century Emerging Markets Fund Investor Class",
+   "sourceName": "Columbia Cornerstone Equity Fund Institutional 3 Class",
    "filed": [
     {
      "n": 1,
-     "cls": "k",
-     "name": "BlackRock Emerging Markets Inv K"
+     "cls": "i3",
+     "name": "Columbia Cornerstone Equity I3"
     }
    ]
   },
-  "PNAIX": {
+  "SCVJX": {
    "rows": 1,
    "readers": 156,
    "plans": 1,
-   "sourceName": "T. Rowe Price All-Cap Opportunities Fund-I Class",
+   "sourceName": "Allspring Small Company Value Fund — Class R6",
    "filed": [
     {
      "n": 1,
-     "cls": "ll",
-     "name": "T. Rowe Price All-Cap Opportunities Fund; I Class ll"
+     "cls": "z",
+     "name": "Class Z Allspring Small Company Value R6"
+    }
+   ]
+  },
+  "CSEYX": {
+   "rows": 1,
+   "readers": 154,
+   "plans": 1,
+   "sourceName": "Columbia Select Global Equity Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Select Global Equity I3"
+    }
+   ]
+  },
+  "RSYEX": {
+   "rows": 1,
+   "readers": 147,
+   "plans": 1,
+   "sourceName": "Victory RS Small Cap Growth Fund Class Y",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "inst",
+     "name": "Fund Class I Victory RS Small Cap Growth Fund Class Y"
+    }
+   ]
+  },
+  "VWEHX": {
+   "rows": 1,
+   "readers": 146,
+   "plans": 1,
+   "sourceName": "Vanguard High-Yield Corporate Fund — Investor Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Vanguard High Yield Corporate Inv"
+    }
+   ]
+  },
+  "CUGYX": {
+   "rows": 1,
+   "readers": 143,
+   "plans": 1,
+   "sourceName": "Columbia Quality Income Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Quality Income I3"
     }
    ]
   },
@@ -3237,6 +5062,19 @@
      "n": 1,
      "cls": "r6",
      "name": "R6 Vang Hi Yld Corp Adm"
+    }
+   ]
+  },
+  "OGGYX": {
+   "rows": 1,
+   "readers": 121,
+   "plans": 1,
+   "sourceName": "JPMorgan Government Bond Fund — Class R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "n",
+     "name": "Class N JPMorgan Government Bond Fund Class R6"
     }
    ]
   },
