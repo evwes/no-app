@@ -1327,6 +1327,69 @@
    "fixed": "v219",
    "sponsor": "MasTec, Inc.",
    "was": "published 'Bank of America' (Merrill $990,513 out-scored Schwab $15,550, both coded 15) while the notes say 'Effective October 1, 2025, the Plan's trustee, custodian and recordkeeper was changed from Bank of America Merrill Lynch ... to Schwab'; v219 stores features.rkChange and the page shows Schwab"
+  },
+  {
+   "ack": "20261007152045NAL0015535075001",
+   "class": "sma-esop-allocation",
+   "fixed": "v220",
+   "sponsor": "Old Republic",
+   "was": "ESOP sub-rows PARTICIPANT DIRECTED / NON-PARTICIPANT DIRECTED / UNALLOCATED (employer stock) published as 'Managed account holdings (3 positions)' $782,954,046, 32.7% of the plan"
+  },
+  {
+   "ack": "20260713103137NAL0000053585001",
+   "class": "sma-target-vintage",
+   "fixed": "v220",
+   "sponsor": "Ameriprise Financial",
+   "was": "nine VOYA Target Solution Trust vintages ($645.7M) read as securitisations ('TRUST 2035') and folded into 'Managed account holdings (46 positions)'"
+  },
+  {
+   "ack": "20261001134807NAL0027263378001",
+   "class": "sma-ampersand-employer",
+   "fixed": "v220",
+   "sponsor": "AT&T",
+   "was": "sponsor name 'At&T Inc.' leaves no token, so AT&T INC ($335,396,000 employer stock) was folded into 'Managed account holdings (160 positions)'"
+  },
+  {
+   "ack": "20261012154258NAL0003176128001",
+   "class": "sma-stock-fund",
+   "fixed": "v220",
+   "sponsor": "Southern California Edison",
+   "was": "three core '... company stock fund' options and the Edison International stock folded into 'Managed account holdings (4 positions)' $1.16B"
+  },
+  {
+   "ack": "20261008143513NAL0033980419001",
+   "class": "note-letterhead-phone",
+   "fixed": "v220",
+   "sponsor": "S&P Global",
+   "was": "auditor letterhead 'Tel: +1 212 773 3000' / 'Fax: ... 6350' published as 'Ernst & Young LLP' $3,000,000 and 'One Manhattan West' $6,350,000"
+  },
+  {
+   "ack": "20260608073110NAL0002783073001",
+   "class": "note-statement-caption",
+   "fixed": "v220",
+   "sponsor": "NewMarket",
+   "was": "Statement of Changes captions 'Appreciation' $48,958,795 and 'Employees' $14,017,023 published as holdings"
+  },
+  {
+   "ack": "20261007132212NAL0027605649001",
+   "class": "note-money-sentence",
+   "fixed": "v220",
+   "sponsor": "Ropcor",
+   "was": "note sentence 'common stock of $1.2 million and $0.5 million in 2025 and 2024, respec' published as company stock"
+  },
+  {
+   "ack": "20260908132427NAL0002978641001",
+   "class": "note-loan-rate-tail",
+   "fixed": "v220",
+   "sponsor": "National Fuel Gas",
+   "was": "wrapped loan description tail '9.50%, with' published as a $2,026,443 collective trust"
+  },
+  {
+   "ack": "20260708101823NAL0019937953003",
+   "class": "note-ein-value",
+   "fixed": "v220",
+   "sponsor": "Enviri stock-fund master trust",
+   "was": "'EIN: 23-1483991' read as an $1,483,991 row named 'ENVIRI CORPORATION'; the class is 658 published rows / 642 menus"
   }
  ]
 }

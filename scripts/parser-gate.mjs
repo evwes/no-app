@@ -748,6 +748,38 @@ const SPECIMENS = [
    * "Trust", which is how half the menu stayed correct and hid the rest.
    * Expectation is deliberately the row COUNT and SUM: if the merge returns,
    * n drops and the fake row reappears at the top of the lineup. */
+  /* v220: THE FOLD MUST NOT SWALLOW A HOLDING THAT IS NOT A SLEEVE, and the
+   * real sleeve beside it must STAY folded — each specimen pins both sides.
+   * Old Republic's ESOP allocation sub-rows, Ameriprise's nine Voya vintages
+   * (`TRUST 2035` read as a securitisation year), AT&T's own $335M stock (an
+   * ampersand sponsor name with no token), and Edison's three core
+   * `company stock fund`s were each published as "Managed account holdings". */
+  ["Old Republic (ESOP allocation sub-rows are employer stock)", "20261007152045NAL0015535075001", 2478986065,
+    { found: true, n: 29, sum: 2397862034, sponsor: "Old Republic International Corp.",
+      has: ["Employer stock (non-participant directed, unallocated, participant directed)"], lacks: [/^Managed account holdings/] }],
+  ["Ameriprise (target-date trust vintages are not securitisations)", "20260713103137NAL0000053585001", 3897752471,
+    { found: true, n: 28, sum: 3857689312, sponsor: "Ameriprise Financial, Inc.",
+      has: ["VOYA Target Solution Trust 2035 (Class 4)", "Managed account holdings (37 positions)"] }],
+  ["AT&T (ampersand sponsor's own stock stays out of the sleeve)", "20261001134807NAL0027263378001", 2410790000,
+    { found: true, n: 64, sum: 2347083000, sponsor: "At&T Inc.",
+      has: ["AT&T INC", "Managed account holdings (159 positions)"] }],
+  ["Southern California Edison (company stock funds; no 1-position managed account)", "20261012154258NAL0003176128001", 7073704457,
+    { found: true, n: 80, sum: 7610107000, sponsor: "Southern California Edison Company",
+      has: ["Common stock - no par value"], lacks: [/^Managed account holdings/] }],
+  /* v220: NOTE TEXT AND THE FILING's OWN EIN published as holdings. */
+  ["S&P Global (auditor letterhead phone numbers)", "20261008143513NAL0033980419001", 6381194000,
+    { found: true, n: 30, sum: 6286374000, has: ["Mass Mutual – MM 30173, 3.12%"], lacks: ["One Manhattan West", "Ernst & Young LLP"] }],
+  ["NewMarket (bare statement captions)", "20260608073110NAL0002783073001", 599229990,
+    { found: true, n: 26, sum: 394626133, lacks: ["Appreciation", "Employees"] }],
+  ["Ropcor (note sentence quoting money)", "20261007132212NAL0027605649001", 9446740757,
+    { found: true, n: 18, sum: 9317819598, lacks: [/^common stock of \$1\.2 million/] }],
+  ["National Fuel Gas (wrapped loan-rate tail)", "20260908132427NAL0002978641001", 149212713,
+    { found: true, n: 24, sum: 151002774, lacks: ["9.50%, with"] }],
+  ["Microsoft (EIN 91-1144442 read as a $1,144,442 stable-value row)", "20260724135502NAL0012679475001", 77853223310,
+    { found: true, n: 49, sum: 76584088820, sponsor: "Microsoft Corporation", lacks: ["401(K) ADMINISTRATIVE COMMITTEE"],
+      has: ["Vanguard S&P 500 Index Trust"] }],
+  ["Enviri stock-fund trust (EIN 23-1483991 read as a $1,483,991 row)", "20260708101823NAL0019937953003", 9111393,
+    { found: true, n: 2, sum: 9110987, lacks: ["ENVIRI CORPORATION"] }],
   ["Amgen (wrapped identity, generic description)", "20251009163950NAL0007320609001", 7720000000,
     { found: true, n: 33, sum: 7685297822 }],
   /* v104: the TARGET-DATE VINTAGE class. "American Funds | American Funds 2010
@@ -1115,7 +1147,13 @@ for (const [label, ack, assets, expect] of SPECIMENS) {
     console.log(`GATE SKIP  ${label}: specimen unreachable after retries`);
     continue;
   }
-  const p = parse4i(text, assets, "", "");
+  /* v220 `sponsor` / `has` / `lacks`: a ROW-CORRECTNESS pin. Row count and
+   * sum cannot see a junk row that replaced a real one at a similar value, nor
+   * a real holding folded into a parser-made aggregate — the fold preserves
+   * the sum by construction. `has` names rows that must be present exactly;
+   * `lacks` names that must not be (a string matches exactly, a /regex/ by
+   * test). `sponsor` is passed because the employer-stock test reads it. */
+  const p = parse4i(text, assets, expect.sponsor || "", "");
   const n = (p.funds || []).length;
   const sum = (p.funds || []).reduce((s, f) => s + (f.value || 0), 0);
   /* `stmt` lets a specimen assert that a parse must NOT be publishable. Some
@@ -1127,6 +1165,17 @@ for (const [label, ack, assets, expect] of SPECIMENS) {
     (expect.n === undefined || n === expect.n) &&
     (expect.sum === undefined || sum === expect.sum) &&
     (expect.stmt === undefined || !!p.stmt === expect.stmt);
+  let rowNote = "";
+  if (expect.has || expect.lacks) {
+    const names = (p.funds || []).map((f) => String(f.name));
+    const hit = (pat) => (pat instanceof RegExp ? names.some((x) => pat.test(x)) : names.includes(pat));
+    const missing = (expect.has || []).filter((x) => !hit(x));
+    const present = (expect.lacks || []).filter((x) => hit(x));
+    if (missing.length || present.length) {
+      ok = false;
+      rowNote = (missing.length ? ` MISSING ${missing.map(String).join(" | ")}` : "") + (present.length ? ` PRESENT ${present.map(String).join(" | ")}` : "");
+    }
+  }
   /* v219 `twin`: counts of rows carrying `fullName` / `series`, plus named
    * pairs. A 0/0 expectation is the counter-specimen: a filing with ONE
    * schedule (or whose twin is the abbreviation) must gain nothing. */
@@ -1140,7 +1189,7 @@ for (const [label, ack, assets, expect] of SPECIMENS) {
     twinNote = ` twin=${nF}/${nS}` + (tOk ? "" : ` (expected twin=${expect.twin.fullName}/${expect.twin.series}${expect.twin.pair ? " with named pairs" : ""})`);
     if (!tOk) ok = false;
   }
-  console.log(`GATE ${ok ? "OK  " : "FAIL"} ${label}: found=${p.found} n=${n} sum=${sum}${twinNote}` +
+  console.log(`GATE ${ok ? "OK  " : "FAIL"} ${label}: found=${p.found} n=${n} sum=${sum}${twinNote}${rowNote}` +
     (expect.stmt === undefined ? "" : ` stmt=${!!p.stmt}`) +
     (ok ? "" : ` (expected found=${expect.found} n=${expect.n ?? "-"} sum=${expect.sum ?? "-"}${expect.stmt === undefined ? "" : ` stmt=${expect.stmt}`})`));
   if (!ok) failed++;
