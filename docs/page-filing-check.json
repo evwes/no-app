@@ -1,182 +1,47 @@
 {
- "d": "2026-12-22",
- "generated": "2026-12-22T18:56:31.286Z",
+ "d": "2026-12-23",
+ "generated": "2026-12-23T18:06:04.573Z",
  "universe": {
-  "plans": 115775,
-  "servedMenus": 62025,
-  "renderedRows": 1782252,
-  "distinctRenders": 703289
+  "plans": 114894,
+  "servedMenus": 61437,
+  "renderedRows": 1768156,
+  "distinctRenders": 701446
  },
  "surfaces": {
   "report": "app.js renderRow (tab menu) over servedLineup",
   "crawlable": "build-seo-pages prints no ticker/fee column — types 1-2 report-only; type 4 checked on p/ pages"
  },
  "loans": {
-  "field": null,
-  "unmeasured": true,
-  "pageUnknownPlans": 67907,
-  "pageUnknownReaders": 40560018
+  "field": "loansEOY"
  },
  "pins": {
-  "mastecFLPSX": "base-class -> FLKSX",
+  "mastecFLPSX": null,
   "mastecNoTicker": "allcaps-full",
   "mastecRecordkeepers": [
    "Bank of America",
    "Schwab"
-  ]
+  ],
+  "lifepoint": "270500485|001",
+  "vmware": "final / 5b Broadcom",
+  "mastecRk": "Schwab"
+ },
+ "planStatus": {
+  "fields": true
+ },
+ "rkChange": {
+  "ownEntriesWithChange": 459
  },
  "recordkeeperPages": {
-  "checked": 595,
-  "printPublishedName": 594
+  "checked": 593,
+  "printPublishedName": 592
  },
  "types": {
-  "1 stated-class: base-class": {
-   "plans": 4192,
-   "rows": 5595,
-   "readers": 8419147,
-   "sourcedRows": 5595,
-   "dollars": 34992063862,
-   "examples": [
-    {
-     "filed": "Fidelity Blue Chip Growth K6",
-     "tk": "FBGRX",
-     "tkCls": "Fidelity Blue Chip Growth Fund",
-     "filedCls": "k6",
-     "right": "stated class is FBCGX",
-     "er": "0.72% ✓",
-     "rows": 211,
-     "w": 18439,
-     "plans": 211
-    },
-    {
-     "filed": "Fidelity Growth Company K6 Fund",
-     "tk": "FDGRX",
-     "tkCls": "Fidelity Growth Company Fund",
-     "filedCls": "k6",
-     "right": "stated class is FGKFX",
-     "er": "0.69% ✓",
-     "rows": 69,
-     "w": 18000,
-     "plans": 69
-    },
-    {
-     "filed": "Fidelity Total Bond K6",
-     "tk": "FTBFX",
-     "tkCls": "Fidelity Total Bond Fund",
-     "filedCls": "k6",
-     "right": "stated class is FTKFX",
-     "er": "0.45% ✓",
-     "rows": 440,
-     "w": 14595,
-     "plans": 439
-    },
-    {
-     "filed": "Fidelity Blue Chip Growth Fund Class K",
-     "tk": "FBGRX",
-     "tkCls": "Fidelity Blue Chip Growth Fund",
-     "filedCls": "k",
-     "right": "stated class is FBGKX",
-     "er": "0.72% ✓",
-     "rows": 37,
-     "w": 12845,
-     "plans": 37
-    },
-    {
-     "filed": "Fidelity Blue Chip Growth K6 Fund",
-     "tk": "FBGRX",
-     "tkCls": "Fidelity Blue Chip Growth Fund",
-     "filedCls": "k6",
-     "right": "stated class is FBCGX",
-     "er": "0.72% ✓",
-     "rows": 220,
-     "w": 12025,
-     "plans": 220
-    },
-    {
-     "filed": "Fidelity Total Bond K6 Fund",
-     "tk": "FTBFX",
-     "tkCls": "Fidelity Total Bond Fund",
-     "filedCls": "k6",
-     "right": "stated class is FTKFX",
-     "er": "0.45% ✓",
-     "rows": 368,
-     "w": 10673,
-     "plans": 368
-    },
-    {
-     "filed": "Fidelity Growth Company K6",
-     "tk": "FDGRX",
-     "tkCls": "Fidelity Growth Company Fund",
-     "filedCls": "k6",
-     "right": "stated class is FGKFX",
-     "er": "0.69% ✓",
-     "rows": 43,
-     "w": 8098,
-     "plans": 43
-    },
-    {
-     "filed": "FID GOVT MMKT K6",
-     "tk": "SPAXX",
-     "tkCls": "Fidelity Government Money Market Fund",
-     "filedCls": "k6",
-     "right": "stated class is FNBXX",
-     "er": "0.42% ✓",
-     "rows": 411,
-     "w": 7937,
-     "plans": 415
-    },
-    {
-     "filed": "Fidelity Diversified International K6 Fund",
-     "tk": "FDIVX",
-     "tkCls": "Fidelity Diversified International Fund",
-     "filedCls": "k6",
-     "right": "stated class is FKIDX",
-     "er": "0.66% ✓",
-     "rows": 67,
-     "w": 7848,
-     "plans": 67
-    },
-    {
-     "filed": "FID BLUE CHIP GR K6",
-     "tk": "FBGRX",
-     "tkCls": "Fidelity Blue Chip Growth Fund",
-     "filedCls": "k6",
-     "right": "stated class is FBCGX",
-     "er": "0.72% ✓",
-     "rows": 119,
-     "w": 6153,
-     "plans": 119
-    },
-    {
-     "filed": "Fidelity Contrafund Class K",
-     "tk": "FCNTX",
-     "tkCls": "Fidelity Contrafund",
-     "filedCls": "k",
-     "right": "stated class is FCNKX",
-     "er": "0.74% ✓",
-     "rows": 51,
-     "w": 6136,
-     "plans": 51
-    },
-    {
-     "filed": "FIDELITY TOTAL BOND K6 GM",
-     "tk": "FTBFX",
-     "tkCls": "Fidelity Total Bond Fund",
-     "filedCls": "k6",
-     "right": "stated class is FTKFX",
-     "er": "0.45% ✓",
-     "rows": 2,
-     "w": 5319,
-     "plans": 2
-    }
-   ]
-  },
   "1 stated-class: base-class-unregistered": {
-   "plans": 2085,
-   "rows": 5202,
-   "readers": 2922246,
-   "sourcedRows": 5200,
-   "dollars": 16312306985,
+   "plans": 2474,
+   "rows": 5757,
+   "readers": 3791817,
+   "sourcedRows": 5751,
+   "dollars": 17926076902,
    "examples": [
     {
      "filed": "Fidelity 500 Index Institutional",
@@ -184,19 +49,19 @@
      "tkCls": "Fidelity 500 Index Fund",
      "filedCls": "institutional",
      "er": "0.015% ✓",
-     "rows": 27,
-     "w": 9146,
-     "plans": 27
+     "rows": 28,
+     "w": 9346,
+     "plans": 28
     },
     {
      "filed": "Fidelity 500 Index Institutional Prem",
      "tk": "FXAIX",
      "tkCls": "Fidelity 500 Index Fund",
-     "filedCls": "institutional",
+     "filedCls": "institutional premium",
      "er": "0.015% ✓",
-     "rows": 108,
-     "w": 7928,
-     "plans": 108
+     "rows": 109,
+     "w": 7972,
+     "plans": 109
     },
     {
      "filed": "Fidelity 500 Index Institutional Fund",
@@ -205,7 +70,7 @@
      "filedCls": "institutional",
      "er": "0.015% ✓",
      "rows": 12,
-     "w": 6602,
+     "w": 6604,
      "plans": 12
     },
     {
@@ -232,21 +97,21 @@
      "filed": "Fidelity 500 Index Instl Prem",
      "tk": "FXAIX",
      "tkCls": "Fidelity 500 Index Fund",
-     "filedCls": "institutional",
+     "filedCls": "institutional premium",
      "er": "0.015% ✓",
      "rows": 22,
-     "w": 5614,
+     "w": 5655,
      "plans": 22
     },
     {
      "filed": "Fidelity® 500 Index Institutional Prem",
      "tk": "FXAIX",
      "tkCls": "Fidelity 500 Index Fund",
-     "filedCls": "institutional",
+     "filedCls": "institutional premium",
      "er": "0.015% ✓",
-     "rows": 33,
-     "w": 5459,
-     "plans": 33
+     "rows": 32,
+     "w": 5454,
+     "plans": 32
     },
     {
      "filed": "T. ROWE PRICE RETIREMENT 2040 INV",
@@ -262,7 +127,7 @@
      "filed": "Fidelity 500 Index instl Prem",
      "tk": "FXAIX",
      "tkCls": "Fidelity 500 Index Fund",
-     "filedCls": "institutional",
+     "filedCls": "institutional premium",
      "er": "0.015% ✓",
      "rows": 3,
      "w": 4997,
@@ -277,6 +142,16 @@
      "rows": 105,
      "w": 4982,
      "plans": 105
+    },
+    {
+     "filed": "MFS INTERNATIONAL NEW DISCOVERY CL A 0.40% USADDRESS 111 HUNTINGTON AVE BOSTON MA 02199763",
+     "tk": "MIDAX",
+     "tkCls": "A",
+     "filedCls": "a",
+     "er": "1.28% ✓",
+     "rows": 1,
+     "w": 4830,
+     "plans": 1
     },
     {
      "filed": "T. ROWE PRICE RETIREMENT 2035 INV",
@@ -297,156 +172,107 @@
      "rows": 102,
      "w": 4400,
      "plans": 102
+    },
+    {
+     "filed": "FIDELITY 500 INDEX INSTL PREM",
+     "tk": "FXAIX",
+     "tkCls": "Fidelity 500 Index Fund",
+     "filedCls": "institutional premium",
+     "er": "0.015% ✓",
+     "rows": 9,
+     "w": 4240,
+     "plans": 9
+    },
+    {
+     "filed": "T. ROWE PRICE RETIREMENT 2055 INV",
+     "tk": "TRRNX",
+     "tkCls": "T. Rowe Price Retirement 2055 Fund",
+     "filedCls": "investor",
+     "er": "0.63% ✓",
+     "rows": 104,
+     "w": 3861,
+     "plans": 104
     }
    ]
   },
   "1 stated-class: contradicts": {
-   "plans": 1302,
-   "rows": 2097,
-   "readers": 3029256,
-   "sourcedRows": 1047,
-   "dollars": 14602248411,
+   "plans": 6,
+   "rows": 7,
+   "readers": 43058,
+   "sourcedRows": 3,
+   "dollars": 18202303,
    "examples": [
     {
-     "filed": "Vanguard Total Stock Market Index Fund Institutional Select Shares",
-     "tk": "VTSAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "institutional select",
-     "right": "stated class is VSTSX",
-     "er": "0.04%",
-     "rows": 1,
-     "w": 27765,
-     "plans": 1
-    },
-    {
-     "filed": "Vanguard 500 Index Fund Investor Shares",
-     "tk": "VFIAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "investor",
-     "right": "stated class is VFINX",
-     "er": "0.02%",
-     "rows": 52,
-     "w": 5157,
-     "plans": 52
-    },
-    {
-     "filed": "Vgd Ttl Intl Stk Idx Inst Fund",
-     "tk": "VTIAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "institutional",
-     "right": "stated class is VTSNX/VTPSX",
-     "er": "0.09% ✓",
-     "rows": 16,
-     "w": 4245,
-     "plans": 16
-    },
-    {
-     "filed": "Vanguard 500 Index Inv",
-     "tk": "VFIAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "investor",
-     "right": "stated class is VFINX",
-     "er": "0.04% ✓",
-     "rows": 74,
-     "w": 3945,
-     "plans": 74
-    },
-    {
-     "filed": "Vanguard Inst Total Intl Stk Mrkt Idx TRBSWVTI",
-     "tk": "VTIAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "institutional",
-     "right": "stated class is VTSNX/VTPSX",
-     "er": "0.09% ✓",
+     "filed": "RGWGX - American Funds Growth Portfolio Class R",
+     "tk": "RGWGX",
+     "tkCls": "Class R-6",
+     "filedCls": "r",
+     "right": "stated class is RBGEX/RGSFX",
      "rows": 2,
-     "w": 2950,
+     "w": 322,
      "plans": 2
     },
     {
-     "filed": "Vanguard Total International Stock Index-Inst Fund",
-     "tk": "VTIAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "institutional",
-     "right": "stated class is VTSNX/VTPSX",
-     "er": "0.09% ✓",
+     "filed": "American Century High Income R6 (AHIVX)",
+     "tk": "AHIVX",
+     "tkCls": "Investor Class",
+     "filedCls": "r6",
+     "right": "stated class is AHIDX",
      "rows": 1,
-     "w": 2420,
+     "w": 141,
      "plans": 1
     },
     {
-     "filed": "MFS Value R3",
-     "tk": "MEIKX",
-     "tkCls": "R6",
-     "filedCls": "r3",
-     "right": "stated class is MEIHX",
-     "er": "0.44%",
-     "rows": 75,
-     "w": 2408,
-     "plans": 75
-    },
-    {
-     "filed": "Vanguard Small-Cap Index Fund Investor Shares",
-     "tk": "VSMAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "investor",
-     "right": "stated class is NAESX",
-     "er": "0.05%",
-     "rows": 40,
-     "w": 2393,
-     "plans": 40
-    },
-    {
-     "filed": "Vanguard Sm Cap Index Inst Fd",
-     "tk": "VSMAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "institutional",
-     "right": "stated class is VSCIX/VSCPX",
+     "filed": "FCYPX FIDELITY FREEDOM INDEX 2025 FUND - PREMIER II CLASS",
+     "tk": "FCYPX",
+     "tkCls": "Premier Class",
+     "filedCls": "premier ii",
+     "right": "stated class is FATUX",
      "er": "0.05% ✓",
-     "rows": 17,
-     "w": 2250,
-     "plans": 17
-    },
-    {
-     "filed": "Vanguard Mid Cap Index ETF",
-     "tk": "VIMAX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "etf",
-     "right": "stated class is VO",
-     "er": "0.05% ✓",
-     "rows": 44,
-     "w": 1926,
-     "plans": 44
-    },
-    {
-     "filed": "MFS Value Fund R3",
-     "tk": "MEIKX",
-     "tkCls": "R6",
-     "filedCls": "r3",
-     "right": "stated class is MEIHX",
-     "er": "0.44%",
-     "rows": 41,
-     "w": 1914,
-     "plans": 41
-    },
-    {
-     "filed": "VANGUARD TOTAL BOND MARKET IDX INST PLS",
-     "tk": "VBTLX",
-     "tkCls": "Admiral Shares",
-     "filedCls": "institutional",
-     "right": "stated class is VBTIX/VBMPX",
-     "er": "0.04% ✓",
      "rows": 1,
-     "w": 1877,
+     "w": 40,
+     "plans": 1
+    },
+    {
+     "filed": "Vanguard Growth Index Adm (VIGIX)",
+     "tk": "VIGIX",
+     "tkCls": "Institutional Shares",
+     "filedCls": "admiral",
+     "right": "stated class is VIGAX",
+     "er": "0.03% ✓",
+     "rows": 1,
+     "w": 25,
+     "plans": 1
+    },
+    {
+     "filed": "FMKPX FIDELITY FREEDOM INDEX 2040 FUND - PREMIER II CLASS",
+     "tk": "FMKPX",
+     "tkCls": "Premier Class",
+     "filedCls": "premier ii",
+     "right": "stated class is FAUYX",
+     "er": "0.05% ✓",
+     "rows": 1,
+     "w": 11,
+     "plans": 1
+    },
+    {
+     "filed": "Nationwide International Index Instl(GIXIX)",
+     "tk": "GIXIX",
+     "tkCls": "Class R6",
+     "filedCls": "institutional",
+     "right": "stated class is NWXPX",
+     "rows": 1,
+     "w": 5,
      "plans": 1
     }
    ]
   },
   "1 stated-class: contradicts-unregistered": {
-   "plans": 1431,
-   "rows": 5620,
-   "readers": 2364784,
-   "sourcedRows": 4873,
-   "dollars": 48064354932,
+   "plans": 1312,
+   "rows": 5425,
+   "readers": 2309662,
+   "sourcedRows": 4775,
+   "dollars": 47814927539,
    "examples": [
     {
      "filed": "Vanguard Institutional Target Retirement 2035 Fund",
@@ -454,9 +280,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 85,
-     "w": 19011,
-     "plans": 85
+     "rows": 84,
+     "w": 18952,
+     "plans": 84
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2045 Fund",
@@ -464,9 +290,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 84,
-     "w": 17954,
-     "plans": 84
+     "rows": 83,
+     "w": 17928,
+     "plans": 83
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2040 Fund",
@@ -474,9 +300,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 84,
-     "w": 17682,
-     "plans": 84
+     "rows": 83,
+     "w": 17667,
+     "plans": 83
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2030 Fund",
@@ -484,9 +310,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 84,
-     "w": 17301,
-     "plans": 84
+     "rows": 83,
+     "w": 17271,
+     "plans": 83
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2050 Fund",
@@ -494,9 +320,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 85,
-     "w": 16016,
-     "plans": 85
+     "rows": 84,
+     "w": 15989,
+     "plans": 84
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2025 Fund",
@@ -504,9 +330,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 85,
-     "w": 12446,
-     "plans": 85
+     "rows": 84,
+     "w": 12416,
+     "plans": 84
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2055 Fund",
@@ -514,16 +340,15 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 85,
-     "w": 11238,
-     "plans": 85
+     "rows": 84,
+     "w": 11218,
+     "plans": 84
     },
     {
      "filed": "Vanguard Institutional 500 Idx TR Unit",
      "tk": "VFIAX",
      "tkCls": "Admiral Shares",
      "filedCls": "institutional",
-     "er": "0.03%",
      "rows": 1,
      "w": 10317,
      "plans": 1
@@ -534,9 +359,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 46,
-     "w": 8282,
-     "plans": 46
+     "rows": 45,
+     "w": 8256,
+     "plans": 45
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2045",
@@ -544,9 +369,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 47,
-     "w": 8236,
-     "plans": 47
+     "rows": 46,
+     "w": 8203,
+     "plans": 46
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2030",
@@ -554,9 +379,9 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 46,
-     "w": 7990,
-     "plans": 46
+     "rows": 45,
+     "w": 7917,
+     "plans": 45
     },
     {
      "filed": "Vanguard Institutional Target Retirement 2035",
@@ -564,98 +389,58 @@
      "tkCls": "Investor Shares",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 46,
-     "w": 7631,
-     "plans": 46
+     "rows": 45,
+     "w": 7576,
+     "plans": 45
+    },
+    {
+     "filed": "Vanguard Institutional Target Retirement 2050",
+     "tk": "VFIFX",
+     "tkCls": "Investor Shares",
+     "filedCls": "institutional",
+     "er": "0.08% ✓",
+     "rows": 45,
+     "w": 7117,
+     "plans": 45
+    },
+    {
+     "filed": "Vanguard Inst TR 2050",
+     "tk": "VFIFX",
+     "tkCls": "Investor Shares",
+     "filedCls": "institutional",
+     "er": "0.08% ✓",
+     "rows": 2,
+     "w": 7092,
+     "plans": 3
+    },
+    {
+     "filed": "VANG INST 500 IDX TR",
+     "tk": "VFIAX",
+     "tkCls": "Admiral Shares",
+     "filedCls": "institutional",
+     "er": "0.04% ✓",
+     "rows": 3,
+     "w": 6743,
+     "plans": 5
     }
    ]
   },
   "1 stated-class: institutional-family": {
-   "plans": 550,
-   "rows": 3171,
-   "readers": 811178,
-   "sourcedRows": 3159,
-   "dollars": 7325330519,
+   "plans": 351,
+   "rows": 760,
+   "readers": 691499,
+   "sourcedRows": 758,
+   "dollars": 3225959551,
    "examples": [
     {
-     "filed": "Fidelity Freedom Index 2050 Instl Prem",
-     "tk": "FFOPX",
-     "tkCls": "Institutional Premium Class",
+     "filed": "T. Rowe Price Instl Large Cap Growth",
+     "tk": "TRLGX",
+     "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
      "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 155,
-     "w": 11785,
-     "plans": 155
-    },
-    {
-     "filed": "Fidelity Freedom Index 2045 Instl Prem",
-     "tk": "FFOLX",
-     "tkCls": "Institutional Premium Class",
-     "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 152,
-     "w": 10733,
-     "plans": 152
-    },
-    {
-     "filed": "Fidelity Freedom Index 2040 Instl Prem",
-     "tk": "FFIZX",
-     "tkCls": "Institutional Premium Class",
-     "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 156,
-     "w": 10297,
-     "plans": 156
-    },
-    {
-     "filed": "Fidelity Freedom Index 2035 Instl Prem",
-     "tk": "FFEZX",
-     "tkCls": "Institutional Premium Class",
-     "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 150,
-     "w": 9449,
-     "plans": 150
-    },
-    {
-     "filed": "Fidelity Freedom Index 2055 Instl Prem",
-     "tk": "FFLDX",
-     "tkCls": "Institutional Premium Class",
-     "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 154,
-     "w": 9033,
-     "plans": 154
-    },
-    {
-     "filed": "Fidelity Freedom Index 2030 Instl Prem",
-     "tk": "FFEGX",
-     "tkCls": "Institutional Premium Class",
-     "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 143,
-     "w": 8264,
-     "plans": 143
-    },
-    {
-     "filed": "Fidelity Freedom Index 2060 Instl Prem",
-     "tk": "FFLEX",
-     "tkCls": "Institutional Premium Class",
-     "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 151,
-     "w": 7514,
-     "plans": 151
-    },
-    {
-     "filed": "Fidelity Freedom Index 2025 Instl Prem",
-     "tk": "FFEDX",
-     "tkCls": "Institutional Premium Class",
-     "filedCls": "institutional",
-     "er": "0.08% ✓",
-     "rows": 134,
-     "w": 5131,
-     "plans": 134
+     "er": "0.55% ✓",
+     "rows": 11,
+     "w": 3163,
+     "plans": 11
     },
     {
      "filed": "T ROWE PRICE INSTL LG CP GRWTH",
@@ -663,19 +448,19 @@
      "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
      "filedCls": "institutional",
      "er": "0.55% ✓",
-     "rows": 7,
-     "w": 4604,
-     "plans": 7
+     "rows": 4,
+     "w": 2605,
+     "plans": 4
     },
     {
-     "filed": "T. Rowe Price Instl Large Cap Growth",
+     "filed": "T. Rowe Price Institutional Large Cap Growth",
      "tk": "TRLGX",
      "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
      "filedCls": "institutional",
      "er": "0.55% ✓",
-     "rows": 12,
-     "w": 3423,
-     "plans": 12
+     "rows": 10,
+     "w": 2384,
+     "plans": 10
     },
     {
      "filed": "T. Rowe Price Institutional Large Cap Growth Fund",
@@ -683,28 +468,128 @@
      "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
      "filedCls": "institutional",
      "er": "0.55% ✓",
-     "rows": 18,
-     "w": 2638,
-     "plans": 18
+     "rows": 17,
+     "w": 2285,
+     "plans": 17
     },
     {
-     "filed": "Fidelity Freedom Index 2020 Instl Prem",
-     "tk": "FIWTX",
+     "filed": "Vanguard Institutional Index CL I",
+     "tk": "VINIX",
+     "tkCls": "Institutional Shares",
+     "filedCls": "i",
+     "er": "0.035% ✓",
+     "rows": 1,
+     "w": 2039,
+     "plans": 1
+    },
+    {
+     "filed": "DFA U.S. TARGETED VALUE CL I",
+     "tk": "DFFVX",
+     "tkCls": "U.S. Targeted Value Portfolio - Institutional Class",
+     "filedCls": "i",
+     "er": "0.26% ✓",
+     "rows": 45,
+     "w": 1462,
+     "plans": 46
+    },
+    {
+     "filed": "Institutional Large Cap Growth Fund",
+     "tk": "TRLGX",
+     "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
+     "filedCls": "institutional",
+     "er": "0.55% ✓",
+     "rows": 7,
+     "w": 1078,
+     "plans": 7
+    },
+    {
+     "filed": "Vanguard Mid Cap Index (Class I) Fund",
+     "tk": "VMCIX",
+     "tkCls": "Institutional Shares",
+     "filedCls": "i",
+     "er": "0.03% ✓",
+     "rows": 1,
+     "w": 855,
+     "plans": 1
+    },
+    {
+     "filed": "T. Rowe Price Institutional Large Cap Grth Fund; Inst'l Class",
+     "tk": "TRLGX",
+     "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
+     "filedCls": "institutional",
+     "er": "0.55% ✓",
+     "rows": 1,
+     "w": 713,
+     "plans": 1
+    },
+    {
+     "filed": "T. Rowe Price Institutional Large Cap Grth Fund; Inst'l Cl",
+     "tk": "TRLGX",
+     "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
+     "filedCls": "institutional",
+     "er": "0.55% ✓",
+     "rows": 8,
+     "w": 702,
+     "plans": 8
+    },
+    {
+     "filed": "T ROWE PRICE INSTL LRG CAP GROWTH",
+     "tk": "TRLGX",
+     "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
+     "filedCls": "institutional",
+     "er": "0.55% ✓",
+     "rows": 1,
+     "w": 639,
+     "plans": 1
+    },
+    {
+     "filed": "Freedom Index 2055 Fund Institutional",
+     "tk": "FFLDX",
      "tkCls": "Institutional Premium Class",
      "filedCls": "institutional",
      "er": "0.08% ✓",
-     "rows": 105,
-     "w": 2430,
-     "plans": 105
+     "rows": 3,
+     "w": 613,
+     "plans": 3
+    },
+    {
+     "filed": "Fidelity Freedom Index 2035 Fund Institutional",
+     "tk": "FFEZX",
+     "tkCls": "Institutional Premium Class",
+     "filedCls": "institutional",
+     "er": "0.08% ✓",
+     "rows": 10,
+     "w": 556,
+     "plans": 10
+    },
+    {
+     "filed": "Institutional Large Cap Growth",
+     "tk": "TRLGX",
+     "tkCls": "T. Rowe Price Large-Cap Growth Fund-I Class",
+     "filedCls": "institutional",
+     "er": "0.55% ✓",
+     "rows": 7,
+     "w": 444,
+     "plans": 7
+    },
+    {
+     "filed": "Freedom Index 2060 Fund Institutional",
+     "tk": "FFLEX",
+     "tkCls": "Institutional Premium Class",
+     "filedCls": "institutional",
+     "er": "0.08% ✓",
+     "rows": 3,
+     "w": 421,
+     "plans": 3
     }
    ]
   },
   "1 stated-class: not-in-registry": {
-   "plans": 104,
-   "rows": 105,
-   "readers": 134007,
-   "sourcedRows": 105,
-   "dollars": 68082565,
+   "plans": 109,
+   "rows": 110,
+   "readers": 141921,
+   "sourcedRows": 110,
+   "dollars": 71152437,
    "examples": [
     {
      "filed": "BlackRock Mid-Cap Growth Equity Portfolio Class K",
@@ -745,6 +630,16 @@
      "rows": 3,
      "w": 38,
      "plans": 3
+    },
+    {
+     "filed": "BlackRock Mid Cap Growth Eq Port CL K",
+     "tk": "BMGKX",
+     "tkCls": null,
+     "filedCls": "k",
+     "er": "0.71% ✓",
+     "rows": 1,
+     "w": 31,
+     "plans": 1
     },
     {
      "filed": "Class R6 Blackrock Mid-Cap Growth Equity K",
@@ -807,6 +702,16 @@
      "plans": 1
     },
     {
+     "filed": "BMGKX - BlackRock Mid Cap Growth Eq Port Cl K",
+     "tk": "BMGKX",
+     "tkCls": null,
+     "filedCls": "k",
+     "er": "0.71% ✓",
+     "rows": 1,
+     "w": 19,
+     "plans": 1
+    },
+    {
      "filed": "Blackrock Midcap Growth Equity Fund Class-K",
      "tk": "BMGKX",
      "tkCls": null,
@@ -815,6 +720,16 @@
      "rows": 1,
      "w": 16,
      "plans": 1
+    },
+    {
+     "filed": "BlackRock Mid-Cap Grwth Eq Port Cl K",
+     "tk": "BMGKX",
+     "tkCls": null,
+     "filedCls": "k",
+     "er": "0.71% ✓",
+     "rows": 3,
+     "w": 12,
+     "plans": 3
     },
     {
      "filed": "Blackrock Mid-Cap Growth Equity Class K",
@@ -829,22 +744,12 @@
    ]
   },
   "1 stated-class: unread-class": {
-   "plans": 21,
-   "rows": 23,
-   "readers": 14402,
-   "sourcedRows": 22,
-   "dollars": 18888266,
+   "plans": 16,
+   "rows": 17,
+   "readers": 13215,
+   "sourcedRows": 16,
+   "dollars": 16377797,
    "examples": [
-    {
-     "filed": "Class R-6 Ssga S&P Index 500",
-     "tk": "SVSPX",
-     "tkCls": "Class N",
-     "filedCls": "r6",
-     "er": "0.157% ✓",
-     "rows": 1,
-     "w": 49,
-     "plans": 1
-    },
     {
      "filed": "Loomis Sayles Ivstm Gr BD ADM (LIGAX)",
      "tk": "LIGAX",
@@ -859,7 +764,7 @@
      "filed": "Institutional 3 Class Dodge & Cox Income Fund Class X",
      "tk": "DOXIX",
      "tkCls": "Class X",
-     "filedCls": "institutional",
+     "filedCls": "institutional3",
      "er": "0.33% ✓",
      "rows": 1,
      "w": 31,
@@ -886,16 +791,6 @@
      "plans": 1
     },
     {
-     "filed": "American Washington Mutual Inv CL R2 (RWMBX)",
-     "tk": "RWMBX",
-     "tkCls": "Class R-2",
-     "filedCls": "investor",
-     "er": "1.35% ✓",
-     "rows": 1,
-     "w": 20,
-     "plans": 1
-    },
-    {
      "filed": "Portfolio Institutional Class Dodge & Cox Stock Fund Class X",
      "tk": "DOXGX",
      "tkCls": "Class X",
@@ -916,31 +811,11 @@
      "plans": 1
     },
     {
-     "filed": "AMERFUNDS FUNDAMENTAL INV - R2",
-     "tk": "RFNBX",
-     "tkCls": "Class R-2",
-     "filedCls": "investor",
-     "er": "1.37% ✓",
-     "rows": 1,
-     "w": 10,
-     "plans": 1
-    },
-    {
      "filed": "Franklin Growth Allocation Fund Class A",
      "tk": "FGTIX",
      "tkCls": "Advisor Class",
      "filedCls": "a",
      "er": "0.83% ✓",
-     "rows": 1,
-     "w": 8,
-     "plans": 1
-    },
-    {
-     "filed": "AM FNDS WASH MUTUAL INV - R2",
-     "tk": "RWMBX",
-     "tkCls": "Class R-2",
-     "filedCls": "investor",
-     "er": "1.35% ✓",
      "rows": 1,
      "w": 8,
      "plans": 1
@@ -954,31 +829,94 @@
      "rows": 1,
      "w": 6,
      "plans": 1
+    },
+    {
+     "filed": "Institutional Class Dodge & Cox Stock Fund Class X",
+     "tk": "DOXGX",
+     "tkCls": "Class X",
+     "filedCls": "institutional",
+     "er": "0.41% ✓",
+     "rows": 1,
+     "w": 5,
+     "plans": 1
+    },
+    {
+     "filed": "Institutional Premium Class Dodge & Cox Income Fund Class X",
+     "tk": "DOXIX",
+     "tkCls": "Class X",
+     "filedCls": "institutional premium",
+     "er": "0.33% ✓",
+     "rows": 1,
+     "w": 2,
+     "plans": 1
+    },
+    {
+     "filed": "Harding Loevner Emerging Markets Portfolio Class I",
+     "tk": "HLEMX",
+     "tkCls": "Advisor",
+     "filedCls": "i",
+     "rows": 1,
+     "w": 2,
+     "plans": 1
+    },
+    {
+     "filed": "R6 Dodge & Cox Stock Fund Class X",
+     "tk": "DOXGX",
+     "tkCls": "Class X",
+     "filedCls": "r6",
+     "er": "0.41% ✓",
+     "rows": 1,
+     "w": 1,
+     "plans": 1
+    },
+    {
+     "filed": "CAPITAL GROUP CORE PLUS INCOME ETF",
+     "tk": "CGCP",
+     "tkCls": "Share class",
+     "filedCls": "etf",
+     "er": "0.34% ✓",
+     "rows": 1,
+     "w": 1,
+     "plans": 1
+    },
+    {
+     "filed": "Dividend Value ETF",
+     "tk": "CGDV",
+     "tkCls": "Share class",
+     "filedCls": "etf",
+     "er": "0.33% ✓",
+     "rows": 1,
+     "w": 1,
+     "plans": 1
+    },
+    {
+     "filed": "Growth ETF",
+     "tk": "CGGR",
+     "tkCls": "Share class",
+     "filedCls": "etf",
+     "er": "0.39% ✓",
+     "rows": 1,
+     "w": 1,
+     "plans": 1
     }
    ]
   },
   "2 no-ticker: allcaps-abbreviated": {
-   "plans": 6833,
-   "rows": 37164,
-   "readers": 12104227,
+   "plans": 6101,
+   "rows": 27942,
+   "readers": 11081345,
    "examples": [
     {
      "filed": "FIDELITY TOT MK IP",
-     "rows": 9,
-     "w": 22533,
-     "plans": 9
-    },
-    {
-     "filed": "ISHARES S&P 500 INDEX FD CL K",
-     "rows": 106,
-     "w": 15932,
-     "plans": 106
+     "rows": 8,
+     "w": 22494,
+     "plans": 8
     },
     {
      "filed": "STATE ST EQUITY 500 INDEX K",
-     "rows": 387,
-     "w": 14776,
-     "plans": 387
+     "rows": 378,
+     "w": 14302,
+     "plans": 378
     },
     {
      "filed": "VANG IS TL STK MK IP",
@@ -999,28 +937,16 @@
      "plans": 41
     },
     {
-     "filed": "NYLI WINSLOW LG CAP GR FD I",
-     "rows": 8,
-     "w": 8518,
-     "plans": 8
-    },
-    {
      "filed": "FIDELITY INTRNTNL INDX INSTL",
-     "rows": 32,
-     "w": 8386,
-     "plans": 32
+     "rows": 24,
+     "w": 8174,
+     "plans": 24
     },
     {
      "filed": "INVS DIVRS DIVD R5",
-     "rows": 25,
-     "w": 8161,
-     "plans": 27
-    },
-    {
-     "filed": "ISHARES S&P 500 INDEX FD INSTL",
-     "rows": 88,
-     "w": 6709,
-     "plans": 88
+     "rows": 26,
+     "w": 8169,
+     "plans": 28
     },
     {
      "filed": "BALANCED STRATEGY FORMERLY THRIFT",
@@ -1030,16 +956,52 @@
     },
     {
      "filed": "FID FREEDOM INDEX 2065 PREM",
-     "rows": 251,
-     "w": 6424,
-     "plans": 251
+     "rows": 246,
+     "w": 6393,
+     "plans": 246
+    },
+    {
+     "filed": "WELLINGTON TR CO NATL",
+     "rows": 1,
+     "w": 5909,
+     "plans": 1
+    },
+    {
+     "filed": "SP 500 INDEX PL CL D",
+     "rows": 1,
+     "w": 4586,
+     "plans": 1
+    },
+    {
+     "filed": "VANGUARD FIDUCIARY TR CO",
+     "rows": 1,
+     "w": 4406,
+     "plans": 2
+    },
+    {
+     "filed": "FIDELITY TOT MK IP GM",
+     "rows": 4,
+     "w": 4330,
+     "plans": 4
+    },
+    {
+     "filed": "BLKRK LP IDX 2035 K",
+     "rows": 41,
+     "w": 4300,
+     "plans": 41
+    },
+    {
+     "filed": "BLKRK LP IDX 2050 K",
+     "rows": 41,
+     "w": 4219,
+     "plans": 41
     }
    ]
   },
   "2 no-ticker: allcaps-full": {
-   "plans": 6281,
-   "rows": 25342,
-   "readers": 12160939,
+   "plans": 6301,
+   "rows": 23517,
+   "readers": 12338481,
    "examples": [
     {
      "filed": "BLACKROCK MSCI ACWI EX US",
@@ -1062,13 +1024,19 @@
     {
      "filed": "NUVEEN LIFECYCLE INDEX 2055 INST",
      "rows": 4,
-     "w": 8676,
+     "w": 8695,
      "plans": 4
+    },
+    {
+     "filed": "NYLI WINSLOW LG CAP GR FD I",
+     "rows": 8,
+     "w": 8518,
+     "plans": 8
     },
     {
      "filed": "NUVEEN LIFECYCLE INDEX 2060 INST",
      "rows": 1,
-     "w": 8343,
+     "w": 8362,
      "plans": 1
     },
     {
@@ -1078,22 +1046,16 @@
      "plans": 1
     },
     {
-     "filed": "JANUS HENDERSON ENTERPRISE N",
-     "rows": 159,
-     "w": 6427,
-     "plans": 159
-    },
-    {
-     "filed": "FID GROWTH CO K",
-     "rows": 38,
-     "w": 6143,
-     "plans": 38
+     "filed": "ISHARES S&P 500 INDEX FD INSTL",
+     "rows": 87,
+     "w": 6682,
+     "plans": 87
     },
     {
      "filed": "BLACKROCK TOTAL RETURN K",
-     "rows": 256,
-     "w": 5744,
-     "plans": 256
+     "rows": 253,
+     "w": 5714,
+     "plans": 253
     },
     {
      "filed": "J H ENTERPRISE N",
@@ -1110,15 +1072,33 @@
     {
      "filed": "BLACKROCK LIFEPATH INDEX 2035 K",
      "rows": 59,
-     "w": 5217,
+     "w": 5221,
      "plans": 59
+    },
+    {
+     "filed": "MUTUAL AND",
+     "rows": 1,
+     "w": 5005,
+     "plans": 1
+    },
+    {
+     "filed": "ULTRA SHORT FIXED INCOME FUND",
+     "rows": 2,
+     "w": 4915,
+     "plans": 2
+    },
+    {
+     "filed": "NUVEEN LIFECYCLE INDEX 2050 INST",
+     "rows": 2,
+     "w": 4833,
+     "plans": 2
     }
    ]
   },
   "2 no-ticker: mixed-case": {
-   "plans": 35949,
-   "rows": 249126,
-   "readers": 56558192,
+   "plans": 34802,
+   "rows": 221355,
+   "readers": 54532899,
    "examples": [
     {
      "filed": "BlackRock Institutional Trust Company, . LIFEPATH INDEX 2050 NL FUND F",
@@ -1136,12 +1116,6 @@
      "filed": "BlackRock Institutional Trust Company, . LIFEPATH INDEX 2045 NL FUND F",
      "rows": 1,
      "w": 27379,
-     "plans": 1
-    },
-    {
-     "filed": "Vanguard sponsored mutual funds",
-     "rows": 1,
-     "w": 21669,
      "plans": 1
     },
     {
@@ -1169,21 +1143,21 @@
      "plans": 133
     },
     {
-     "filed": "American Funds EuroPacific Growth Fund",
-     "rows": 452,
-     "w": 18276,
-     "plans": 452
-    },
-    {
      "filed": "CREF Total Global Stock R3",
      "rows": 12,
      "w": 18244,
      "plans": 12
     },
     {
+     "filed": "American Funds EuroPacific Growth Fund",
+     "rows": 449,
+     "w": 18234,
+     "plans": 449
+    },
+    {
      "filed": "CREF Total Global Stock R2",
      "rows": 94,
-     "w": 17745,
+     "w": 17754,
      "plans": 94
     },
     {
@@ -1191,13 +1165,37 @@
      "rows": 1,
      "w": 17514,
      "plans": 1
+    },
+    {
+     "filed": "BlackRock Institutional Trust Company, . EM NON LENDABLE FUND F MUTUAL",
+     "rows": 1,
+     "w": 17035,
+     "plans": 1
+    },
+    {
+     "filed": "BlackRock Institutional Trust Company, . LIFEPATH INDEX 2035 NL FUND F",
+     "rows": 1,
+     "w": 16955,
+     "plans": 1
+    },
+    {
+     "filed": "Balanced K Fund",
+     "rows": 7,
+     "w": 16516,
+     "plans": 7
+    },
+    {
+     "filed": "State Street Bank & Trust Company STATE STR BK + TR CO INVT FDS MUTUAL",
+     "rows": 1,
+     "w": 16459,
+     "plans": 1
     }
    ]
   },
   "3 menu-vs-schH: over": {
-   "plans": 1349,
-   "rows": 1349,
-   "readers": 1619914,
+   "plans": 1127,
+   "rows": 1127,
+   "readers": 1508396,
    "examples": [
     {
      "plan": "Trustees Of The Culinary And Bartenders 401(K) Trust",
@@ -1220,7 +1218,7 @@
     {
      "plan": "L3harris Technologies, Inc.",
      "ack": "20260928132057NAL0020773923001",
-     "pct": "108%",
+     "pct": "107%",
      "readers": 73044,
      "rows": 1,
      "w": 73044,
@@ -1306,13 +1304,40 @@
      "rows": 1,
      "w": 18481,
      "plans": 1
+    },
+    {
+     "plan": "Southern California Edison Company",
+     "ack": "20261012154258NAL0003176128001",
+     "pct": "108%",
+     "readers": 16437,
+     "rows": 1,
+     "w": 16437,
+     "plans": 1
+    },
+    {
+     "plan": "Te Connectivity",
+     "ack": "20261001123011NAL0012135731001",
+     "pct": "155%",
+     "readers": 16353,
+     "rows": 1,
+     "w": 16353,
+     "plans": 1
+    },
+    {
+     "plan": "Michigan Credit Union League",
+     "ack": "20251009111041NAL0006890625001",
+     "pct": "106%",
+     "readers": 15666,
+     "rows": 1,
+     "w": 15666,
+     "plans": 1
     }
    ]
   },
   "3 menu-vs-schH: severe (<50%)": {
-   "plans": 57,
-   "rows": 57,
-   "readers": 67158,
+   "plans": 54,
+   "rows": 54,
+   "readers": 65532,
    "examples": [
     {
      "plan": "Dominion Energy, Inc.",
@@ -1353,7 +1378,7 @@
     {
      "plan": "Blue River Petcare Group, Llc",
      "ack": "20260915121739NAL0001539331001",
-     "pct": "48%",
+     "pct": "45%",
      "readers": 3756,
      "rows": 1,
      "w": 3756,
@@ -1421,13 +1446,40 @@
      "rows": 1,
      "w": 1103,
      "plans": 1
+    },
+    {
+     "plan": "Americantcs Fiduciary Services, Llc",
+     "ack": "20261015143544NAL0008337123001",
+     "pct": "46%",
+     "readers": 1017,
+     "rows": 1,
+     "w": 1017,
+     "plans": 1
+    },
+    {
+     "plan": "Premier Imaging Ventures, Llc Dba Lucidhealth",
+     "ack": "20261014073423NAL0005409571001",
+     "pct": "47%",
+     "readers": 690,
+     "rows": 1,
+     "w": 690,
+     "plans": 1
+    },
+    {
+     "plan": "Plan Compliance Services, Inc.",
+     "ack": "20261014191300NAL0006258433001",
+     "pct": "35%",
+     "readers": 560,
+     "rows": 1,
+     "w": 560,
+     "plans": 1
     }
    ]
   },
   "3 menu-vs-schH: under": {
-   "plans": 5389,
-   "rows": 5389,
-   "readers": 9350882,
+   "plans": 5289,
+   "rows": 5289,
+   "readers": 9192509,
    "examples": [
     {
      "plan": "Amazon.Com Services, Llc",
@@ -1536,14 +1588,41 @@
      "rows": 1,
      "w": 77919,
      "plans": 1
+    },
+    {
+     "plan": "National Medical Care, Inc.",
+     "ack": "20260928113927NAL0016965857001",
+     "pct": "86%",
+     "readers": 75158,
+     "rows": 1,
+     "w": 75158,
+     "plans": 1
+    },
+    {
+     "plan": "Amentum Services, Inc.",
+     "ack": "20261012085016NAL0000790339001",
+     "pct": "60%",
+     "readers": 71833,
+     "rows": 1,
+     "w": 71833,
+     "plans": 1
+    },
+    {
+     "plan": "The New York-Presbyterian Hospital",
+     "ack": "20261014084405NAL0005536643001",
+     "pct": "91%",
+     "readers": 66006,
+     "rows": 1,
+     "w": 66006,
+     "plans": 1
     }
    ]
   },
   "4 recordkeeper: >=2 providers coded 15/64": {
-   "plans": 6088,
-   "rows": 6088,
-   "readers": 8765937,
-   "publishedIsHighestPaid": 3541,
+   "plans": 6039,
+   "rows": 6039,
+   "readers": 8665480,
+   "publishedIsHighestPaid": 3480,
    "examples": [
     {
      "plan": "The Home Depot, Inc.",
@@ -1675,13 +1754,46 @@
      "rows": 1,
      "w": 78196,
      "plans": 1
+    },
+    {
+     "plan": "Duke University",
+     "key": "560532129|001",
+     "published": "Fidelity",
+     "detail": "Fidelity + TIAA (published = highest-paid)",
+     "crawlable": "crawlable page",
+     "readers": 73001,
+     "rows": 1,
+     "w": 73001,
+     "plans": 1
+    },
+    {
+     "plan": "The Mount Sinai Hospital",
+     "key": "131624096|005",
+     "published": "TIAA",
+     "detail": "Transamerica + Empower + TIAA",
+     "crawlable": "crawlable page",
+     "readers": 69734,
+     "rows": 1,
+     "w": 69734,
+     "plans": 1
+    },
+    {
+     "plan": "Plan Professionals, Llc",
+     "key": "853213245|314",
+     "published": "Principal",
+     "detail": "Principal + Nppg Plan Professionals + Dwc Erisa Consultants Llc (published = highest-paid)",
+     "crawlable": "crawlable page",
+     "readers": 67925,
+     "rows": 1,
+     "w": 67925,
+     "plans": 1
     }
    ]
   },
   "4 recordkeeper: published provider carries no 15/64 and no admin code": {
-   "plans": 4282,
-   "rows": 4282,
-   "readers": 3998333,
+   "plans": 4239,
+   "rows": 4239,
+   "readers": 3970250,
    "examples": [
     {
      "plan": "Jpmorgan Chase Bank, National Association",
@@ -1814,13 +1926,46 @@
      "rows": 1,
      "w": 46752,
      "plans": 1
+    },
+    {
+     "plan": "Nestle Usa, Inc. Savings Plan Administration",
+     "key": "951572209|200",
+     "published": "Alvarez And Marsal Tax",
+     "detail": "codes 16 50",
+     "crawlable": "crawlable page",
+     "readers": 46525,
+     "rows": 1,
+     "w": 46525,
+     "plans": 1
+    },
+    {
+     "plan": "Board Of Directors Of Pentegra Defined Contribution Plan",
+     "key": "136321489|333",
+     "published": "Schwab",
+     "detail": "codes 33",
+     "crawlable": "crawlable page",
+     "readers": 45003,
+     "rows": 1,
+     "w": 45003,
+     "plans": 1
+    },
+    {
+     "plan": "President & Fellows Of Harvard College Harvard Human Resources, Benefi",
+     "key": "042103580|006",
+     "published": "TIAA",
+     "detail": "codes 52",
+     "crawlable": "crawlable page",
+     "readers": 39413,
+     "rows": 1,
+     "w": 39413,
+     "plans": 1
     }
    ]
   },
   "4 recordkeeper: published provider carries no 15/64, only admin-adjacent codes": {
-   "plans": 2509,
-   "rows": 2509,
-   "readers": 3181454,
+   "plans": 2491,
+   "rows": 2491,
+   "readers": 3160820,
    "examples": [
     {
      "plan": "Target Corporation",
@@ -1953,91 +2098,737 @@
      "rows": 1,
      "w": 22665,
      "plans": 1
+    },
+    {
+     "plan": "Froedtert Thedacare Health, Inc.",
+     "key": "392014409|003",
+     "published": "Lincoln Financial",
+     "detail": "codes 13",
+     "crawlable": "crawlable page",
+     "readers": 21570,
+     "rows": 1,
+     "w": 21570,
+     "plans": 1
+    },
+    {
+     "plan": "Glaxosmithkline Llc",
+     "key": "231099050|002",
+     "published": "Alight",
+     "detail": "codes 13 50",
+     "crawlable": "crawlable page",
+     "readers": 21352,
+     "rows": 1,
+     "w": 21352,
+     "plans": 1
+    },
+    {
+     "plan": "Legacy Health",
+     "key": "237426300|003",
+     "published": "Lincoln Financial",
+     "detail": "codes 13 71",
+     "crawlable": "crawlable page",
+     "readers": 20640,
+     "rows": 1,
+     "w": 20640,
+     "plans": 1
+    }
+   ]
+  },
+  "5 loans: page unknown, filing states loans": {
+   "plans": 35869,
+   "rows": 35869,
+   "readers": 24278537,
+   "examples": [
+    {
+     "plan": "Target Corporation",
+     "key": "410215170|002",
+     "loans": 213433168,
+     "readers": 473741,
+     "rows": 1,
+     "w": 473741,
+     "plans": 1
+    },
+    {
+     "plan": "The Kroger Co.",
+     "key": "310345740|010",
+     "loans": 157103000,
+     "readers": 413480,
+     "rows": 1,
+     "w": 413480,
+     "plans": 1
+    },
+    {
+     "plan": "Cvs Health Corporation",
+     "key": "050494040|017",
+     "loans": 455962773,
+     "readers": 379925,
+     "rows": 1,
+     "w": 379925,
+     "plans": 1
+    },
+    {
+     "plan": "Starbucks Corporation",
+     "key": "911325671|001",
+     "loans": 98836407,
+     "readers": 314112,
+     "rows": 1,
+     "w": 314112,
+     "plans": 1
+    },
+    {
+     "plan": "Jpmorgan Chase Bank, National Association",
+     "key": "134994650|002",
+     "loans": 676249374,
+     "readers": 301188,
+     "rows": 1,
+     "w": 301188,
+     "plans": 1
+    },
+    {
+     "plan": "Public Partnerships Llc",
+     "key": "043468852|001",
+     "loans": 1638483,
+     "readers": 245929,
+     "rows": 1,
+     "w": 245929,
+     "plans": 1
+    },
+    {
+     "plan": "Walgreen Co.",
+     "key": "361924025|001",
+     "loans": 258636669,
+     "readers": 240231,
+     "rows": 1,
+     "w": 240231,
+     "plans": 1
+    },
+    {
+     "plan": "Rtx Corporation",
+     "key": "060570975|017",
+     "loans": 407743000,
+     "readers": 211984,
+     "rows": 1,
+     "w": 211984,
+     "plans": 1
+    },
+    {
+     "plan": "The Boeing Co. And Consolidated Subsidiaries",
+     "key": "910425694|002",
+     "loans": 719542358,
+     "readers": 209633,
+     "rows": 1,
+     "w": 209633,
+     "plans": 1
+    },
+    {
+     "plan": "Dollar General Corporation",
+     "key": "610502302|002",
+     "loans": 34401703,
+     "readers": 193089,
+     "rows": 1,
+     "w": 193089,
+     "plans": 1
+    },
+    {
+     "plan": "Kelly Services, Inc",
+     "key": "381510762|004",
+     "loans": 10396,
+     "readers": 185084,
+     "rows": 1,
+     "w": 185084,
+     "plans": 1
+    },
+    {
+     "plan": "Kaiser Foundation Health Plan, Inc.",
+     "key": "941340523|025",
+     "loans": 527808289,
+     "readers": 182954,
+     "rows": 1,
+     "w": 182954,
+     "plans": 1
+    },
+    {
+     "plan": "At&T Inc.",
+     "key": "431301883|009",
+     "loans": 549650000,
+     "readers": 182289,
+     "rows": 1,
+     "w": 182289,
+     "plans": 1
+    },
+    {
+     "plan": "Marriott International, Inc.",
+     "key": "522055918|004",
+     "loans": 146091270,
+     "readers": 167948,
+     "rows": 1,
+     "w": 167948,
+     "plans": 1
+    },
+    {
+     "plan": "Pepsico, Inc.",
+     "key": "131584302|203",
+     "loans": 328171000,
+     "readers": 161067,
+     "rows": 1,
+     "w": 161067,
+     "plans": 1
+    }
+   ]
+  },
+  "7 two-EINs: same name, assets continuous, line 4 blank (report-only)": {
+   "plans": 167,
+   "rows": 167,
+   "readers": 86727,
+   "examples": [
+    {
+     "plan": "Oak Street Health Mso, Llc",
+     "key": "462055165|001",
+     "other": "462056165|001 (Oak Street Health Mso, Llc)",
+     "readers": 9777,
+     "rows": 1,
+     "w": 9777,
+     "plans": 1
+    },
+    {
+     "plan": "Tarian Group, Llc",
+     "key": "880707272|002",
+     "other": "841098613|002 (Tarian Group, Llc)",
+     "readers": 6232,
+     "rows": 1,
+     "w": 6232,
+     "plans": 1
+    },
+    {
+     "plan": "Kodiak Bp, Llc.",
+     "key": "320449100|001",
+     "other": "800961989|001 (Kodiak Gypsum Mountain States Llc)",
+     "readers": 5218,
+     "rows": 1,
+     "w": 5218,
+     "plans": 1
+    },
+    {
+     "plan": "Care Services 173 Llc",
+     "key": "030379640|001",
+     "other": "223563457|001 (Care One Management, Llc)",
+     "readers": 4833,
+     "rows": 1,
+     "w": 4833,
+     "plans": 1
+    },
+    {
+     "plan": "Wes Holdings, Inc.",
+     "key": "934783067|004",
+     "other": "231501990|004 (Weston Solutions, Inc.)",
+     "readers": 3876,
+     "rows": 1,
+     "w": 3876,
+     "plans": 1
+    },
+    {
+     "plan": "Core Personnel Staffing Services Llc",
+     "key": "472607888|001",
+     "other": "472607886|001 (Core Personnel Staffing Services Llc)",
+     "readers": 3105,
+     "rows": 1,
+     "w": 3105,
+     "plans": 1
+    },
+    {
+     "plan": "American Oncology Network, Inc.",
+     "key": "820603784|001",
+     "other": "853984427|001 (American Oncology Network, Inc.)",
+     "readers": 2720,
+     "rows": 1,
+     "w": 2720,
+     "plans": 1
+    },
+    {
+     "plan": "Ampler Qsr, Llc",
+     "key": "830555526|001",
+     "other": "814841225|001 (Ampler Qsr, Llc)",
+     "readers": 2537,
+     "rows": 1,
+     "w": 2537,
+     "plans": 1
+    },
+    {
+     "plan": "Orthopaedic Solutions Management, Llc",
+     "key": "831096385|001",
+     "other": "592929608|001 (Orthopaedic Solutions Management, Llc)",
+     "readers": 2320,
+     "rows": 1,
+     "w": 2320,
+     "plans": 1
+    },
+    {
+     "plan": "Abt Global Inc",
+     "key": "042347643|003",
+     "other": "934368162|003 (Abt Global Inc)",
+     "readers": 2062,
+     "rows": 1,
+     "w": 2062,
+     "plans": 1
+    },
+    {
+     "plan": "Douglas Dynamics, L.L.C.",
+     "key": "134275891|006",
+     "other": "421623692|006 (Douglas Dynamics, L.L.C.)",
+     "readers": 2044,
+     "rows": 1,
+     "w": 2044,
+     "plans": 1
+    },
+    {
+     "plan": "Major Food Group, Llc",
+     "key": "452705947|001",
+     "other": "452773246|001 (Major Food Group, Llc)",
+     "readers": 1964,
+     "rows": 1,
+     "w": 1964,
+     "plans": 1
+    },
+    {
+     "plan": "Rangewater Residential Llc",
+     "key": "273203553|001",
+     "other": "263956259|001 (Rangewater Real Estate, Llc)",
+     "readers": 1651,
+     "rows": 1,
+     "w": 1651,
+     "plans": 1
+    },
+    {
+     "plan": "Arabella Healthcare Management, Llc",
+     "key": "883423187|001",
+     "other": "631100845|001 (Arabella Healthcare Management, Llc)",
+     "readers": 1102,
+     "rows": 1,
+     "w": 1102,
+     "plans": 1
+    },
+    {
+     "plan": "Cheeseburger Restaurants Inc",
+     "key": "330969492|001",
+     "other": "330969424|001 (Cheeseburger Restaurants Inc)",
+     "readers": 1067,
+     "rows": 1,
+     "w": 1067,
+     "plans": 1
+    }
+   ]
+  },
+  "8 ended: $0 year-end note fires with no final box, 5b transferee or 5a resolution": {
+   "plans": 15,
+   "rows": 15,
+   "readers": 3488,
+   "examples": [
+    {
+     "plan": "Lori'S Gifts, Inc.",
+     "key": "752217016|001",
+     "boy": 1144185,
+     "eoy": 0,
+     "readers": 628,
+     "rows": 1,
+     "w": 628,
+     "plans": 1
+    },
+    {
+     "plan": "Red Canary Inc.",
+     "key": "272621971|001",
+     "boy": 23927255,
+     "eoy": 0,
+     "readers": 573,
+     "rows": 1,
+     "w": 573,
+     "plans": 1
+    },
+    {
+     "plan": "Paulus Llc",
+     "key": "364772140|001",
+     "boy": 193,
+     "eoy": 0,
+     "readers": 345,
+     "rows": 1,
+     "w": 345,
+     "plans": 1
+    },
+    {
+     "plan": "Calson Management Llc",
+     "key": "830748683|001",
+     "boy": 155463,
+     "eoy": 0,
+     "readers": 320,
+     "rows": 1,
+     "w": 320,
+     "plans": 1
+    },
+    {
+     "plan": "Water Gremlin Co.",
+     "key": "410686396|001",
+     "boy": 21268921,
+     "eoy": 0,
+     "readers": 286,
+     "rows": 1,
+     "w": 286,
+     "plans": 1
+    },
+    {
+     "plan": "Stonewall Road Automotive Group, Llc",
+     "key": "814288102|001",
+     "boy": 272982,
+     "eoy": 0,
+     "readers": 171,
+     "rows": 1,
+     "w": 171,
+     "plans": 1
+    },
+    {
+     "plan": "Sjm Premier Medical Group Llc",
+     "key": "852702226|001",
+     "boy": 192640,
+     "eoy": 0,
+     "readers": 148,
+     "rows": 1,
+     "w": 148,
+     "plans": 1
+    },
+    {
+     "plan": "Whitecap Staffing, Llc",
+     "key": "844513907|001",
+     "boy": 14244,
+     "eoy": 0,
+     "readers": 146,
+     "rows": 1,
+     "w": 146,
+     "plans": 1
+    },
+    {
+     "plan": "Orion Homes, Llc",
+     "key": "263439003|001",
+     "boy": 1255837,
+     "eoy": 0,
+     "readers": 146,
+     "rows": 1,
+     "w": 146,
+     "plans": 1
+    },
+    {
+     "plan": "Axiom Administration Services",
+     "key": "473835621|001",
+     "boy": 3354587,
+     "eoy": 0,
+     "readers": 138,
+     "rows": 1,
+     "w": 138,
+     "plans": 1
+    },
+    {
+     "plan": "Tavern On The Wharf Llc",
+     "key": "473093981|001",
+     "boy": 544,
+     "eoy": 0,
+     "readers": 138,
+     "rows": 1,
+     "w": 138,
+     "plans": 1
+    },
+    {
+     "plan": "Cub Crafters Inc",
+     "key": "911351852|001",
+     "boy": 7189170,
+     "eoy": 0,
+     "readers": 119,
+     "rows": 1,
+     "w": 119,
+     "plans": 1
+    },
+    {
+     "plan": "Capital Asset Protection Inc",
+     "key": "251671348|001",
+     "boy": 71922,
+     "eoy": 0,
+     "readers": 116,
+     "rows": 1,
+     "w": 116,
+     "plans": 1
+    },
+    {
+     "plan": "Madison United Healthcare Linen, Ltd.",
+     "key": "391091317|001",
+     "boy": 3960259,
+     "eoy": 0,
+     "readers": 112,
+     "rows": 1,
+     "w": 112,
+     "plans": 1
+    },
+    {
+     "plan": "Spiritual Bean Llc",
+     "key": "832396851|001",
+     "boy": 310,
+     "eoy": 0,
+     "readers": 102,
+     "rows": 1,
+     "w": 102,
+     "plans": 1
+    }
+   ]
+  },
+  "8 ended: marked final, ends the year with assets (no wind-down note)": {
+   "plans": 91,
+   "rows": 91,
+   "readers": 80895,
+   "examples": [
+    {
+     "plan": "Medical Management International, Inc.",
+     "key": "931132244|001",
+     "boy": 669441420,
+     "eoy": 830,
+     "readers": 26723,
+     "rows": 1,
+     "w": 26723,
+     "plans": 1
+    },
+    {
+     "plan": "National Instruments Corporation",
+     "key": "741871327|001",
+     "boy": 734274237,
+     "eoy": 778703200,
+     "readers": 3670,
+     "rows": 1,
+     "w": 3670,
+     "plans": 1
+    },
+    {
+     "plan": "Pscu Incorporated",
+     "key": "591743434|001",
+     "boy": 261851844,
+     "eoy": 285428293,
+     "readers": 3633,
+     "rows": 1,
+     "w": 3633,
+     "plans": 1
+    },
+    {
+     "plan": "Winchester Hospital",
+     "key": "042104434|002",
+     "boy": 236591871,
+     "eoy": 9262156,
+     "readers": 3178,
+     "rows": 1,
+     "w": 3178,
+     "plans": 1
+    },
+    {
+     "plan": "Houston Healthcare",
+     "key": "711045290|002",
+     "boy": 124005095,
+     "eoy": 2083242,
+     "readers": 3097,
+     "rows": 1,
+     "w": 3097,
+     "plans": 1
+    },
+    {
+     "plan": "In-Shape Solutions, Llc",
+     "key": "861688699|002",
+     "boy": 6938745,
+     "eoy": 12,
+     "readers": 1744,
+     "rows": 1,
+     "w": 1744,
+     "plans": 1
+    },
+    {
+     "plan": "Nice-Pak Products, Inc.",
+     "key": "135648554|003",
+     "boy": 72343334,
+     "eoy": 25887,
+     "readers": 1661,
+     "rows": 1,
+     "w": 1661,
+     "plans": 1
+    },
+    {
+     "plan": "Hostess Brands, Llc",
+     "key": "371719327|001",
+     "boy": 73721027,
+     "eoy": 4288447,
+     "readers": 1370,
+     "rows": 1,
+     "w": 1370,
+     "plans": 1
+    },
+    {
+     "plan": "Pinnacle Venue Services Llc",
+     "key": "471990009|001",
+     "boy": 1408303,
+     "eoy": 1487502,
+     "readers": 1318,
+     "rows": 1,
+     "w": 1318,
+     "plans": 1
+    },
+    {
+     "plan": "J.C. Blair Memorial Hospital",
+     "key": "231352159|002",
+     "boy": 18010483,
+     "eoy": 333482,
+     "readers": 1231,
+     "rows": 1,
+     "w": 1231,
+     "plans": 1
+    },
+    {
+     "plan": "Parker Drilliing Company",
+     "key": "730618660|002",
+     "boy": 96477899,
+     "eoy": 3007536,
+     "readers": 1226,
+     "rows": 1,
+     "w": 1226,
+     "plans": 1
+    },
+    {
+     "plan": "Mid-Columbia Medical Center",
+     "key": "930386936|002",
+     "boy": 101398259,
+     "eoy": 67763,
+     "readers": 1197,
+     "rows": 1,
+     "w": 1197,
+     "plans": 1
+    },
+    {
+     "plan": "Pediatrics Plus Therapy Servic",
+     "key": "710837572|001",
+     "boy": 4954280,
+     "eoy": 6526481,
+     "readers": 1163,
+     "rows": 1,
+     "w": 1163,
+     "plans": 1
+    },
+    {
+     "plan": "Fresh Encounter, Inc.",
+     "key": "340937534|002",
+     "boy": 18258247,
+     "eoy": 17701769,
+     "readers": 1154,
+     "rows": 1,
+     "w": 1154,
+     "plans": 1
+    },
+    {
+     "plan": "Womble Bond Dickinson (Us), Llp",
+     "key": "560308470|003",
+     "boy": 236567151,
+     "eoy": 236567151,
+     "readers": 1079,
+     "rows": 1,
+     "w": 1079,
+     "plans": 1
     }
    ]
   }
  },
  "counts": {
-  "1 stated-class: base-class": {
-   "plans": 4192,
-   "rows": 5595,
-   "readers": 8419147
-  },
   "1 stated-class: base-class-unregistered": {
-   "plans": 2085,
-   "rows": 5202,
-   "readers": 2922246
+   "plans": 2474,
+   "rows": 5757,
+   "readers": 3791817
   },
   "1 stated-class: contradicts": {
-   "plans": 1302,
-   "rows": 2097,
-   "readers": 3029256
+   "plans": 6,
+   "rows": 7,
+   "readers": 43058
   },
   "1 stated-class: contradicts-unregistered": {
-   "plans": 1431,
-   "rows": 5620,
-   "readers": 2364784
+   "plans": 1312,
+   "rows": 5425,
+   "readers": 2309662
   },
   "1 stated-class: institutional-family": {
-   "plans": 550,
-   "rows": 3171,
-   "readers": 811178
+   "plans": 351,
+   "rows": 760,
+   "readers": 691499
   },
   "1 stated-class: not-in-registry": {
-   "plans": 104,
-   "rows": 105,
-   "readers": 134007
+   "plans": 109,
+   "rows": 110,
+   "readers": 141921
   },
   "1 stated-class: unread-class": {
-   "plans": 21,
-   "rows": 23,
-   "readers": 14402
+   "plans": 16,
+   "rows": 17,
+   "readers": 13215
   },
   "2 no-ticker: allcaps-abbreviated": {
-   "plans": 6833,
-   "rows": 37164,
-   "readers": 12104227
+   "plans": 6101,
+   "rows": 27942,
+   "readers": 11081345
   },
   "2 no-ticker: allcaps-full": {
-   "plans": 6281,
-   "rows": 25342,
-   "readers": 12160939
+   "plans": 6301,
+   "rows": 23517,
+   "readers": 12338481
   },
   "2 no-ticker: mixed-case": {
-   "plans": 35949,
-   "rows": 249126,
-   "readers": 56558192
+   "plans": 34802,
+   "rows": 221355,
+   "readers": 54532899
   },
   "3 menu-vs-schH: over": {
-   "plans": 1349,
-   "rows": 1349,
-   "readers": 1619914
+   "plans": 1127,
+   "rows": 1127,
+   "readers": 1508396
   },
   "3 menu-vs-schH: severe (<50%)": {
-   "plans": 57,
-   "rows": 57,
-   "readers": 67158
+   "plans": 54,
+   "rows": 54,
+   "readers": 65532
   },
   "3 menu-vs-schH: under": {
-   "plans": 5389,
-   "rows": 5389,
-   "readers": 9350882
+   "plans": 5289,
+   "rows": 5289,
+   "readers": 9192509
   },
   "4 recordkeeper: >=2 providers coded 15/64": {
-   "plans": 6088,
-   "rows": 6088,
-   "readers": 8765937
+   "plans": 6039,
+   "rows": 6039,
+   "readers": 8665480
   },
   "4 recordkeeper: published provider carries no 15/64 and no admin code": {
-   "plans": 4282,
-   "rows": 4282,
-   "readers": 3998333
+   "plans": 4239,
+   "rows": 4239,
+   "readers": 3970250
   },
   "4 recordkeeper: published provider carries no 15/64, only admin-adjacent codes": {
-   "plans": 2509,
-   "rows": 2509,
-   "readers": 3181454
+   "plans": 2491,
+   "rows": 2491,
+   "readers": 3160820
+  },
+  "5 loans: page unknown, filing states loans": {
+   "plans": 35869,
+   "rows": 35869,
+   "readers": 24278537
+  },
+  "7 two-EINs: same name, assets continuous, line 4 blank (report-only)": {
+   "plans": 167,
+   "rows": 167,
+   "readers": 86727
+  },
+  "8 ended: $0 year-end note fires with no final box, 5b transferee or 5a resolution": {
+   "plans": 15,
+   "rows": 15,
+   "readers": 3488
+  },
+  "8 ended: marked final, ends the year with assets (no wind-down note)": {
+   "plans": 91,
+   "rows": 91,
+   "readers": 80895
   }
  },
- "runtimeSec": 665
+ "runtimeSec": 502
 }
