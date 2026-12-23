@@ -2144,6 +2144,39 @@ try {
   console.log(`sec tickers: ${named} rows across ${acks.size} plans (${blank} on a blank type cell) (index ${idx.rows} classes, ${idx.generated})`);
   console.log(`filed tickers: ${filed} rows across ${filedAcks.size} plans`);
   console.log(`filed tickers (trailing parenthetical): ${trail} rows across ${trailAcks.size} plans`);
+  /* ONE TICKER RESOLVER, DECIDED HERE (2026-12-22). The page used to ask three
+   * sources in a fixed order and publish the first answer; the decision now
+   * reconciles them once, under the stated-class guard, and the page displays
+   * `tkd`. The rule, the stored format and every refusal are in
+   * scripts/lib-ticker-decision.mjs. The page's own pattern chain is asked
+   * through scripts/apppath.mjs (sliced from app.js, never transcribed) with
+   * NO stored field and NO generated table, so it is the pattern answer alone.
+   *
+   * FAILURE IS TODAY'S PAGE: if the chain cannot be built every `tkd` is
+   * deleted and the page falls back to resolving as it always has. A stale
+   * decision is worse than none, so the field is rewritten on every merge. */
+  try {
+    const { pageDecider, formatDecision } = await import("./lib-ticker-decision.mjs");
+    const decide = await pageDecider({ idx });
+    const bySrc = {}; let decided = 0, rowsSeen = 0;
+    for (let i = 0; i < SHARDS; i++)
+      for (const e of Object.values(buckets[i])) {
+        if (!e || !Array.isArray(e.funds)) continue;
+        for (const f of e.funds) {
+          rowsSeen++;
+          const d = decide(f);
+          if (!d) { delete f.tkd; continue; }
+          f.tkd = formatDecision(d); decided++;
+          const k = d.src + (d.comparable ? "*" : "");
+          bySrc[k] = (bySrc[k] || 0) + 1;
+        }
+      }
+    console.log(`ticker decision: ${decided} of ${rowsSeen} rows decided — by source ${JSON.stringify(bySrc)}`);
+  } catch (err) {
+    for (let i = 0; i < SHARDS; i++)
+      for (const e of Object.values(buckets[i])) for (const f of (e && e.funds) || []) delete f.tkd;
+    console.log(`ticker decision: SKIPPED, every tkd withdrawn — the page falls back to its own chain (${err.message})`);
+  }
 } catch (err) {
   console.log(`sec tickers: skipped (${err.message})`);
 }

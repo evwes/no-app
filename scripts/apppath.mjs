@@ -235,7 +235,8 @@ ${rowBlock}
    * (name, type): calling it with ONE argument is a fault this record carries
    * twice, once in audit-data's own ticker metrics. */
   globalThis.__fns = { lookupTicker, fundERRow, fundERFiled, issuerPricedER,
-    cleanFiledName, fundER, fundTickerInfo,
+    cleanFiledName, fundER, fundTickerInfo, statedInstitutionalFix,
+    pooledVehicleRow: (typeof pooledVehicleRow === "function" ? pooledVehicleRow : null),
     vehicleKeyFor: (typeof vehicleKeyFor === "function" ? vehicleKeyFor : null),
     FUND_VEHICLES: (typeof FUND_VEHICLES === "object" ? FUND_VEHICLES : null) };
 })();

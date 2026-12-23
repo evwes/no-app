@@ -81,7 +81,11 @@ for (const [tk, n, t] of [...KEEP, ...REFUSE.map((r) => r.slice(1))]) {
 
 console.log("3. the call site");
 const site = [
-  [/const classFixed = !star && !stockRow && !loanRow && info && !f\.ftk\s*\?\s*statedInstitutionalFix\(tkResolved, f\.name, f\.type\) : null;/, "the correction is gated on !star, !stockRow, !loanRow and !f.ftk"],
+  /* 2026-12-22: on a row the MERGE decided (`tkd`, lib-ticker-decision.mjs) the
+   * decision is final — the merge already applied this correction to the
+   * chain it reconciles — so the call site runs only on an UNDECIDED row, and a
+   * decided row whose symbol MOVED withdraws the estimate the same way. */
+  [/const classFixed = info && info\.decided\s*\?\s*\(info\.moved && !star && !stockRow && !loanRow \? info\.tk : null\)\s*:\s*!star && !stockRow && !loanRow && info && !f\.ftk && tkdAt < 0\s*\?\s*statedInstitutionalFix\(tkResolved, f\.name, f\.type\) : null;/, "the correction is gated on !star, !stockRow, !loanRow and !f.ftk, on undecided rows only"],
   [/const tk = classFixed \|\| tkResolved;/, "the corrected symbol is what the row publishes"],
   [/: star \? null\s*: classFixed \? null\s*: info && info\.er != null/, "the pattern estimate is withdrawn on a corrected row"],
 ];

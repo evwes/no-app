@@ -252,6 +252,7 @@ on:
             # exists and is wired into no workflow.
             "scripts/merge-4i.mjs", "scripts/noun-repair-test.mjs",
             "scripts/cusip-repair-test.mjs",
+            "scripts/lib-ticker-decision.mjs", "scripts/ticker-decision-test.mjs",
             # the keep-best rule fetch-4i applies before overwriting a stored
             # lineup; its test reads the six degraded acks from a fixture
             "scripts/lib-keepbest.mjs", "scripts/keep-best-test.mjs",
@@ -635,6 +636,11 @@ jobs:
       # page-filing-check.yml.
       - name: The page-vs-filing check's controls fire, and its negatives hold
         run: node scripts/page-filing-check.mjs --controls
+      # ONE TICKER RESOLVER, DECIDED AT MERGE (2026-12-22): the K6, Investor-
+      # vs-Admiral and MasTec Freedom Index pins, every reconciliation branch
+      # with one condition each, the page consuming `tkd`, and a mutation.
+      - name: The merge's ticker decision holds its pins and the page displays it
+        run: node scripts/ticker-decision-test.mjs
       # SCHEDULE D NAMES A ROW THE SCHEDULE OF ASSETS LEFT UNNAMED (2026-12-15):
       # one exact-dollar match, shown only where the row names no fund or only
       # its trustee, and never fed to the ticker or fee resolvers.

@@ -112,9 +112,6 @@ function sliceArray(file, head, what) {
   if (b < 0) throw new Error(`page-filing-check: end of ${what} not found in ${file}`);
   return new Function(`return ${src.slice(a + head.length - 1, b + 3).replace(/;$/, "")};`)();
 }
-const CLASS_HINTS = sliceArray("scripts/match-sec-tickers.mjs", "const CLASS_HINTS = [", "CLASS_HINTS");
-if (CLASS_HINTS.length < 20 || !CLASS_HINTS.some(([k]) => k === "k6") || !CLASS_HINTS.some(([k]) => k === "admiral"))
-  throw new Error(`page-filing-check: CLASS_HINTS slice looks wrong (${CLASS_HINTS.length} entries)`);
 const RK_BRANDS = sliceArray("scripts/build-data.mjs", "const RK_BRANDS = [", "RK_BRANDS");
 const RK_ALIASES = (() => {
   const src = readFileSync(path.join(ROOT, "scripts/build-data.mjs"), "utf8");
@@ -131,87 +128,13 @@ export function brandOf(name) {
   return String(name || "").toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).slice(0, 40);
 }
 
-export const hintsOf = (s) => { const t = norm(s); return CLASS_HINTS.filter(([, re]) => re.test(t)).map(([k]) => k); };
-
-/* ------------------------------------------------------------------------
- * THE SEC REGISTRY — ticker -> { series, cls, hints }
- *
- * The TICKER side is read with one addition the filed side does not get: a
- * registry class written "<x> Class" ("Large-Cap Growth Fund-I Class", T. Rowe
- * Price's form) is also read as "Class <x>", because CLASS_HINTS only knows the
- * class-first order and without this every T. Rowe I class reads as no class.
- * The vocabulary itself is untouched; only the registry string is re-spelled.
- * ---------------------------------------------------------------------- */
-let REG = null, SERIES = null;
-const tickerHints = (cls) => [...new Set([...hintsOf(cls), ...hintsOf(String(cls).replace(/\b([a-z0-9]{1,2})\s+class\b/gi, "class $1"))])];
-export function registry() {
-  if (REG) return REG;
-  const j = JSON.parse(readFileSync(path.join(ROOT, "sec-funds.json"), "utf8"));
-  if (!Array.isArray(j.funds) || j.funds.length < 10000) throw new Error("page-filing-check: sec-funds.json has no .funds array");
-  REG = new Map(); SERIES = new Map();
-  for (const [series, tk, , cls] of j.funds) {
-    if (!tk || REG.has(tk)) continue;
-    const e = { tk, series, cls: String(cls || ""), hints: tickerHints(cls || "") };
-    REG.set(tk, e);
-    if (!SERIES.has(series)) SERIES.set(series, []); SERIES.get(series).push(e);
-  }
-  return REG;
-}
-/* WHICH TICKER WOULD STATE THE FILED CLASS? Same series first; then a SIBLING
- * series whose name holds every token of this one's plus the class token —
- * Fidelity registers K6 as its own series ("Fidelity Low-Priced Stock K6
- * Fund", FLKSX) beside the base fund, so a same-series search alone would call
- * MasTec's K6 "unregistered". Cached per (series, hint). */
-const RIGHT = new Map();
-const seriesTokens = (series) => norm(String(series.split(" :: ")[1] || series)).split(" ").filter((w) => w && w !== "fund" && w !== "funds");
-export function rightTickersFor(tk, hints) {
-  const reg = registry().get(tk); if (!reg) return [];
-  const ck = reg.series + "\u0000" + hints.join("/");
-  if (RIGHT.has(ck)) return RIGHT.get(ck);
-  let out = SERIES.get(reg.series).filter((e) => e.tk !== tk && e.hints.some((h) => hints.includes(h))).map((e) => e.tk);
-  if (!out.length) {
-    const base = seriesTokens(reg.series);
-    for (const [series, es] of SERIES) {
-      if (series === reg.series) continue;
-      const t = new Set(seriesTokens(series));
-      if (t.size !== base.length + 1 || !base.every((w) => t.has(w))) continue;
-      for (const e of es) if (e.hints.some((h) => hints.includes(h))) out.push(e.tk);
-    }
-  }
-  out = [...new Set(out)].slice(0, 4);
-  RIGHT.set(ck, out);
-  return out;
-}
-
-/* a registry class string that carries SOME class word CLASS_HINTS cannot read */
-const CLASSISH = /\bclass\b|\bshares?\b|\bservice\b|\badvisor\b|\badministrative\b|\bretail\b|\bpremium\b|\bselect\b|\b[a-z]-?\d\b/i;
-/* The institutional FAMILY. `Instl Prem` norms to "institutional prem", which
- * the premium arm does not read, so a filing saying Institutional Premium reads
- * bare `institutional` against FFOPX's `institutional premium`; and some houses
- * call Class I "Institutional". A disagreement INSIDE this family is reported
- * as its own tier, never as a contradiction. */
-const INST_FAMILY = new Set(["institutional", "institutional premium", "institutional select", "i"]);
-
-/* FINDING TYPE 1 — the classifier the walk and the controls share. */
-export function statedClassVerdict(filedName, tk, star) {
-  if (!tk || star) return null;
-  const hf = hintsOf(filedName);
-  if (!hf.length) return null;
-  const reg = registry().get(tk);
-  if (!reg) return { tier: "not-in-registry", filed: hf, tkCls: null, right: [] };
-  if (reg.hints.some((h) => hf.includes(h))) return null;
-  const right = rightTickersFor(tk, hf);
-  const reg2 = right.length ? "" : "-unregistered";
-  if (reg.hints.length) {
-    if (hf.some((h) => INST_FAMILY.has(h)) && reg.hints.some((h) => INST_FAMILY.has(h)))
-      return { tier: "institutional-family", filed: hf, tkCls: reg.cls, right };
-    return { tier: "contradicts" + reg2, filed: hf, tkCls: reg.cls, right };
-  }
-  const seriesName = String(reg.series.split(" :: ")[1] || "");
-  if (reg.cls.toLowerCase() === seriesName.toLowerCase() || !CLASSISH.test(reg.cls))
-    return { tier: "base-class" + reg2, filed: hf, tkCls: reg.cls, right };
-  return { tier: "unread-class", filed: hf, tkCls: reg.cls, right };
-}
+/* THE STATED-CLASS VERDICT AND THE REGISTRY live in scripts/lib-ticker-decision.mjs
+ * since 2026-12-22, because the merge-time ticker decision GUARDS with the same
+ * predicate this check MEASURES with. Named rather than hidden: after that ship
+ * this finding type falls by construction on decided rows, so its fall is not
+ * independent evidence — the seeded draw in ticker-decision-diff.mjs is. */
+import { hintsOf, registry, rightTickersFor, statedClassVerdict, INST_FAMILY } from "./lib-ticker-decision.mjs";
+export { hintsOf, registry, rightTickersFor, statedClassVerdict };
 
 /* FINDING TYPE 2. "Abbreviated" is measured against the REGISTRY's own
  * vocabulary rather than an abbreviation list: a filed token (after the
@@ -448,9 +371,12 @@ async function walk() {
   const pins = { flpsx: null, noTicker: false };
   let rowsSeen = 0, menus = 0;
   const featuresOf = new Map(), featFbOf = new Map();
-  for (const sh of readdirSync(path.join(ROOT, "data/lineups")).sort()) {
+  /* PFC_LINEUPS_DIR measures an alternate store (a decided copy) without
+   * touching the committed shards; the plan store and index stay ROOT's. */
+  const LDIR = process.env.PFC_LINEUPS_DIR || path.join(ROOT, "data/lineups");
+  for (const sh of readdirSync(LDIR).sort()) {
     if (!sh.endsWith(".json")) continue;
-    const S = JSON.parse(readFileSync(path.join(ROOT, "data/lineups", sh), "utf8"));
+    const S = JSON.parse(readFileSync(path.join(LDIR, sh), "utf8"));
     for (const [ack, e] of Object.entries(S)) {
       if (e && byOwnAck.has(ack)) { featuresOf.set(ack, e.features || null); if (e.featFb) featFbOf.set(ack, e.featFb); }
       const m = mem.get(ack);
@@ -475,7 +401,7 @@ async function walk() {
          * re-rendered under a key carrying the sponsor. Keying every row on
          * the sponsor (as fund-identity-size does) makes the cache per-plan and
          * the walk ~3x slower. */
-        const ck = [raw.iss, raw.name, raw.type, raw.ftk, raw.stk, raw.tk, raw.cit ? 1 : 0, raw.sdc, raw.sdName, raw.sdCode,
+        const ck = [raw.iss, raw.name, raw.type, raw.ftk, raw.stk, raw.tk, raw.tkd, raw.cit ? 1 : 0, raw.sdc, raw.sdName, raw.sdCode,
           v >= 10000 ? 1 : 0].join("\u0000");
         const render = () => {
           const out = R.renderRow(m[0], { ...raw, nameRaw: raw.name, name: R.clean(String(raw.name || "")) }, "menu", total);

@@ -4839,10 +4839,36 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * 3.10M participants resolve on the bare name and fail with the
        * prefix — blank fee cells since v67. Try issuer+name first (keeps
        * every existing win), then the bare name. Strict superset. */
-      const info = tab === "menu" && !gicRow && !subtotalRow && !loanRow && !annuityRow
-        && !contractRow
-        ? lookupTicker(f)
-        : null;
+      /* THE MERGE DECIDES THE SYMBOL (2026-12-22, owner-approved). `f.tkd`
+       * is the one decision scripts/lib-ticker-decision.mjs reached at merge
+       * over every source — the filed symbol, the SEC registry, this page's
+       * own pattern chain — under the stated-class guard: `"<TK>:<src>"`
+       * exact, `"<TK>*:<src>"` a comparable. Where it exists the page
+       * DISPLAYS it and resolves nothing; `lookupTicker` is the fallback for a
+       * row the merge has not decided (a store written before the decision
+       * existed, or a row no source answers exactly).
+       *
+       * The chain is still ASKED on a decided row, for one thing only: whether
+       * the symbol MOVED. A pattern estimate was priced for the chain's answer,
+       * so where the decision differs it is withdrawn exactly as the stated-
+       * Institutional correction withdraws it (`classFixed` below), and the
+       * decided class's own SOURCED fee, if any, publishes through the per-row
+       * FUND_FACTS gate. Owner decisions 2026-11-05 / 2026-12-22: a corrected
+       * class shows its sourced fee or a blank; a comparable shows no fee. */
+      const tickerAsked = tab === "menu" && !gicRow && !subtotalRow && !loanRow && !annuityRow
+        && !contractRow;
+      const chainInfo = tickerAsked ? lookupTicker(f) : null;
+      const tkdStr = tickerAsked && typeof f.tkd === "string" ? f.tkd : null;
+      const tkdAt = tkdStr ? tkdStr.lastIndexOf(":") : -1;
+      const tkdTk = tkdAt >= 0 ? tkdStr.slice(0, tkdAt) : null;
+      const info = tkdAt < 0 ? chainInfo
+        : (() => {
+          const dtk = tkdTk.replace(/\*$/, "") || null;
+          const dcomp = /\*$/.test(tkdTk);
+          const same = !!chainInfo && chainInfo.tk === dtk && !!chainInfo.comparable === dcomp;
+          return same ? chainInfo : { tk: dtk, comparable: dcomp, decided: true,
+            moved: true };   // the symbol or its asterisk differs from the chain's
+        })();
       /* A POOLED FUND TYPED `Company stock` — the rule, its vocabulary and its
        * whole safety argument live in scripts/lib-disclose.mjs; this is the
        * generated twin's call site. It is the ONE gate in this file that must
@@ -4907,7 +4933,9 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * figure for the corrected symbol still publishes through the per-row
        * class gate further down, which now AGREES where it used to conflict:
        * that is the institutional class's own dated fee, not a carried-over one. */
-      const classFixed = !star && !stockRow && !loanRow && info && !f.ftk
+      const classFixed = info && info.decided
+        ? (info.moved && !star && !stockRow && !loanRow ? info.tk : null)
+        : !star && !stockRow && !loanRow && info && !f.ftk && tkdAt < 0
         ? statedInstitutionalFix(tkResolved, f.name, f.type) : null;
       const tk = classFixed || tkResolved;
       if (star) starred = true;
@@ -5674,7 +5702,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     ${retDates.size ? `<p class="fund-note"><strong>1Y / 3Y / 5Y / 10Y return.</strong> Total return over each trailing period, ${retDates.size === 1 ? `as of ${esc(isoDay([...retDates][0]))}` : `as of ${[...retDates].sort().map((d) => esc(isoDay(d))).join(" and ")}`}, read from each fund's own published figure rather than computed here — hover a figure for its horizon and the date it was read. <strong>Everything beyond 1Y is annualised</strong>: it is the average annual rate, not the change over the whole period — ten years at 10% a year is +159% cumulatively and reads as +10.00% here. A period shows nothing where the fund has not lived that long, or where we have not sourced it, and <strong>a holding whose symbol is marked * usually shows none by design</strong>: that symbol is a comparable registered fund, and the plan holds a collective trust or separate account, whose return differs from the fund's.${retVehicleAny ? " The exception is a trust whose provider publishes returns for the very unit class the filing names — those figures describe the vehicle the plan owns, and hovering one names the class." : ""}${bandAny ? " Where the filing names the trust and not the class, a RANGE is shown across the unit classes the provider publishes; the plan holds one of them and the filing does not say which." : ""} Past return is not a prediction, and a fund's return is not this plan's return — participants hold different mixes and buy at different times.</p>` : ""}
     ${sourcedAny ? `<p class="fund-note"><strong>&#10003; Sourced fee.</strong> That expense ratio was read from the fund's own published figure on the date shown when you hover it, not estimated — every other number in the column is an estimate from the fund's name, which is why the rest of the column is approximate and this one is not. The sourced figures and the page each was read from are recorded in <code>data/fund-facts.json</code>.</p>` : ""}
     ${tab === "menu" && list.filter((f) => /stable value|\bgic\b/i.test(f.type || "")).length >= 5 ? `<p class="fund-note">The many <strong>Stable value / GIC</strong> rows are one menu option, itemized: plans file each piece of the stable value fund — the insurance-company contracts that wrap it and the individual securities inside its synthetic GICs (agency pools, corporate notes, asset-backed trusts). Participants choose the stable value fund as a single option; these securities are not separate choices, which is why they carry no expense ratio or ticker.</p>` : ""}
-    ${tab === "menu" && list.some((f) => !lookupTicker(f) && !/company stock|employer (security|stock)|brokerage|stable value|\bgic\b/i.test((f.type || "") + " " + f.name)) ? `<p class="fund-note">Holdings with no ticker are ones we can't identify from the filed name alone: many are pooled vehicles — collective trusts, separate accounts — that have no ticker at all, and others are registered funds our reference table doesn't yet carry. Naming one on a guess would be worse than leaving it blank, and for the same reason we print no estimated expense ratio beside them: a fee guessed from a name we cannot tie to one share class could be another fund's or another class's price.</p>` : ""}
+    ${tab === "menu" && list.some((f) => !(typeof f.tkd === "string" ? /^[^:*]/.test(f.tkd) : lookupTicker(f)) && !/company stock|employer (security|stock)|brokerage|stable value|\bgic\b/i.test((f.type || "") + " " + f.name)) ? `<p class="fund-note">Holdings with no ticker are ones we can't identify from the filed name alone: many are pooled vehicles — collective trusts, separate accounts — that have no ticker at all, and others are registered funds our reference table doesn't yet carry. Naming one on a guess would be worse than leaving it blank.</p>` : ""}
     ${list.some((f) => /collective|commingled|\bcit\b/i.test(f.type || "")) ? `<p class="fund-note reg-note"><strong>Collective Investment Trusts (CITs).</strong> CITs are bank-maintained collective funds exempt from registration with the SEC under Section 3(c)(11) of the Investment Company Act of 1940. Participation is limited to eligible, tax-qualified employer-sponsored retirement plans and is not available to individual retail investors or IRAs. CITs are not insured by the FDIC, are not deposits or obligations of any bank, and may lose value. CITs often offer several unit classes with negotiated expense ratios; where a plan's unit class is not publicly reported, a ticker marked * identifies a registered mutual fund managed to a similar strategy, and no expense ratio or return is shown for it. Where a trust's provider publishes figures for the exact unit class the filing names, those figures are shown with their date.</p>` : ""}
     <p class="fund-note reg-note">Impersonal data compiled from public filings and fund sponsors' published figures, each shown with its date — not investment advice and not a recommendation of any holding. Check your plan's 404(a)(5) Participant Fee Disclosure for the exact fees and performance of your plan's share classes. <a href="terms.html">Terms</a></p>`;
   }

@@ -638,7 +638,10 @@ try {
         const filed = m[1] || m[2];
         if (REGISTERED_TK && !REGISTERED_TK.has(filed)) continue;  // not a symbol, so nothing is contradicted
         const iss = fd.iss ? String(fd.iss).replace(/\*+/g, "").trim() + " " : "";
-        const got = (typeof fd.ftk === "string" && fd.ftk ? { tk: fd.ftk } : null)
+        const tkdAt = typeof fd.tkd === "string" ? fd.tkd.lastIndexOf(":") : -1;
+        const tkdT = tkdAt >= 0 ? fd.tkd.slice(0, tkdAt) : null;
+        const got = (tkdAt >= 0 ? (tkdT ? { tk: tkdT.replace(/\*$/, ""), comparable: /\*$/.test(tkdT) } : { tk: null }) : null)   // the merge's decision, as app.js reads it
+          || (typeof fd.ftk === "string" && fd.ftk ? { tk: fd.ftk } : null)
           || (iss ? fundTk(iss + nm, fd.type) : null) || fundTk(nm, fd.type)
           || (typeof fd.stk === "string" && fd.stk ? { tk: fd.stk } : null) || null;
         if (!got || !got.tk || got.comparable) continue;   // a labelled analogue is a different claim
@@ -918,6 +921,15 @@ try {
     let tkEx = 0, tkCo = 0;
     try {
       const lookup = (f) => {
+        /* FIRST OF ALL, as app.js does since 2026-12-22: the merge-time ticker
+         * DECISION (scripts/lib-ticker-decision.mjs). Where `tkd` exists the
+         * page displays it and resolves nothing, so this metric must too — a
+         * re-implementation that skips it measures the fallback chain only. */
+        if (typeof f.tkd === "string") {
+          const at = f.tkd.lastIndexOf(":");
+          const t = at >= 0 ? f.tkd.slice(0, at) : "";
+          if (at >= 0) return t ? { tk: t.replace(/\*$/, ""), comparable: /\*$/.test(t) } : null;
+        }
         /* FIRST, exactly as app.js does: the symbol the merge resolved through
          * the SEC matcher and stored on the row. It runs ahead of every
          * pattern arm there because it CORRECTS one, so a metric that reads it
