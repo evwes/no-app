@@ -1298,7 +1298,23 @@ try {
     catch { flag("high", "coverage-history", `unparseable coverage-history line (fix it — the verdict compared against the line before it): ${l.slice(0, 80)}`); }
   }
   if (hist.length >= 1) {
-    const p = hist[hist.length - 1];
+    /* COMPARE LIKE WITH LIKE (2026-12-22). A merged main data commit can land
+     * its trail line LAST while describing a universe this store no longer
+     * holds — main's pre-removal line (115,775 plans) sat after the first
+     * post-removal line (114,894), so the verdict read the approved removal of
+     * 881 older EIN-continuation listings as a -599 regression with no credit
+     * to apply (the removed acks were already gone at git HEAD). When the
+     * newest line's universe exceeds this one by exactly the removals that
+     * data/plans/continuations.json records, step back to the newest line
+     * measured on THIS universe size. Any other size change compares as before. */
+    let p = hist[hist.length - 1];
+    try {
+      const nRemoved = Object.keys(JSON.parse(readFileSync("data/plans/continuations.json", "utf8")).removed || {}).length;
+      if (nRemoved && p.plans === statTotal + nRemoved) {
+        const same = [...hist].reverse().find((h) => h.plans === statTotal);
+        if (same) { console.log(`  verdict baseline: newest trail line is the pre-removal universe (${p.plans} plans = ${statTotal} + ${nRemoved} removed); comparing against the newest line on ${statTotal} plans (${same.d}, pv ${same.pv})`); p = same; }
+      }
+    } catch { /* no map: compare against the newest line, as before */ }
     const c = { confident, match: covTot.match, vesting: covTot.vesting, lineups: covTot.lineup, entries };
     const d = (k, pv) => { const x = c[k] - pv; return `${k} ${x >= 0 ? "+" : ""}${x}`; };
     verdictNote = [d("confident", p.confident), d("match", p.match), d("vesting", p.vesting), d("lineups", p.lineups)].join(", ");
