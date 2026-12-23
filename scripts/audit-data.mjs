@@ -1297,22 +1297,45 @@ try {
      * — 597 on the first run, which tripped this gate and blocked the commit.
      * Count them against the PRE-merge status (git HEAD) and credit them back;
      * every other loss still counts. A missing map or git read credits 0. */
-    let removedConf = 0;
+    const credit = { confident: 0, match: 0, vesting: 0, lineups: 0 };
     try {
       const cont = JSON.parse(readFileSync("data/plans/continuations.json", "utf8")).removed || {};
-      const gone = new Set(Object.values(cont).map((v) => v && v.ack).filter(Boolean));
-      if (gone.size) {
+      const keys = Object.keys(cont);
+      if (keys.length) {
         const { execFileSync } = await import("node:child_process");
-        const prev = JSON.parse(execFileSync("git", ["show", "HEAD:lineups-status.json"], { encoding: "utf8", maxBuffer: 1 << 28 })).plans || {};
+        const gshow = (path) => JSON.parse(execFileSync("git", ["show", `HEAD:${path}`], { encoding: "utf8", maxBuffer: 1 << 30 }));
+        const prev = gshow("lineups-status.json").plans || {};
         const now = JSON.parse(readFileSync("lineups-status.json", "utf8")).plans || {};
-        for (const a of gone) if (prev[a] && prev[a].c && !(now[a] && now[a].c)) removedConf++;
+        const gone = new Set(keys.map((k) => cont[k] && cont[k].ack).filter(Boolean));
+        for (const a of gone) if (prev[a] && prev[a].c && !(now[a] && now[a].c)) credit.confident++;
+        /* match / vesting / lineups are PLAN counts over the universe, so a
+         * removed plan takes its answers with it. Re-count exactly what the
+         * coverage loop above counts, for the removed plans only, from the
+         * PRE-merge universe and lineup shards at git HEAD. */
+        const pa = gshow("plans-all.json"); const fi = Object.fromEntries(pa.fields.map((f, i) => [f, i]));
+        const shardOf = (ack) => { let h = 0; for (const ch of ack) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return String(h % 64).padStart(2, "0"); };
+        const shards = new Map();
+        const keySet = new Set(keys);
+        for (const r of pa.plans) {
+          const k = `${r[fi.ein]}|${r[fi.pn]}`; if (!keySet.has(k) || r[fi.sf]) continue;
+          const ack = r[fi.ack]; if (!ack) continue;
+          const sh = shardOf(ack); if (!shards.has(sh)) { try { shards.set(sh, gshow(`data/lineups/${sh}.json`)); } catch { shards.set(sh, {}); } }
+          const e = shards.get(sh)[ack]; const f = e && e.features;
+          if (e && e.confident && e.funds && e.funds.length) credit.lineups++;
+          if (!f) continue;
+          const zeroEmp = (r[fi.contribEmployer] || 0) === 0;
+          if (!zeroEmp && f.match) credit.match++;
+          if (f.vesting) credit.vesting++;
+        }
       }
     } catch (e) { console.log(`  (continuation credit not computed: ${String(e.message).slice(0, 80)})`); }
-    if (removedConf) console.log(`  confident delta credits ${removedConf} entries purged because their plan was REMOVED as the older listing of an EIN continuation (data/plans/continuations.json)`);
+    if (credit.confident || credit.match || credit.vesting || credit.lineups)
+      console.log(`  verdict credits APPROVED EIN-continuation removals (data/plans/continuations.json): confident ${credit.confident}, match ${credit.match}, vesting ${credit.vesting}, lineups ${credit.lineups}`);
+    const removedConf = credit.confident;
     const regress = [];
     if (c.confident - p.confident + removedConf < -200) regress.push(`confident ${c.confident - p.confident} (${removedConf} of it approved continuation removals)`);
-    if (c.match - p.match < -150) regress.push(`match ${c.match - p.match}`);
-    if (c.vesting - p.vesting < -150) regress.push(`vesting ${c.vesting - p.vesting}`);
+    if (c.match - p.match + credit.match < -150) regress.push(`match ${c.match - p.match} (${credit.match} of it approved removals)`);
+    if (c.vesting - p.vesting + credit.vesting < -150) regress.push(`vesting ${c.vesting - p.vesting} (${credit.vesting} of it approved removals)`);
     if (regress.length)
       flag("high", "reparse-regression", `coverage regressed vs previous run (${regress.join(", ")}) — justify with sampled losses or roll back before mirroring`);
     console.log(`\n== REPARSE VERDICT vs previous run: ${verdictNote}${regress.length ? "  ⚠ REGRESSED" : "  — improved or held"}`);
