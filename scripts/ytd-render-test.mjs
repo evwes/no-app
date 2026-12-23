@@ -129,7 +129,13 @@ try {
       return {
         head: [...t.querySelectorAll(":scope > thead > tr > th")].map((e) => e.textContent.trim()),
         rows: [...t.querySelectorAll(":scope > tbody > tr")].map((tr) =>
-          [...tr.querySelectorAll("td")].map((td) => td.innerText.replace(/\\s+/g, " ").trim())),
+          /* the receipt link ("src", owner directive 2026-12-23) is not part
+           * of the figure, so it is dropped before the format is judged and
+           * counted separately below */
+          [...tr.querySelectorAll("td")].map((td) => { const c = td.cloneNode(true);
+            c.querySelectorAll(".src-link").forEach((a) => a.remove());
+            return (c.innerText || c.textContent).replace(/\\s+/g, " ").trim(); })),
+        srcLinks: [...t.querySelectorAll(".src-link")].filter((a) => /^https:\\/\\//.test(a.href)).length,
         starred: [...t.querySelectorAll(":scope > tbody > tr")].filter((tr) =>
           /\\*/.test((tr.querySelector("td") || {}).innerText || "")).length,
         /* A STARRED ROW MAY NOW PRINT A RETURN, BUT ONLY ITS OWN.
@@ -195,6 +201,8 @@ try {
     const malformed = filled.filter((r) => !/^[+−]\d+\.\d\d%(\s*SEC thru \d{1,2} [A-Z][a-z]{2} \d{4})?$/.test(r[i]));
     if (malformed.length) fail(`${s.label}: ${malformed.length} return cell(s) are not a signed 2dp percentage, e.g. "${malformed[0][i]}"`);
     else if (filled.length) ok(`${s.label}: every figure is a signed 2dp percentage (e.g. ${filled[0][i]})`);
+    if (filled.length && !(got.srcLinks > 0)) fail(`${s.label}: ${filled.length} sourced return(s) but no source link on the table`);
+    else if (filled.length) ok(`${s.label}: ${got.srcLinks} source link(s) on the table`);
 
     if (got.starred < s.starred) fail(`${s.label}: only ${got.starred} starred rows, expected at least ${s.starred} — the comparable rule is untested here`);
     else if (s.starred) ok(`${s.label}: ${got.starred} starred (comparable) rows present, so the rule below is actually exercised`);

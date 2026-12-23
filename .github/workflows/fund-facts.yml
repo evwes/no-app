@@ -233,7 +233,7 @@ jobs:
         run: |
           git config user.name "wampo-data-bot"
           git config user.email "noreply@anthropic.com"
-          git add data/fund-facts.json data/fund-facts-withheld.json data/fund-worklist.json fund-facts.js index.html
+          git add data/fund-facts.json data/fund-facts-withheld.json data/fund-worklist.json fund-facts.js fund-sources.json index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -qm "Update fund facts and the sourcing worklist [skip ci]"
           for i in 1 2 3 4; do

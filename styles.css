@@ -421,6 +421,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 20px 48px; }
 
 .sample-note { margin: 14px 0 4px; font-size: 13px; color: var(--warn); }
 .report-problem { margin: 6px 0 4px; font-size: 13px; }
+.src-link { margin-left: 4px; font-size: 10px; color: var(--muted, #6b7280); text-decoration: underline dotted; }
 
 /* CTA + footer */
 .cta-card {

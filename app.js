@@ -3606,6 +3606,39 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     render();
   }
 
+  /* THE CLICKABLE RECEIPT (owner directive 2026-12-23). Every SOURCED fee and
+   * YTD links to the page it was read from, so a reader can check the figure
+   * against its source. fund-sources.json is written by
+   * gen-fund-facts-asset.mjs from data/fund-facts.json for exactly the keys
+   * fund-facts.js publishes, and fetched ONCE when a report opens (it is not
+   * in the boot payload). An estimate ("est.") has no source page and gets no
+   * link — a link there would vouch for a guess. Before the file arrives, or
+   * if it is missing, the cell simply has no link. */
+  let fundSources = null, fundSourcesLoading = false;
+  async function ensureFundSources() {
+    if (fundSources || fundSourcesLoading) return;
+    fundSourcesLoading = true;
+    try {
+      const r = await fetch("fund-sources.json", { cache: "no-cache" });
+      fundSources = r.ok ? await r.json() : { p: [], t: {}, v: {} };
+    } catch { fundSources = { p: [], t: {}, v: {} }; }
+    render();
+  }
+  function srcUrl(code) {
+    if (!code || !fundSources) return null;
+    const i = code.indexOf("|"); const pre = fundSources.p[+code.slice(0, i)];
+    return pre == null ? null : pre + code.slice(i + 1);
+  }
+  function srcLink(kind, key, which) {
+    if (!kind || !key || !fundSources) return "";
+    const e = (kind === "t" ? fundSources.t : fundSources.v)[key];
+    if (!e) return "";
+    const u = srcUrl(which === 1 ? (e[1] || e[0]) : (e[0] || e[1]));
+    if (!u || !/^https:\/\//.test(u)) return "";
+    let host = ""; try { host = new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; }
+    return `<a class="src-link" href="${esc(u)}" target="_blank" rel="noopener" title="${which === 1 ? "Return" : "Expense ratio"} read from ${esc(host)} — open the source page">src</a>`;
+  }
+
   /* The plan's own Schedule D lines (data/schd, keyed by the filing's ack),
    * for a plan whose schedule of assets gave no fund list (2026-12-15). Built
    * like ensureFees: a missing shard leaves the section hidden. */
@@ -3802,6 +3835,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
   /* RKCHANGE-SHOWN END */
   async function ensureLineup(plan) {
     ensureFees(plan); // independent on-demand fetch; self-guarded, re-renders on arrival
+    ensureFundSources(); // one file for every report; self-guarded, re-renders on arrival
     ensureSchd(plan); // the plan's own Schedule D, read only where no fund list exists
     if (!plan || (!plan.lineupKey && !plan.trustKey && !plan.featKey) || plan.filedLineup ||
         plan.lineupLoading || plan.lineupTried || !state.shardCount) return;
@@ -5232,6 +5266,8 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
        * and prints the successor's OWN sourced figures under "merged into",
        * so the reader sees which class each number belongs to. */
       let mergedInto = null, liquidated = false;
+      /* which fund-sources.json entry holds the receipt for the sourced cells */
+      let srcKind = null, srcKey = null;
       /* set below where the symbol's own sourced class disagrees with the
        * class the filing states; read by the estimate gate after the chain. */
       let symbolClassConflict = false;
@@ -5243,6 +5279,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
         const classConflict = !!(sf && sf.cls && filedCls && filedCls !== sf.cls);
         if (classConflict) symbolClassConflict = true;
         if (!classConflict) {
+          if (sf && (sf.er != null || sf.ytd != null)) { srcKind = "t"; srcKey = mergedInto || String(tk).toUpperCase(); }
           if (sf && sf.er != null) erSourced = sf;
           if (sf && sf.ytd != null && sf.ytdAsOf) ytdSourced = sf;
           if (sf && (sf.r1y != null || sf.r3y != null || sf.r5y != null || sf.r10y != null)) retSourced = sf;
@@ -5316,7 +5353,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
           if (!retSourced && (vf.r1y != null || vf.r3y != null || vf.r5y != null || vf.r10y != null)) {
             retSourced = vf; retVehicleCls = vf.cls || null;
           }
-          if (erSourced === vf || ytdSourced === vf) vehicleAny = true;
+          if (erSourced === vf || ytdSourced === vf) { vehicleAny = true; srcKind = "v"; srcKey = vkey; }
         }
       }
       /* AND WHERE THE FILING NAMES THE TRUST BUT NOT THE UNIT CLASS, A BAND.
@@ -5514,7 +5551,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
           : estWithheld ? `<span class="er-withheld" title="${symbolClassConflict
               ? "The filing states a different share class than the symbol shown, so we cannot say which class's fee applies. We show no estimate rather than another class's price."
               : "We could not tie this filed name to one registered share class, so a fee estimated from the name could be another fund's or another class's price. We show no estimate; your plan's 404(a)(5) fee disclosure states the real figure."}">—</span><div class="ret-asof">identity not confirmed</div>`
-          : "—"}${erSourced ? `<span class="er-sourced" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own published expense ratio, as of ${esc(erSourced.erAsOf)} — the class this filing names${vehicleSchd ? ` (on its Schedule D, as ${esc(f.sdn || "")}, at this row's exact dollar value)` : ""}, not the comparable fund marked *` : (erSourced.erSec ? `Net expense ratio from the fund's prospectus filed with the SEC, effective ${esc(erSourced.erAsOf)} — not an estimate. Select the ticker for the fund's SEC filings.` : `Sourced figure, as of ${esc(erSourced.erAsOf)} — not an estimate`)}">✓</span>` : ""}</td>
+          : "—"}${erSourced ? `<span class="er-sourced" title="${vehicleCls ? `The ${esc(vehicleCls)} unit class's own published expense ratio, as of ${esc(erSourced.erAsOf)} — the class this filing names${vehicleSchd ? ` (on its Schedule D, as ${esc(f.sdn || "")}, at this row's exact dollar value)` : ""}, not the comparable fund marked *` : (erSourced.erSec ? `Net expense ratio from the fund's prospectus filed with the SEC, effective ${esc(erSourced.erAsOf)} — not an estimate. Select the ticker for the fund's SEC filings.` : `Sourced figure, as of ${esc(erSourced.erAsOf)} — not an estimate`)}">✓</span>${srcLink(srcKind, srcKey, 0)}` : ""}</td>
         <!-- THE SIGN CARRIES THE MEANING, the colour only reinforces it: a
              reader who cannot distinguish the two colours still reads +12.73%
              and −2.85%, which is why the sign is printed explicitly rather
@@ -5528,6 +5565,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
             ? `Calendar year-to-date total return through ${esc(isoDay(ytdSourced.ytdAsOf))}, compounded from the monthly total returns this share class reports to the SEC on Form N-PORT. The SEC publishes each quarter's report about 60 days after it ends, so this runs through an earlier month-end than today. Select the ticker for the fund's SEC filings.`
             : `Year-to-date total return as of ${esc(isoDay(ytdSourced.ytdAsOf))}, read from the fund's own published figure`)}">`
             + (ytdSourced.ytd < 0 ? "−" : "+") + Math.abs(ytdSourced.ytd).toFixed(2) + "%</span>"
+            + srcLink(srcKind, srcKey, 1)
             /* the SEC figure is months old by construction, so its date is
              * PRINTED, not left to a tooltip (owner: state when it was updated) */
             + (ytdSourced.ytdSec ? `<div class="ret-asof">SEC thru ${esc(isoDay(ytdSourced.ytdAsOf))}</div>` : "")

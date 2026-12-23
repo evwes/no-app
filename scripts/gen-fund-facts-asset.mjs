@@ -411,7 +411,40 @@ ${fbody}
 };
 `;
 
+/* THE RECEIPT A READER CAN CLICK (owner directive 2026-12-23): each sourced
+ * fee and YTD links to the page it was read from. Written to a SEPARATE file
+ * fetched only when a plan report opens, so the boot asset does not grow; it
+ * carries exactly the keys this generator published above (so no link can
+ * point at a figure the page refused) and the URL stored for that figure.
+ * URLs are prefix-coded ("<n>|rest", n into `p`), decoded by app.js. A YTD
+ * from the same page as the fee is stored as 0. */
+const PREFIX = [
+  "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=",
+  "https://fundresearch.fidelity.com/mutual-funds/summary/",
+  "https://www.sec.gov/Archives/edgar/data/",
+  "https://investor.vanguard.com/vmf/api/",
+  "https://",
+];
+const enc = (u) => {
+  u = String(u || ""); if (!/^https:\/\//.test(u)) return null;
+  const i = PREFIX.findIndex((p) => u.startsWith(p));
+  return `${i}|${u.slice(PREFIX[i].length)}`;
+};
+const srcPair = (f, e) => {
+  const a = e.er != null ? enc(f.erSource) : null, b = e.ytd != null ? enc(f.ytdSource) : null;
+  if (!a && !b) return null;
+  return [a || 0, b && b !== a ? b : 0];
+};
+const st = {}, sv = {};
+for (const k of keys) { const f = funds[k] || funds[Object.keys(funds).find((x) => x.toUpperCase() === k)] || {}; const p = srcPair(f, out[k]); if (p) st[k] = p; }
+for (const k of vkeys) { const p = srcPair(vehicles[k] || {}, vout[k]); if (p) sv[k] = p; }
+const SOURCES_OUT = OUT === path.join(ROOT, "fund-facts.js") ? path.join(ROOT, "fund-sources.json") : OUT + ".sources.json";
+const sourcesText = JSON.stringify({ p: PREFIX, t: st, v: sv }) + "\n";
+
 if (CHECK) {
+  if (!existsSync(SOURCES_OUT) || readFileSync(SOURCES_OUT, "utf8") !== sourcesText) {
+    console.error("fund-sources.json is MISSING or STALE — run: node scripts/gen-fund-facts-asset.mjs"); process.exit(1);
+  }
   if (!existsSync(OUT)) { console.error("fund-facts.js is MISSING — run the generator"); process.exit(1); }
   const have = readFileSync(OUT, "utf8");
   if (have !== text) {
@@ -424,6 +457,8 @@ if (CHECK) {
 }
 
 writeFileSync(OUT, text);
+writeFileSync(SOURCES_OUT, sourcesText);
+console.log(`wrote ${path.relative(ROOT, SOURCES_OUT)}: ${Object.keys(st).length} tickers, ${Object.keys(sv).length} vehicles with a source link, ${sourcesText.length} bytes`);
 console.log(`wrote ${path.relative(ROOT, OUT) || OUT}: ${keys.length} funds, ${vkeys.length} vehicles, ${text.length} bytes`);
 {
   const nTrail = keys.filter((k) => out[k].r1y != null || out[k].r3y != null || out[k].r5y != null || out[k].r10y != null).length;

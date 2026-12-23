@@ -34,8 +34,12 @@ official Form 5500 instructions in `docs/form5500-instructions-2025.txt`
   `/fund-facts <tickers|names|ack|refresh>`), validated by
   `scripts/fund-facts-check.mjs` (refuses undated, unsourced, future-dated
   or implausible figures). `fund-er.js` stays the pattern-level "est." ER
-  table (the `funds-and-tickers` agent's). Not yet wired into the report;
-  when it is, every return renders with "as of <date>".
+  table (the `funds-and-tickers` agent's). Wired into the report:
+  every return renders with "as of <date>", and every SOURCED fee and YTD
+  carries a "src" link to the page it was read from (`fund-sources.json`,
+  written by gen-fund-facts-asset.mjs for exactly the published keys, fetched
+  once per report, never at boot; owner directive 2026-12-23). An "est."
+  figure has no source page and gets no link.
 - **Data pipeline** (`.github/workflows/build-data.yml`): 3-stage matrix —
   `prep` (FIRST runs scripts/parser-gate.mjs: ten live specimens, fails the
   run before the matrix if any regresses — update expectations in the same
