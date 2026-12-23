@@ -2209,6 +2209,39 @@ const INSTITUTION_SUFFIX = /\b(?:trust (?:company|co)|bank|advisors?|asset manag
  * than a retyped copy of it — the failure mode this project has hit twice
  * (a hand-rolled generic-name list, a hand-rolled fund-shape test), and the
  * reason `isLoanNoteName` was exported at v131. */
+/* v220: a name that OPENS with a vehicle or share-class word is the tail of a
+ * wrapped name whose head was lost (`Non-Lendable Fund H`, `Fund,
+ * Institutional Class`). A SCREEN for audit-data's merged-name count; making
+ * the region dedup refuse to sum such rows was measured and HELD (see the
+ * dedup). */
+/* `Institutional 500 Index Trust` and `Institutional Index Fund` are
+ * Vanguard's own registered names with the house in column (b), so a leading
+ * `Institutional` / `Index` is NOT a fragment unless the rest is only a share
+ * class (`Index Fund, Institutional Class`). */
+// `Shares of registered investment companies` is a STATEMENT caption, not a
+// fragment — splitting its two year-columns made Marriott Vacations' Statement
+// of Net Assets out-score its 30-fund 4i (parser-gate caught it)
+const FRAG_ROW_HEAD = /^(?:non[- ]?lendable|lendable|fund|funds|fd|shares?|class|cl|units?|r[1-6]|k\d?)\b(?!\s+(?:of|in|held|and)\b)/i;
+const FRAG_ROW_CLASS_WORD = /^(?:index|institutional|instl|inst|investor|admiral|fund|funds|class|shares?|[a-z]|\d{1,2})$/i;
+export const FRAG_ROW_NAME = { test: (n) => FRAG_ROW_HEAD.test(String(n)) ||
+  (/\b(?:class|shares?)\b/i.test(String(n)) &&
+    String(n).split(/[\s,.\-]+/).filter(Boolean).every((w) => FRAG_ROW_CLASS_WORD.test(w))) };
+/* v220: the shapes of a published row that NAMES NO SINGLE FUND because
+ * several were merged onto it, or because a non-holding line was read as one —
+ * the classes the SEC 11-K cross-check found (docs/accuracy-log.md 2026-12-23).
+ * Returns the shape or null. Consumed by audit-data's per-refresh count; it is
+ * a SCREEN over published names, deliberately not a parser guard. */
+export function mergedNameShape(name) {
+  const n = String(name || "").replace(/\s+/g, " ").trim();
+  if (!n) return null;
+  if (FRAG_ROW_NAME.test(n) && n.split(" ").length <= 6) return "fragment";
+  // a target-date FAMILY named with no vintage and no income/balanced class
+  if (/^(?:the\s+)?(?:vanguard\s+target\s+retirement|(?:blackrock\s+)?lifepath(?:\s+index)?|fidelity\s+freedom(?:\s+index)?|t\.?\s*rowe\s+price\s+retirement|american\s+funds\s+target\s+date|state\s+street\s+target\s+retirement)(?:\s+(?:trusts?|funds?|series|portfolios?))?$/i.test(n)) return "family-stem";
+  // the auditor's letterhead (firm name) read as a holding
+  if (/^(?:ernst\s*&\s*young|kpmg|deloitte(?:\s*&\s*touche)?|pricewaterhousecoopers|grant\s+thornton|bdo\s+usa|crowe|plante\s*(?:&\s*)?moran|cliftonlarsonallen|moss\s+adams|rsm\s+us|baker\s+tilly|marcum|forvis|wipfli|eide\s+bailly|cherry\s+bekaert|cbiz|mazars|blue\s*&\s*co)\b.*\bllp\b\.?$/i.test(n)) return "auditor";
+  if (isHouseName(n)) return "house";
+  return null;
+}
 export function isHouseName(nc) {
   const s = String(nc || "").trim().replace(/\s+/g, " ").replace(/^[*^†‡(#]+\s*|\s*[*^†‡)#]+$/g, "");
   if (!s) return true;                 // no identity at all — the description is all there is
@@ -3221,6 +3254,23 @@ export function parseRows(section, opts = {}) {
    * as a holding. Set only when the caption ENDS mid-phrase, which is what
    * makes the next line its continuation and not a row of its own. */
   let stmtWrap = false;
+  /* v220: A NAME THAT WRAPS DOWNWARD, BELOW ITS OWN VALUE LINE, AND IS ENDED BY
+   * A BLANK. ConocoPhillips (730400345|022, 60,000+ ppl) files
+   *     1,644,623   Vanguard Target Retirement   ** $   136,060
+   *                 2020 Trust
+   *     (blank)
+   * twelve times. The buffer model reads a line ABOVE its value line as the
+   * head of a wrap; this one sits BELOW, the blank clears it, and the twelve
+   * vintages kept only `Vanguard Target Retirement` — and SUMMED into one
+   * $2,157,874,000 holding (27% of the plan; the 11-K tags each trust). The
+   * tail is not reunited with the name (that would rewrite every wrapped name
+   * in the corpus); it is recorded as the row's `_dd`, the v160 key that says
+   * "the filing distinguished these", so rows with DIFFERENT tails can no
+   * longer sum, and the post-pass names a collision by its own tail.
+   * Narrow by construction: every non-blank line since the row must be in the
+   * buffer (nothing else intervened), each a single cell no further left than
+   * the row itself, and a v132 orphan that the NEXT row consumes is taken back. */
+  let tailRow = null, tailLead = -1, sinceRow = 0, gapOwner = null;
   /* v130: a buffered line remembers WHERE its cells sit, because that is what
    * says whether a wrap belongs to the identity column or the description
    * column. `col` is the line's first character, `dcol` its description cell. */
@@ -3302,17 +3352,36 @@ export function parseRows(section, opts = {}) {
      * each vintage is published as "Vanguard" — which then MERGE into one
      * holding at 95% of the plan (Bell Nursery, 1,991 participants). */
     if (!t) {
+      if (nameBuf.length) gapOwner = null;
+      if (tailRow && nameBuf.length && nameBuf.length === sinceRow && !tailRow._dd &&
+          nameBuf.every((b) => !b.wide && !/\s{3,}/.test(b.t) && b.col >= tailLead - 3 && b.t.length <= 50 &&
+            /[a-z]{2}/i.test(b.t) && !/^(?:sub|grand )?totals?\b/i.test(b.t.trim()) && !SKIP_ROW.test(b.t.trim()) &&
+            !DATE_LINE.test(b.t.trim()))) {
+        tailRow._dd = nameBuf.map((b) => b.t.trim()).join(" ").slice(0, 60);
+        gapOwner = tailRow;
+      }
+      tailRow = null; sinceRow = 0;
       if (nameBuf.length) { const lb = nameBuf[nameBuf.length - 1]; if (!lb.wide) gapBuf = lb; }
       nameBuf = []; continue;
     }
+    sinceRow++;
     /* every NON-blank line consumes the carried-over orphan, so it can only
      * ever reach the next value row and only when nothing else intervened */
     const gapIn = gapBuf; gapBuf = null;
+    const gapOwnerIn = gapOwner; gapOwner = null;
     // an auditor's letterhead is not a holding: "Tel: 813 273-8300" parsed
     // as an $8.3M fund on MetLife's fallback filing (the phone's last four
     // digits read as a thousands-scaled value). The separator is required —
     // "TELUS Corp" and "Tel Aviv Stock Exchange" are real issuers (v110).
     if (/^(?:tel|fax|telephone)\s*[:.]/i.test(t)) { nameBuf = []; continue; }
+    /* v220: ...and the letterhead's OTHER column. S&P Global (131026995|002)
+     * prints the auditor's block two-up — `Ernst & Young LLP    Tel: +1 212
+     * 773 3000` / `One Manhattan West   Fax: +1 212 773 6350` — inside a
+     * `(In thousands)` region, so the phone's last four digits became
+     * $3,000,000 "Ernst & Young LLP" and $6,350,000 "One Manhattan West",
+     * published as holdings. A phone number after a column gap is never a
+     * value. */
+    if (/\s{2,}(?:tel|fax|telephone|phone)\s*[:.]\s*[+(]?\s*\d[\d\s().-]{6,}$/i.test(t)) { nameBuf = []; continue; }
     // "Current Value | Shares Par" layouts put the share count LAST — strip
     // the shares column and the currency code so the dollar value is trailing
     if (opts.sharesLast) {
@@ -3973,6 +4042,7 @@ export function parseRows(section, opts = {}) {
           !DATE_LINE.test(gapIn.t.trim())) {
         descPre = gapIn.t;
         descCol = gapIn.t;
+        if (gapOwnerIn && gapOwnerIn._dd) delete gapOwnerIn._dd; // it was the NEXT row's head
       }
     }
     /* what the identity column alone says, which is what decides WHICH column
@@ -4298,6 +4368,32 @@ export function parseRows(section, opts = {}) {
           // let junk statement regions outscore real 4i tables — surface
           // the cut so the residue filter drops the row as it did pre-v32.
           if (cut.split(/\s+/).length >= 2) {
+            /* v220: A HOUSE, A TYPE AND THEN A DASH IS NOT A HOUSE NAME.
+             * BellRing Brands (873296749|001) files its collective trusts
+             * with one space between the columns:
+             *   * The Vanguard Group Collective Trust - Vanguard Target Retirement 2030 Trust I  ** 4,713,608
+             * so the whole line is one identity cell, this cut kept the text
+             * BEFORE the type phrase, and thirteen vintages were published
+             * as `The Vanguard Group` and SUMMED: $32,809,619, 54% of the
+             * plan, equal to the filing's own "Total Investment in Units in
+             * Collective Trusts". When a dash follows the type phrase, the
+             * text after it is the product and the text before it is the
+             * issuer — the same reading the multi-space render of the SAME
+             * schedule gets (`Mutual Fund - Vanguard Explorer Fund …`). */
+            const rest = base.slice(m.index + m[0].length).match(/^\s*[-–—:]\s*(\S.*)$/);
+            if (rest && cut.replace(/[^a-z]/gi, "").length >= 3 && isHouseName(cut) &&
+                rest[1].replace(/[^a-z]/gi, "").length >= 6 && !typeOnly(rest[1].trim()) &&
+                /\b(?:fund|trust|index|portfolio|class|retirement|\d{4})\b/i.test(rest[1])) {
+              name = rest[1].trim();
+              if (!iss) iss = cut;
+              break;
+            }
+            /* HELD, measured 2026-12-23: recording what this cut throws away as
+             * `_dd` un-merges 32 corpus menus (`Fidelity Government` = the
+             * Money Market Fund + its K6 class; U.S. Holdings' ten `VANGUARD
+             * TARGET` vintages) but flips Hillsdale College's 118-row menu to
+             * a fair-value-note region on a 0.1497 vs 0.1480 score tie. Not
+             * shipped until the region contest stops being that fragile. */
             if (cut.replace(/[^a-z]/gi, "").length >= 3) { name = cut; break; }
             if (/[$|]|\d,\d{3}/.test(cut)) { name = cut; break; }
           }
@@ -5086,6 +5182,7 @@ export function parseRows(section, opts = {}) {
       } else { nameBuf = []; continue; }
     }
     rows.push({ name: name.slice(0, 90), type: rowType, value, sec: curSection, ...(rejDesc && rejDesc !== name ? { _dd: rejDesc.slice(0, 60) } : {}), ...(type ? { ownType: 1 } : {}), ...(issCell ? { iss: issCell.slice(0, 60), ...(issTail ? { _it: 1 } : {}) } : curIss ? { iss: curIss.slice(0, 60) } : {}), ...(leadStripped ? { _sl: 1 } : {}), ...(altName ? { _alt: 1 } : {}) });
+    tailRow = rows[rows.length - 1]; tailLead = lead; sinceRow = 0;
   }
 
   // ARITHMETIC subtotal removal (owner directive after Sempra: takeaways
@@ -5313,6 +5410,86 @@ export function parseRows(section, opts = {}) {
     !/\d+(?:\.\d+)?\s*%|\bdue\b|\bmaturing\b|\b(?:inc|corp|corporation|co|company|plc|ltd|llc|n\.a)\.?\s*$/i.test(s);
   const keyOf = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const splitBase = new Set();
+  /* v220: THE PROOF IS A PROPERTY OF THE GROUP, NOT OF ITS FIRST ROW. v216
+   * compares each row only with the row already STORED under the name, so a
+   * group whose first member carries no identity is never split: FirstEnergy
+   * (341843785|002) wraps `BLACKROCK LIFEPATH INDEX RETIREMENT` / `FUND W`,
+   * the head reads as an ALL-CAPS section header, that row's identity is the
+   * fragment `FUND W` and no `iss` — and every vintage behind it then SUMMED
+   * into `Blend of stocks, fixed income` $1,045,476,226 (25% of the plan),
+   * with `International stocks` $301,004,965 = ACWI ex US + EuroPacific +
+   * Dodge & Cox International X the same way. So the proof is taken over the
+   * whole group first: two different PRODUCT identities at different values
+   * under one name, and every row of that name is named by its own identity
+   * (rows with none keep the shared name, alone rather than summed into a
+   * holding that does not exist). */
+  {
+    /* a product identity is the proof; once there is one, a second
+     * identity need only be name-shaped (`BLACKROCK ACWI EX US - L` carries no
+     * fund word) — but only under a shared name that is NOT itself a fund
+     * name: the same Invesco fund through four insurance carriers (v130) is
+     * one holding, and its shared name says so. */
+    /* SECURITY-shaped identities never take part: a managed account itemizes
+     * `Amphenol Corporation Class A` and `Heico Corporation Class A` under
+     * `Common and Preferred Stock` (Amgen), H-E-B its private funds under
+     * `NON-PUBLICLY TRADED LPs`, a stable-value fund its wrap contracts under
+     * `2.79% Various` (Travelers) — and those roll-ups are deliberate (v74).
+     * So the proof needs a FUND-vehicle word and no company or partnership
+     * suffix, and the shared name may not be a rate or a contract line. */
+    const NOT_ACCT = /\b(?:brokerage|self[- ]directed|managed|participants?|accounts?|loans?)\b/i;
+    const CO_WORD = /\b(?:corporation|corp|inc|incorporated|company|co|plc|ltd|llc|lp|l\.p|holdings?|bancorp|group|partners|sa|ag|nv)\b\.?/i;
+    const FUND_WORD = /\b(?:funds?|fd|trust|index|idx|portfolio|lifepath|freedom|lifecycle|target|retirement|admiral|r[1-6])\b/i;
+    const byKey = new Map(), prodKey = new Set(), allIds = new Map(), coIds = new Map();
+    /* every identity under a name, filtered or not: a brokerage listing whose
+     * one ETF carries a fund word (Conduent's `Corporate stock - common`
+     * beside `BOEING CO/THE`) is a securities listing, so COMPANY-shaped
+     * identities must be under half of all of them */
+    for (const r of leaves) if (r.value && r.iss) {
+      const kb0 = keyOf(r.name);
+      if (!allIds.has(kb0)) allIds.set(kb0, new Set());
+      allIds.get(kb0).add(keyOf(r.iss));
+      if (CO_WORD.test(r.iss)) { if (!coIds.has(kb0)) coIds.set(kb0, new Set()); coIds.get(kb0).add(keyOf(r.iss)); }
+    }
+    for (const r of leaves) {
+      if (!r.value || !r.iss || !looseIss(r.iss) || NOT_ACCT.test(r.iss) || CO_WORD.test(r.iss)) continue;
+      if (/%|\bvarious\b|\bcontracts?\b|\blps?\b|partnerships?|securities|\bbonds?\b|\bnotes?\b|mortgage|asset[- ]backed|debentures?|obligations?|treasur|\bcash\b|equivalents|\bcredit\b|government|sovereign|agency|securitized/i.test(r.name)) continue;
+      // a CUSIP / pool / series code is a security, never a fund identity
+      if (/\b(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]{5,}\b|\b(?:ser|cl|pool|remic)\b/i.test(r.iss)) continue;
+      const kb = keyOf(r.name);
+      if (keyOf(r.iss) === kb) continue;
+      if (productIss(r.iss) && FUND_WORD.test(r.iss)) prodKey.add(kb);
+      else if (productIss(r.name) || /\bcash\b|money market|short[- ]term|receivabl|reclaim|accru/i.test(r.name)) continue;
+      if (!byKey.has(kb)) byKey.set(kb, new Map());
+      const m = byKey.get(kb), ki = keyOf(r.iss);
+      if (!m.has(ki)) m.set(ki, new Set());
+      m.get(ki).add(r.value);
+    }
+    /* ...but never for a group that is the schedule's SECOND RENDER. Goldmark
+     * prints its menu twice, once named and once as `Mutual fund, income
+     * reinvested | <fund>`; renamed by its identities the copy no longer
+     * shares a key with the first render (`Vanguard 500 Index Admiral` vs
+     * `… Adm`) and the menu double-counts, 1.007 -> 1.346. Triangle Chemical
+     * (pinned) is the same shape. When most of a group's values also stand
+     * elsewhere in the region under another name, it is a copy, and v216's
+     * pairwise rule keeps the decision it always made. */
+    const elsewhere = new Map();
+    for (const r of leaves) if (r.value >= 1000) {
+      const k0 = keyOf(r.name);
+      if (!elsewhere.has(r.value)) elsewhere.set(r.value, new Set());
+      elsewhere.get(r.value).add(k0);
+    }
+    for (const [kb, m] of byKey) {
+      if (m.size < 2 || !prodKey.has(kb)) continue;
+      if ((coIds.get(kb) || new Set()).size * 2 >= (allIds.get(kb) || new Set()).size) continue;
+      const gv = [...new Set([...m.values()].flatMap((x) => [...x]))].filter((v) => v >= 1000);
+      if (gv.length && gv.filter((v) => [...(elsewhere.get(v) || [])].some((k0) => k0 !== kb)).length * 2 >= gv.length) continue;
+      const sets = [...m.values()];
+      // a value shared across identities is a second RENDER, not a second fund
+      const all = new Map();
+      for (const s of sets) for (const v of s) all.set(v, (all.get(v) || 0) + 1);
+      if (sets.filter((s) => [...s].some((v) => all.get(v) === 1)).length >= 2) { splitBase.add(kb); if (TRACE_ROWS) console.error("[v220 split]", kb, [...m.keys()].slice(0, 6).join(" | ")); }
+    }
+  }
   /* v217: a VEHICLE-TYPE CAPTION with an asset class after a dash
    * ("Mutual Funds - Fixed Income", Louisiana-Pacific) names a CATEGORY, never
    * a fund, so two different identities under it are proven different funds
@@ -5380,7 +5557,7 @@ export function parseRows(section, opts = {}) {
         !e.vals.has(r.value)) { k = kDd; e = seen.get(k); }
     if (TRACE_ROWS && TRACE_MATCH && !/^\d+$/.test(TRACE_MATCH) && r.name.includes(TRACE_MATCH)) {
       const ks0 = k.replace(/\b(?:fund|funds|inc|class|cl|portfolio|shares?|the|trust|[a-z]|\d{1,2})\b/g, " ").replace(/\s+/g, " ").trim();
-      console.error(`[dedup] ${JSON.stringify(r.name.slice(0, 50))} ${r.value} exact-dup=${e && e.vals.has(r.value) ? 1 : 0} stem=${JSON.stringify(ks0)} stem-dup=${seenStem.get(ks0) && seenStem.get(ks0).has(r.value) ? 1 : 0}`);
+      console.error(`[dedup] ${JSON.stringify(r.name.slice(0, 50))} iss=${JSON.stringify(r.iss || "")} ${r.value} exact-dup=${e && e.vals.has(r.value) ? 1 : 0} stem=${JSON.stringify(ks0)} stem-dup=${seenStem.get(ks0) && seenStem.get(ks0).has(r.value) ? 1 : 0}`);
     }
     // filings usually render the schedule TWICE (once in the auditor's
     // statements, once as the form-page attachment copy) — the same name at
@@ -5433,6 +5610,14 @@ export function parseRows(section, opts = {}) {
       es.add(r.value);
     }
     totalValue += r.value;
+    /* HELD, measured 2026-12-23: never summing two FRAGMENT-named rows
+     * (`Non-Lendable Fund H`, BMO's OCR re-roll) is right for the rows and
+     * wrong for the region contest — un-summed, a trustee render whose every
+     * name is `Fund` out-scored Conger Industries' named 4i, and `Class B
+     * Common Stock` + `RR Holdco, Inc.` (Rieth-Riley) were folded into a
+     * managed account. The class is COUNTED instead (audit-data
+     * `merged-name`, shape `fragment`); BMO's own fix is a forced re-OCR,
+     * which reads the wrap heads and parses 34 rows at 0.979. */
     if (e) {
       e.row.value += r.value; e.vals.add(r.value);
       /* v130: A MERGED ROW MAY NOT KEEP ONE CONTRIBUTOR'S ISSUER. Intermountain

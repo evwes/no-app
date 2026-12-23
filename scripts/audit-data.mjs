@@ -6,7 +6,7 @@
  * human noticed it on the site. This prints violations after each merge so
  * the run log surfaces them. Informational: it never fails the build. */
 import { readFileSync, writeFileSync, appendFileSync, readdirSync } from "fs";
-import { JUNK_NAME_RE, isGenericTypeName, NOT_FUND_SHAPED, PARSER_VERSION } from "./lib-4i.mjs";
+import { JUNK_NAME_RE, isGenericTypeName, NOT_FUND_SHAPED, PARSER_VERSION, mergedNameShape } from "./lib-4i.mjs";
 /* the canonical "may this quote be published under a MATCH heading?" test.
  * Imported rather than reimplemented: this rule living in two places is what
  * printed "Match formula, as filed" over 615 static pages, 269 of them over a
@@ -1129,6 +1129,51 @@ try {
     flag("high", "fair-value-note", `${fvPlans} published menus carry a fair-value NOTE label as a holding, up from the ${FV_BASELINE} measured 2026-10-19 — these rows are in no filing: ${worstFv.slice(0, 6).map((x) => x[2]).join("; ")}`);
   else if (fvPlans > 0)
     flag("warn", "fair-value-note", `${fvPlans} published menus (${fvPpl.toLocaleString()} participants) carry a fair-value note label as a holding — known open defect, docs/accuracy-log.md 2026-10-19: ${worstFv.slice(0, 3).map((x) => x[2]).join("; ")}`);
+
+  /* A ROW THAT NAMES NO SINGLE FUND — 2026-12-23, found by the SEC 11-K
+   * cross-check (docs/accuracy-log.md "SEVERAL FUNDS MERGED INTO ONE ROW").
+   * ConocoPhillips published `Vanguard Target Retirement` at $2.16B (twelve
+   * trusts), BMO `Non-Lendable Fund H` at $1.85B (nine LifePath vintages),
+   * BellRing `The Vanguard Group` at $32.8M (thirteen trusts), S&P Global its
+   * auditor `Ernst & Young LLP` at $3,000,000 (a phone number). Every dollar
+   * was present in each, so no sum-based check could move: the witness is the
+   * NAME. Shapes (`mergedNameShape` in lib-4i, shared with nothing else so the
+   * screen cannot drift from a private copy): a wrap FRAGMENT, a target-date
+   * FAMILY stem with no vintage, a bare HOUSE, the AUDITOR's firm. Counted over
+   * SERVED menus (own lineup if confident, else the linked trust's), rows at
+   * >=5% of the menu (auditor at any share). A house or fragment row is not
+   * always a merge — Fidelity's `Fidelity` can be one fund named by its family
+   * — so this is a WARN with a written baseline that must FALL, escalated on
+   * a rise. Baseline measured on the v219 store, 2026-12-23. */
+  /* this check's OWN counts on the v219 store (served menus as audit-data reads
+   * them), not a sizing script's; a DOL refresh moves them a little, so a
+   * rise is escalated only past 5% + 2 plans — a gate red on every refresh
+   * teaches its reader to ignore it */
+  const MERGED_BASELINE = { fragment: 336, house: 604, "family-stem": 93, auditor: 3 };
+  const mergedBy = {}; const mergedEx = [];
+  for (const r of d.plans) {
+    const own = g(r, "ack"), mt = g(r, "mtiaAck");
+    const pick = [own, mt].find((a) => a && entriesByAckCov[a] && entriesByAckCov[a].confident);
+    const e = pick && entriesByAckCov[pick];
+    if (!e || !Array.isArray(e.funds) || !e.funds.length) continue;
+    const ppl = g(r, "partEOY") || g(r, "participants") || 0;
+    const sum = e.funds.reduce((a, x) => a + (+x.value || 0), 0) || 1;
+    const shapes = new Set();
+    for (const f of e.funds) {
+      const sh = mergedNameShape(f.name);
+      if (!sh || (sh !== "auditor" && (+f.value || 0) / sum < 0.05)) continue;
+      if (!shapes.has(sh)) mergedEx.push([ppl, sh, `${g(r, "sponsorName")} ${ppl.toLocaleString()}p ${sh} "${String(f.name).slice(0, 34)}" ${(100 * (+f.value || 0) / sum).toFixed(0)}%`]);
+      shapes.add(sh);
+    }
+    for (const sh of shapes) { const m = mergedBy[sh] || (mergedBy[sh] = { plans: 0, ppl: 0 }); m.plans++; m.ppl += ppl; }
+  }
+  mergedEx.sort((a, b) => b[0] - a[0]);
+  console.log(`== ROW NAMES NO SINGLE FUND (merged / misnamed): ${Object.entries(mergedBy).map(([k, v]) => `${k} ${v.plans} plans / ${v.ppl.toLocaleString()} ppl (baseline ${MERGED_BASELINE[k] ?? 0})`).join("; ") || "none"}`);
+  const mergedRise = Object.entries(mergedBy).filter(([k, v]) => v.plans > Math.ceil((MERGED_BASELINE[k] ?? 0) * 1.05) + 2);
+  if (mergedRise.length)
+    flag("high", "merged-name", `published menus carrying a row that names no single fund ROSE past the 2026-12-23 baseline (${mergedRise.map(([k, v]) => `${k} ${v.plans} > ${MERGED_BASELINE[k] ?? 0}`).join(", ")}) — several funds may have merged onto one name: ${mergedEx.filter((x) => mergedRise.some(([k]) => k === x[1])).slice(0, 6).map((x) => x[2]).join("; ")}`);
+  else if (mergedEx.length)
+    flag("warn", "merged-name", `${Object.values(mergedBy).reduce((a, v) => a + v.plans, 0)} plan-shapes publish a row naming no single fund — known open class, docs/accuracy-log.md 2026-12-23: ${mergedEx.slice(0, 3).map((x) => x[2]).join("; ")}`);
 
   console.log(`\n== FABRICATED-HOLDING SHAPES: ${genericPlans} generic-named, ${dominantPlans} dominant non-fund`);
   /* THE THRESHOLD IS DELIBERATELY NOT MOVED, and v196 crosses it. Widening

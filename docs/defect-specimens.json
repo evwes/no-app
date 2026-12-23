@@ -1439,6 +1439,41 @@
    "fixed": "v220",
    "sponsor": "Lincoln National Corporation",
    "was": "(OCR) 'LNC | Common stock | 140,687,355' and 'LNL | Investment contract - at contract value | 404,468,759' named by the bare 3-letter identity and dropped by the 4-character floor; $545M missing at ratio 0.85"
+  },
+  {
+   "ack": "20260713132200NAL0000302272001",
+   "class": "name-wraps-below-value-merged",
+   "fixed": "v220",
+   "sponsor": "ConocoPhillips Company",
+   "was": "twelve Vanguard Target Retirement 20xx Trusts whose vintage wraps BELOW the value line (then a blank) published as one 'Vanguard Target Retirement' $2,157,874,000; v220 records the tail as the row's _dd so different tails never sum"
+  },
+  {
+   "ack": "20260708130721NAL0016356643002",
+   "class": "house-type-dash-fund-cut-to-house",
+   "fixed": "v220",
+   "sponsor": "BellRing Brands, Inc.",
+   "was": "'The Vanguard Group Collective Trust - Vanguard Target Retirement 20xx Trust I' in one cell; the type-phrase cut kept the house and thirteen trusts summed to 'The Vanguard Group' $32,809,619"
+  },
+  {
+   "ack": "20260728160852NAL0019747153001",
+   "class": "shared-description-head-row-without-identity",
+   "fixed": "v220",
+   "sponsor": "FirstEnergy Corp.",
+   "was": "BlackRock LifePath Index vintages summed into 'Blend of stocks, fixed income' $1,045,476,226 because the group's first row had no identity and v216's pairwise proof compared only against it"
+  },
+  {
+   "ack": "20261008143513NAL0033980419001",
+   "class": "letterhead-phone-as-holding",
+   "fixed": "v220",
+   "sponsor": "S&P Global, Inc.",
+   "was": "auditor letterhead 'Ernst & Young LLP   Tel: +1 212 773 3000' / 'One Manhattan West   Fax: +1 212 773 6350' in a thousands region published $3,000,000 and $6,350,000 holdings"
+  },
+  {
+   "ack": "20261007101649NAL0032069539001",
+   "class": "fragment-names-summed",
+   "fixed": "v220",
+   "sponsor": "BMO Financial Corp.",
+   "was": "OCR: wrap heads lost, nine LifePath Index vintages summed as 'Non-Lendable Fund H' $1,848,975,118 and five BNY Mellon index funds as 'Fund, Institutional Class' $1,002,816,273; v220 never sums two fragment-named rows at different values. OCR-dependent: pdftotext alone does not reach the schedule"
   }
  ]
 }
