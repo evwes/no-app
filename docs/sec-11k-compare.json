@@ -10,10 +10,12 @@
  "few": 7,
  "usable": 380,
  "sameYear": 367,
- "agree": 336,
- "partial": 28,
- "disagree": 3,
+ "agree": 342,
+ "partial": 23,
+ "disagree": 2,
  "otherYear": 11,
+ "scaled": 1,
+ "aggCredited": 12,
  "rescue": [
   {
    "plan": "942156203|002",
@@ -193,7 +195,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000276/axp-20260617.htm",
    "k11Total": 10283440000,
    "oursTotal": 10681598000,
-   "matchedShare": 0.831
+   "aggCredited": 1540018000,
+   "matchedShare": 0.999
   },
   {
    "plan": "133180631|001",
@@ -403,7 +406,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000026/apd-20260622.htm",
    "k11Total": 3069869000,
    "oursTotal": 3069869000,
-   "matchedShare": 0.916
+   "aggCredited": 249899000,
+   "matchedShare": 0.998
   },
   {
    "plan": "581456434|002",
@@ -821,9 +825,10 @@
    "nK": 33,
    "nOurs": 31,
    "url": "https://www.sec.gov/Archives/edgar/data/16058/000162828026040861/caci-20260604.htm",
-   "k11Total": 4293233,
+   "k11Total": 4293233000,
    "oursTotal": 4446042000,
-   "matchedShare": 0.151
+   "scaled": 1000,
+   "matchedShare": 1
   },
   {
    "plan": "210419870|008",
@@ -1411,7 +1416,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/313616/000031361626000153/dhr-20260616.htm",
    "k11Total": 6650428132,
    "oursTotal": 6960202285,
-   "matchedShare": 0.849
+   "aggCredited": 969934376,
+   "matchedShare": 1
   },
   {
    "plan": "340176110|004",
@@ -1495,7 +1501,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1688568/000168856826000040/dxc-20260521.htm",
    "k11Total": 2754446064,
    "oursTotal": 2747988738,
-   "matchedShare": 0.978
+   "aggCredited": 59648348,
+   "matchedShare": 1
   },
   {
    "plan": "270528991|001",
@@ -1523,7 +1530,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000032/duk-20260625.htm",
    "k11Total": 12425963000,
    "oursTotal": 12418283000,
-   "matchedShare": 0.996
+   "aggCredited": 48515000,
+   "matchedShare": 1
   },
   {
    "plan": "752520779|001",
@@ -2069,7 +2077,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1659166/000165916626000016/ftv-20260622.htm",
    "k11Total": 1557720584,
    "oursTotal": 1610155543,
-   "matchedShare": 0.868
+   "aggCredited": 202477406,
+   "matchedShare": 1
   },
   {
    "plan": "752018505|002",
@@ -2587,7 +2596,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000043/hrs-20260629.htm",
    "k11Total": 16752906000,
    "oursTotal": 19432048000,
-   "matchedShare": 0.922
+   "aggCredited": 1210223000,
+   "matchedShare": 1
   },
   {
    "plan": "942634797|001",
@@ -3245,7 +3255,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000050/nee-20260617.htm",
    "k11Total": 6037414909,
    "oursTotal": 6007730160,
-   "matchedShare": 0.9
+   "aggCredited": 598459635,
+   "matchedShare": 1
   },
   {
    "plan": "352108964|005",
@@ -3735,7 +3746,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000220/ppg-20260622.htm",
    "k11Total": 4126000000,
    "oursTotal": 4192250000,
-   "matchedShare": 0.942
+   "aggCredited": 227000000,
+   "matchedShare": 0.999
   },
   {
    "plan": "852484385|001",
@@ -4127,7 +4139,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/85961/000162828026045456/r-20260625.htm",
    "k11Total": 2433275247,
    "oursTotal": 2590978075,
-   "matchedShare": 0.968
+   "aggCredited": 73906777,
+   "matchedShare": 0.999
   },
   {
    "plan": "995127620|001",
@@ -4141,7 +4154,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2041385/000204138526000059/ral-20260624.htm",
    "k11Total": 745347134,
    "oursTotal": 741336867,
-   "matchedShare": 0.881
+   "aggCredited": 86319274,
+   "matchedShare": 0.998
   },
   {
    "plan": "141002430|005",
@@ -4953,7 +4967,8 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1967680/000196768026000032/vlto-20260528.htm",
    "k11Total": 1187236710,
    "oursTotal": 1289863021,
-   "matchedShare": 0.835
+   "aggCredited": 195276356,
+   "matchedShare": 1
   },
   {
    "plan": "813496944|001",
@@ -5249,5 +5264,6 @@
    "oursTotal": 36600063,
    "matchedShare": 1
   }
- ]
+ ],
+ "generated": "2026-12-23T04:06:10.119Z"
 }

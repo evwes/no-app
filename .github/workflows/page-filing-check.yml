@@ -42,11 +42,21 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=6000
         run: node scripts/page-filing-check.mjs --json --top 15
+      # The independent cross-check (contract goal independent_agreement):
+      # our published menus against the SEC 11-K's tagged schedule of assets.
+      # It reads the committed 11-K extract (refreshed weekly by
+      # sec-11k-index.yml), so it needs no SEC access, and it throws if any
+      # of its pins (CACI rescale, Danaher credit, Old Republic / Ameriprise
+      # kept as misses) stops holding.
+      - name: 11-K cross-check (independent agreement)
+        env:
+          NODE_OPTIONS: --max-old-space-size=6000
+        run: node scripts/sec-11k-compare.mjs --json
       - name: Commit the report and the history line to the dev branch
         run: |
           git config user.name "wampo-data-bot"
           git config user.email "noreply@anthropic.com"
-          git add docs/page-filing-check.json docs/page-filing-history.jsonl
+          git add docs/page-filing-check.json docs/page-filing-history.jsonl docs/sec-11k-compare.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -qm "Page-vs-filing check: daily report [skip ci]"
           for i in 1 2 3 4; do

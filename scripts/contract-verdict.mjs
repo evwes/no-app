@@ -99,6 +99,9 @@ tryM("tickers.wrongClassRows", () => {
 tryM("k11.agreeShare", () => {
   const r = JSON.parse(readFileSync(`${ROOT}/docs/sec-11k-compare.json`, "utf8"));
   if (!r.sameYear) throw new Error("sec-11k-compare.json has no same-year plans");
+  // re-run daily by page-filing-check.yml; an old file is a stopped job, not a score
+  const age = (Date.now() - Date.parse(r.generated)) / 86400000;
+  if (!(age <= 3)) throw new Error(`sec-11k-compare.json is ${isNaN(age) ? "undated" : age.toFixed(1) + " days old"}`);
   m["k11.disagree"] = r.disagree; m["k11.rescue"] = (r.rescue || []).length;
   return +(r.agree / r.sameYear).toFixed(4);
 });

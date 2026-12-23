@@ -4,6 +4,10 @@ name: Index SEC Form 11-K filings (sizing input)
 # measure which plans an 11-K could fill (fund list, match, vesting). Reads
 # the SEC with the SEC_USER_AGENT secret, as the monthly SEC job does.
 on:
+  # Weekly, so 11-Ks filed since the last read reach the cross-check (most
+  # land June-July; the daily page-filing-check job re-runs the comparison).
+  schedule:
+    - cron: "41 9 * * 2"   # Tue 04:41 Eastern (EST) / 05:41 (EDT)
   workflow_dispatch:
     inputs:
       step:

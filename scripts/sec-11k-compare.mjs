@@ -38,7 +38,8 @@ for (const p of L.plans) {
 }
 
 const res = { joined: 0, how: { einpn: 0, assets: 0 }, unjoined: 0, masterTrust: 0, notFlat: 0, few: 0, usable: 0,
-  sameYear: 0, agree: 0, partial: 0, disagree: 0, otherYear: 0, rescue: [], rows: [] };
+  sameYear: 0, agree: 0, partial: 0, disagree: 0, otherYear: 0, scaled: 0, aggCredited: 0, rescue: [], rows: [] };
+res.generated = new Date().toISOString();
 const seen = new Set();
 for (const x of S.plans) {
   let p = null;
@@ -75,7 +76,14 @@ for (const x of S.plans) {
   const ours = funds.map((f) => +f.value || 0).filter((v) => v > 0);
   const used = new Array(ours.length).fill(false);
   const near = (a, b) => Math.abs(a - b) <= Math.max(1000, b * 0.005);
-  const hv = x.holdings.map((h) => Math.abs(h.v));
+  /* AN 11-K STATED IN THOUSANDS. CACI's tags carry $4,293,233 for a plan
+   * whose Schedule H says $4,494,183,000, so every value is compared 1,000x
+   * small and our correct menu read as 15% agreement. Scaled only when the
+   * holdings total is ~1/1000 of the plan's assets AND not ~1x of them. */
+  const rA = p.assetsEOY ? x.holdingsTotal / p.assetsEOY : NaN;
+  const scale = Math.abs(rA * 1000 - 1) <= 0.15 && Math.abs(rA - 1) > 0.15 ? 1000 : 1;
+  if (scale !== 1) { res.scaled++; row.scaled = scale; row.k11Total = x.holdingsTotal * scale; }
+  const hv = x.holdings.map((h) => Math.abs(h.v) * scale);
   const hit = new Array(hv.length).fill(false);
   hv.forEach((v, i) => { const j = ours.findIndex((w, k) => !used[k] && near(w, v)); if (j >= 0) { used[j] = true; hit[i] = true; } });
   hv.forEach((v, i) => {
@@ -88,16 +96,60 @@ for (const x of S.plans) {
     for (let a = 0; a < hv.length; a++) { if (hit[a]) continue;
       for (let b = a + 1; b < hv.length; b++) if (!hit[b] && near(hv[a] + hv[b], w)) { hit[a] = hit[b] = true; used[k] = true; return; } }
   });
+  /* A MANAGED-ACCOUNT OR BROKERAGE TOTAL AGAINST ITS ITEMIZED CONTENTS.
+   * We publish such a window as one row ("Managed account holdings (559
+   * positions)", "Self-Directed Brokerage Account"); the 11-K tags every stock
+   * inside it, so AmEx / Danaher / Fortive read as disagreements with every
+   * dollar present. Credited ONLY when the unmatched 11-K holdings that are
+   * INDIVIDUAL SECURITIES (not a fund, trust, account or contract, and not the
+   * sponsor's own stock) are >= 97% of the 11-K's unmatched value AND fit
+   * inside the unmatched aggregate rows (+3%). The 11-K itemizes only PART of
+   * a window (Danaher: $970M of stocks against our $1.47B), so "sums to" is
+   * the wrong test and credited nothing; "is all securities, and fits" is
+   * what an itemized window looks like from outside. That
+   * keeps a MISLABEL a miss: Old Republic's "managed account" is its employer
+   * securities and Ameriprise's is Voya target-date trusts, and neither is
+   * credited. Counted separately, never folded silently into agree. */
+  const AGG = /^(managed account holdings|participant brokerage holdings|self[- ]directed brokerage)/i;
+  const FUNDISH = /\b(fund|funds|trust|index|portfolio|collective|separate|account|target|lifepath|stable|guaranteed|annuity|contract|insurance|employer|series)\b/i;
+  const sp = String(p.sponsorName || "").toLowerCase().replace(/^the\s+/, "").split(/[^a-z0-9&]+/).find((w) => w.length >= 3) || "\u0000";
+  const okFund = funds.filter((f) => (+f.value || 0) > 0);
+  const aggUn = okFund.reduce((a, f, k) => a + (!used[k] && AGG.test(String(f.name || "")) ? +f.value : 0), 0);
+  if (aggUn > 0) {
+    const idx = hv.map((v, i) => i).filter((i) => !hit[i] && !FUNDISH.test(x.holdings[i].d) && !x.holdings[i].d.toLowerCase().includes(sp));
+    const secSum = idx.reduce((a, i) => a + hv[i], 0);
+    const allUn = hv.reduce((a, v, i) => a + (hit[i] ? 0 : v), 0);
+    if (secSum > 0 && secSum >= 0.97 * allUn && secSum <= 1.03 * aggUn) {
+      idx.forEach((i) => { hit[i] = true; });
+      row.aggCredited = Math.round(secSum); res.aggCredited++;
+    }
+  }
   const matched = hv.reduce((acc, v, i) => acc + (hit[i] ? v : 0), 0);
-  const kept = x.holdings.reduce((a, h) => a + Math.abs(h.v), 0) || 1;
+  const kept = hv.reduce((a, v) => a + v, 0) || 1;
   row.matchedShare = +(matched / kept).toFixed(3);
   if (row.matchedShare >= 0.9) res.agree++; else if (row.matchedShare >= 0.5) res.partial++; else res.disagree++;
   res.rows.push(row);
 }
+/* PINS — the two instrument corrections must fire where they should and NOT
+ * where the miss is ours. A pin that cannot be found throws, so a renamed or
+ * re-joined plan fails loudly instead of passing as an empty check. */
+const PINS = [
+  ["541345888|002", (r) => r.scaled === 1000, "CACI's thousands-stated 11-K is rescaled"],
+  ["591995548|004", (r) => r.aggCredited > 0, "Danaher's managed-account total is credited"],
+  ["362678171|002", (r) => !r.aggCredited && r.matchedShare < 0.9, "Old Republic's EMPLOYER STOCK labelled managed account stays a miss"],
+  ["133180631|001", (r) => !r.aggCredited && r.matchedShare < 0.9, "Ameriprise's TRUSTS labelled managed account stay a miss"],
+];
+for (const [k, ok, what] of PINS) {
+  const r = res.rows.find((z) => z.plan === k);
+  if (!r) throw new Error(`pin ${k} (${what}) is not among the same-year rows`);
+  if (!ok(r)) throw new Error(`pin FAILED: ${what} — ${JSON.stringify({ k, ms: r.matchedShare, scaled: r.scaled, agg: r.aggCredited })}`);
+}
+console.log(`  pins: ${PINS.length} hold`);
 const ppl = (xs) => Math.round(xs.reduce((a, r) => a + r.ppl, 0)).toLocaleString();
 console.log(`11-K plans read: ${S.plans.length}; joined to wampo ${res.joined} (EIN+PN ${res.how.einpn}, EIN+assets ${res.how.assets}), unjoined ${res.unjoined}`);
 console.log(`  not usable as rows: master-trust interest ${res.masterTrust}, <3 holdings ${res.few}, subtotals tagged (sum not ~net assets) ${res.notFlat}`);
 console.log(`  usable ${res.usable}: same plan year as our parse ${res.sameYear} (agree >=90% of value ${res.agree}, partial ${res.partial}, disagree ${res.disagree}); different year ${res.otherYear}`);
+console.log(`  instrument: ${res.scaled} schedule(s) stated in thousands rescaled; ${res.aggCredited} managed-account/brokerage total(s) credited against itemized securities`);
 console.log(`  RESCUE candidates (we withhold or lack a menu; the 11-K has a flat schedule): ${res.rescue.length} plans / ${ppl(res.rescue)} participants`);
 for (const r of res.rescue.sort((a, b) => b.ppl - a.ppl).slice(0, SHOW)) {
   console.log(`\n  ${r.name} ${r.plan} — ${Math.round(r.ppl).toLocaleString()} ppl, ours ${r.state} (${r.nOurs} rows, ${r.ourYear}), 11-K ${r.nK} holdings ${r.k11Year}`);
