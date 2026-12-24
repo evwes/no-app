@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
@@ -4922,6 +4922,32 @@
     }
    ]
   },
+  "CMGUX": {
+   "rows": 1,
+   "readers": 153,
+   "plans": 1,
+   "sourceName": "Columbia Ultra Short Term Bond Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Ultra Short Term Bond Fund Class I3"
+    }
+   ]
+  },
+  "CCYIX": {
+   "rows": 1,
+   "readers": 152,
+   "plans": 1,
+   "sourceName": "Columbia Acorn International Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Acorn International I3"
+    }
+   ]
+  },
   "RSYEX": {
    "rows": 1,
    "readers": 147,
@@ -5192,6 +5218,19 @@
      "n": 1,
      "cls": "a",
      "name": "JP Morga n SmartReti rement Bl end 2025 Fund Cl a s s R6"
+    }
+   ]
+  },
+  "CGTYX": {
+   "rows": 1,
+   "readers": 115,
+   "plans": 1,
+   "sourceName": "Columbia Seligman Global Technology Fund Institutional 3 Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "i3",
+     "name": "Columbia Seligman Global Technology I3"
     }
    ]
   }
