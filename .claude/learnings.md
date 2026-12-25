@@ -40,6 +40,10 @@ in CLAUDE.md — point at it.
   (pages 54-164)") are not funds: 91 menus / 520K readers (eval failure
   `waste-management-401k:fundList:published-wrongly`). Owner decision pending:
   relabel vs withdraw.
+- A note LABEL (`… measured at NAV`), line 4a's `Repayments are` checkbox and a
+  `TYPE count a` description are not holdings; a lone `House | Product` row takes
+  its product. Name changes inside the pass move region SCORES (`houseShare`):
+  replay them, one flip found (Phillips). accuracy-log 2026-12-25 v222 (A-D).
 - OCR re-rolls: a forced re-parse (`ONLY_ACKS_4I`) restores degraded acks. CLAUDE.md gotchas.
 - Prior-year fallback lists are disclosed but can be two years old (Meta). Owner
   decision pending.
