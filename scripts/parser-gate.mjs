@@ -43,8 +43,11 @@ const FEATURE_SPECIMENS = [
     { vesting: "Immediate" }],
   ["Safe-harbor possessive ('the Company's safe harbor contributions')",
     "20251015123436NAL0002414595001", { vesting: "Immediate" }],
+  // v221 moved this from a bare "Graded schedule": its notes say the BANK'S
+  // SAFE HARBOR money is immediately vested and the table is for the Bank's
+  // DISCRETIONARY PROFIT SHARING contributions — both rules, each scoped (read)
   ["Bank of Utica (colon-introduced graded TABLE)", "20240826174823NAL0009941537001",
-    { vesting: "Graded schedule" }],
+    { vesting: "Immediate (Bank’s safe harbor contributions); graded schedule (Bank’s discretionary profit sharing contributions)" }],
   ["'increasing by 25% per additional year'", "20251103113117NAL0009671920001",
     { vesting: "Graded schedule" }],
   // the three that must stay silent
@@ -113,8 +116,11 @@ const FEATURE_SPECIMENS = [
    * exactly the decoy a looser rule would trip on. */
   ["v96: schedule superseded by a dated full-vesting clause",
     "20251006163156NAL0004018177001", { vesting: "Immediate" }],
+  // v221: still the genuine graded table, now SCOPED — "immediately vested in
+  // … safe harbor matching employer contributions" and the table covers "the
+  // Company matching and nonelective contributions" (read 2026-12-25)
   ["v96 control: genuine 6-year graded with an immediate safe-harbor carve-out",
-    "20251009074251NAL0006626929001", { vesting: "Graded schedule" }],
+    "20251009074251NAL0006626929001", { vesting: "Immediate (safe harbor matching employer contributions); graded schedule (Company matching and nonelective contributions)" }],
   ["v96 control: genuine graded, unrelated 'Effective January 1, 2023' catch-up clause",
     "20251003165214NAL0003875602001", { vesting: "Graded schedule" }],
   ["v96 control: XPO 'vest after two years of service'",
@@ -718,6 +724,40 @@ const FEATURE_SPECIMENS = [
     "20261008141403NAL0032682272001", { match: null, quote: null }],
   ["v213 control: Delta Air Lines — a WITHDRAWAL sentence with no rate in match position",
     "20261014140340NAL0010782050001", { match: null, quote: null }],
+  /* v221 — the four classes the 2026-12-23 integrity draw found wrong
+   * (docs/accuracy-log.md 2026-12-25). Each motivating plan is pinned, and
+   * each class carries a COUNTER-specimen for what must not move (v204
+   * shipped a fix without one and took 21 funds off a page). NW Ohio
+   * Orthopedics is read through OCR in production and cannot be a live
+   * specimen here; its sentences are pinned in scripts/vesting-scope-test.mjs. */
+  // (A) a vesting label must name the money it describes
+  ["v221: Omnicom — the MATCH table, not the prior-employer profit-sharing one",
+    "20261103112814NAL0012301008001", { vesting: "Graded schedule (employer matching contributions)" }, "Omnicom Group Inc."],
+  ["v221: Cencora — match immediate, discretionary graded: both rules, each scoped",
+    "20260625102007NAL0011046144001", { vesting: "Immediate (Company matching contributions, with exceptions stated in the filing); graded schedule (discretionary contributions)" }, "Cencora, Inc."],
+  ["v221 control: Whataburger — an already-scoped label is left alone",
+    "20260916164455NAL0004450704001", { vesting: "3-year cliff (non safe harbor matching and profit-sharing contributions)" }, "Whataburger Restaurants Llc"],
+  ["v221 control: Child Care Resource — Immediate with no second scheduled source stays Immediate",
+    "20261113095308NAL0005171281001", { vesting: "Immediate" }, "Child Care Resource & Referral, Inc."],
+  // (B) "not stated" over notes that state it
+  ["v221: Costco — a cohort-scoped 'vested and nonforfeitable', never unconditional",
+    "20260723165543NAL0014354289001", { vesting: "Immediate (participants employed on or after August 1, 2024)" }, "Costco Wholesale Corporation"],
+  ["v221 control: Cadence Bank — 'nonforfeitable' belongs to the EMPLOYEE clause",
+    "20260827100658NAL0002500483001", { vesting: null }, "Cadence Bank"],
+  ["v221: Cencora match — a typographic apostrophe hid a safe-harbor-basic formula",
+    "20260625102007NAL0011046144001", { match: "100% of the first 3% of pay + 50% of the next 2%" }, "Cencora, Inc."],
+  // (C) a second tier spelled "on the next"
+  ["v221: FedEx — '200% … and 100.0% on the next 4.0%'",
+    "20261011132447NAL0000495187001", { match: "200% of the first 2% of pay + 100% of the next 4%" }, "Fedex Corporation"],
+  ["v221 control: Smithbucklin — a misread head must not ride a tier past the gate",
+    "20261014174629NAL0003300051001", { match: "100% of the first 4% of pay + 50% of the next 6%" }, "Smithbucklin Corporation"],
+  ["v221 control: Child Care Resource — an 'additional profit sharing' rate is not a tier",
+    "20261113095308NAL0005171281001", { match: "100% of the first 2% of pay" }, "Child Care Resource & Referral, Inc."],
+  // (D) which safe harbor
+  ["v221: Questec — the safe harbor is NONELECTIVE; the match was removed",
+    "20261015160030NAL0009382722001", { safeHarbor: "nonelective" }, "Questec Constructors, Inc."],
+  ["v221 control: a genuine safe-harbor MATCH sentence keeps 'match'",
+    "20261015133831NAL0004091395001", { safeHarbor: "match" }],
 ];
 
 const SPECIMENS = [
@@ -1355,7 +1395,9 @@ for (const [label, ack, expect, sponsor] of FEATURE_SPECIMENS) {
     const got = ff[otherKey] === undefined ? null : ff[otherKey];
     const want = expect[otherKey];
     const quoteKey = otherKey + "Text";
-    const okO = got === want && (want === null || !!ff[quoteKey]);
+    /* v221: `safeHarbor` is a TYPE read from the contribution sentences and has
+     * no quote field of its own; demanding one would fail every correct parse */
+    const okO = got === want && (want === null || otherKey === "safeHarbor" || !!ff[quoteKey]);
     console.log(`GATE ${okO ? "OK  " : "FAIL"} ${label}: ${otherKey}=${got === null ? "(none)" : got}` +
       (okO ? "" : ` (expected ${want === null ? "(none)" : want}${ff[quoteKey] ? "" : ", quote missing"})`));
     if (!okO) failed++;

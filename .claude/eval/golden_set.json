@@ -108,6 +108,134 @@
           "note": "The 4i rounds to $1,000 (4,948,453,326 on Schedule D is 4,948,453,000 here); every fund agrees. A rounding mismatch is NOT a defect."
         }
       }
+    },
+    {
+      "id": "omnicom-rsp",
+      "einpn": "131514814|004",
+      "ack": "20261103112814NAL0012301008001",
+      "sponsor": "Omnicom Group Inc.",
+      "codes": "",
+      "assetsEOY": 0,
+      "read_by": "claude (session 2026-12-25, v221 integrity-draw repair), notes read by hand from pdftotext -layout",
+      "read_on": "2026-12-25",
+      "fields": {
+        "match": {
+          "state": "published",
+          "value_accept": [
+            "Discretionary — set year to year"
+          ],
+          "quote_anchors": [
+            "may make discretionary matching contributions"
+          ],
+          "note": "Contributions: 'Each participating company may make discretionary matching contributions, or Employer Contributions'. No fixed formula is stated."
+        },
+        "vesting": {
+          "state": "published",
+          "value_accept": [
+            "Graded schedule (employer matching contributions)",
+            "3-year graded schedule (employer matching contributions)"
+          ],
+          "quote_anchors": [
+            "2 yr: 40%, 3 yr: 100%"
+          ],
+          "note": "Vesting: the MATCH vests 0% <2 yrs, 40% at 2, 100% at 3. A SECOND table (0/20/50/70/100 at 2-5 yrs) is for PRIOR EMPLOYER PROFIT SHARING contributions and is not the match's rule; v220 published it unscoped."
+        }
+      }
+    },
+    {
+      "id": "cencora-eip",
+      "einpn": "233079390|010",
+      "ack": "20260625102007NAL0011046144001",
+      "sponsor": "Cencora, Inc.",
+      "codes": "",
+      "assetsEOY": 0,
+      "read_by": "claude (session 2026-12-25, v221 integrity-draw repair), notes read by hand from pdftotext -layout",
+      "read_on": "2026-12-25",
+      "fields": {
+        "match": {
+          "state": "published",
+          "value_accept": [
+            "100% of the first 3% of pay + 50% of the next 2%"
+          ],
+          "quote_anchors": [
+            "equal to 100% of the participant’s contributions up to 3% and 50% on the next 2%"
+          ]
+        },
+        "vesting": {
+          "state": "published",
+          "value_accept": [
+            "Immediate (Company matching contributions, with exceptions stated in the filing); graded schedule (discretionary contributions)"
+          ],
+          "quote_anchors": [
+            "immediately vested in their Company matching contributions"
+          ],
+          "note": "Match immediately vested except certain merged participants (predecessor-plan rules); the 0/25/50/75/100 table at 2-5 yrs is for the Company's DISCRETIONARY contributions. A bare 'Graded schedule' over all employer money is WRONG."
+        }
+      }
+    },
+    {
+      "id": "costco-401k",
+      "einpn": "911223280|002",
+      "ack": "20260723165543NAL0014354289001",
+      "sponsor": "Costco Wholesale Corporation",
+      "codes": "",
+      "assetsEOY": 0,
+      "read_by": "claude (session 2026-12-25, v221 integrity-draw repair), notes read by hand from pdftotext -layout",
+      "read_on": "2026-12-25",
+      "fields": {
+        "match": {
+          "state": "published",
+          "value_accept": [
+            "50% of contributions, capped at $500 per year"
+          ],
+          "quote_anchors": [
+            "lesser of 50% of each employee’s deferral contribution or $500 per year"
+          ],
+          "note": "Note 1(b)(2), non-Teamsters employment. Teamsters employees get an hourly-rate annual contribution instead."
+        },
+        "vesting": {
+          "state": "published",
+          "value_accept": [
+            "Immediate (participants employed on or after August 1, 2024)"
+          ],
+          "quote_anchors": [
+            "Effective for participants employed on or after August 1, 2024, employer contributions are 100% vested and nonforfeitable"
+          ],
+          "note": "Note 1(d). The rule is cohort-scoped; earlier hires' rule is not stated. An unconditional 'Immediate' is WRONG, and so is 'not stated'."
+        }
+      }
+    },
+    {
+      "id": "questec-401k",
+      "einpn": "431766160|001",
+      "ack": "20261015160030NAL0009382722001",
+      "sponsor": "Questec Constructors, Inc.",
+      "codes": "",
+      "assetsEOY": 0,
+      "read_by": "claude (session 2026-12-25, v221 integrity-draw repair), notes read by hand from pdftotext -layout",
+      "read_on": "2026-12-25",
+      "fields": {
+        "match": {
+          "state": "published",
+          "value_accept": [
+            "Discretionary — set year to year"
+          ],
+          "quote_anchors": [
+            "may make annual discretionary matching contributions"
+          ],
+          "note": "The SAFE HARBOR is a 7% NONELECTIVE contribution (plan amended 2024 to remove the safe-harbor match). No discretionary match was made in 2024-2025. The match line must not carry 'safe harbor'."
+        },
+        "vesting": {
+          "state": "published",
+          "value_accept": [
+            "Immediate (employer safe harbor matching and employer safe harbor nonelective contributions); graded schedule (employer discretionary profit sharing or matching contributions)"
+          ],
+          "quote_anchors": [
+            "immediately vested in their contributions, their employer safe harbor matching contributions"
+          ],
+          "note": "Safe-harbor money immediate; discretionary PS / match 0/20/40/60/80/100 at 2-6 yrs. A second table covers HTH merged participants."
+        }
+      }
     }
   ]
 }

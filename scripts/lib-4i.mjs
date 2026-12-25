@@ -15,7 +15,7 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 220;
+export const PARSER_VERSION = 221;
 
 /* v207: THE QUOTE'S OWN WORDS CAN DENY WHAT THE FLAG ASSERTS, and 76 plans /
  * 175,656 readers were published that way — `afterTax: true` or `roth: true`
@@ -316,6 +316,97 @@ export const SPONSOR_EMPLOYEE_WORD = new Set(["employee", "employees", "particip
  *    wrong and nothing that would have been right.
  */
 export const SPONSOR_TWO_CLAIM = /\b(?:years?|months?)\s+of\s+(?:vesting |credited |continuous |eligibility )?(?:service|employment)\b|\bcomplet\w+|\banniversar\w+|\bvesting schedule\b|\bhowever\b|\bwhereas\b|\bexcept\b|\bother than\b|\bunless\b|\bprovided that\b|\bsubject to\b|\b(?:hired?|employed|enrolled)\b[^.]{0,60}?\b(?:before|after|on or after|on or before|prior to|or later|or earlier)\b/i;
+
+/* ---- v221: WHICH MONEY A VESTING RULE IS FOR ------------------------------
+ * The integrity draw of 2026-12-23 read 10 plans and found the vesting label
+ * wrong on 3 the same way: the label was ONE money source's rule, published
+ * unscoped under "Employer-money vesting".
+ *   Omnicom      (58,233)  the PRIOR-EMPLOYER profit-sharing table; the match
+ *                          vests 0/40/100 at 2/3 years
+ *   Cencora      (21,967)  the DISCRETIONARY contribution table; the match is
+ *                          immediately vested
+ *   NW Ohio Ortho   (202)  "Immediate", quoting the SAFE-HARBOR match; other
+ *                          matching / profit-sharing money vests over six years
+ * Whataburger already publishes the right shape — "3-year cliff (non safe
+ * harbor matching and profit-sharing contributions)" — because its quote names
+ * the money. These helpers read the money a clause names so the table readers
+ * and the immediate loop can say the same thing. They only ever ADD a scope or
+ * a second scoped rule: a label that was true stays true, and nothing here can
+ * withdraw a label or a quote. `docs/accuracy-log.md` 2026-12-25. */
+export const VEST_SRC_MATCH = /\bmatch(?:ing|ed)?\b/i;
+export const VEST_SRC_OTHER = /\bprofit[- ]?sharing\b|\bnon[- ]{0,2}elective\b|\bnonelective\b|\bdiscretionary\b|\bprior[- ]employer\b|\bsafe[- ]?harbor\b|\bQNECs?\b|\bQMACs?\b|\bqualified non[- ]?elective\b|\btransition(?:al)?\b|\bpredecessor\b|\bprevailing[- ]wage\b|\bage[- ]weighted\b|\bmoney purchase\b/i;
+const VEST_GENERIC_ER = /\b(?:employer|company|corporation|sponsor|bank|partnership|association|organization|university|college|hospital|firm)\b/i;
+const VEST_EE_ONLY = /^(?:(?:their|his or her|his|her|its|the participant['’]?s?|participant|employee|own|elective|salary|deferral|voluntary|rollover|pre-?tax|after-?tax|roth|catch-?up)\s*)+$/i;
+const vestTidy = (x) => String(x)
+  .replace(/^(?:\s*(?:the|their|any|all|each|his or her|his|her|its|in|of|for|such|vesting|vested)\s+)+/i, "")
+  .replace(/\b(?:company|employer|plan sponsor|sponsor)['’]s\s+/gi, "")
+  .replace(/(\w)-\s+(\w)/g, "$1$2")
+  .replace(/\s{2,}/g, " ").trim();
+/** The money a lead-in clause names — "Participants vest in PRIOR EMPLOYER
+ * PROFIT SHARING contributions according to the following schedule" -> "prior
+ * employer profit sharing". Null when the clause names no SPECIFIC source
+ * ("Company contributions vest as follows" covers employer money generally). */
+export function vestScopePhrase(lead) {
+  const x = String(lead || "").replace(/\s+/g, " ").trim();
+  const cands = [];
+  for (const m of x.matchAll(/\b(?:in|of|for)\s+((?:[A-Za-z’'\-]+\s+){0,7}?)(?:contributions?|accounts?|portion)\b/gi)) cands.push(m[1]);
+  for (const m of x.matchAll(/(?:^|[.;:]\s*)((?:[A-Za-z’'\-]+\s+){1,7}?)(?:contributions?|accounts?)(?:,? plus [^.;]{0,40}?)?\s+(?:vest|are vested|is vested|shall vest|will vest|become vested|are subject to)/gi)) cands.push(m[1]);
+  for (const c of cands.reverse()) {
+    const ph = vestTidy(c);
+    if (!ph || ph.length > 60) continue;
+    // "contributions IN EXCESS OF safe harbor contributions" names the money by
+    // what it is NOT — the phrase would invert the scope
+    if (/\b(?:excess|other than|except|instead|of)\b/i.test(ph)) continue;
+    if (!VEST_SRC_OTHER.test(ph) && !VEST_SRC_MATCH.test(ph)) continue;
+    return ph;
+  }
+  return null;
+}
+/** The OBJECT of an immediate-vesting claim, as the list of sources it names.
+ * "…immediately vested in their contributions, their employer safe harbor
+ * matching contributions, and their employer safe harbor nonelective
+ * contributions plus actual earnings thereon" -> {phrase: "employer safe
+ * harbor matching and employer safe harbor nonelective", generic: false}.
+ * `generic` is true when the object also names employer money WITHOUT a source
+ * ("…and the Company contributions") or the whole account — then the claim
+ * covers employer money broadly and must not be narrowed. */
+export function vestImmObjects(s) {
+  const x = String(s || "").replace(/\s+/g, " ");
+  let obj = null;
+  const m1 = x.match(/(?:immediately(?: and fully| 100 ?%| fully)? vested|vested immediately|(?:100 ?%|fully) vested(?: at all times| immediately)?)\s+in\s+([^.;]{0,220})/i);
+  if (m1) obj = m1[1];
+  else {
+    const m2 = x.match(/((?:[A-Za-z’'\-]+\s+){1,7}?(?:contributions?|accounts?))(?:,? plus[^.]{0,40}?)?\s+(?:are|is|shall be|will be)\s+(?:also\s+)?(?:always |immediately |100 ?% |fully ){1,3}vested\b/i)
+      // "VESTING IN the Company safe harbor matching contribution portion of
+      // their accounts … is also immediately vested" (NW Ohio Orthopedics)
+      || x.match(/\bvesting in\s+([^.;]{0,170}?)\s+(?:is|are)\s+(?:also\s+)?(?:immediate(?:ly vested)?|(?:100 ?%|fully) vested)\b/i);
+    if (m2) obj = m2[1];
+  }
+  if (!obj) return null;
+  const except = /\b(?:except|other than|with the exception of)\b/i.test(obj);
+  obj = obj.split(/\b(?:vest\w*|are|is|become|subject|after|upon|based|according|which|except|other than|with the exception|but|however|while|whereas|regardless|once|when|if|unless|until|as defined|as described)\b/i)[0];
+  const items = obj.split(/,|;|\band\b|\bas well as\b|\bplus\b/i).map((y) => y.trim()).filter(Boolean)
+    .filter((y) => !/^(?:actual |related |any )?(?:earnings|income|investment|gains?|losses?)/i.test(y));
+  const named = [], generic = [];
+  for (const it of items) {
+    const ph = vestTidy(it.replace(/\s*\b(?:contributions?|accounts?|portion|sub-?accounts?)\b.*$/i, "")
+      .replace(/\s+\b(?:that|which|who|made|for|under|from|by|on|in|to)\b.*$/i, "").replace(/\s*\(.*$/, ""));
+    if (!ph) continue;
+    if (VEST_SRC_OTHER.test(ph) || VEST_SRC_MATCH.test(ph)) { named.push(ph); continue; }
+    if (VEST_EE_ONLY.test(ph)) continue;
+    if (VEST_GENERIC_ER.test(ph) || /^(?:plan |entire |total )?(?:account|balance)s?$|^all\b/i.test(ph)) generic.push(ph);
+  }
+  if (!named.length) return null;
+  const phrase = [...new Set(named)].join(" and ");
+  return { phrase, generic: generic.length > 0, except };
+}
+/* A sentence stating a SCHEDULE for employer money: the evidence that an
+ * immediate rule for one named source is not the whole answer. */
+/* the cohort or effective date an immediate rule is scoped to (Costco) */
+export const NF_COHORT = /\b((?:participants|employees|members)\s+(?:who\s+(?:were|are)\s+)?(?:hired|employed|first employed|rehired|enrolled)(?:\s+on\s+or)?\s+(?:after|before|prior to)\s+(?:[A-Z][a-z]+\s+\d{1,2},\s+\d{4}|\d{1,2}\/\d{1,2}\/\d{2,4}|\d{4}))/i;
+export const NF_EFFECTIVE = /^\s*(?:effective|beginning|as of|starting)\s+((?:[A-Z][a-z]+\s+\d{1,2},\s+)?\d{4})/i;
+export const NF_ER_SUBJ = /\b(?:employer|company|corporation|sponsor|bank|matching|match|safe[- ]?harbor|non[- ]?elective|nonelective|profit[- ]?sharing|all (?:of (?:their|the) )?(?:plan )?(?:contributions|accounts)|interest in the plan|entire account|account balances?|all (?:company|employer) contributions)\b/i;
+export const VEST_OTHER_SCHED = /\byears? of (?:vesting |credited |continuous )?service\b|\bafter (?:the )?(?:completion of |completing )?(?:\w{3,5}|\d) (?:full |plan |or more )?years?\b|\bvesting schedule\b|\bfollowing schedule\b|\bschedule (?:below|as follows)\b|\bgraded\b|\bcliff\b|\d{1,2} ?(?:%|percent) (?:vested )?(?:after|for each|per year|each year)\b|\bratabl[ey]\b/i;
 
 /* ---- THE WHOLE ACCOUNT IS NOT "ALL CONTRIBUTIONS" ------------------------
  * v211. The immediate-vesting loop's employer-scope gate asks whether a
@@ -9110,8 +9201,21 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
    * fell through to quote-only. 446 stored rows read like this, most of them
    * verbatim safe-harbor basic ("100% … up to 3% plus 50% … next 2%") or
    * enhanced ("100% … up to 4%"). */
-  const shm = !mf && t.match(/(\d{1,3}(?:\.\d+)?)\s?(?:percent|%)\s*(?:of\s+)?(?:the\s+|each\s+)?(?:(?:participant'?s?|employee'?s?|eligible|salary|elective|annual|base|plan)\s+){0,3}(?:deferrals?|contributions?|compensation)?\s*up to\s+(?:the first\s+)?(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i);
-  const shmTier2 = shm && t.slice(shm.index, shm.index + 220).match(/\bplus\s+(\d{1,3}(?:\.\d+)?)\s?(?:percent|%)[^.]{0,60}?(?:next|additional)\s+(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i);
+  /* v221: the possessive is usually a TYPOGRAPHIC apostrophe in the filings
+   * (Cencora, 21,967 readers: "equal to 100% of the participant’s
+   * contributions up to 3% and 50% on the next 2%"), and the ASCII-only class
+   * read nothing at all — the page said "no formula stated" over a plain
+   * safe-harbor-basic match. The second tier is joined by "and" as often as
+   * by "plus"; the gap must not cross another rate. */
+  let shm = !mf && t.match(/(\d{1,3}(?:\.\d+)?)\s?(?:percent|%)\s*(?:of\s+)?(?:the\s+|each\s+)?(?:(?:participant['’]?s?['’]?|employee['’]?s?['’]?|eligible|salary|elective|annual|base|plan)\s+){0,3}(?:deferrals?|contributions?|compensation)?\s*up to\s+(?:the first\s+)?(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i);
+  /* …and two refusals the widening met on its first replay: a rate that is
+   * itself a CEILING ("contributes an amount UP TO 50% of the participant’s
+   * contribution", Nationwide Children's — 22,556 readers) is not a formula,
+   * and a match "deposited to a SEPARATE PLAN" is not this plan's money. */
+  if (shm && (/\bup to\s*$/i.test(t.slice(Math.max(0, shm.index - 10), shm.index))
+      || /\b(?:separate|another|other) (?:defined contribution )?plan\b/i.test(t.slice(shm.index, shm.index + 320).split(/\.\s+[A-Z]/)[0]))) shm = null;
+  const shmTier2 = shm && (t.slice(shm.index, shm.index + 220).match(/\bplus\s+(\d{1,3}(?:\.\d+)?)\s?(?:percent|%)[^.]{0,60}?(?:next|additional)\s+(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i)
+    || t.slice(shm.index, shm.index + 220).match(/\band\s+(?:then\s+)?(\d{1,3}(?:\.\d+)?)\s?(?:percent|%)[^.%]{0,60}?\bnext\s+(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i));
   const dolRatio = !mf && !df && !cents && t.match(/\$\s?(\d?(?:\.\d{1,2})?|\d{1,2})\s*(?:for|per)\s+(?:each|every)?\s*\$\s?1(?:\.00?)?\b[^.]{0,90}?(?:up to|on the first|of the first)\s+(?:a\s+maximum\s+of\s+|the\s+first\s+)?(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i);
   // match stated as a TABLE, not prose: "Employee Contribution | Employer
   // Match / First 2% of eligible compensation 100 % / Next 2% ... 50 %"
@@ -9262,7 +9366,12 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     // the gap must not cross another rate: '%' is excluded by character
     // class, spelled "percent" needs the lookahead (O'Neal double-bound
     // "one hundred" onto the second tier without it)
-    const tierRe = /(\d{1,3}(?:\.\d+)?|one hundred|seventy[- ]five|twenty[- ]five|fifty|twenty) ?(?:percent|%) (?:of (?:(?!percent\b)[^.%]){0,60}?|(?:company )?match(?:ing)? on the )next (\d{1,2}(?:\.\d+)?|ten|one|two|three|four|five|six|seven|eight|nine) ?(?:percent|%)/gi;
+    /* v221: "…and 50% ON THE NEXT 2%" — the commonest second-tier spelling in
+     * the store — needed the word "match" before "on the", so it fell
+     * through and 342+ plans published only their first tier (NW Ohio
+     * Orthopedics, FedEx's "200% … and 100.0% on the next 4.0%", Paychex,
+     * Mechanics Bank). `match-tier-dropped` in audit-data counts the class. */
+    const tierRe = /(\d{1,3}(?:\.\d+)?|one hundred|seventy[- ]five|twenty[- ]five|fifty|twenty) ?(?:percent|%) (?:of (?:(?!percent\b)[^.%]){0,60}?|(?:(?:company )?match(?:ing)? )?on the )next (\d{1,2}(?:\.\d+)?|ten|one|two|three|four|five|six|seven|eight|nine) ?(?:percent|%)/gi;
     // a NEW match head in the following sentence is a separate formula —
     // its tiers must not chain onto this head (5%−4% once fabricated
     // "+ 50% of the next 1%"). Legit continuations ("In addition, … 50%
@@ -9320,10 +9429,37 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     // QACA/two-part safe harbor phrasing: "…and 50% of the deferral which
     // exceeds 1% up to 6% of compensation" → 50% of the next (6−1)%
     if (tguard === 0) {
-      const ex = tail.match(/\b(?:and|plus) (?:an additional )?(\d{1,3}(?:\.\d+)?) ?(?:percent|%) (?:match )?of [^.]{0,140}?(?:(?:exceeds?|exceeding|in excess of|above)[^.]{0,100}?(?:up to|not to exceed|(?:but )?not?,? more than)|between [^.]{0,40}? and) (?:an? )?(\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
-      if (ex && +ex[2] > W(mf[2])) {
-        out.match += ` + ${+ex[1]}% of the next ${+ex[2] - W(mf[2])}%`;
+      /* v221 widens the connector list by "over" ("50% of additional deferrals
+       * OVER 3% up to 5%", Service Minds) and lets a filler noun sit before
+       * the bound ("not to exceed PARTICIPANT CONTRIBUTIONS OF 5%", Carroll).
+       * "…in excess of 3% up to THE NEXT 2%" (Larosa's) states the tier width
+       * itself, so it is taken as written rather than subtracted. */
+      const ex = tail.match(/\b(?:and|plus) (?:an additional )?(\d{1,3}(?:\.\d+)?) ?(?:percent|%) (?:match )?of [^.]{0,140}?(?:(?:exceeds?|exceeding|in excess of|above|over)[^.]{0,100}?(?:up to|not to exceed|(?:but )?not?,? more than)(?: (?:the )?(next))?(?: [a-z’']+(?: [a-z’']+){0,2} of)?|between [^.]{0,40}? and) (?:an? )?(\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
+      if (ex && ex[2] && +ex[3] > 0) {
+        out.match += ` + ${+ex[1]}% of the next ${+ex[3]}%`;
         lastTierEnd = ex.index + ex[0].length;
+        tguard++;
+      } else if (ex && +ex[3] > W(mf[2])) {
+        out.match += ` + ${+ex[1]}% of the next ${+ex[3] - W(mf[2])}%`;
+        lastTierEnd = ex.index + ex[0].length;
+        tguard++;
+      }
+    }
+    /* v221 — "and 50% of ADDITIONAL deferrals up to 5%" names the second tier
+     * by the word "additional" and bounds it either by a cumulative DEFERRAL
+     * level (Stars Nashville "the participant's additional contributions up to
+     * 5%", Bray "additional contributions, up to 6%") or by a cap on the MATCH
+     * itself (NW Ohio Orthopedics "50% of additional deferrals up to a maximum
+     * matching contribution of 4%"). The two bounds mean different things, so
+     * the second is stated the way the filing states it and never converted. */
+    if (tguard === 0) {
+      const ad2 = tail.match(/\b(?:and|plus),? (?:an additional |a further )?(\d{1,3}(?:\.\d+)?) ?(?:percent|%) (?:of|on) (?:the |each |any |all )?(?:(?:participant|employee)s?['’]?s?['’]? )?additional (?:(?!percent\b)[^.%]){0,50}?(?:up to|not to exceed|to a maximum of) (?:(?:an? |the )?(?:maximum |total )?(match(?:ing)? (?:contribution |allocation )?)of )?(?:an? )?(\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
+      if (ad2 && ad2[2] && +ad2[3] > 0) {
+        out.match += ` + ${+ad2[1]}% of additional deferrals (max match ${+ad2[3]}% of pay)`;
+        lastTierEnd = ad2.index + ad2[0].length; tguard++;
+      } else if (ad2 && !ad2[2] && +ad2[3] > W(mf[2])) {
+        out.match += ` + ${+ad2[1]}% of the next ${+ad2[3] - W(mf[2])}%`;
+        lastTierEnd = ad2.index + ad2[0].length; tguard++;
       }
     }
     // "and 50% up to an additional 2%" — QACA second tier without "next"
@@ -9608,7 +9744,13 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
    * reads the cap, and 8 of the latter's 20 plans have a rate BELOW their cap
    * so no widening of the first could ever reach them. Both only REMOVE a
    * claim, so the retry below and the surviving quote serve them identically. */
-  const misread = (f, q) => mfMisreadRateUnderCap(f, q) || mfMisreadCompoundCap(f, q);
+  /* v221: both gates are anchored on a ONE-tier formula, so a second tier
+   * appended to a misread head walked straight past them — Smithbucklin's
+   * "4% of the first 7% of pay" (a misread the gate had been withdrawing in
+   * favour of the correct "100% of the first 4%") came back as "4% of the
+   * first 7% of pay + 50% of the next 6%" once v221 read "on the next" tiers.
+   * The HEAD is what the gates judge, so ask them about the head. */
+  const misread = (f, q) => { const h = String(f || "").replace(/ \+ .*$/, ""); return mfMisreadRateUnderCap(h, q) || mfMisreadCompoundCap(h, q); };
   if (out.match && misread(out.match, out.matchText || t)) {
     out.matchMisread = out.match;
     delete out.match;
@@ -9623,7 +9765,15 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     const retry = mfMixedFraction(q) || mfEqualTo(q) || mfEqualToWords(q);
     if (retry) {
       const f = `${W(retry[1])}% of the first ${W(retry[2])}% of pay`;
-      if (!misread(f, q)) out.match = f;
+      if (!misread(f, q)) {
+        out.match = f;
+        /* v221: one directly-following "R% of/on the next N%" tier, in the
+         * same sentence, is part of this head (Smithbucklin: "100% up to the
+         * first 4% …, plus 50% on the next 6%"). Never chained further. */
+        const rest = q.slice((retry.index || 0) + retry[0].length);
+        const nx = rest.match(/^[^.%]{0,80}?\b(?:and|plus),? (?:then |an additional )?(\d{1,3}(?:\.\d+)?) ?(?:percent|%) (?:of|on) (?:the |each )?next (\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
+        if (nx) out.match += ` + ${+nx[1]}% of the next ${+nx[2]}%`;
+      }
     }
   }
 
@@ -9989,18 +10139,42 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
       }
     }
   }
+  /* v221 — WHICH MONEY DOES A TABLE DESCRIBE? Every table reader below
+   * publishes "Vesting schedule as filed — …" under the heading
+   * "Employer-money vesting", and that synthesised quote carries no money
+   * word, so the page could never say which source the table is for. Cencora
+   * (21,967 readers) files "The vesting of the Company’s DISCRETIONARY
+   * contributions … is based on a graded schedule as follows:" after a
+   * sentence saying the MATCH is immediately vested; Omnicom's table was the
+   * PRIOR-EMPLOYER PROFIT-SHARING one. A uniform read of the 11,503
+   * table-derived labels found 2 of 3 readable members wrong the same way.
+   * So each reader records where its rows START (`vestTableAt`), and
+   * `vestScopePass` reads the clause introducing the table. */
+  let vestTableAt = -1;
+  const vestLeadIn = (at) => {
+    // a lead-in that ENDS its sentence before the table ("…as shown below.")
+    // must not be cut at its own full stop
+    let w = t.slice(Math.max(0, at - 320), at).replace(/[\s.]+$/, "");
+    const cut = Math.max(w.lastIndexOf("%"), w.lastIndexOf(". "), w.lastIndexOf("; "));
+    if (cut >= 0) w = w.slice(cut + 1);
+    // the INTRODUCING clause ends at its colon; what follows is the table's
+    // own column header, which can name a second source (a two-column table)
+    const colon = w.lastIndexOf(":");
+    return colon > 0 ? w.slice(0, colon) : w;
+  };
   // vesting stated as a service-year TABLE rather than prose ("2 Years 20,
   // 3 Years 40, ... 5 Years 100" — Kohler style). Require 3+ pairs with
   // non-decreasing percentages ending at 100 within reach of a "vest" word.
   if (!out.vesting) {
     for (const m of t.matchAll(/\bvest(?:ed|ing)?\b/gi)) {
       const win = t.slice(m.index, m.index + 500);
-      const pairs = [...win.matchAll(/(?<!than )\b(\d{1,2}) ?years? +(\d{1,3})(?: ?(?:percent|%))?(?=[ .,;)])/gi)]
-        .map((p) => [+p[1], +p[2]]).filter(([y, pc]) => y >= 1 && y <= 10 && pc <= 100);
+      const pm = [...win.matchAll(/(?<!than )\b(\d{1,2}) ?years? +(\d{1,3})(?: ?(?:percent|%))?(?=[ .,;)])/gi)];
+      const pairs = pm.map((p) => [+p[1], +p[2], p.index]).filter(([y, pc]) => y >= 1 && y <= 10 && pc <= 100);
       if (pairs.length >= 3 && pairs[pairs.length - 1][1] === 100 &&
           pairs.every(([, pc], i2) => i2 === 0 || pc >= pairs[i2 - 1][1])) {
         out.vesting = "Graded schedule";
         out.vestingText = cap("Vesting schedule as filed — " + pairs.map(([y, pc]) => `${y} yr: ${pc}%`).join(", "));
+        vestTableAt = m.index + pairs[0][2];
         break;
       }
     }
@@ -10019,9 +10193,32 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     // "Years of Service Vested %" (Transdigm), reversed "Percent Years of
     // vesting service vested" (Weyerhaeuser), "Vested Percentage Years of
     // service" (Rollins)
-    const th = t.match(/years of\s+percent\s+(?:credited |continuous |vesting )?service\s+vested|years of (?:credited |continuous )?(?:service|vesting service)\s+(?:vesting|vested) percentage|following vesting schedule:?\s+years\s+(?:employer|vested|vesting)|vested\s+years of service\s+percentage|following schedule:?\s*vested\s+years of service\s+percentage|years of service\s+percentage|(?:vesting|vested)\s+(?:years of (?:credited |continuous )?service|service)\s+percentage|(?:completed )?years of (?:credited |continuous )?service\s+percent(?:age)? vested|years of service\s+vesting\b|years of (?:credited |continuous )?service\s+vested ?%?|percent\s+years of (?:vesting |credited |continuous )?service\s+vested|vested percentage\s+years of service|years of (?:credited |continuous )?service\s+%\s*vested|years\s+percentage\s+of service\s+vested|vested\s+(?:completed\s+)?years of (?:credited |continuous )?service\s+percent/i);
+    const TH_RE = /years of\s+percent\s+(?:credited |continuous |vesting )?service\s+vested|years of (?:credited |continuous )?(?:service|vesting service)\s+(?:vesting|vested) percentage|following vesting schedule:?\s+years\s+(?:employer|vested|vesting)|vested\s+years of service\s+percentage|following schedule:?\s*vested\s+years of service\s+percentage|years of service\s+percentage|(?:vesting|vested)\s+(?:years of (?:credited |continuous )?service|service)\s+percentage|(?:completed )?years of (?:credited |continuous )?service\s+percent(?:age)? vested|years of service\s+vesting\b|years of (?:credited |continuous )?service\s+vested ?%?|percent\s+years of (?:vesting |credited |continuous )?service\s+vested|vested percentage\s+years of service|years of (?:credited |continuous )?service\s+%\s*vested|years\s+percentage\s+of service\s+vested|vested\s+(?:completed\s+)?years of (?:credited |continuous )?service\s+percent/i;
+    const th = t.match(TH_RE);
+    /* v221: a SECOND header table whose lead-in names the MATCH outranks a
+     * first one introduced as another source's (see vestScopePass). Only
+     * consulted when the first table's own lead-in names a non-match source,
+     * so a plan whose first table is the match table cannot move. */
+    let thAt = th;
+    if (th && VEST_SRC_OTHER.test(vestLeadIn(th.index)) && !VEST_SRC_MATCH.test(vestLeadIn(th.index))) {
+      const THG = new RegExp(TH_RE.source, "gi");
+      for (const m2 of t.matchAll(THG)) {
+        if (m2.index <= th.index) continue;
+        if (VEST_SRC_MATCH.test(vestLeadIn(m2.index))) { thAt = m2; break; }
+      }
+    }
+    const th0 = th;
+    for (const thTry of thAt !== th0 ? [thAt, th0] : [th0]) {
+    if (out.vesting) break;
+    const th = thTry;
     if (th) {
       let win = t.slice(th.index + th[0].length, th.index + th[0].length + 340);
+      // "2 years but less than 3 years 25%" states the year the percentage
+      // STARTS at; read as "less than 3 years 25%" it moved Cencora's whole
+      // schedule a year later (the v99 US Foods defect in a second spelling)
+      win = win.replace(/\b(\d{1,2})(?: years?)?,? but less than \d{1,2}(?: years?)?/gi, "$1 years")
+        .replace(/\b(\d{1,2}) years? or more\b/gi, "$1 or more")
+        .replace(/\b(\d{1,2}) (?:and|or) (?:over|above|thereafter)\b/gi, "$1 or more");
       // stop at resumed prose — back-to-back tables (AbbVie files the
       // match cliff then the ASP+ graded schedule) otherwise interleave
       // into one non-monotonic pair list that fails both shapes
@@ -10072,6 +10269,8 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
           out.vestingText = cap("Vesting schedule as filed — " + pairs.map(([y, pc]) => `${y}: ${pc}%`).join(", "));
         }
       }
+      if (out.vesting) vestTableAt = th.index;
+    }
     }
   }
   // months-based cliff: "fewer than 12 months – 0%; 12 or more months –
@@ -10099,6 +10298,7 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
       if (mono && /vest/i.test(t.slice(Math.max(0, best[0].index - 260), best[0].index))) {
         out.vesting = "Graded schedule";
         out.vestingText = cap("Vesting schedule as filed — " + best.map((m) => `${+m[1]} mo: ${+m[2]}%`).join(", "));
+        vestTableAt = best[0].index;
       }
     }
   }
@@ -10121,26 +10321,44 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
       if (mono && /vest/i.test(t.slice(Math.max(0, best[0].index - 260), best[0].index))) {
         out.vesting = "Graded schedule";
         out.vestingText = cap("Vesting schedule as filed — " + best.map((m) => `${m[1]} yr: ${+m[2]}%`).join(", "));
+        vestTableAt = best[0].index;
       }
     }
   }
   // rate-first prose spans: "40% for 3 years but less than 4 years, 70% for
   // 4 years …, 100% for 5 years or more" (Omnicom)
+  /* v221: Omnicom files TWO such tables — "Participants vest in any employer
+   * MATCHING contributions …: 0 % for less than 2 years, 40 % for 2 years …,
+   * 100 % for 3 years or more; or, … Participants vest in PRIOR EMPLOYER
+   * PROFIT SHARING contributions …: 0 % … 20 % … 50 % … 70 % … 100 % for 5
+   * years or more" — and this reader kept the LAST run, so 58,233 readers were
+   * shown the legacy profit-sharing table as the plan's employer-money rule.
+   * A run whose lead-in names the MATCH now wins; otherwise the last run, as
+   * before. The "0 % for LESS THAN n years" row is read too, so the table
+   * states its own zero step. */
   if (!out.vesting) {
-    const runs = [...t.matchAll(/(\d{1,3}) ?% for (\d{1,2}) years?/gi)];
-    let cur = [], best = null;
+    const runs = [...t.matchAll(/(\d{1,3}) ?% for (less than )?(\d{1,2}) years?/gi)];
+    let cur = [], best = null; const all = [];
     for (const m of runs) {
       if (cur.length && m.index - cur[cur.length - 1].index > 130) cur = [];
+      if (m[2] && cur.length) cur = [];
       cur.push(m);
-      if (cur.length >= 2 && +cur[cur.length - 1][1] === 100) best = [...cur];
-    }
-    if (best) {
-      const vals = best.map((m) => +m[1]);
-      const mono = vals.every((v, i2) => i2 === 0 || v >= vals[i2 - 1]) && vals.every((v) => v <= 100);
-      if (mono && /vest/i.test(t.slice(Math.max(0, best[0].index - 260), best[0].index))) {
-        out.vesting = "Graded schedule";
-        out.vestingText = cap("Vesting schedule as filed — " + best.map((m) => `${m[2]} yr: ${+m[1]}%`).join(", "));
+      if (cur.length >= 2 && +cur[cur.length - 1][1] === 100) {
+        best = [...cur];
+        if (all.length && all[all.length - 1][0].index === best[0].index) all[all.length - 1] = best; else all.push(best);
       }
+    }
+    const okRun = (b) => {
+      const vals = b.map((m) => +m[1]);
+      return vals.every((v, i2) => i2 === 0 || v >= vals[i2 - 1]) && vals.every((v) => v <= 100)
+        && /vest/i.test(t.slice(Math.max(0, b[0].index - 260), b[0].index));
+    };
+    const matchRun = all.find((b) => okRun(b) && VEST_SRC_MATCH.test(vestLeadIn(b[0].index)));
+    if (matchRun) best = matchRun;
+    if (best && okRun(best)) {
+      out.vesting = "Graded schedule";
+      out.vestingText = cap("Vesting schedule as filed — " + best.map((m) => `${m[2] ? "less than " : ""}${m[3]} yr: ${+m[1]}%`).join(", "));
+      vestTableAt = best[0].index;
     }
   }
   // a bare "subject to a five-year vesting schedule" / "based on a 6-year
@@ -11048,6 +11266,36 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
        * refusal inside the predicate, so for a `uvOnly` sentence that call can
        * only return false. It is left as it stands because it is the IMMED
        * half's guard and v211's note already records the same relationship. */
+      /* v221 — "employer contributions ARE 100% VESTED AND NONFORFEITABLE"
+       * states an immediate rule in words `IMMED` does not list, and the
+       * quote fallback below refuses it too, because /forfeit/ matches
+       * NONforfeitable. Costco (279,798 readers) files exactly that in note
+       * 1(d), scoped to a hire cohort — "Effective for participants employed
+       * on or after August 1, 2024, employer contributions are 100% vested
+       * and nonforfeitable" — and the page said the notes were silent. The
+       * label carries the cohort or the effective date when the sentence
+       * states one, so it is never published as unconditional Immediate.
+       * Only sentences through the employer-money gate reach this line, and a
+       * condition word (after / upon / until / years of service / death …)
+       * refuses it: then the money vests on an event, not now. */
+      /* …and the SUBJECT of that verb must be employer money. Cadence Bank
+       * files "The employee deferral accounts are 100% vested and
+       * non-forfeitable at all times, and employer contributions have a
+       * one-year vesting period" — the gate passes on the second clause and
+       * the claim belongs to the first. So the clause before the verb must
+       * name employer money, and nothing after it may state a vesting period. */
+      const nfM = /\b(?:are|is|shall be|will be|be)\s+(?:100 ?(?:%|percent)|fully)\s+vested and non-?forfeitable\b/i.exec(s);
+      const nfSubj = nfM ? s.slice(0, nfM.index).split(/[.;:]\s|,\s+(?:and|but)\s/).pop() : "";
+      const nfAfter = nfM ? s.slice(nfM.index + nfM[0].length) : "";
+      if ((strictGate || employerMoney || universal) && !wholeAcctOnly && !uvOnly && !eemOnly && nfM
+          && NF_ER_SUBJ.test(nfSubj.replace(NF_COHORT, " "))
+          && !/\bvest\w*\b|\bschedule\b|\byears?\b|\bperiod\b/i.test(nfAfter)
+          && !/\b(?:after|upon|until|when|once|following|if|unless|attain\w*|age \d\d|death|disab\w*|retire\w*|terminat\w*|complet\w*|anniversar\w*|in the event|years? of (?:vesting |credited |continuous )?service|except|other than|however|whereas|prior to|before)\b/i.test(s.replace(NF_COHORT, " ").replace(NF_EFFECTIVE, " "))) {
+        const coh = s.match(NF_COHORT);
+        const eff = !coh && s.match(NF_EFFECTIVE);
+        out.vesting = coh ? `Immediate (${coh[1]})` : eff ? `Immediate (effective ${eff[1]})` : "Immediate";
+        out.vestingText = cap(s); break;
+      }
       if (IMMED.test(s) || wholeAcctOnly || uvOnly) {
         if (!accelerationOnlyVesting(s)) out.vesting = "Immediate";
         out.vestingText = cap(s); break;
@@ -11160,6 +11408,76 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     }
     if (n >= 2 && n <= 6) out.vesting = `${n}-year graded schedule`;
   }
+  /* v221 — vestScopePass: NAME THE MONEY, OR STATE BOTH RULES. See
+   * `VEST_SRC_MATCH` for the three filings. Two shapes, both additive:
+   *
+   * (1) A TABLE label whose introducing clause names a SPECIFIC source gets
+   *     that scope — "graded schedule (discretionary contributions)". Where
+   *     the notes ALSO state a DIFFERENT named source immediately vested
+   *     (Cencora's match, Questec's safe-harbor money), both scoped rules are
+   *     stated, and the quote carries the immediate sentence beside the table.
+   * (2) An "Immediate" label whose sentence names ONLY specific sources (the
+   *     safe-harbor match, a QNEC, the match) while another vesting sentence
+   *     states a SCHEDULE for employer money is narrowed to those sources —
+   *     "Immediate (safe harbor matching contributions)". An object that also
+   *     names employer money generally ("…and the Company's contributions") is
+   *     left alone: that claim already covers the money.
+   * Neither shape removes a label or a quote, and the rule a reader sees is
+   * the one the filing states for the money it names. */
+  {
+    const immOf = (sx) => {
+      if (!IMMED.test(sx) || /forfeit/i.test(sx) || accelerationOnlyVesting(sx) || terminationOnlyVesting(sx)) return null;
+      if (/\b(?:not|never|no longer)\b[^.]{0,25}\b(?:immediately|fully|100 ?%)\b/i.test(sx)) return null;
+      if (supersededRule(sx)) return null;
+      return vestImmObjects(sx);
+    };
+    if (out.vesting && vestTableAt >= 0 && /^Vesting schedule as filed/.test(out.vestingText || "") && !/\(/.test(out.vesting)) {
+      const ph = vestScopePhrase(vestLeadIn(vestTableAt));
+      if (ph) {
+        let imm = null;
+        // the whole text, not `vestSentences`: that list stops at 40 matches and
+        // a long filing's form pages can use them all up before the notes
+        const immSents = [...t.matchAll(/[^.]{0,220}\b(?:immediately|always)\b[^.]{0,400}\.?/gi)].slice(0, 200)
+          .map((m) => clean(m[0])).filter((x) => /\bvest/i.test(x) && !BOILER.test(x));
+        for (const sx of immSents) {
+          const o = immOf(sx);
+          if (!o || o.generic) continue;
+          // the immediate source must be a DIFFERENT money from the table's
+          if (o.phrase.toLowerCase().includes(ph.toLowerCase()) || ph.toLowerCase().includes(o.phrase.toLowerCase())) continue;
+          imm = { s: sx, o }; break;
+        }
+        const tbl = `${out.vesting.replace(/^Graded/, "graded")} (${ph} contributions)`;
+        if (imm) {
+          out.vesting = `Immediate (${imm.o.phrase} contributions${imm.o.except ? ", with exceptions stated in the filing" : ""}); ${tbl}`;
+          // the sentence window can open mid-clause ("on, participants are…");
+          // start it at the clause that states the rule
+          let lead = imm.s.replace(/\s+/g, " ");
+          const k = lead.search(/\b(?:participants?|employees?|members?|vesting|all|the (?:company|employer)['’]?s?|company|employer|safe harbor|matching)\b[^.]{0,80}?\bvest/i);
+          if (k > 0 && k < 140) lead = lead.slice(k);
+          lead = lead.replace(/^[a-z]/, (c) => c.toUpperCase());
+          out.vestingText = cap(`${cap(lead, 260)} ${out.vestingText}`, 470);
+        } else out.vesting = `${out.vesting} (${ph} contributions)`;
+      }
+    } else if (out.vesting === "Immediate" && out.vestingText) {
+      const o = vestImmObjects(out.vestingText);
+      if (o && !o.generic) {
+        const q = out.vestingText.replace(/\s+/g, " ");
+        const after = (() => { const k = q.toLowerCase().indexOf(o.phrase.split(" and ").pop().toLowerCase()); return k >= 0 ? q.slice(k) : ""; })();
+        const other = vestSentences.some((sx) => {
+          if (cap(sx) === out.vestingText || /forfeit/i.test(sx) || supersededRule(sx)) return false;
+          // a schedule confined to a past ERA ("contributions allocated for plan
+          // years PRIOR TO January 1, 2010 … three years") is not a rule any
+          // current money follows — the v97 pin, where Immediate is the plan
+          if (/\b(?:prior to|before|through|until)\s+(?:[A-Z][a-z]+\s+\d{1,2},?\s+)?(?:19|20)\d\d\b/.test(sx)) return false;
+          if (!VEST_OTHER_SCHED.test(sx)) return false;
+          if (!/\b(?:match\w*|profit[- ]?sharing|discretionary|non[- ]?elective|employer|company|sponsor|other|remain\w*|balance)\b/i.test(sx)) return false;
+          return true;
+        }) || (VEST_OTHER_SCHED.test(after) && /\b(?:profit[- ]?sharing|discretionary|non[- ]?elective|other)\b/i.test(after));
+        if (other) out.vesting = `Immediate (${o.phrase} contributions${o.except ? ", with exceptions stated in the filing" : ""})`;
+      }
+    }
+  }
+
   hireSplitLabel("vesting");
   hireSplitLabel("match");
   srcImmediate();
@@ -11517,8 +11835,33 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
   }
 
   // ---- safe harbor & true-up ----
-  if (/safe harbor match/i.test(t)) out.safeHarbor = "match";
-  else if (/safe harbor non.?elective|non.?elective safe harbor/i.test(t)) out.safeHarbor = "nonelective";
+  /* v221: WHICH safe harbor, asked of the sentences that DESCRIBE THE
+   * CONTRIBUTION before the whole text. The old test was "the words `safe
+   * harbor match` anywhere", and a vesting sentence names every source the
+   * plan document allows: Questec (474 readers) files "amended … to REMOVE the
+   * safe harbor match and add a safe harbor non-elective contribution", "the
+   * Company made safe harbor non-elective contributions … equal to 7%", and a
+   * vesting sentence listing "employer safe harbor matching contributions" —
+   * and published "Discretionary — set year to year · safe harbor" on a match
+   * that is not safe harbor at all. So: a sentence that is about VESTING or
+   * about a REMOVED / PRIOR arrangement is not evidence of the current type;
+   * where the contribution sentences name exactly ONE type, that type wins;
+   * otherwise the old whole-text rule stands, so no plan loses a tag. */
+  {
+    const shSents = (t.match(/[^.]{0,240}safe[- ]?harbor[^.]{0,240}/gi) || []).filter((x) => !BOILER.test(x));
+    const primary = shSents.filter((x) => !/\bvest/i.test(x)
+      && !/\b(?:remov|eliminat|discontinu|replac|no longer|ceas|previously|formerly|prior to|before|until|frozen)\w*/i.test(x));
+    const SH_M = /safe[- ]?harbor (?:basic |enhanced |qualified )?match/i;
+    const SH_N = /safe[- ]?harbor non[- ]{0,2}elective|non[- ]{0,2}elective safe[- ]?harbor|safe[- ]?harbor nonelective|nonelective safe[- ]?harbor/i;
+    const pM = primary.some((x) => SH_M.test(x) && !/non[- ]{0,2}elective safe[- ]?harbor match/i.test(x));
+    const pN = primary.some((x) => SH_N.test(x));
+    /* only ever CHOOSES between the two types the old rule would tag; it never
+     * tags a plan the old rule left untagged (a hyphenated "safe-harbor match"
+     * the old literal missed stays untagged — a widening is a separate ship) */
+    const old = /safe harbor match/i.test(t) ? "match"
+      : /safe harbor non.?elective|non.?elective safe harbor/i.test(t) ? "nonelective" : null;
+    if (old) out.safeHarbor = pN && !pM ? "nonelective" : pM && !pN ? "match" : old;
+  }
   if (/true[- ]?up/i.test(t)) out.trueUp = true;
 
   // ---- employer nonelective / core contribution ----
