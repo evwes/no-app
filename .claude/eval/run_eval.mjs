@@ -112,7 +112,20 @@ for (const g of golden.filings) {
       if (want.quote_anchors && want.quote_anchors.length) {
         M.quotes++;
         const q = norm(quote);
-        const grounded = !!q && ntext.includes(q);
+        let grounded = !!q && ntext.includes(q);
+        /* v221: a vesting TABLE is published in the parser's documented
+         * rendering, "Vesting schedule as filed — 2 yr: 20%, …", optionally
+         * after the verbatim sentence that states a second rule. That
+         * rendering is not a substring of any filing by construction, so it is
+         * grounded when its verbatim prefix IS in the filing and every
+         * percentage it renders appears there — never by the rendering itself. */
+        const tq = !grounded && q && /^(.*?)\s*(?:…\s*)?vesting schedule as filed — (.+)$/.exec(q);
+        if (tq) {
+          const pre = tq[1].replace(/…\s*$/, "").trim();
+          const pcts = [...tq[2].matchAll(/(\d{1,3})%/g)].map((x) => x[1]);
+          grounded = (!pre || ntext.includes(pre)) && pcts.length > 0
+            && pcts.every((n) => new RegExp(`(?:^|[^\\d.])${n} ?%?(?:[^\\d]|$)`).test(ntext));
+        }
         const anchored = !!q && want.quote_anchors.some((a) => q.includes(norm(a)));
         if (!grounded) { fail(g, field, "quote-not-in-filing", String(quote).slice(0, 120)); continue; }
         if (!anchored) { fail(g, field, "quote-wrong-sentence", String(quote).slice(0, 120)); continue; }

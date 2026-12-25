@@ -345,7 +345,7 @@ for (const [ack, e] of Object.entries(entriesByAckCov)) {
    * mismatch. */
   const vt = f && f.vestingText ? String(f.vestingText) : "";
   const employmentEnd = /termination of (?:employment|service)|terminates? employment|separation from service/i.test(vt);
-  if (f && f.vesting === "Immediate" && vt && !employmentEnd &&
+  if (f && /^Immediate\b/.test(f.vesting || "") && vt && !employmentEnd &&
       (/(?:in the event of|upon|at|on)\s+(?:a\s+|the\s+|such\s+)?(?:partial\s+)?plan\s+termination|upon\s+termination\s+of\s+the\s+plan|the plan (?:is|was|were|be) terminated|termination or discontinuan?ce of the plan/i.test(vt)
        || /\b(?:became|become|becomes|will become|shall become|would become|shall vest|vest)\b[^.]{0,70}?\b(?:upon|at|in the event of)\s+(?:the\s+|such\s+)?(?:partial\s+)?termination\b/i.test(vt)
        || /^\s*(?:upon|at|in the event of)\s+(?:the\s+|such\s+)?(?:partial\s+)?termination\b/i.test(vt))) {
@@ -429,6 +429,46 @@ for (const [ack, e] of Object.entries(entriesByAckCov)) {
 if (formQuotes) {
   mismatches += formQuotes;
   mmList.unshift(formQuotes + " quotes contain FORM-QUESTION text (must be zero): " + formFields.slice(0, 6).join(", "));
+}
+
+/* v221 — TWO PUBLISHED-CLAIM CLASSES FROM THE 2026-12-23 INTEGRITY DRAW,
+ * counted every refresh so a fix shows as a fall and a return shows at all
+ * (CLAUDE.md "ONE REPORTED PLAN IS A CLASS"). Both are CONDITION counts over
+ * stored labels, not defect counts — WARN, never HIGH.
+ *   match-tier-dropped  a single-tier label ("100% of the first 3% of pay")
+ *                       over a quote that states a second tier ("and 50% on
+ *                       the next 2%"). NW Ohio Orthopedics; 342 plans / 962,566
+ *                       readers at first count, 6 of 6 read wrong.
+ *   vesting-scope       a vesting label with no scope whose quote names ONE
+ *                       specific money source (safe harbor / profit sharing /
+ *                       prior employer / nonelective / discretionary), or a
+ *                       table-derived label ("Vesting schedule as filed") with
+ *                       no scope. Omnicom, Cencora, NW Ohio; the candidate pool,
+ *                       not the wrong set — a uniform read found 2 of 3 and 4
+ *                       of 6 wrong in its two halves. */
+{
+  const pplByAck = new Map();
+  for (const r of d.plans) { if (g(r, "sf")) continue; const a = g(r, "ack"); pplByAck.set(a, (pplByAck.get(a) || 0) + (+g(r, "participants") || 0)); }
+  const TIER_Q = /\b(?:and|plus)\b[^.]{0,40}?\d{1,3}(?:\.\d+)? ?(?:%|percent) (?:of|on)\b[^.]{0,60}?(?:next|additional)/i;
+  const ONE_SRC = /safe[- ]?harbor|profit[- ]?sharing|prior employer|non[- ]?elective|discretionary/i;
+  let tierN = 0, tierP = 0, scN = 0, scP = 0; const tierEx = [], scEx = [];
+  for (const [ack, e] of Object.entries(entriesByAckCov)) {
+    const f = e && e.features;
+    if (!f) continue;
+    const pp = pplByAck.get(ack) || 0;
+    if (f.match && /^\d+(?:\.\d+)?% of the first \d+(?:\.\d+)?% of pay$/.test(f.match) && TIER_Q.test(f.matchText || "")) {
+      tierN++; tierP += pp; if (tierEx.length < 5) tierEx.push(ack.slice(0, 20));
+    }
+    if (f.vesting && !/\(/.test(f.vesting) && f.vestingText
+        && (/^Vesting schedule as filed/.test(f.vestingText) || ONE_SRC.test(f.vestingText))) {
+      scN++; scP += pp; if (scEx.length < 5) scEx.push(ack.slice(0, 20));
+    }
+  }
+  if (tierN) flag("warn", "match-tier-dropped", `${tierN} plans / ${tierP.toLocaleString()} readers publish a one-tier match label over a quote stating a second tier (e.g. ${tierEx.join(", ")})`);
+  if (scN) flag("warn", "vesting-scope", `${scN} plans / ${scP.toLocaleString()} readers publish an unscoped vesting label over a table or a single-source quote — the candidate pool, must FALL (e.g. ${scEx.join(", ")})`);
+  auditCoverage.matchTierDropped = tierN; auditCoverage.matchTierDroppedPpl = tierP;
+  auditCoverage.vestScope = scN; auditCoverage.vestScopePpl = scP;
+  console.log(`== v221 CLASS COUNTS: match-tier-dropped ${tierN} plans / ${tierP.toLocaleString()} readers | vesting-scope ${scN} plans / ${scP.toLocaleString()} readers`);
 }
 
 console.log(`\n== CORRECTNESS (formula-vs-quote): ${checked} checked, ${mismatches} mismatches${mismatches ? "" : " — all consistent"}`);

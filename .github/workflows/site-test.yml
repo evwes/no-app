@@ -216,6 +216,9 @@ on:
             # runs it -- gate-coverage raised exactly that as a FINDING when
             # the run line was added and this entry was not.
             "scripts/vesting-entity-arm-test.mjs",
+            # v221's money-scope / second-tier / safe-harbor-type pins: pure
+            # lib-4i (listed), sentences lifted from the filings read
+            "scripts/vesting-scope-test.mjs",
             # v219's recordkeeper-change gate: the extractor is in lib-4i
             # (listed), the display predicate in lib-rkshown with a verbatim
             # twin in app.js (listed), and MasTec's notes are the fixture
@@ -474,6 +477,7 @@ jobs:
           node scripts/vesting-quotekeep-test.mjs
           node scripts/vesting-gate-arm-test.mjs
           node scripts/vesting-entity-arm-test.mjs
+          node scripts/vesting-scope-test.mjs
           node scripts/rk-change-test.mjs
           node scripts/plan-status-test.mjs
           node scripts/wrap-repair-test.mjs
