@@ -151,6 +151,19 @@ function vocab() {
 export function abbreviatedTokens(name) {
   return norm(name).split(" ").filter((w) => /^[a-z]{2,}$/.test(w) && !vocab().has(w));
 }
+/* THE FILING STATES BOTH (2026-12-24). After the merge-time ticker decision
+ * the "contradicts" tier fell from 2,097 rows to 7, and all 7 print the shown
+ * ticker in the filed name itself — "Vanguard Growth Index Adm (VIGIX)",
+ * "American Century High Income R6 (AHIVX)" — where the symbol names another
+ * class than the word beside it. The page shows exactly the symbol the filing
+ * prints, and nothing in the filing says which of its two cells is wrong, so
+ * these are filing self-contradictions, reported on their own and NOT counted
+ * as the page's wrong-class rows (contract goal ticker_correctness). */
+export function filingStatesTicker(filed, tk) {
+  if (!tk || !/^[A-Z]{4,5}$/.test(tk)) return false;
+  return new RegExp(`(^|[^A-Za-z0-9])${tk}([^A-Za-z0-9]|$)`).test(String(filed || ""));
+}
+
 export function noTickerKind(name, r) {
   if (!r || r.tk || r.shownType !== "Mutual fund") return null;
   const n = String(name || "");
@@ -237,6 +250,13 @@ export async function selftest() {
   want("1- Instl Prem shown as Institutional Premium must NOT read contradicts", v, !v || v.tier === "institutional-family");
   v = statedClassVerdict("T ROWE PRICE INSTL LG CP GRWTH", "TRLGX", false);
   want("1- an '-I Class' registry string must be read as class I (institutional-family, not unread)", v, !v || v.tier === "institutional-family");
+
+  want("1+ a filed name printing the shown ticker beside another class word is the filing's own contradiction",
+    filingStatesTicker("Vanguard Growth Index Adm (VIGIX)", "VIGIX"), filingStatesTicker("Vanguard Growth Index Adm (VIGIX)", "VIGIX") === true);
+  want("1- a filed name WITHOUT the ticker stays a page contradiction (VBMFX for 'Total Bond Market Index Adm')",
+    filingStatesTicker("Vanguard Total Bond Market Index Adm", "VBMFX"), filingStatesTicker("Vanguard Total Bond Market Index Adm", "VBMFX") === false);
+  want("1- a ticker inside a longer word does not count (FCYPX vs FCYPXA)",
+    filingStatesTicker("FCYPXA FUND", "FCYPX"), filingStatesTicker("FCYPXA FUND", "FCYPX") === false);
 
   let k = noTickerKind("VANG IS TL STK MK IP", { tk: null, shownType: "Mutual fund" });
   want("2+ all-caps abbreviated no-ticker must flag", k, k === "allcaps-abbreviated");
@@ -427,7 +447,8 @@ async function walk() {
         if (ack === MASTEC.ack && /LOW PRICED STK FND K6/i.test(filed)) pins.k6tk = r.tk || null;
         const sc = r.stock || /stock/i.test(r.shownType) && /company|employer/i.test(r.shownType) ? null : statedClassVerdict(filed, r.tk, r.star);
         if (sc) {
-          const label = `1 stated-class: ${sc.tier}`;
+          const tier = (sc.tier === "contradicts" || sc.tier === "base-class") && filingStatesTicker(filed, r.tk) ? "filing-states-both" : sc.tier;
+          const label = `1 stated-class: ${tier}`;
           hit(label, m, `${filed} -> ${r.tk}`, { filed, tk: r.tk, tkCls: sc.tkCls, filedCls: sc.filed.join("/"), right: sc.right.length ? "stated class is " + sc.right.join("/") : undefined, er: r.erShown != null ? r.erShown + "%" + (r.erSourced ? " ✓" : "") : undefined }, w);
           const b = bucket(label); b.extra.sourcedRows = (b.extra.sourcedRows || 0) + (r.erSourced ? 1 : 0);
           b.extra.dollars = (b.extra.dollars || 0) + v;

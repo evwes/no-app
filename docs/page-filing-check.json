@@ -1,11 +1,11 @@
 {
  "d": "2026-12-24",
- "generated": "2026-12-24T17:57:45.036Z",
+ "generated": "2026-12-24T23:28:06.787Z",
  "universe": {
   "plans": 114894,
-  "servedMenus": 61437,
-  "renderedRows": 1768156,
-  "distinctRenders": 701446
+  "servedMenus": 61432,
+  "renderedRows": 1768029,
+  "distinctRenders": 701365
  },
  "surfaces": {
   "report": "app.js renderRow (tab menu) over servedLineup",
@@ -195,78 +195,6 @@
     }
    ]
   },
-  "1 stated-class: contradicts": {
-   "plans": 6,
-   "rows": 7,
-   "readers": 43058,
-   "sourcedRows": 3,
-   "dollars": 18202303,
-   "examples": [
-    {
-     "filed": "RGWGX - American Funds Growth Portfolio Class R",
-     "tk": "RGWGX",
-     "tkCls": "Class R-6",
-     "filedCls": "r",
-     "right": "stated class is RBGEX/RGSFX",
-     "rows": 2,
-     "w": 322,
-     "plans": 2
-    },
-    {
-     "filed": "American Century High Income R6 (AHIVX)",
-     "tk": "AHIVX",
-     "tkCls": "Investor Class",
-     "filedCls": "r6",
-     "right": "stated class is AHIDX",
-     "rows": 1,
-     "w": 141,
-     "plans": 1
-    },
-    {
-     "filed": "FCYPX FIDELITY FREEDOM INDEX 2025 FUND - PREMIER II CLASS",
-     "tk": "FCYPX",
-     "tkCls": "Premier Class",
-     "filedCls": "premier ii",
-     "right": "stated class is FATUX",
-     "er": "0.05% ✓",
-     "rows": 1,
-     "w": 40,
-     "plans": 1
-    },
-    {
-     "filed": "Vanguard Growth Index Adm (VIGIX)",
-     "tk": "VIGIX",
-     "tkCls": "Institutional Shares",
-     "filedCls": "admiral",
-     "right": "stated class is VIGAX",
-     "er": "0.03% ✓",
-     "rows": 1,
-     "w": 25,
-     "plans": 1
-    },
-    {
-     "filed": "FMKPX FIDELITY FREEDOM INDEX 2040 FUND - PREMIER II CLASS",
-     "tk": "FMKPX",
-     "tkCls": "Premier Class",
-     "filedCls": "premier ii",
-     "right": "stated class is FAUYX",
-     "er": "0.05% ✓",
-     "rows": 1,
-     "w": 11,
-     "plans": 1
-    },
-    {
-     "filed": "Nationwide International Index Instl(GIXIX)",
-     "tk": "GIXIX",
-     "tkCls": "Class R6",
-     "filedCls": "institutional",
-     "right": "stated class is NWXPX",
-     "rows": 1,
-     "w": 5,
-     "plans": 1
-    }
-   ]
-  },
   "1 stated-class: contradicts-unregistered": {
    "plans": 1312,
    "rows": 5425,
@@ -422,6 +350,78 @@
      "rows": 3,
      "w": 6743,
      "plans": 5
+    }
+   ]
+  },
+  "1 stated-class: filing-states-both": {
+   "plans": 6,
+   "rows": 7,
+   "readers": 43058,
+   "sourcedRows": 3,
+   "dollars": 18202303,
+   "examples": [
+    {
+     "filed": "RGWGX - American Funds Growth Portfolio Class R",
+     "tk": "RGWGX",
+     "tkCls": "Class R-6",
+     "filedCls": "r",
+     "right": "stated class is RBGEX/RGSFX",
+     "rows": 2,
+     "w": 322,
+     "plans": 2
+    },
+    {
+     "filed": "American Century High Income R6 (AHIVX)",
+     "tk": "AHIVX",
+     "tkCls": "Investor Class",
+     "filedCls": "r6",
+     "right": "stated class is AHIDX",
+     "rows": 1,
+     "w": 141,
+     "plans": 1
+    },
+    {
+     "filed": "FCYPX FIDELITY FREEDOM INDEX 2025 FUND - PREMIER II CLASS",
+     "tk": "FCYPX",
+     "tkCls": "Premier Class",
+     "filedCls": "premier ii",
+     "right": "stated class is FATUX",
+     "er": "0.05% ✓",
+     "rows": 1,
+     "w": 40,
+     "plans": 1
+    },
+    {
+     "filed": "Vanguard Growth Index Adm (VIGIX)",
+     "tk": "VIGIX",
+     "tkCls": "Institutional Shares",
+     "filedCls": "admiral",
+     "right": "stated class is VIGAX",
+     "er": "0.03% ✓",
+     "rows": 1,
+     "w": 25,
+     "plans": 1
+    },
+    {
+     "filed": "FMKPX FIDELITY FREEDOM INDEX 2040 FUND - PREMIER II CLASS",
+     "tk": "FMKPX",
+     "tkCls": "Premier Class",
+     "filedCls": "premier ii",
+     "right": "stated class is FAUYX",
+     "er": "0.05% ✓",
+     "rows": 1,
+     "w": 11,
+     "plans": 1
+    },
+    {
+     "filed": "Nationwide International Index Instl(GIXIX)",
+     "tk": "GIXIX",
+     "tkCls": "Class R6",
+     "filedCls": "institutional",
+     "right": "stated class is NWXPX",
+     "rows": 1,
+     "w": 5,
+     "plans": 1
     }
    ]
   },
@@ -902,9 +902,9 @@
    ]
   },
   "2 no-ticker: allcaps-abbreviated": {
-   "plans": 6101,
-   "rows": 27942,
-   "readers": 11081345,
+   "plans": 6100,
+   "rows": 27941,
+   "readers": 11081158,
    "examples": [
     {
      "filed": "FIDELITY TOT MK IP",
@@ -999,9 +999,9 @@
    ]
   },
   "2 no-ticker: allcaps-full": {
-   "plans": 6301,
-   "rows": 23517,
-   "readers": 12338481,
+   "plans": 6300,
+   "rows": 23516,
+   "readers": 12338294,
    "examples": [
     {
      "filed": "BLACKROCK MSCI ACWI EX US",
@@ -1096,9 +1096,9 @@
    ]
   },
   "2 no-ticker: mixed-case": {
-   "plans": 34802,
-   "rows": 221355,
-   "readers": 54532899,
+   "plans": 34800,
+   "rows": 221338,
+   "readers": 54532543,
    "examples": [
     {
      "filed": "BlackRock Institutional Trust Company, . LIFEPATH INDEX 2050 NL FUND F",
@@ -1193,9 +1193,9 @@
    ]
   },
   "3 menu-vs-schH: over": {
-   "plans": 1127,
-   "rows": 1127,
-   "readers": 1508396,
+   "plans": 1126,
+   "rows": 1126,
+   "readers": 1508377,
    "examples": [
     {
      "plan": "Trustees Of The Culinary And Bartenders 401(K) Trust",
@@ -1477,9 +1477,9 @@
    ]
   },
   "3 menu-vs-schH: under": {
-   "plans": 5289,
-   "rows": 5289,
-   "readers": 9192509,
+   "plans": 5285,
+   "rows": 5285,
+   "readers": 9190312,
    "examples": [
     {
      "plan": "Amazon.Com Services, Llc",
@@ -2739,15 +2739,15 @@
    "rows": 5757,
    "readers": 3791817
   },
-  "1 stated-class: contradicts": {
-   "plans": 6,
-   "rows": 7,
-   "readers": 43058
-  },
   "1 stated-class: contradicts-unregistered": {
    "plans": 1312,
    "rows": 5425,
    "readers": 2309662
+  },
+  "1 stated-class: filing-states-both": {
+   "plans": 6,
+   "rows": 7,
+   "readers": 43058
   },
   "1 stated-class: institutional-family": {
    "plans": 351,
@@ -2765,24 +2765,24 @@
    "readers": 13215
   },
   "2 no-ticker: allcaps-abbreviated": {
-   "plans": 6101,
-   "rows": 27942,
-   "readers": 11081345
+   "plans": 6100,
+   "rows": 27941,
+   "readers": 11081158
   },
   "2 no-ticker: allcaps-full": {
-   "plans": 6301,
-   "rows": 23517,
-   "readers": 12338481
+   "plans": 6300,
+   "rows": 23516,
+   "readers": 12338294
   },
   "2 no-ticker: mixed-case": {
-   "plans": 34802,
-   "rows": 221355,
-   "readers": 54532899
+   "plans": 34800,
+   "rows": 221338,
+   "readers": 54532543
   },
   "3 menu-vs-schH: over": {
-   "plans": 1127,
-   "rows": 1127,
-   "readers": 1508396
+   "plans": 1126,
+   "rows": 1126,
+   "readers": 1508377
   },
   "3 menu-vs-schH: severe (<50%)": {
    "plans": 54,
@@ -2790,9 +2790,9 @@
    "readers": 65532
   },
   "3 menu-vs-schH: under": {
-   "plans": 5289,
-   "rows": 5289,
-   "readers": 9192509
+   "plans": 5285,
+   "rows": 5285,
+   "readers": 9190312
   },
   "4 recordkeeper: >=2 providers coded 15/64": {
    "plans": 6039,
@@ -2830,5 +2830,5 @@
    "readers": 80895
   }
  },
- "runtimeSec": 498
+ "runtimeSec": 689
 }
