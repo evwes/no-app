@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
   "CDDYX": {
    "rows": 292,
-   "readers": 262647,
+   "readers": 262930,
    "plans": 292,
    "sourceName": "Columbia Dividend Income Fund Institutional 3 Class",
    "filed": [
     {
-     "n": 75,
+     "n": 76,
      "cls": "i3",
      "name": "Columbia Dividend Income I3"
     },
     {
-     "n": 62,
+     "n": 61,
      "cls": "i3",
      "name": "COLUMBIA DIVIDEND INCOME I3"
     }
@@ -148,13 +148,13 @@
    ]
   },
   "COSYX": {
-   "rows": 116,
-   "readers": 77946,
-   "plans": 116,
+   "rows": 115,
+   "readers": 77757,
+   "plans": 115,
    "sourceName": "Columbia Overseas Value Fund Institutional 3 Class",
    "filed": [
     {
-     "n": 57,
+     "n": 56,
      "cls": "i3",
      "name": "Columbia Overseas Value I3"
     },
@@ -251,9 +251,9 @@
    ]
   },
   "CXXRX": {
-   "rows": 47,
-   "readers": 47297,
-   "plans": 47,
+   "rows": 46,
+   "readers": 47093,
+   "plans": 46,
    "sourceName": "Columbia Small Cap Index Fund Institutional 2 Class",
    "filed": [
     {
@@ -262,7 +262,7 @@
      "name": "Columbia Small Cap Index I2"
     },
     {
-     "n": 9,
+     "n": 8,
      "cls": "i2",
      "name": "COLUMBIA SMALL CAP INDEX I2"
     }
@@ -1263,9 +1263,9 @@
    ]
   },
   "CMDYX": {
-   "rows": 22,
-   "readers": 7367,
-   "plans": 22,
+   "rows": 21,
+   "readers": 7163,
+   "plans": 21,
    "sourceName": "Columbia Mid Cap Index Fund Institutional 3 Class",
    "filed": [
     {
@@ -1274,7 +1274,7 @@
      "name": "Columbia Mid Cap Index I3"
     },
     {
-     "n": 8,
+     "n": 7,
      "cls": "i3",
      "name": "COLUMBIA MID CAP INDEX I3"
     }
@@ -1478,6 +1478,24 @@
      "n": 1,
      "cls": "a",
      "name": "Vanguard Extended Market Index Class A"
+    }
+   ]
+  },
+  "FFPOX": {
+   "rows": 2,
+   "readers": 5196,
+   "plans": 2,
+   "sourceName": "Fidelity Freedom® 2070 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2070 Fund Class PR"
+    },
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2070 Fund Class PR f"
     }
    ]
   },
@@ -3939,6 +3957,162 @@
      "n": 1,
      "cls": "as",
      "name": "T. Rowe Price Capital Appreciation Fund - I Clas"
+    }
+   ]
+  },
+  "FFPDX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2040 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2040 Fund Class PR"
+    }
+   ]
+  },
+  "FFPFX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2050 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2050 Fund Class PR"
+    }
+   ]
+  },
+  "FFPEX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2045 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2045 Fund Class PR"
+    }
+   ]
+  },
+  "FFPBX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2030 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2030 Fund Class PR"
+    }
+   ]
+  },
+  "FFPCX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2035 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2035 Fund Class PR"
+    }
+   ]
+  },
+  "FFPAX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2025 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2025 Fund Class PR"
+    }
+   ]
+  },
+  "FFPHX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2055 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2055 Fund Class PR"
+    }
+   ]
+  },
+  "FFPMX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2060 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2060 Fund Class PR"
+    }
+   ]
+  },
+  "FFPKX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2065 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2065 Fund Class PR"
+    }
+   ]
+  },
+  "FFOZX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2020 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2020 Fund Class PR"
+    }
+   ]
+  },
+  "FFOWX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2010 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2010 Fund Class PR"
+    }
+   ]
+  },
+  "FFOYX": {
+   "rows": 1,
+   "readers": 343,
+   "plans": 1,
+   "sourceName": "Fidelity Freedom® 2015 Fund Premier Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "pr",
+     "name": "Fidelity Freedom 2015 Fund Class PR"
     }
    ]
   },
