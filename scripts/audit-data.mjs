@@ -356,7 +356,10 @@ for (const [ack, e] of Object.entries(entriesByAckCov)) {
 for (const [ack, e] of Object.entries(entriesByAckCov)) {
   const f = e && e.features;
   if (!f) continue;
-  if (f.match && f.matchText && !/discretionary|up to/i.test(f.match)) {
+  /* v222: a statutory formula the filing NAMES ("basic safe harbor match")
+   * carries numbers the quote does not — that is the claim, stated as such in
+   * the label, so the number check cannot apply to it */
+  if (f.match && f.matchText && !/discretionary|up to|\(the statutory [^)]*the filing names\)$/i.test(f.match)) {
     checked++;
     // the era label's year ("… (formula in effect prior to 2024 per the
     // filing)") is annotation, not formula — strip it before number checks
@@ -372,8 +375,10 @@ for (const [ack, e] of Object.entries(entriesByAckCov)) {
       100: /one hundred/i, 75: /seventy[- ]five/i, 20: /\btwenty\b/i, 15: /\bfifteen\b/i, 10: /\bten\b/i,
       30: /\bthirty\b/i, 40: /\bforty\b/i, 60: /\bsixty\b/i, 70: /\bseventy\b/i, 80: /\beighty\b/i, 90: /\bninety\b/i,
       1: /\bone\b/i, 2: /\btwo\b/i, 3: /\bthree\b/i, 4: /\bfour\b/i, 5: /\bfive\b/i, 6: /\bsix\b/i, 7: /\bseven\b/i, 8: /\beight\b/i, 9: /\bnine\b/i };
+    // v222: a U+FB01 ligature spells "ﬁve" — a word test must see "five"
+    const mtW = f.matchText.replace(/ﬁ/g, "fi").replace(/ﬂ/g, "fl");
     const bad = nums.filter((n) => !f.matchText.includes(n) &&
-      !(RATE_WORDS[n] && RATE_WORDS[n].test(f.matchText)) &&
+      !(RATE_WORDS[n] && RATE_WORDS[n].test(mtW)) &&
       !(first && f.match.includes(`next ${n}%`) && f.matchText.includes(String(first + +n))));
     if (bad.length) { mismatches++; if (mmList.length < 12) mmList.push(`${ack.slice(0, 14)}: match "${f.match}" but quote lacks [${bad}]`); }
   }
@@ -467,8 +472,23 @@ if (formQuotes) {
   if (tierN) flag("warn", "match-tier-dropped", `${tierN} plans / ${tierP.toLocaleString()} readers publish a one-tier match label over a quote stating a second tier (e.g. ${tierEx.join(", ")})`);
   if (scN) flag("warn", "vesting-scope", `${scN} plans / ${scP.toLocaleString()} readers publish an unscoped vesting label over a table or a single-source quote — the candidate pool, must FALL (e.g. ${scEx.join(", ")})`);
   auditCoverage.matchTierDropped = tierN; auditCoverage.matchTierDroppedPpl = tierP;
+  /* v222 — sh-match-no-formula: a plan tagged safeHarbor "match" whose page
+   * shows NO formula (no label, or only the bare "Discretionary — set year to
+   * year"). Owner 2026-12-25; 2,409 plans / 2,598,064 readers on v221 data
+   * (Discretionary 862 / 1.02M, quote-only 1,025 / 1.18M, blank 440 / 334K,
+   * misread-withheld 82 / 62K). A POOL, not a wrong
+   * count: many state no rates at all and must stay without them — WARN. */
+  let shN = 0, shP = 0; const shEx = [];
+  for (const [ack, e] of Object.entries(entriesByAckCov)) {
+    const f = e && e.features;
+    if (!f || f.safeHarbor !== "match" || !pplByAck.has(ack)) continue;
+    if (f.match && f.match !== "Discretionary — set year to year") continue;
+    shN++; shP += pplByAck.get(ack) || 0; if (shEx.length < 5) shEx.push(ack.slice(0, 20));
+  }
+  if (shN) flag("warn", "sh-match-no-formula", `${shN} plans / ${shP.toLocaleString()} readers are tagged safe-harbor MATCH and publish no formula — the pool, must FALL (e.g. ${shEx.join(", ")})`);
+  auditCoverage.shNoFormula = shN; auditCoverage.shNoFormulaPpl = shP;
   auditCoverage.vestScope = scN; auditCoverage.vestScopePpl = scP;
-  console.log(`== v221 CLASS COUNTS: match-tier-dropped ${tierN} plans / ${tierP.toLocaleString()} readers | vesting-scope ${scN} plans / ${scP.toLocaleString()} readers`);
+  console.log(`== v221 CLASS COUNTS: match-tier-dropped ${tierN} plans / ${tierP.toLocaleString()} readers | vesting-scope ${scN} plans / ${scP.toLocaleString()} readers | sh-match-no-formula ${shN} plans / ${shP.toLocaleString()} readers`);
 }
 
 console.log(`\n== CORRECTNESS (formula-vs-quote): ${checked} checked, ${mismatches} mismatches${mismatches ? "" : " — all consistent"}`);

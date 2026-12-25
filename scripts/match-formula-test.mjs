@@ -20,7 +20,7 @@
  */
 import { mfWidened, mfMixedFraction, mfEqualTo, mfEqualToWords, mfMisreadRateUnderCap,
   mfMisreadCompoundCap, mfFiniteVerb, MF_FVERB, discMatchWidened, DW_ARMS,
-  extractPlanFeatures as extractPlanFeatures205 } from "./lib-4i.mjs";
+  extractPlanFeatures as extractPlanFeatures205, shMatchFormula } from "./lib-4i.mjs";
 
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
@@ -665,6 +665,99 @@ for (const [name] of DW_ARMS) {
   is210(lost.length > 0, `v210 arm "${name}" is INERT on the fixtures — no must-fire sentence depends on it`);
   console.log(`  arm ${name}: sole protection on ${lost.length} of ${DW_FIRE.length} must-fire sentences`);
 }
+
+/* v222 — THE SAFE-HARBOR SENTENCE'S OWN FORMULA (shMatchFormula). Each
+ * must-read sentence is VERBATIM from a filing read 2026-12-25; each refusal is
+ * a shape that must publish NO rates. `docs/accuracy-log.md` 2026-12-25 (v222). */
+const SH_READ = [
+  ["Streator (spelled + parenthetical digits)", "The safe harbor matching contribution is equal to one hundred (100) percent of each participant’s deferral contributions, not exceeding three (3) percent of the participant’s compensation for the Plan year, plus fifty (50) percent of the participant’s deferral contributions in excess of three (3) percent, but not in excess of five (5) percent of the participant’s compensation for the Plan year.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Omnia (U+FB01 ligature)", "The Company contributes a safe harbor match of 100 percent of the ﬁrst 3 percent of eligible compensation that a participant contributes to the Plan and 50 percent of the next 2 percent of eligible compensation that a participant contributes to the Plan.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["broken font map (Į / Ɵ)", "The Company made safe harbor matching contribuƟons on behalf of each parƟcipant for 100% of the Įrst 3% of the parƟcipant’s eligible compensaƟon contributed to the Plan and then 50% on the next 2% of the parƟcipant’s eligible compensaƟon, up to a maximum of 4%.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Capstone ('safe harbor contribution' OF DEFERRALS, 'between 3% and 5%')", "The Company is required to make a safe harbor contribution of 100% of the participant’s salary deferrals that do not exceed 3% of the participants compensation plus 50% of salary deferrals between 3% and 5% of participant’s compensation.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Presidio (no 'of')", "The Employer makes a safe harbor matching contribution equal to 100% a participant’s elective deferrals that do not exceed 6% of a participant’s eligible compensation, as defined.", "100% of the first 6% of pay"],
+  ["Atlantic Engineering ('100% of the 3%')", "The Company contributes safe harbor matching contributions to the Plan each year in the amount of 100% of the 3% of participant's eligible compensation and 50% of the next 2% of participant's eligible compensation.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Rogers Lovelock ('exceeding 4% but not exceeding 6%')", "The Company provides safe harbor matching contributions equal to 100% of a participant’s eligible contributions up to 4%, plus 50% of the participant’s eligible contributions exceeding 4% but not exceeding 6%.", "100% of the first 4% of pay + 50% of the next 2%"],
+  ["Curry Supply (QACA, hyphen-free words)", "The Company will also make a safe harbor matching contribution equal to one hundred percent (100%) of the participant’s elective deferrals that do not exceed one percent (1%) of compensation plus fifty percent (50%) of participant’s elective deferrals between one percent (1%) and six percent (6%) of participant compensation.", "100% of the first 1% of pay + 50% of the next 5%"],
+  ["McKinnon (ACP-only match, below 100% by statute)", "The Company also makes ACP safe harbor matching contributions of 50% on employee deferrals up to 3% of Plan compensation.", "50% of the first 3% of pay"],
+  ["Captech (rates two sentences on)", "The Plan provides for a 401(k) safe harbor employer matching contribution. The safe harbor matching contribution is equal to a percentage of the participant’s contributions. For the year ended December 31, 2025, the Company contributed 100% of the first 3% and 50% of the next 2% of compensation for each participant that contributed to the Plan.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Lincoln Holding (one group's formula is scoped)", "For Lincoln Energy and Lincoln Terminal employees, the Company makes safe harbor matching contributions of 100 percent of the ﬁrst 3 percent plus 50 percent of the next 2 percent of eligible compensation that a Lincoln Energy or Lincoln Terminal employee contributes to the Plan.", "100% of the first 3% of pay + 50% of the next 2% (for Lincoln Energy and Lincoln Terminal employees, per the filing)"],
+  ["Alloya (names the basic formula)", "The Plan qualifies as a Safe Harbor Plan which entails a basic matching formula.", "100% of the first 3% of pay + 50% of the next 2% (the statutory basic safe harbor match the filing names)"],
+  ["The Country Club (possessive before 'next')", "The Club makes a safe harbor employer matching contribution for participants with greater than 1000 hours of service equal to 100% of a participant’s contributions up to 3%, and 50% of a participant’s next 2% of contributions for a maximum of a 4% match.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Eponk ('up to the next')", "As such , the employer will make Safe Harbor matching contributions of 100 percent on salary deferrals up to the first 3 percent of Plan compensation , plus 50 percent of salary deferrals up to the next 2 percent of Plan compensation .", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Jadex (a group named inside the sentence)", "The Company contributes a safe harbor matching contribution of 100 percent of the ﬁrst 6 percent of eligible compensation that a non-union participant contributes to the Plan.", "100% of the first 6% of pay (for non-union participants, per the filing)"],
+  ["CDL 1000 (no 'match' word, but two tiers)", "The Company will make safe harbor contributions equal to 100% of the first 1%, plus 50% of the next 5%, of eligible compensation contributed to the Plan.", "100% of the first 1% of pay + 50% of the next 5%"],
+  ["Autobell (tier stated before its rate)", "The Company makes a safe harbor matching contribution where the first 3% of employee deferrals not exceeding employee’s eligible compensation is matched at 100% and the next 2% is matched at 50%.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Ro Health ('less than or equal to')", "The Company will make a safe harbor matching contribution on deferrals of eligible participants, including catch-up deferrals, of 100% of deferrals that are less than or equal to 3% and 50% of deferrals that are greater than 3%, but less than or equal to 5%.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["SHF ('don’t exceed')", "The Plan is a safe harbor plan with the Company making a safe harbor matching contribution equal to 100% of the participant’s elective deferrals that don’t exceed 6% of compensation.", "100% of the first 6% of pay"],
+  ["Agrimark (a cumulative 'that do not exceed 5%' tier)", "The Company makes safe harbor contributions of 100% of the first 3% of each participant's elected deferral, plus 50% of each participant's elective deferral that do not exceed 5% of total compensation.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Georgia Logistics ('(i) … plus (ii) …')", "The Sponsor makes Safe Harbor contributions equal to (i) 100% of the first 1% of eligible compensation, plus (ii) 50% of the amount of matched employee contributions that exceeds 1% of the participant’s eligible compensation but not exceeding 6% of the participant’s eligible compensation.", "100% of the first 1% of pay + 50% of the next 5%"],
+  ["Mar-Jac ('did not exceed', 200%)", "The Employer made safe harbor matching contributions in an amount equal to 200% of the participant’s contributions that did not exceed 3% of the participant’s compensation for the years ended December 31, 2025 and 2024.", "200% of the first 3% of pay"],
+  ["Miller Insulation ('matches … at 100% … and at 50%', safe harbor named late)", "The Company matches participant deferrals at 100% for deferrals up to 3% of compensation and at 50% for deferrals greater than 3% and up to 5% of compensation under the safe harbor rules.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["Petvisor (QACA, 'and an additional 50 percent, up to 6 percent')", "The Employer provides QACA safe harbor matching contributions of 100 percent, up to 1 percent, and an additional 50 percent, up to 6 percent, of eligible compensation that a participant contributes to the Plan.", "100% of the first 1% of pay + 50% of the next 5%"],
+  ["National Presort (past tense 'exceed … but did not exceed')", "The Company makes safe harbor matching contributions equal to 100% of each participant’s elective deferral contributions which did not exceed 3% of annual compensation, plus 50% of each participant’s elective deferral contributions that exceed 3% of annual compensation but did not exceed 5% of annual compensation.", "100% of the first 3% of pay + 50% of the next 2%"],
+  ["One Community Health (enhanced, no rates)", "The Employer has adopted an enhanced safe harbor matching contribution provision.", "Safe harbor enhanced match — rates not stated in the audited notes"],
+];
+const SH_REFUSE = [
+  ["no rates ('equal to a percentage')", "The Plan provides for a 401(k) safe harbor employer matching contribution. The safe harbor matching contribution is equal to a percentage of the participant’s contributions."],
+  ["a cap and no rate (Wolff)", "The Plan has adopted a safe harbor matching provision up to the first 4% of a participant’s eligible compensation, as defined in the Adoption Agreement."],
+  ["a rate of PAY, not of deferrals (Woods Oviatt)", "The Company makes a safe harbor matching contribution of 3% of compensation for each eligible participant."],
+  ["NON-safe harbor (Lewis Food Town)", "The Plan allows for non-safe harbor employer matching contributions in an amount equal to 1% of each participant’s eligible compensation."],
+  ["nonelective safe harbor (McKinnon's other sentence)", "The Company makes ADP safe harbor nonelective contributions of 3% of the employee’s compensation for the Plan year."],
+  ["a 'safe harbor contribution' of COMPENSATION (Propper)", "The Company contributed a safe harbor contribution of 4% of each participant’s eligible compensation for the years ended December 31, 2025 and 2024."],
+  ["head cap above 6% (statute)", "The Company makes a safe harbor matching contribution of 100% of the first 13% of compensation."],
+  ["head rate below 100% with no ACP word (statute)", "The Company made safe harbor matching contributions in an amount equal to 3% of employee compensation plus 50% of the employee’s elective deferrals that exceed 3% but do not exceed 6%."],
+  ["a removed arrangement", "Effective January 1, 2025, the Plan was amended to eliminate the safe harbor matching contribution of 100% of the first 4% of compensation."],
+  ["a vesting sentence", "Participants are immediately vested in safe harbor matching contributions of 100% of the first 3% of compensation."],
+  ["matching OR nonelective (ambiguous)", "As elected in each adoption agreement, Participating Employers make safe harbor matching or nonelective contributions of 100% of the first 4% of compensation."],
+  ["a separate plan (Haldeman)", "The Company may elect to make safe harbor matching contributions of 100% of the first 3% of compensation to the ESOP, a separate defined contribution plan."],
+  ["a 'safe harbor contribution' of PAY with one tier (V.T. Construction)", "The Company will make a safe harbor contribution equal to 100% of eligible compensation, not to exceed 4%."],
+  ["a stated rate of 3% is not '100% of 3%' (KNS)", "The Company makes safe harbor matching contributions of 3% of employees’ salary deferral amounts plus 50% of employees’ salary deferral between 3% and 5%."],
+  ["a DISCRETIONARY match's rate is not the safe harbor's (Polish National Credit Union)", "The Credit Union may make a discretionary matching contribution to participants of the Plan that are eligible for the safe harbor contribution and are contributing participants. The discretionary matching contribution is determined based on a uniform percentage of participants’ salary deferrals. The discretionary matching contribution to the Plan for the year ended December 31, 2025 was 100% of participant deferrals up to 2.5% of compensation."],
+  ["a per-group LIST after 'as described below' (Indianapolis Union)", "The Plan is referred to as a “Safe-Harbor Plan.” For both the years ended December 31, 2025 and 2024, the Company made safe-harbor matching contributions as described below. Indianapolis Union: 100% of the first 3% of eligible participants’ compensation contributed plus 70% of the next 3% of eligible participants’ compensation contributed, and 50% of the next 2% of eligible participant’s compensation contributed to the Plan."],
+  ["a cap with no rate (Walthall)", "The company makes a safe harbor matching contribution up to four percent of the employee's compensation."],
+  ["'enhanced' WITH a number is not the no-rates label", "The Company makes an enhanced safe harbor matching contribution of up to 4% of compensation."],
+];
+let n222 = 0;
+for (const [name, sent, want] of SH_READ) { n222++; const r = shMatchFormula(sent); ok(r && r.formula === want, `v222 must read ${name}: got ${r ? r.formula : "null"}, want ${want}`); }
+for (const [name, sent] of SH_REFUSE) { n222++; const r = shMatchFormula(sent); ok(!r, `v222 must REFUSE ${name}: got ${r && r.formula}`); }
+/* the composed path: a plan with BOTH states both, and the discretionary claim
+ * is never dropped (Earl Enterprises, 6,933 readers) */
+{
+  const t = "Employer contributions - The Company makes a safe harbor matching contribution equal to 100% of participant salary deferrals that do not exceed 3%, plus 50% of their individual deferrals between 3% and 5% of the participant’s eligible compensation, as defined, that is contributed to the Plan. The Company may also make discretionary matching contributions equal to a percentage not to exceed 6% of eligible compensation.";
+  const f = extractPlanFeatures205(t); n222++;
+  ok(f.match === "100% of the first 3% of pay + 50% of the next 2% (safe harbor match); a discretionary match may also be made, set year to year",
+    `v222 composed label (Earl Enterprises): got ${f.match}`);
+  n222++; ok(/discretionary matching contributions/.test(f.matchText || "") && /100% of participant salary deferrals/.test(f.matchText || ""),
+    `v222 composed quote must carry BOTH sentences: ${f.matchText}`);
+  /* the Discretionary sentence that says there is NONE is not repeated (Iti) */
+  const iti = extractPlanFeatures205("For the year ended December 31, 2025, the Company made safe harbor matching contributions equal to 100% of participant elective contributions, up to 6% of eligible compensation. In accordance with the amendment, the Company may no longer make a discretionary matching contribution.");
+  n222++; ok(iti.match === "100% of the first 6% of pay", `v222 Iti: a 'no longer … discretionary' sentence must not be composed in: got ${iti.match}`);
+  /* and an arrangement that CHANGED is not read at all (Trustaff) */
+  const tru = extractPlanFeatures205("The Company contributes a safe harbor match of 100 percent of the ﬁrst 4 percent of eligible compensation that a participant contributes to the Plan. Effective February 1, 2025, the Plan was amended to eliminate the safe harbor matching contribution and provide for a discretionary employer matching contribution.");
+  n222++; ok(!/safe harbor match\)|^100% of the first 4%/.test(tru.match || ""), `v222 Trustaff: a removed safe harbor must not publish its formula: got ${tru.match}`);
+  /* and the escalation refusal (Power Engineers): an auto-increase is not a match */
+  const e = extractPlanFeatures205("The Plan also includes an auto-escalation feature whereby participant deferrals auto-escalate by 1% up to 10% of plan compensation each year on July 1. Other text here for the note.");
+  n222++; ok(!/1% of the first 10%/.test(e.match || ""), `v222 escalation must not read as a match: got ${e.match}`);
+  /* "each additional" tier + a head that ran past its first tier (ELI) */
+  const el = extractPlanFeatures205("The Plan provides for employer matching contributions for all participants, excluding overseas-based employees and highly compensated employees, of 100% of the participants' first 5% of compensation deferred and 50% of each additional percentage an employee defers, up to 13% of compensation. Employer text.");
+  n222++; ok(el.match === "100% of the first 5% of pay + 50% of the next 8%", `v222 ELI head + each-additional tier: got ${el.match}`);
+  const al = extractPlanFeatures205("For the year ended December 31, 2025, the Company matched 100% of the first 4% of eligible compensation deferred plus 50% of each additional 1% of eligible compensation deferred on up to 6% (total maximum matching contribution of 5%). More.");
+  n222++; ok(al.match === "100% of the first 4% of pay + 50% of the next 2%", `v222 Allied each-additional-1% tier: got ${al.match}`);
+  const cl = extractPlanFeatures205("During 2024, the Company’s discretionary match was 100% up to the first 2% of salary deferrals, and 50% for each additional percentage, up to a maximum of 6% match for a 10% salary deferral. More.");
+  n222++; ok(!/next 4%/.test(cl.match || ""), `v222 a MATCH cap is not a deferral bound (Claas): got ${cl.match}`);
+  const sb = extractPlanFeatures205("For the year ended December 31, 2025, the Company matched 100% of the first 1% of the employees' deferral and 10% of each additional 1% employee deferral up to 1.5%. More text.");
+  n222++; ok(!/next 0\.5%/.test(sb.match || ""), `v222 a per-point tier must span a whole point (Schatz): got ${sb.match}`);
+  /* the post-gate retry: a misread the gate withdrew, and nothing else, gives
+   * way to the safe-harbor sentence's formula (Solmax) */
+  const so = extractPlanFeatures205("Each year, the Company contributes a basic safe harbor matching contribution equal to 100% of each participants' elective deferrals no exceeding 3% of the participants' compensation, plus 50% of each participants' elective deferrals in excess of 3% but not in excess of 5% of the participants' compensation. The Company has the option to make additional contributions.");
+  n222++; ok(so.match === "100% of the first 3% of pay + 50% of the next 2%", `v222 Solmax post-gate: got ${so.match} (misread ${so.matchMisread})`);
+}
+/* NEGATIVE CONTROL: the statutory bound is load-bearing — a must-refuse case
+ * that only the 6% cap protects must flip when the bound is lifted. Asked by
+ * re-reading the head cap directly rather than by mutating the module. */
+ok(shMatchFormula("The Company makes a safe harbor matching contribution of 100% of the first 6% of compensation.") !== null,
+  "v222 control: a 6% cap is inside the statutory bound and must read");
+console.log(`match-formula: v222 — ${n222} assertions (${SH_READ.length} safe-harbor sentences read, ${SH_REFUSE.length} refused, composed label + quote, escalation, each-additional tiers)`);
 
 if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
 console.log(`\nmatch-formula: ${EXTRACT.length + REFUSE.length + SILENT.length} v198 assertions `

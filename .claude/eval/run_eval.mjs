@@ -126,6 +126,14 @@ for (const g of golden.filings) {
           grounded = (!pre || ntext.includes(pre)) && pcts.length > 0
             && pcts.every((n) => new RegExp(`(?:^|[^\\d.])${n} ?%?(?:[^\\d]|$)`).test(ntext));
         }
+        /* v222: a quote that EXCERPTS two sentences joins them with " … " (a
+         * plan with a safe-harbor match AND a discretionary one quotes both).
+         * Grounded only when EVERY piece is verbatim in the filing — the join
+         * itself is the only thing that is not. */
+        if (!grounded && q && q.includes("…")) {
+          const pieces = q.split("…").map((x) => x.trim()).filter((x) => x.length);
+          grounded = pieces.length > 1 && pieces.every((x) => x.length >= 20 && ntext.includes(x));
+        }
         const anchored = !!q && want.quote_anchors.some((a) => q.includes(norm(a)));
         if (!grounded) { fail(g, field, "quote-not-in-filing", String(quote).slice(0, 120)); continue; }
         if (!anchored) { fail(g, field, "quote-wrong-sentence", String(quote).slice(0, 120)); continue; }

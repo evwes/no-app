@@ -758,6 +758,44 @@ const FEATURE_SPECIMENS = [
     "20261015160030NAL0009382722001", { safeHarbor: "nonelective" }, "Questec Constructors, Inc."],
   ["v221 control: a genuine safe-harbor MATCH sentence keeps 'match'",
     "20261015133831NAL0004091395001", { safeHarbor: "match" }],
+  /* v222 — the safe-harbor sentence's own formula (owner, 2026-12-25). The
+   * first four MOVE off "Discretionary — set year to year" / no label; each
+   * was read in its filing. A plan with BOTH matches states both. */
+  ["v222: Capstone — a 'safe harbor contribution' of deferrals 'between 3% and 5%', beside a discretionary match",
+    "20261013131431NAL0004743618001", { match: "100% of the first 3% of pay + 50% of the next 2% (safe harbor match); a discretionary match may also be made, set year to year" }, "Capstone Logistics, Llc"],
+  ["v222: Streator — 'one hundred (100) percent … not exceeding three (3) percent … in excess of three (3) percent, but not in excess of five (5) percent'",
+    "20241010161751NAL0034734480001", { match: "100% of the first 3% of pay + 50% of the next 2% (safe harbor match); a discretionary match may also be made, set year to year" }, "Streator Industrial Handling, Inc."],
+  ["v222: Omnia — 'the ﬁrst 3 percent' with a U+FB01 ligature, quote-only before",
+    "20260804131425NAL0001819265001", { match: "100% of the first 3% of pay + 50% of the next 2%" }, "Omnia Partners, Llc"],
+  ["v222: Captech — the safe-harbor sentence states no number; the rates are two sentences on",
+    "20260924130548NAL0012867841001", { match: "100% of the first 3% of pay + 50% of the next 2% (safe harbor match); a discretionary match may also be made, set year to year" }, "Captech Ventures, Inc."],
+  // read: "…has adopted an enhanced safe harbor matching contribution provision. The Employer
+  // matches 100 percent, up to 3 percent, and an additional 50 percent for the next 3 percent…"
+  ["v222: One Community Health — 'enhanced', with the rates in the NEXT sentence",
+    "20260622164108NAL0006528033001", { match: "100% of the first 3% of pay + 50% of the next 3%" }, "One Community Health"],
+  // read: "…a safe harbor enhanced matching contribution provision. For eligible employees, the
+  // employer contributions are equal to the first 5% of wages deferred" — no RATE is stated
+  ["v222: Crown Bakeries — 'enhanced' with no rate stated publishes the scoped label, never rates",
+    "20261014173543NAL0006702867002", { match: "Safe harbor enhanced match — rates not stated in the audited notes; a discretionary match may also be made, set year to year" }, "Crown Bakeries, Llc"],
+  ["v222: Alloya — the filing NAMES the basic formula",
+    "20260521141130NAL0002263537001", { match: "100% of the first 3% of pay + 50% of the next 2% (the statutory basic safe harbor match the filing names); a discretionary match may also be made, set year to year" }, "Alloya Corporate Federal Credit Union"],
+  // counter-specimens: what must NOT gain rates
+  ["v222 control: Wolff — 'safe harbor matching provision up to the first 4%' states no rate and stays Discretionary",
+    "20261009165949NAL0000084897001", { match: "Discretionary — set year to year" }, "Wolff Principal Holdings, L.P."],
+  ["v222 control: Woods Oviatt — 'safe harbor matching contribution of 3% of compensation' is a rate of PAY: no formula, quote kept",
+    "20260903140350NAL0012516867001", { match: null, quote: true }, "Woods Oviatt Gilman, Llp"],
+  ["v222 control: NWL — a NONELECTIVE safe harbor (3% of pay) must not become a match formula",
+    "20261005131135NAL0032092322001", { match: "Discretionary — set year to year" }, "Nwl, Inc."],
+  // (F) an auto-escalation is not a match; (G) a head that ran past its first tier
+  // read: "The Company contributes, as a safe-harbor contribution, 100% of the first 4% of base
+  // compensation that a participant contributes to the Plan. Additional match amounts may be
+  // contributed at the discretion of the Company’s board of directors."
+  ["v222: Power Engineers — 'auto-escalate by 1% up to 10%' was published as '1% of the first 10% of pay'",
+    "20261015113940NAL0003915683001", { match: "100% of the first 4% of pay (safe harbor match); a discretionary match may also be made, set year to year" }, "Power Engineers, Inc."],
+  ["v222: Sensata — the escalation misread gives way to the safe-harbor match the filing states",
+    "20260729125352NAL0021068481001", { match: "100% of the first 4% of pay" }, "Sensata Technologies, Inc."],
+  ["v222: English Language Institute/China — '100% of the first 13%' was a head that ran past 'first 5%'",
+    "20260825092646NAL0031634034001", { match: "100% of the first 5% of pay + 50% of the next 8%" }, "English Language Institute/China"],
 ];
 
 const SPECIMENS = [
