@@ -236,6 +236,71 @@
           "note": "Safe-harbor money immediate; discretionary PS / match 0/20/40/60/80/100 at 2-6 yrs. A second table covers HTH merged participants."
         }
       }
+    },
+    {
+      "id": "capstone-logistics-401k",
+      "einpn": "453087555|001",
+      "ack": "20261013131431NAL0004743618001",
+      "sponsor": "Capstone Logistics, Llc",
+      "codes": "2F2G2J2K2T3D3H",
+      "assetsEOY": 58727524,
+      "read_by": "claude (session 2026-12-25, v222 safe-harbor match formulas), notes read by hand from pdftotext -layout",
+      "read_on": "2026-12-25",
+      "fields": {
+        "match": {
+          "state": "published",
+          "value_accept": [
+            "100% of the first 3% of pay + 50% of the next 2% (safe harbor match); a discretionary match may also be made, set year to year"
+          ],
+          "quote_anchors": [
+            "safe harbor contribution of 100% of the participant’s salary deferrals that do not exceed 3%",
+            "between 3% and 5%"
+          ],
+          "note": "Note 1: 'The Company is required to make a safe harbor contribution of 100% of the participant’s salary deferrals that do not exceed 3% … plus 50% of salary deferrals between 3% and 5%' (the statutory basic match, stated in rates) and 'The Company may also make discretionary matching contributions'. v221 published only 'Discretionary — set year to year'."
+        }
+      }
+    },
+    {
+      "id": "captech-401k",
+      "einpn": "541843700|001",
+      "ack": "20260924130548NAL0012867841001",
+      "sponsor": "Captech Ventures, Inc.",
+      "codes": "2E2F2G2J2K2T3D3H",
+      "assetsEOY": 229025669,
+      "read_by": "claude (session 2026-12-25, v222 safe-harbor match formulas), notes read by hand from pdftotext -layout",
+      "read_on": "2026-12-25",
+      "fields": {
+        "match": {
+          "state": "published",
+          "value_accept": [
+            "100% of the first 3% of pay + 50% of the next 2% (safe harbor match); a discretionary match may also be made, set year to year"
+          ],
+          "quote_anchors": [
+            "the Company contributed 100% of the first 3% and 50% of the next 2%"
+          ],
+          "note": "The safe-harbor sentence states no number ('equal to a percentage of the participant’s contributions'); the rates are two sentences on ('For the year ended December 31, 2025, the Company contributed 100% of the first 3% and 50% of the next 2% …'), followed by 'Additional discretionary amounts may be contributed at the option of the Company’s Board of Directors' (none made in 2025)."
+        }
+      }
+    },
+    {
+      "id": "woods-oviatt-401k",
+      "einpn": "160902614|001",
+      "ack": "20260903140350NAL0012516867001",
+      "sponsor": "Woods Oviatt Gilman, Llp",
+      "codes": "2A2S2E3D2G2J2R2F2T",
+      "assetsEOY": 72347932,
+      "read_by": "claude (session 2026-12-25, v222 safe-harbor match formulas), notes read by hand from pdftotext -layout",
+      "read_on": "2026-12-25",
+      "fields": {
+        "match": {
+          "state": "withheld",
+          "value_accept": [],
+          "quote_anchors": [
+            "safe harbor matching contribution of 3% of compensation"
+          ],
+          "note": "COUNTER-SPECIMEN: 'The Company makes a safe harbor matching contribution of 3% of compensation for each eligible participant' — a rate of PAY, not of deferrals, so no matching formula is stated (Schedule R also reports current-year ADP testing). No rates may be published; the sentence is the evidence."
+        }
+      }
     }
-  ]
+]
 }

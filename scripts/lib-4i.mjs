@@ -15,7 +15,7 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 221;
+export const PARSER_VERSION = 222;
 
 /* v207: THE QUOTE'S OWN WORDS CAN DENY WHAT THE FLAG ASSERTS, and 76 plans /
  * 175,656 readers were published that way — `afterTax: true` or `roth: true`
@@ -8653,6 +8653,216 @@ export function mfMisreadCompoundCap(formula, text) {
   return false;
 }
 
+/* v222 — THE SAFE-HARBOR MATCH FORMULA, READ OUT OF THE SAFE-HARBOR SENTENCE.
+ *
+ * Owner, 2026-12-25: "fix the safe-harbor match formulas still missed". On the
+ * v221 store 2,327 plans / 2.54M readers are tagged `safeHarbor: "match"` with
+ * no formula — 862 / 1.02M published "Discretionary — set year to year · safe
+ * harbor", 1,025 / 1.18M a quote and no label, 440 / 334K nothing. A uniform
+ * read of both large halves found the formula stated in the SAFE-HARBOR
+ * sentence in spellings no arm of the first-match chain reads, while the
+ * Discretionary label came from a DIFFERENT sentence about an additional match:
+ *   "100 percent of the ﬁrst 3 percent plus 50 percent of the next 2 percent"
+ *       (a U+FB01 ligature — pdftotext keeps it, and "first" never matches)
+ *   "one hundred (100) percent … not exceeding three (3) percent … plus fifty
+ *       (50) percent … in excess of three (3) percent, but not in excess of
+ *       five (5) percent"                                (Streator Industrial)
+ *   "100% of the 3% … and 50% of the next 2%"        (Atlantic Engineering)
+ *   "100% of salary deferrals that do not exceed 3% … plus 50% of salary
+ *       deferrals between 3% and 5%"                    (Capstone, 12,608)
+ *   "100% a participant’s elective deferrals that do not exceed 6%" (Presidio)
+ *   "100% of contributed compensation up to 4%"          (Trugrid)
+ *   "100 percent for the first 4 percent"                (Cheese Merchants)
+ *
+ * WHY A LOOSER GRAMMAR IS SAFE HERE AND NOT IN THE CHAIN: it is asked ONLY of a
+ * sentence that names a safe-harbor MATCH, and the statute bounds the answer.
+ * An ACP safe-harbor match may not match deferrals above 6% of pay and its rate
+ * may not rise as the deferral rises (IRC §401(m)(11), §401(k)(12)(B)), so a
+ * head cap above 6%, a cumulative cap above 6%, or a second-tier rate above the
+ * first is a misread by construction — that refuses "100% of the first 13%".
+ *
+ * NEVER INFERRED FROM THE WORDS "SAFE HARBOR": no rates, no formula — except
+ * where the filing NAMES one statutory formula unambiguously ("basic safe
+ * harbor match", "QACA basic match"), and the label says it is the statutory
+ * formula the filing names. "Enhanced" with no rates publishes the scoped
+ * label `Safe harbor enhanced match — rates not stated in the audited notes`.
+ * A sentence about vesting, a removed / prior arrangement, a NON-safe-harbor
+ * match, a nonelective contribution or a separate plan is never evidence.
+ *
+ * Returns { formula, idx, span, kind: "rates" | "basic" | "qaca" | "enhanced" }
+ * or null. `docs/accuracy-log.md` 2026-12-25 (v222). */
+const SHM_WORDS = { "one hundred": 100, "two hundred": 200, "seventy-five": 75, "seventy five": 75, "twenty-five": 25, "twenty five": 25,
+  fifty: 50, forty: 40, thirty: 30, twenty: 20, ten: 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+const SHM_WORD_RE = /\b(one[- ]hundred|two[- ]hundred|seventy[- ]five|twenty[- ]five|fifty|forty|thirty|twenty|ten|one|two|three|four|five|six)\b/gi;
+export function shmNormalize(s) {
+  return String(s)
+    .replace(/ﬁ/g, "fi").replace(/ﬂ/g, "fl").replace(/ﬀ/g, "ff").replace(/ﬃ/g, "ffi")
+    // a broken font map spells the same two ligatures "Į" and "Ɵ" ("Įrst",
+    // "parƟcipant") — 12 corpus filings, one of them a safe-harbor basic match
+    .replace(/Į/g, "fi").replace(/Ɵ/g, "ti")
+    .replace(/\bper cent\b/gi, "percent")
+    // "one hundred (100) percent", "three (3%)", "three percent (3%)"
+    .replace(/\b(?:one[- ]hundred|two[- ]hundred|seventy[- ]five|twenty[- ]five|fifty|forty|thirty|twenty|ten|one|two|three|four|five|six|seven|eight|nine)(?: percent)? \((\d{1,3}(?:\.\d+)?)\s?(%|percent)?\)/gi, (_, d, u) => d + (u ? "%" : ""))
+    .replace(SHM_WORD_RE, (w, _x, off, all) => (/^\s*(?:%|percent\b)/i.test(all.slice(off + w.length)) ? String(SHM_WORDS[w.toLowerCase().replace(/-/g, " ")] ?? SHM_WORDS[w.toLowerCase()]) : w))
+    .replace(/(\d)\s?percent\b/gi, "$1%")
+    .replace(/(\d)%\s?percent\b/gi, "$1%")
+    .replace(/(\d)\s+%/g, "$1%");
+}
+const SHM_P = String.raw`(\d{1,3}(?:\.\d+)?)%`;
+const SHM_HEADS = [
+  // "100% of the first 3%", "100% for the first 4%", "100% match of the participants first 1.0%"
+  new RegExp(String.raw`${SHM_P}(?: match)?(?: of| on| for)\b[^%]{0,90}?\b(?:the |each |a )?first ${SHM_P}`, "i"),
+  // "100% of contributed compensation up to 4%", "100% a participant's deferrals that do not exceed 6%"
+  new RegExp(String.raw`${SHM_P}(?: match)?(?: of| on| for)?[\s,][^%]{0,90}?\b(?:up to(?: the first| a maximum of)?|not? exceeding|not in excess of|(?:that |which )?(?:do(?:es)? not|did not|don['’]t|doesn['’]t) exceed|(?:that (?:are|is) )?less than or equal to|to a maximum of|not to exceed|limited to) ${SHM_P}`, "i"),
+  // "100% of the 3% of …", "100% of 4% of their compensation"
+  new RegExp(String.raw`${SHM_P} of (?:the )?${SHM_P}`, "i"),
+];
+// "where the first 3% of employee deferrals … is matched at 100% and the next
+// 2% is matched at 50%" (Autobell Car Wash) — the tier stated before its rate
+const SHM_INV = new RegExp(String.raw`\bfirst ${SHM_P}[^%]{0,90}?\b(?:is|are) matched at ${SHM_P}(?:[^%]{0,40}?\b(?:and|plus),? the next ${SHM_P}[^%]{0,40}?\b(?:is|are) matched at ${SHM_P})?`, "i");
+const SHM_NEXT = new RegExp(String.raw`^[^%]{0,80}?(?:\bplus\b|\band\b|,|\bfollowed by\b|\bwith\b)\s*(?:\((?:[ivx]+|[a-z]|\d)\)\s*)?(?:then |an additional |a )?${SHM_P}(?: match)?[^%]{0,120}?\b(?:of|on|for|up to) (?:the |each |a |an )?(?:(?:participant|employee)s?['’]?s?['’]? )?(?:next|additional) ${SHM_P}`, "i");
+const SHM_BAND = new RegExp(String.raw`^[^%]{0,80}?(?:\bplus\b|\band\b|\bfollowed by\b)\s*(?:\((?:[ivx]+|[a-z]|\d)\)\s*)?(?:then |an additional |a |at )?${SHM_P}[^%]{0,80}?\b(?:in excess of|exceeding|(?:that |which )?exceed(?:s|ed)?|over|above|between|greater than|more than) ${SHM_P}[^%]{0,60}?\b(?:but not (?:in excess of|exceeding|more than)|not to exceed|(?:and )?up to|and|through|to|(?:but )?(?:do |does |did )?not exceed|that (?:do(?:es)?|did) not exceed|(?:but )?less than or equal to) ${SHM_P}`, "i");
+// "…100% of the first 3% …, plus 50% of each participant's elective deferral
+// that do not exceed 5% of total compensation" (Agrimark) — a CUMULATIVE bound
+const SHM_CUM = new RegExp(String.raw`^[^%]{0,80}?(?:\bplus\b|\band\b)\s*(?:then |an additional |a |at )?${SHM_P}[^%]{0,100}?\b(?:that do(?:es)? not exceed|not exceeding|up to(?! the next| an additional| the first)) ${SHM_P}`, "i");
+export function shmParseRates(s0) {
+  const s = shmNormalize(s0);
+  let best = null;
+  for (const re of SHM_HEADS) { const m = s.match(re); if (m && (!best || m.index < best.index)) best = m; }
+  const inv = s.match(SHM_INV);
+  if (inv && (!best || inv.index < best.index)) {
+    const r1 = +inv[2], c1 = +inv[1];
+    if (!(r1 >= 100 && r1 <= 200 && c1 > 0 && c1 <= 6)) return null;
+    let f = `${r1}% of the first ${c1}% of pay`;
+    if (inv[3]) { const r2 = +inv[4], c2 = +inv[3]; if (r2 > r1 || c1 + c2 > 6) return null; f += ` + ${r2}% of the next ${c2}%`; }
+    return { formula: f, head: inv[0], tiers: inv[3] ? 2 : 1 };
+  }
+  if (!best) return null;
+  const r1 = +best[1], c1 = +best[2];
+  if (!(r1 >= 1 && r1 <= 200 && c1 > 0 && c1 <= 6)) return null;
+  /* and a head rate below 100% cannot be an ADP safe-harbor match: at a 1%
+   * deferral the basic formula already matches 1%, and every enhanced or QACA
+   * formula must match at least that (§401(k)(12)(B)(ii), (13)(D)). Only an
+   * ACP-only safe-harbor match riding a nonelective ADP safe harbor
+   * (McKinnon And Harris: "ACP safe harbor matching contributions of 50% …")
+   * may sit lower, and the filing says so in the word. Refuses "4% of the
+   * first 4%", "3% of the first 1%" and every misread head the first replay
+   * produced. */
+  if (r1 < 100 && !/\bACP\b/.test(s)) return null;
+  // a rate stated as a CEILING ("up to 100% of …") is not a rate
+  if (/\bup to\s*$/i.test(s.slice(Math.max(0, best.index - 8), best.index))) return null;
+  let f = `${r1}% of the first ${c1}% of pay`;
+  const rest = s.slice(best.index + best[0].length, best.index + best[0].length + 240);
+  const nx = rest.match(SHM_NEXT), bd = !nx && rest.match(SHM_BAND), cu = !nx && !bd && rest.match(SHM_CUM);
+  if (nx) {
+    const r2 = +nx[1], c2 = +nx[2];
+    if (r2 > r1 || c1 + c2 > 6 || !(c2 > 0)) return null;
+    f += ` + ${r2}% of the next ${c2}%`;
+  } else if (bd) {
+    const r2 = +bd[1], lo = +bd[2], hi = +bd[3];
+    if (lo !== c1 || !(hi > lo) || hi > 6 || r2 > r1) return null;
+    f += ` + ${r2}% of the next ${+(hi - lo).toFixed(2)}%`;
+  } else if (cu) {
+    const r2 = +cu[1], hi = +cu[2];
+    if (hi > c1 && hi <= 6 && r2 <= r1) f += ` + ${r2}% of the next ${+(hi - c1).toFixed(2)}%`;
+  }
+  return { formula: f, head: best[0], tiers: nx || bd || (cu && +cu[2] > c1) ? 2 : 1 };
+}
+const SHM_SH = /safe[- ]?harbou?r/gi;
+const SHM_ABOUT_TIGHT = /safe[- ]?harbou?r[^.%]{0,60}?\bmatch|\bmatch(?:ing|es)?\b[^.]{0,60}?safe[- ]?harbou?r|\bQACA\b[^.]{0,40}?\bmatch/i;
+const SHM_ABOUT_MATCH = /safe[- ]?harbou?r[^.%]{0,60}?\bmatch|\bmatch(?:ing|es)?\b[^.]{0,160}?safe[- ]?harbou?r|\bQACA\b[^.]{0,40}?\bmatch/i;
+/* "a safe harbor contribution … equal to 100% of elective contributions that
+ * do not exceed 3% …" (Jet It, Capstone) names no match, and a rate OF THE
+ * PARTICIPANT'S DEFERRALS is what a match is — so the sentence qualifies only
+ * when the parsed head itself is a rate of deferrals, never of compensation. */
+const SHM_SH_CONTRIB = /safe[- ]?harbou?r (?:[a-z]+ ){0,2}contributions?\b/i;
+const SHM_OF_DEFERRALS = /\b(?:deferrals?|deferred|elective (?:deferrals?|contributions?)|salary (?:reduction|deferrals?)|(?:participant|employee)s?['’]?s? (?:\w+ )?contributions?|contributions? (?:made )?by (?:the )?participants?)\b/i;
+const SHM_GROUP = /^(?:for|with respect to) ([^,.]{3,80}?\b(?:employees|participants)),/i;
+const SHM_REFUSE = /\bnon[- ]?safe[- ]?harbou?r|\bvest|\b(?:remov|eliminat|discontinu|replac|terminat|suspend)\w*|\bno longer\b|\bceas\w*|\bpreviously\b|\bformerly\b|\bprior to\b|\bbefore\b(?![- ]tax)|\buntil\b|\bfrozen\b|\b(?:separate|another|other) (?:defined contribution )?plan\b|\bESOP\b|\bnon[- ]{0,2}elective\b|\bprofit[- ]sharing\b[^.]{0,40}?\bsafe[- ]?harbou?r/i;
+export function shMatchFormula(t, { boiler = null } = {}) {
+  /* an arrangement that CHANGED is not read at all: "the Plan was amended to
+   * eliminate the safe harbor matching contribution and provide for a
+   * discretionary employer matching contribution" (Trustaff, Eating Recovery
+   * Center, Ingenovis) — a formula sentence elsewhere may be the old one */
+  // ("terminat" is NOT in this list: "a participant who terminates before his
+  // safe harbor match …" is about the employee, and read twice that way)
+  if (/\b(?:remov|eliminat|discontinu|replac|suspend)\w*\b[^.]{0,60}?safe[- ]?harbou?r[^.]{0,30}?match|safe[- ]?harbou?r[^.]{0,30}?match\w*[^.]{0,60}?\b(?:was|were|has been|have been) (?:remov|eliminat|discontinu|replac|suspend)\w*|\bno longer\b[^.]{0,60}?safe[- ]?harbou?r[^.]{0,30}?match/i.test(t)) return null;
+  const sentAt = (i) => {
+    let a = t.lastIndexOf(". ", i); a = a === -1 ? Math.max(0, i - 300) : a + 2;
+    let b = t.indexOf(". ", i); b = b === -1 ? Math.min(t.length, i + 400) : b + 1;
+    return { a, b, s: t.slice(a, b) };
+  };
+  let named = null, seen = new Set();
+  SHM_SH.lastIndex = 0;
+  let m;
+  while ((m = SHM_SH.exec(t))) {
+    const { a, b, s } = sentAt(m.index);
+    if (seen.has(a)) continue; seen.add(a);
+    if (s.length > 700 || (boiler && boiler.test(s))) continue;
+    /* the wide "match … safe harbor" window must not let a DISCRETIONARY match
+     * sentence in ("may make a discretionary matching contribution to
+     * participants … eligible for the safe harbor contribution", Polish
+     * National Credit Union, whose safe harbor is not that match) */
+    const aboutMatch = SHM_ABOUT_MATCH.test(s) && (SHM_ABOUT_TIGHT.test(s) || !/\bdiscretionary\b/i.test(s));
+    if ((!aboutMatch && !SHM_SH_CONTRIB.test(s)) || SHM_REFUSE.test(s)) continue;
+    let p = shmParseRates(s), at = a, span = b - a;
+    /* a "safe harbor contribution" that never says match qualifies when the
+     * SENTENCE says the base is what the participant defers ("of compensation
+     * deferred", Saint Agnes) or when two tiers are stated — "100% of the first
+     * 1%, plus 50% of the next 5%" (CDL 1000, Essen Medical) is the match's
+     * shape and no nonelective contribution is ever written that way */
+    if (p && !aboutMatch && !SHM_OF_DEFERRALS.test(p.head) && !SHM_OF_DEFERRALS.test(s)
+        && !/\b(?:compensation|pay) (?:that (?:a|the) participant )?(?:deferred|contribut\w+)\b|\bcontributed to the plan\b/i.test(s)
+        && p.tiers < 2) p = null;
+    let f = p && p.formula;
+    if (!aboutMatch && !f) continue;
+    // "…will make a QACA safe harbor matching contribution to the Plan. The
+    // Company made … a 100% match of the participants first 1.0% …" — the
+    // rates may sit in the NEXT sentence, which must itself be about the match
+    // — or two sentences on: Captech's "The safe harbor matching contribution
+    // is equal to a percentage of the participant’s contributions. For the
+    // year ended December 31, 2025, the Company contributed 100% of the first
+    // 3% and 50% of the next 2% …". Each must be about a contribution and
+    // pass the same refusals; the statutory bounds still judge the rates.
+    if (!f && aboutMatch && !/\d\s?(?:%|percent)|\bpercent\b/i.test(shmNormalize(s))) {
+      let from = b;
+      for (let k = 0; k < 2 && !f; k++) {
+        const n2 = sentAt(from + 1);
+        // …nor a per-group LIST ("…as described below. Indianapolis Union: 100%
+        // of the first 3% … plus 70% of the next 3% …, and 50% of the next 2%")
+        if (n2.a <= from - 1 || n2.s.length > 700 || (boiler && boiler.test(n2.s)) || SHM_REFUSE.test(n2.s) || /\bdiscretionary\b/i.test(n2.s)
+            || /^\s*[A-Z][\w .,&'’-]{2,60}:\s/.test(n2.s) || /\bas (?:described|follows|set forth) below\b/i.test(s)) break;
+        if (/\bmatch|\bcontribut|\bdeferr/i.test(n2.s)) {
+          const f2 = shmParseRates(n2.s);
+          if (f2) { f = f2.formula; span = n2.b - a; }
+        }
+        from = n2.b;
+      }
+    }
+    if (f) {
+      // "For Lincoln Energy and Lincoln Terminal employees, the Company makes
+      // safe harbor matching contributions of …" — one group's formula
+      const g = s.trim().match(SHM_GROUP);
+      // …or inside it: "…of eligible compensation that a NON-UNION participant
+      // contributes" (Jadex, whose union employees get a different formula)
+      const g2 = !g && s.match(/\b(non[- ]?union|union|hourly|salaried|non[- ]?bargaining(?: unit)?|bargaining unit) (participant|employee)s?\b/i);
+      if (g) f += ` (for ${g[1].replace(/^the /i, "")}, per the filing)`;
+      else if (g2) f += ` (for ${g2[1].toLowerCase()} ${g2[2].toLowerCase()}s, per the filing)`;
+      return { formula: f, idx: at, span, kind: "rates" };
+    }
+    if (!named) {
+      const enh = /\benhanced\b/i.test(s);
+      if (!enh && /\bbasic (?:safe[- ]?harbou?r )?match(?:ing)?\b|safe[- ]?harbou?r basic match|401\s?\(k\)\s?\(12\)\s?\(B\)\s?\(i\)/i.test(s))
+        named = { formula: "100% of the first 3% of pay + 50% of the next 2% (the statutory basic safe harbor match the filing names)", idx: a, span: b - a, kind: "basic" };
+      else if (!enh && /\bQACA (?:safe[- ]?harbou?r )?basic match|qualified automatic contribution arrangement[^.]{0,40}?\bbasic match/i.test(s))
+        named = { formula: "100% of the first 1% of pay + 50% of the next 5% (the statutory QACA basic match the filing names)", idx: a, span: b - a, kind: "qaca" };
+      else if (enh && /enhanced (?:safe[- ]?harbou?r )?match|safe[- ]?harbou?r enhanced match/i.test(s) && !/\d\s?(?:%|percent)/i.test(shmNormalize(s)))
+        named = { formula: "Safe harbor enhanced match — rates not stated in the audited notes", idx: a, span: b - a, kind: "enhanced" };
+    }
+  }
+  return named;
+}
+
 /* v201 — THE VESTING QUOTE FALLBACK WAS FIRST-WINS, AND THE FIRST SENTENCE IN
  * THE DOCUMENT IS OFTEN NOT THE RULE.
  *
@@ -9214,6 +9424,16 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
    * and a match "deposited to a SEPARATE PLAN" is not this plan's money. */
   if (shm && (/\bup to\s*$/i.test(t.slice(Math.max(0, shm.index - 10), shm.index))
       || /\b(?:separate|another|other) (?:defined contribution )?plan\b/i.test(t.slice(shm.index, shm.index + 320).split(/\.\s+[A-Z]/)[0]))) shm = null;
+  /* v222: "…deferrals auto-escalate BY 1% UP TO 10% of plan compensation"
+   * (Power Engineers, 4,542; Sensata, 2,447; ~25 plans) is the automatic-
+   * increase feature, and this arm published it as the match "1% of the first
+   * 10% of pay". A sentence that escalates the DEFERRAL and never says "match"
+   * is not a match formula. */
+  if (shm) {
+    const shmS = t.slice(t.lastIndexOf(". ", shm.index) + 1, shm.index + 260).split(/\.\s+[A-Z]/)[0];
+    if (/escalat|\bauto[- ]?(?:matic(?:ally)?[- ])?(?:increase|deferral increase)|\b(?:deferral|contribution) (?:rate |percentage )?(?:will )?(?:automatically )?increase|\bincrease[sd]? (?:by|at|in increments of)\b/i.test(shmS)
+        && !/\bmatch/i.test(shmS)) shm = null;
+  }
   const shmTier2 = shm && (t.slice(shm.index, shm.index + 220).match(/\bplus\s+(\d{1,3}(?:\.\d+)?)\s?(?:percent|%)[^.]{0,60}?(?:next|additional)\s+(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i)
     || t.slice(shm.index, shm.index + 220).match(/\band\s+(?:then\s+)?(\d{1,3}(?:\.\d+)?)\s?(?:percent|%)[^.%]{0,60}?\bnext\s+(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i));
   const dolRatio = !mf && !df && !cents && t.match(/\$\s?(\d?(?:\.\d{1,2})?|\d{1,2})\s*(?:for|per)\s+(?:each|every)?\s*\$\s?1(?:\.00?)?\b[^.]{0,90}?(?:up to|on the first|of the first)\s+(?:a\s+maximum\s+of\s+|the\s+first\s+)?(\d{1,2}(?:\.\d+)?)\s?(?:percent|%)/i);
@@ -9354,6 +9574,17 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     // of the participant's compensation" (Yesler) caps the MATCH, not the
     // matched-deferral tier — rendering it "50% of the first 2%" halves the
     // real benefit. State it the way the filing does.
+    /* v222: a head whose span runs PAST its own first tier — "100% of the
+     * participants' first 5% of compensation deferred and 50% of each
+     * additional percentage an employee defers, up to 13% of compensation"
+     * (English Language Institute/China) — took the LAST bound as the cap and
+     * published "100% of the first 13% of pay". When the span itself says
+     * "first N%" below the cap it bound, and an "each additional" tier follows,
+     * N is the head's cap; the tier readers below then state the rest. */
+    {
+      const inner = /\beach additional\b/i.test(mf[0]) && mf[0].match(/(?:percent|%)[^%]{0,80}?\bfirst (\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
+      if (inner && +inner[1] > 0 && +inner[1] < W(mf[2])) mf[2] = inner[1];
+    }
     const capStyle = /with a maximum of up to|up to a maximum match(?:ing)? (?:contribution )?of|with a match(?:ing)? limit of/i.test(mf[0]) &&
       /(?:percent|%) of (?:the |a )?(?:employee|participant)s?['’]?s? (?:elective )?(?:deferrals?|contributions?|compensation)/i.test(mf[0]);
     out.match = capStyle
@@ -9460,6 +9691,19 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
       } else if (ad2 && !ad2[2] && +ad2[3] > W(mf[2])) {
         out.match += ` + ${+ad2[1]}% of the next ${+ad2[3] - W(mf[2])}%`;
         lastTierEnd = ad2.index + ad2[0].length; tguard++;
+      }
+    }
+    /* v222: "plus 50% of EACH ADDITIONAL 1% of eligible compensation deferred
+     * on up to 6%" (Allied Physicians), "and 20% of each additional 1% of
+     * compensation …, up to 6% of compensation" (Goldberg) — a per-point tier
+     * bounded by a cumulative deferral level. A bound that is itself a MATCH
+     * cap ("up to a maximum of 6% match for a 10% salary deferral", Claas) is
+     * not a deferral level and is refused. */
+    if (tguard === 0) {
+      const ea = tail.match(/\b(?:and|plus),? (?:then )?(\d{1,3}(?:\.\d+)?) ?(?:percent|%) (?:of|on|for) each additional (?:1(?:\.0)? ?(?:percent|%)|percent(?:age)?(?: point)?)(?![\w%])[^%]{0,90}?\bup to (?:a maximum of )?(\d{1,2}(?:\.\d+)?) ?(?:percent|%)(?! (?:match|of (?:the )?match))/i);
+      if (ea && +ea[2] - W(mf[2]) >= 1 && +ea[2] <= 15) {
+        out.match += ` + ${+ea[1]}% of the next ${+(+ea[2] - W(mf[2])).toFixed(2)}%`;
+        lastTierEnd = ea.index + ea[0].length; tguard++;
       }
     }
     // "and 50% up to an additional 2%" — QACA second tier without "next"
@@ -9750,6 +9994,37 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
    * favour of the correct "100% of the first 4%") came back as "4% of the
    * first 7% of pay + 50% of the next 6%" once v221 read "on the next" tiers.
    * The HEAD is what the gates judge, so ask them about the head. */
+  /* v222 — the safe-harbor sentence's own formula, asked only where the chain
+   * above settled on NO formula or on the bare Discretionary label. See
+   * shMatchFormula for the shapes and the statutory bounds. A plan with BOTH a
+   * safe-harbor match and a discretionary one states both, scoped — the
+   * discretionary claim is never dropped, and the quote carries both
+   * sentences. Runs BEFORE the misread gates so they judge this answer too. */
+  const applySh = (sh) => {
+    {
+      const shQ = clean(t.slice(sh.idx, sh.idx + sh.span)).replace(/^[a-z]/, (c) => c.toUpperCase());
+      const dq0 = out.match ? out.matchText || "" : "";
+      /* "In accordance with the amendment, the Company may no longer make a
+       * discretionary matching contribution" (Iti, 927) is the Discretionary
+       * label's own sentence saying there is none — the composed label must not
+       * repeat it, so the formula stands alone */
+      if (out.match && /\b(?:no longer|eliminat\w*|remov\w*|discontinu\w*|ceas\w*)\b/i.test(dq0) && !/safe[- ]?harbou?r/i.test(dq0)) {
+        out.match = sh.formula;
+        out.matchText = cap(shQ, Math.max(300, sh.span + 20));
+      } else if (out.match) {
+        const dq = out.matchText || "";
+        out.match = `${sh.formula}${/safe harbor/i.test(sh.formula) ? "" : " (safe harbor match)"}; a discretionary match may also be made, set year to year`;
+        out.matchText = dq && !shQ.includes(dq.replace(/…$/, "")) && !dq.includes(shQ) ? cap(`${shQ} … ${dq}`, 640) : cap(shQ, 640);
+      } else {
+        out.match = sh.formula;
+        out.matchText = cap(shQ, Math.max(300, sh.span + 20));
+      }
+    }
+  };
+  if (!out.match || out.match === "Discretionary — set year to year") {
+    const sh = shMatchFormula(t, { boiler: BOILER });
+    if (sh) applySh(sh);
+  }
   const misread = (f, q) => { const h = String(f || "").replace(/ \+ .*$/, ""); return mfMisreadRateUnderCap(h, q) || mfMisreadCompoundCap(h, q); };
   if (out.match && misread(out.match, out.matchText || t)) {
     out.matchMisread = out.match;
@@ -9774,6 +10049,16 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
         const nx = rest.match(/^[^.%]{0,80}?\b(?:and|plus),? (?:then |an additional )?(\d{1,3}(?:\.\d+)?) ?(?:percent|%) (?:of|on) (?:the |each )?next (\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
         if (nx) out.match += ` + ${+nx[1]}% of the next ${+nx[2]}%`;
       }
+    }
+    /* v222: and where the retry found nothing, the safe-harbor sentence's own
+     * formula is a later arm in exactly v199's sense — the gate has already
+     * ruled the first answer wrong, so it cannot be worse — and it must pass
+     * the same gate. Solmax ("a BASIC safe harbor matching contribution equal
+     * to 100% … no exceeding 3% … plus 50% … in excess of 3% but not in excess
+     * of 5%") was withheld as "3% of the first 5% of pay" with nothing behind. */
+    if (!out.match) {
+      const sh = shMatchFormula(t, { boiler: BOILER });
+      if (sh && !misread(sh.formula, cap(clean(t.slice(sh.idx, sh.idx + sh.span)), 2000))) applySh(sh);
     }
   }
 
