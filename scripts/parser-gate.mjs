@@ -1274,6 +1274,42 @@ const SPECIMENS = [
     { found: true, n: 24, sum: 8911871043, names: ["Common and Preferred Stock"] }],
   ["v220 control: H-E-B partnership roll-up stays one row", "20261012174537NAL0003178993001", 5083060496,
     { found: true, n: 34, sum: 4970271935, names: ["NON-PUBLICLY TRADED LPs"] }],
+  /* v222: JUNK ROWS from the 2026-12-23 scored draw (docs/accuracy-log.md
+   * 2026-12-25). Each `noNames` entry is the row v221 published. */
+  // the fair-value note's label, its 2025 + 2024 figures ADDED ($27,957,904);
+  // the 4i names the holding GALLIARD STBLE RTN C at 13,141,911
+  ["v222 Whataburger (fair-value note label as a holding)", "20260916164455NAL0004450704001", 301863882,
+    { found: true, n: 26, sum: 283147261, names: ["GALLIARD STBLE RTN C"], noNames: ["Investments measure at NAV(A)"] }],
+  // the whole "menu" is the master trust's fair-value note: the NAV label at
+  // 86.8% beside category captions — removing it takes the parse out of the band
+  ["v222 Eli Lilly (a published menu that was the fair-value note)", "20260930165558NAL0011666275001", 15623922586,
+    { found: true, n: 8, sum: 2699062564, noNames: ["measured at NAV"] }],
+  // line 4a's "Check here if late participant loan Repayments are included"
+  // caption, valued at the LATE CONTRIBUTIONS ($96,135; loans are $225,050)
+  ["v222 Terrible Herbst (line-4a repayment caption as a loan)", "20261015122949NAL0003984195001", 10167076,
+    { found: true, n: 18, sum: 9877617, noNames: ["Repayments are"] }],
+  ["v222 Mfib (repayment caption with its amount glued on)", "20251230091711NAL0010413715001", 5289090,
+    { found: true, n: 18, sum: 5183939, noNames: ["Repayments are included: $519,719"] }],
+  // `Mutual Fund   6,975,899   a`: the share count and the cost footnote kept
+  // the description from reading as type-only, so it won the NAME
+  ["v222 Omnicom (description cell published as the name)", "20261103112814NAL0012301008001", 4965272607,
+    { found: true, n: 30, sum: 4915757108, maxRow: 707678562,
+      names: ["T. Rowe Price Institutional Large Cap Value Fund", "Fidelity Freedom Blend 2050", "Spartan 500 Index Pool Class D"],
+      noNames: ["Mutual Fund 6,975,899 a", "Common/Collective Trust 10,541,597 a"] }],
+  // `Dodge & Cox | Income` published as the bare house; `Northern | Global
+  // Real Estate` must keep the v67 reading (name from the description)
+  ["v222 Priority Ambulance (house + one-word product)", "20261124152510NAL0016290433001", 33026425,
+    { found: true, n: 27, sum: 32048526, names: ["Dodge & Cox Income", "Global Real Estate", "Moderate R6"], noNames: ["Dodge & Cox"] }],
+  /* COUNTER-SPECIMENS — what v222 must NOT change. Svp Sewing's two Dodge &
+   * Cox rows were already told apart by the v160 collision split (`Stock
+   * Fund` / `International`), and composing ONE of them must not leave the
+   * other bare. Huntington Learning's `Investments valued at NAV Morley Stable
+   * Value` is the caption WELDED onto the real $123,164 holding (the 4i's
+   * Morley row) — `isFvNoteLabel`'s residue test is the only thing sparing it. */
+  ["v222 control: Svp Sewing — both Dodge & Cox rows keep their product", "20260728151325NAL0023660336001", 20099437,
+    { found: true, n: 31, sum: 20037479, names: ["Dodge & Cox Stock Fund", "Dodge & Cox International", "Fidelity Contrafund"], noNames: ["Dodge & Cox"] }],
+  ["v222 control: Huntington Learning — a fund welded to the NAV caption survives", "20260918165508NAL0005569569001", 14192579,
+    { found: true, n: 23, sum: 14020003, names: ["Investments valued at NAV Morley Stable Value"] }],
 ];
 
 const work = mkdtempSync(path.join(tmpdir(), "gate-"));

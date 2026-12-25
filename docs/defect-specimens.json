@@ -1474,6 +1474,41 @@
    "fixed": "v220",
    "sponsor": "BMO Financial Corp.",
    "was": "OCR: wrap heads lost, nine LifePath Index vintages summed as 'Non-Lendable Fund H' $1,848,975,118 and five BNY Mellon index funds as 'Fund, Institutional Class' $1,002,816,273; v220 never sums two fragment-named rows at different values. OCR-dependent: pdftotext alone does not reach the schedule"
+  },
+  {
+   "ack": "20260916164455NAL0004450704001",
+   "class": "fair-value-note-label-as-holding",
+   "fixed": "v222",
+   "sponsor": "Whataburger Restaurants Llc",
+   "was": "'Investments measure at NAV(A)' $27,957,904 = the fair-value note's 2025 + 2024 figures added, 9% of the menu, beside the 4i's own GALLIARD STBLE RTN C"
+  },
+  {
+   "ack": "20260930165558NAL0011666275001",
+   "class": "fair-value-note-label-as-holding",
+   "fixed": "v222",
+   "sponsor": "Eli Lilly And Company",
+   "was": "a confident 9-row 'menu' that was the master trust's fair-value note: 'measured at NAV' $17.67B at 86.8% beside category captions"
+  },
+  {
+   "ack": "20261015122949NAL0003984195001",
+   "class": "loan-repayment-checkbox-caption",
+   "fixed": "v222",
+   "sponsor": "Terrible Herbst, Inc.",
+   "was": "line 4a's 'Check here if late Participant Loan Repayments are included' caption published as 'Repayments are' $96,135 (the late contributions) and shown as participant loans; the plan's loans are $225,050"
+  },
+  {
+   "ack": "20261103112814NAL0012301008001",
+   "class": "description-cell-as-name",
+   "fixed": "v222",
+   "sponsor": "Omnicom Group Inc.",
+   "was": "'Mutual Fund 6,975,899 a' published for T. Rowe Price Institutional Large Cap Value Fund ($159.7M): the share count and cost footnote letter kept the description from reading as type-only; 26 of 30 rows, eleven Freedom Blend vintages with no name at all"
+  },
+  {
+   "ack": "20261124152510NAL0016290433001",
+   "class": "bare-house-one-word-product",
+   "fixed": "v222",
+   "sponsor": "Priority Ambulance, Llc",
+   "was": "filed 'Dodge & Cox | Income' published as 'Dodge & Cox' — a lone house row kept the plain name and the one-word product was dropped"
   }
  ]
 }

@@ -2333,6 +2333,35 @@ export function mergedNameShape(name) {
   if (isHouseName(n)) return "house";
   return null;
 }
+/* v222: the one-word product a house-named row may be composed with (see the
+ * row naming). A capitalised word of 4+ letters; never a vehicle, type,
+ * measurement or placeholder word, which would compose into a type label. */
+const HOUSE_ONE_WORD_PRODUCT = /^[A-Z][A-Za-z'’-]{3,23}$/;
+const HOUSE_ONE_WORD_REFUSE = /^(?:mutual|collective|common|pooled|separate|registered|commingled|insurance|guaranteed|investments?|securities|shares?|units?|various|cash|none|unknown|participants?|loans?|notes?|funds?|trusts?|accounts?|portfolios?|contracts?|annuit(?:y|ies)|class|series|money|market|cost|total|subtotal|description|identity|issuer|current|interest|other|see|attached|n\/a)$/i;
+const HOUSE_NO_PRODUCT = /^(?:the\s+)?(?:reliance trust|matrix trust|alight|ascensus|milliman|empower|great gray|great-west)\b/i;
+/* v222: is `dd` (a house row's rejected description) the PRODUCT the house
+ * offers, so that `house + dd` is the fund's name? */
+export function houseProductSuffix(name, dd) {
+  const h = String(name || "").replace(/\s+/g, " ").replace(/^[*^†‡(#]+\s*|\s*[*^†‡)#]+$/g, "").trim();
+  /* a trailing footnote mark is the cost column's, not the name's: `(1)`, `a` */
+  const d = String(dd || "").replace(/\s+/g, " ").replace(/(?:\s+\(\d{1,2}\)|\s+[a-z]|\s*[*†‡]+)+$/, "").trim();
+  if (!h || !d || !HOUSE_ONLY.test(h) || HOUSE_NO_PRODUCT.test(h)) return false;
+  const words = d.split(" ");
+  if (words.length > 5 || !/^[A-Za-z]/.test(d) || d.replace(/[^a-z]/gi, "").length < 4) return false;
+  if (isGenericTypeName(d) || GENERIC_TYPE_ANY.test(d) || CATEGORY_PHRASE.test(d) || CAT_VEHICLE.test(d)) return false;
+  if (words.some((w) => HOUSE_ONE_WORD_REFUSE.test(w.replace(/[^A-Za-z/]/g, ""))) && words.length === 1) return false;
+  if (words.length === 1 && !HOUSE_ONE_WORD_PRODUCT.test(d)) return false;
+  /* an ALL-CAPS code under a mixed-case house (`Fidelity | FIDNEWIN`); a short
+   * acronym (`AMCAP`, `EUPAC`, `PCRA`) is a real product name and is kept */
+  if (/[a-z]/.test(h) && words.some((w) => /^[A-Z]{7,}$/.test(w))) return false;
+  /* the house already names this word (`Dodge & Cox | Cox`) */
+  if (new RegExp("\\b" + d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(h)) return false;
+  /* the description already LEADS with the house (`CREF | CREF Money Market`,
+   * `Voya | Voya Money Market`): it is the whole name on its own */
+  const hw = h.replace(/^the\s+/i, "").split(" ")[0].toLowerCase();
+  if (d.toLowerCase().startsWith(hw + " ")) return d;
+  return `${h} ${d}`;
+}
 export function isHouseName(nc) {
   const s = String(nc || "").trim().replace(/\s+/g, " ").replace(/^[*^†‡(#]+\s*|\s*[*^†‡)#]+$/g, "");
   if (!s) return true;                 // no identity at all — the description is all there is
@@ -2368,6 +2397,20 @@ const CATEGORY_PHRASE = /^(?:target[- ]date(?: retirement)?(?: funds?)?|retireme
  * holding — the v68 regression this must never repeat. */
 
 const DESPACED_TYPE = /^(?:mutualfunds?|commoncollectivetrusts?(?:funds?)?|collectivetrusts?(?:funds?)?|collectiveinvestmenttrusts?|commingled(?:trust|fund)s?|pooledseparateaccounts?|separateaccounts?|registeredinvestmentcompan(?:y|ies)|guaranteed(?:investment|interest)contracts?|stablevalue(?:funds?)?|moneymarket(?:funds?)?|commonstocks?|corporatestocks?|employersecurities|interestbearingcash|cash|participantloans?|notesreceivablefromparticipants|unitizedfunds?|insurancecompanygeneralaccounts?)$/;
+/* v222: houseProductSuffix's controls, here because CATEGORY_PHRASE / CAT_VEHICLE
+ * must be initialised before it can run. */
+{
+  for (const [h, d, want] of [["Dodge & Cox", "Income", "Dodge & Cox Income"], ["Dodge & Cox", "Stock Fund a", "Dodge & Cox Stock Fund"],
+    ["Fidelity", "Contrafund", "Fidelity Contrafund"], ["CREF", "CREF Money Market (1)", "CREF Money Market"],
+    ["American Funds", "AMCAP", "American Funds AMCAP"], ["Janus Henderson", "Triton", "Janus Henderson Triton"]]) {
+    if (houseProductSuffix(h, d) !== want) throw new Error(`lib-4i: houseProductSuffix(${JSON.stringify(h)}, ${JSON.stringify(d)}) must be ${JSON.stringify(want)}`);
+  }
+  for (const [h, d] of [["Vanguard", "Mutual Fund"], ["Fidelity", "FIDNEWIN"], ["Matrix Trust Company", "Retire"],
+    ["Hess Corporation", "Common Stock"], ["Vanguard", "Various"], ["Empower", "Forfeiture"], ["Fidelity", "Shares"],
+    ["Northern", "Global Real Estate"], ["T. Rowe Price", "Common/Collective Trust"]]) {
+    if (houseProductSuffix(h, d)) throw new Error(`lib-4i: houseProductSuffix must refuse ${JSON.stringify(h)} | ${JSON.stringify(d)}`);
+  }
+}
 function typeOnly(desc) {
   /* v72: a trailing VALUE or footnote marker defeats the type test. Filings
    * print "Mutual funds   291,224 (1)" in the description column, and those
@@ -2375,7 +2418,19 @@ function typeOnly(desc) {
    * name and the real fund ("BlackRock Lifepath Index 2035 Fd") was demoted
    * to the issuer field. Measured: 2,174 rows have the product in `iss` and a
    * type in the name. */
+  /* v222: ...and a SHARE COUNT followed by the cost column's footnote LETTER
+   * defeats it the same way. Omnicom (58,233 readers) prints
+   *   T. Rowe Price Institutional Large Cap Value Fund   Mutual Fund   6,975,899   a   159,748,079
+   * where `a` is "cost not required", so the description read
+   * `Mutual Fund 6,975,899 a`, was not type-only, WON THE NAME, and the
+   * $159.7M fund published as **"Mutual Fund 6,975,899 a"** — 26 of 30 rows,
+   * eleven of them (the Freedom Blend vintages) with no issuer kept at all.
+   * Same shape in 8 other menus (`… 784,053.13 a`, `… 447,549.5416 ae`,
+   * OCR's `308,530,S`). One or two LOWERCASE letters, or a single capital
+   * GLUED to the digits — a share-class capital after a space (`… 2045 R`)
+   * is not reached. */
   let r = String(desc).replace(/\s+[\d,]{3,}(?:\.\d+)?\s*(?:\(\d+\))?\s*$/, "").trim();
+  if (r === String(desc).trim()) r = r.replace(/\s+\d[\d,]{2,}(?:\.\d+)?(?:[A-Z]|\s+[a-z]{1,2}|\s*\*+)\s*$/, "").trim();
   if (CATEGORY_PHRASE.test(r)) return true;
   if (CAT_VEHICLE.test(r)) return true;
   /* v141: A KERNED FONT SPLITS EVERY WORD INTO FRAGMENTS. Nelnet (11,248
@@ -3234,6 +3289,79 @@ export function isFvNoteRow(name) {
     if (w && !FV_OK_WORD.test(w)) return false;
   }
   return true;
+}
+/* v222: THE NOTE LABEL AS A PUBLISHED ROW — asked of the FINAL row set
+ * (`dropNoteTextRows`), never of a region. This is `isFvNoteRow` WITHOUT its
+ * union arm: the anchor plus an EMPTY residue only. The union arm is exactly
+ * where the welded real holdings live (`Investments valued at NAV Morley
+ * Stable Value`, `… Federated Hermes Capital`), and here the consequence is a
+ * DELETED row rather than a demoted region, so only the unambiguous label may
+ * reach it.
+ *
+ * Read in the filings (2026-12-25), the row is the fair-value note's subtotal,
+ * and usually its two YEARS ADDED: Whataburger's `Investments measure at
+ * NAV(A)` $27,957,904 = 13,141,911 (2025) + 14,815,993 (2024) — `measure`, so
+ * NAV_NOTE_ROW never saw it — while the 4i names that holding GALLIARD STBLE
+ * RTN C at 13,141,911; Advocare's `Stable value fund measured at NAV`
+ * $20,442,427 = 10,160,713 + 10,281,714; Reinauer, Friendship Village, Arc
+ * Tampa Bay the same. Where the whole published menu is the note (Eli Lilly
+ * 86.8%, Kerry 88.7%, Bank Of Marin 99.6%, Cisco's OCR'd `Collective
+ * Trusts(1) at NAV` 77.9%) removing it takes the parse out of the band, which
+ * is what lets fetch-4i's OCR fallback (gated on `!isConfident`) read the real
+ * schedule. Removal never sets or clears `stmt`, so no region changes places. */
+export function isFvNoteLabel(name) {
+  const raw = String(name || "").trim();
+  if (!raw || !FV_ANCHOR.test(raw)) return false;
+  for (const w of raw.replace(/\$/g, " ").replace(/[\d][\d,. ]*/g, " ")
+    .replace(/[^\p{L}\s]/gu, " ").split(/\s+/)) {
+    if (w && !FV_OK_WORD.test(w)) return false;
+  }
+  return true;
+}
+{
+  for (const n of ["Investments measure at NAV(A)", "Stable value fund measured at NAV", "measured at NAV",
+    "Collective Trusts(1) at NAV", "Investments at Net Asset Value", "hierarchy", "Instruments measured at NAV",
+    "Investments valued using NAV as a practical expedient", "value hierarchy Investments measured at",
+    "Common collective trust - stable value fund measured at net asset value (a)",
+    "Pooled separate accounts , at net asset value", "Investments in Fair Value Hierarchy"]) {
+    if (!isFvNoteLabel(n)) throw new Error(`lib-4i: isFvNoteLabel must fire on ${JSON.stringify(n)} — the ASC 820 note's own label`);
+  }
+  for (const n of ["Investments valued at NAV Morley Stable Value", "Investments valued at NAV Federated Hermes Capital",
+    "Pooled separate accounts valued at NAV 500 Index Fund", "Invesco Stable Value Trust Class I - at NAV",
+    "Putnam stable value common collective trust, at net asset value", "Common Collective Trust", "Mutual funds",
+    "Galliard Stable Return Fund", "Investment in Elliott International Limited, measured at net asset value (a)"]) {
+    if (isFvNoteLabel(n)) throw new Error(`lib-4i: isFvNoteLabel must NOT fire on ${JSON.stringify(n)} — a holding's own name survives the residue`);
+  }
+}
+/* v222: FORM 5500 LINE 4a's CHECKBOX CAPTION AS A HOLDING. The Schedule of
+ * Delinquent Participant Contributions prints, in its first column,
+ *     Check here if late
+ *      Participant Loan
+ *     Repayments are            $96,135
+ *     included:
+ * and the dollar figure beside it is the LATE CONTRIBUTIONS total, never a
+ * loan balance: over the 104 such rows on served menus (v221 store, 423,476
+ * readers) the value equals the plan's Schedule H loans in ZERO cases
+ * (Terrible Herbst: $96,135 here, $225,050 of loans; Kaiser $1,753,508 against
+ * $527,808,289). v195 relabelled the family "Participant loans", which still
+ * printed a false loan amount, so it is DROPPED, post-selection. A loan
+ * description that happens to say how repayments are MADE (`4.25%-9.50%
+ * repayments are weekly`) is not the caption and is spared. */
+const LOAN_REPAY_CAPTION = /^\W*(?:mm\s+)?(?:\d{4}\s*[-–]\s*)?(?:check\s+here\s+if\s+late\s+)?(?:participant\s+)?(?:loan\s+)?repayments?\s+are(?:\s+(?:included\b.*|x\b.*))?$|^\W*(?:included|check\s+here\s+if\s+late(?:\s+participant)?(?:\s+loan)?)\s*:?\s*$/i;
+export function isLoanRepayCaption(name) {
+  return LOAN_REPAY_CAPTION.test(String(name || "").replace(/\s+/g, " ").trim());
+}
+{
+  for (const n of ["Repayments are", "Loan Repayments are included:", "Repayments are Included Yes",
+    "repayments are included: X X", "Check here if Late Participant", "Included:", "Included",
+    "Repayments Are X", "2022 - loan repayments are included", "mm Repayments are",
+    "Repayments are included: $519,719", "Repayments are Included  For the Year Ended 12/31/25"]) {
+    if (!isLoanRepayCaption(n)) throw new Error(`lib-4i: isLoanRepayCaption must fire on ${JSON.stringify(n)} — line 4a's checkbox caption`);
+  }
+  for (const n of ["4.25%-9.50% repayments are weekly -0", "Participant loans", "Notes receivable from participants",
+    "Repayments are made through payroll deductions", "Included Growth Fund"]) {
+    if (isLoanRepayCaption(n)) throw new Error(`lib-4i: isLoanRepayCaption must NOT fire on ${JSON.stringify(n)}`);
+  }
 }
 /* IMPORT-TIME CONTROLS. The union property and the decoy refusals are asserted
  * rather than described, because this predicate's whole safety is which names it
@@ -4485,6 +4613,18 @@ export function parseRows(section, opts = {}) {
              * TARGET` vintages) but flips Hillsdale College's 118-row menu to
              * a fair-value-note region on a 0.1497 vs 0.1480 score tie. Not
              * shipped until the region contest stops being that fragile. */
+            /* v222: ...and never cut a name down to a BARE HOUSE when the text
+             * after the type phrase still names a product. `American Funds
+             * Mutual Fund R6 | Mutual Fund` published as **"American Funds"**
+             * and `T. Rowe Price US Treasury Money | Registered Investment
+             * Company` as **"T. Rowe Price"** — the comment above already
+             * says "BlackRock Short-Term Investment Fund must not shrink to
+             * BlackRock", and the two-word test was its only proxy. The whole
+             * cell is kept, as filed; `Vanguard Mutual Fund`, whose remainder
+             * is nothing but the type phrase, still cuts as before. */
+            if (HOUSE_ONLY.test(cut.replace(/^[*^†‡(#]+\s*|\s*[*^†‡)#]+$/g, "").trim()) &&
+                base.slice(m.index).replace(re, " ").replace(TYPE_WORDS, " ").replace(/\b(?:fund|class|shares?)\b/gi, " ")
+                  .split(/[^A-Za-z0-9]+/).some((w) => w.length >= 2 && /[A-Za-z]/.test(w))) { name = base; break; }
             if (cut.replace(/[^a-z]/gi, "").length >= 3) { name = cut; break; }
             if (/[$|]|\d,\d{3}/.test(cut)) { name = cut; break; }
           }
@@ -5734,7 +5874,25 @@ export function parseRows(section, opts = {}) {
       byBase.get(b).push(e.row);
     }
     for (const group of byBase.values()) {
-      if (group.length < 2) continue;
+      if (group.length < 2) {
+        /* v222: ...EXCEPT a lone row whose name is NOTHING BUT A FUND HOUSE.
+         * Priority Ambulance (5,806 readers) files `Dodge & Cox | Income`, and
+         * the row published as **"Dodge & Cox"** — the firm, not the fund
+         * (DODIX); `Fidelity | Contrafund`, `Fidelity | Balanced`, `Janus
+         * Henderson | Triton`, `Vanguard | Explorer` the same. "Plain" was right
+         * for a TYPE suffix and wrong for a PRODUCT: the filing names the fund
+         * in the other column and the reader got only the house. The
+         * description is the row's own `_dd` (name-shaped, no money, no par,
+         * only vintage years) and is composed only when it is a product — never
+         * a vehicle or type label, a placeholder, or an ALL-CAPS code under a
+         * mixed-case house (`Fidelity | FIDNEWIN`) — and only behind a NAMED
+         * fund house (`HOUSE_ONLY`), so employer stock and trustees are never
+         * reached. Text only from the filing. */
+        const rr = group[0];
+        const composed = houseProductSuffix(rr.name, rr._dd);
+        if (composed) rr.name = composed.slice(0, 90);
+        continue;
+      }
       for (const rr of group) rr.name = `${rr.name} ${rr._dd}`.slice(0, 90);
     }
     for (const r of leaves) delete r._dd;
@@ -7421,7 +7579,11 @@ function dropNoteTextRows(out, text, assetsEOY) {
     const v = Math.round(+f.value || 0);
     return v > 0 && (einVals.has(v) || (out.thousands && v % 1000 === 0 && einVals.has(v / 1000)));
   };
-  const keep = out.funds.filter((f) => !isNoteFragmentRowName(f.name) && !isEinValue(f));
+  /* v222: two more NOTE shapes on the same footing — the fair-value note's own
+   * label (`isFvNoteLabel`, never its welded-fund union arm) and line 4a's
+   * late-loan-repayment checkbox caption (`isLoanRepayCaption`). */
+  const keep = out.funds.filter((f) => !isNoteFragmentRowName(f.name) && !isEinValue(f) &&
+    !isFvNoteLabel(f.name) && !isLoanRepayCaption(f.name));
   if (keep.length === out.funds.length) return;
   if (TRACE_ROWS) console.error(`[note220] dropped ${out.funds.length - keep.length}: ${out.funds.filter((f) => !keep.includes(f)).map((f) => `${JSON.stringify(String(f.name).slice(0, 40))}=${f.value}`).join(" | ")}`);
   const removed = out.funds.reduce((a, f) => a + (+f.value || 0), 0) - keep.reduce((a, f) => a + (+f.value || 0), 0);

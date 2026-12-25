@@ -974,6 +974,46 @@ try {
     if (smaFund) flag("warn", "sma-fund-fold", `${smaFund} published "Managed account holdings" rows fold a stock fund, an ESOP allocation status or a target-date vintage: ${worstSma.slice(0, 4).map((x) => x[1]).join("; ")}`);
   } catch (err) { console.warn("note-text / sma-fund check skipped: " + err.message); }
 
+  /* v222: THREE MORE JUNK-ROW CLASSES from the 2026-12-23 scored draw, each
+   * counted every refresh over CONFIDENT menus so a class closed at v222 cannot
+   * return unnoticed (docs/accuracy-log.md 2026-12-25):
+   *   fvLabel   a row that is the fair-value note's own label (`isFvNoteLabel`
+   *             — anchor + empty residue), usually the note's two years ADDED
+   *             (Whataburger `Investments measure at NAV(A)` $27,957,904)
+   *   repayRow  line 4a's `Check here if late participant loan repayments are
+   *             included` caption, valued at the LATE-CONTRIBUTION total
+   *             (Terrible Herbst `Repayments are` $96,135; loans are $225,050)
+   *   descName  the DESCRIPTION cell published as the name — a vehicle type,
+   *             a share count and the cost column's footnote letter (Omnicom
+   *             `Mutual Fund 6,975,899 a` = T. Rowe Price Inst Large Cap Value)
+   * Measured on the v221 store: 148 / 103 / 9 menus. All three must fall to ~0
+   * once v222 is the store's pv; WARN while non-zero. */
+  try {
+    const { isFvNoteLabel, isLoanRepayCaption } = await import("./lib-4i.mjs");
+    const DESC_AS_NAME = /^(?:mutual funds?|money market funds?|common\/?\s*collective trusts?(?: funds?)?|collective (?:investment )?trusts?(?: funds?)?|pooled separate accounts?|separate accounts?|registered investment compan(?:y|ies)|stable value funds?|commingled (?:trust )?funds?)\s+\d[\d,]{2,}(?:\.\d+)?(?:[A-Z]|\s+[a-z]{1,2}|\s*\*+)?\s*$/i;
+    const k = { fvLabel: [0, 0, []], repayRow: [0, 0, []], descName: [0, 0, []] };
+    for (const [ack, e] of Object.entries(entriesByAckCov)) {
+      if (!e || !e.confident || !Array.isArray(e.funds)) continue;
+      const row = byAck.get(ack);
+      const ppl = row ? (g(row, "partEOY") || g(row, "participants") || 0) : (memb.get(ack) || { ppl: 0 }).ppl;
+      const who = row ? g(row, "sponsorName") : ((trusts.get(ack) || {}).name || ack);
+      for (const [key, test] of [["fvLabel", isFvNoteLabel], ["repayRow", isLoanRepayCaption],
+        ["descName", (n) => DESC_AS_NAME.test(String(n || "").trim())]]) {
+        const bad = e.funds.find((f) => test(f.name));
+        if (!bad) continue;
+        k[key][0]++; k[key][1] += ppl;
+        k[key][2].push([ppl, `${who} ${ppl.toLocaleString()}p "${String(bad.name).slice(0, 32)}" $${Math.round(+bad.value || 0).toLocaleString()}`]);
+      }
+    }
+    for (const key in k) { auditCoverage[key] = k[key][0]; auditCoverage[key + "Ppl"] = k[key][1]; k[key][2].sort((a, b) => b[0] - a[0]); }
+    console.log(`== JUNK ROWS (v222): fair-value note label ${k.fvLabel[0]} menus (${k.fvLabel[1].toLocaleString()} ppl); line-4a repayment caption ${k.repayRow[0]} (${k.repayRow[1].toLocaleString()}); description-as-name ${k.descName[0]} (${k.descName[1].toLocaleString()}) — all must fall to ~0 once v222 is the store's pv`);
+    for (const [key, code, what] of [["fvLabel", "fv-note-label", "a fair-value note LABEL (often two years added) as a holding"],
+      ["repayRow", "loan-repay-caption", "line 4a's late-loan-repayment checkbox caption as a holding"],
+      ["descName", "desc-as-name", "the description cell (type + share count) as the fund's name"]]) {
+      if (k[key][0]) flag("warn", code, `${k[key][0]} published menus carry ${what}: ${k[key][2].slice(0, 4).map((x) => x[1]).join("; ")}`);
+    }
+  } catch (err) { console.warn("v222 junk-row check skipped: " + err.message); }
+
   /* IDENTIFIED-ROW SHARE — the fee column's coverage, which had never been
    * printed in any unit until 2026-09-15.
    *
