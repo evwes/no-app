@@ -91,3 +91,24 @@ export function maxMonthlyAge(n = 5, fromYear = 2026, years = 5) {
   }
   return worst;
 }
+
+/* THE OLDEST YTD AS-OF DATE THAT IS CURRENT UNDER THE MONTHLY CADENCE, as
+ * YYYY-MM-DD. Refreshed on the nth business day, readers are owed the figure
+ * for the end of the PREVIOUS month from that day on, and the figure for the
+ * end of the month before that until then. One business day of grace (the
+ * refresh fires at 03:00 ET and the cron is late) mirrors the +1 that
+ * fundfacts-delivery adds. The threshold is the LAST BUSINESS DAY of that
+ * month, because an issuer may date a month-end figure by the calendar end
+ * (2026-10-31, a Saturday) or by the last trading day (2026-10-30), and both
+ * are the same figure. Used by fund-facts-check's "stale for display" warning,
+ * which under a flat 10-day bound fired on every month-end YTD by the 11th. */
+export function currentMonthEndFloor(todayIso, n = 5) {
+  const y = +todayIso.slice(0, 4), m = +todayIso.slice(5, 7);
+  let k = 0, switchDay = null;
+  for (let d = 1; d <= daysIn(y, m); d++) if (isBusinessDay(y, m, d) && ++k === n + 1) { switchDay = iso(y, m, d); break; }
+  const back = todayIso >= switchDay ? 1 : 2;
+  let ty = y, tm = m - back;
+  while (tm < 1) { tm += 12; ty -= 1; }
+  for (let d = daysIn(ty, tm); d >= 1; d--) if (isBusinessDay(ty, tm, d)) return iso(ty, tm, d);
+  throw new Error(`no business day in ${ty}-${pad(tm)}`);
+}

@@ -177,10 +177,24 @@
   {
    "goal": "fund_figures",
    "claim": "The daily new-funds sourcing step (fund-ticker-gaps --new-only -> fund-facts-issuer) closes funds.unexplainedSlots as fast as the page adds tickers.",
+   "status": "rejected",
+   "evidence": "2026-12-23: verdict read STALLED at 8,020,633 slots (2026-12-22: 205,951). Not a stalled route but a denominator step: funds.neverSourced 262 -> 1,098, because the 2026-12-22 abbreviated-name matcher ship made the page assert ~836 new exact tickers (top: LSSNX 646,573 slots, NERNX, VITNX, GSFTX, OAZIX, the T. Rowe Retirement R series). The verdict's walk ran on de17d9d, BEFORE fund-facts.yml's 16:04Z commit 5a9642b; against that commit 602 of the 939 non-stock tickers / 7,269,931 slots now carry a sourced fee or YTD (Schwab page, as of 2026-11-30), leaving 337 tickers / 750,702 slots, led by Fidelity Advisor classes (FIKHX, FHEAX, FANIX, FATIX) and SSBOX. The stall rule cannot tell a flat metric from one that stepped up and is falling, since both are 'no improvement across the last runs'. || 2026-12-25 REJECTED as stated: STALLED at 723,342 -> 723,359 over two daily runs, and run 2026-12-24's new-only step fetched all 496 asked, reached 496 and extracted 138, leaving EXACTLY the 358 that stay neverSourced; the same 358 are re-fetched every day for nothing. Diagnosed by reading all 199 non-stock pages (723,359 slots): Schwab answers 'No information available' for 142 / 524,617; 19 / 86,992 last quoted before 2026-10 (merged or liquidated, e.g. SSBOX 2025-03-30); 16 / 59,895 print a dated ER with YTD '--', which QUOTE_GROUP cannot match, so the ER is dropped too; 3 / 25,704 print price '--' (money markets SWPXX, RAGXX); 14 / 21,706 print no figure at all.",
+   "lesson": "A route that reaches 100% of its asks and extracts from 28% is not slow, it is the wrong route for the other 72%: count what the route returns per ask before assuming the residual will drain.",
+   "reopen_if": "a daily run's new-only step extracts figures for more than half of the never-sourced tickers it asks (the Schwab route has started carrying them)."
+  },
+  {
+   "goal": "fund_figures",
    "status": "active",
-   "evidence": "2026-12-23: verdict read STALLED at 8,020,633 slots (2026-12-22: 205,951). Not a stalled route but a denominator step: funds.neverSourced 262 -> 1,098, because the 2026-12-22 abbreviated-name matcher ship made the page assert ~836 new exact tickers (top: LSSNX 646,573 slots, NERNX, VITNX, GSFTX, OAZIX, the T. Rowe Retirement R series). The verdict's walk ran on de17d9d, BEFORE fund-facts.yml's 16:04Z commit 5a9642b; against that commit 602 of the 939 non-stock tickers / 7,269,931 slots now carry a sourced fee or YTD (Schwab page, as of 2026-11-30), leaving 337 tickers / 750,702 slots, led by Fidelity Advisor classes (FIKHX, FHEAX, FANIX, FATIX) and SSBOX. The stall rule cannot tell a flat metric from one that stepped up and is falling, since both are 'no improvement across the last runs'.",
-   "lesson": "A goal whose denominator a ship can enlarge reads STALLED on the day the ship lands; check what moved the count before questioning the route.",
-   "reopen_if": "funds.unexplainedSlots is still above ~750,000 after two more daily fund-facts runs, or the Fidelity Advisor residual does not move (then Fidelity's screener step, not the Schwab route, is the question)."
+   "claim": "Fidelity's own screener on businessChannel ADVISOR sources the Fidelity classes Schwab has no page for, when asked for exactly the page's asserted never-sourced tickers (fund-facts-fidelity.mjs --add-tickers, wired into fund-facts.yml's daily step 2026-12-25).",
+   "evidence": "2026-12-25: the RETAIL channel holds 9,330 records and 0 of the gap tickers; ADVISOR holds 16,979 and served 16 (the Freedom Premier series, FRVBX, ERGOX), added in-session with dated fee and month-end YTD: 60,145 slots. 3 company-stock records (Exelixis, Glacier Bancorp, Alnylam) were refused on assetCategoryCode CST.",
+   "reopen_if": "the next daily run's Fidelity add step adds 0 while Fidelity-family tickers remain in funds.neverSourced."
+  },
+  {
+   "goal": "fund_figures",
+   "status": "active",
+   "claim": "Most of the remaining Fidelity residual is RETIRED symbols: the Fidelity Advisor Series VII funds were reorganised into Select Portfolios and carry new tickers, so the page prints a symbol the issuer no longer uses, and no source can price it. The route is a sourced old->new ticker map applied in BOTH resolvers (app.js and build-seo-pages), not more sourcing.",
+   "evidence": "2026-12-25: 24 tickers / 357,985 slots have the same legal fund name and class on Fidelity's ADVISOR channel under a NEW ticker (FIKHX->FFOTX Technology Z 104,894; FHEAX->FRVBX Real Estate A 60,119; FANIX->FFNWX Energy I 51,333; FATIX->FFOMX; FIKAX->FFOHX; FIKIX->FFUZX; ...). sec-funds.json (generated 2026-09-28) carries both the old Series VII row and the new Select Portfolios row, and the resolver takes the old one. This is a wrong published claim (a retired symbol), which outranks a missing figure. Unbuilt.",
+   "reopen_if": "Schwab or Fidelity begin serving a page for FIKHX again (the reorganisation was not a ticker change), or the map's differential moves a symbol on a row whose filed name or class differs from the mapped record."
   }
  ],
  "targetsApproved": "2026-12-18 — the owner kept every target as proposed."

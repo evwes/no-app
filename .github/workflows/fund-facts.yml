@@ -210,6 +210,12 @@ jobs:
         run: |
           node scripts/fund-ticker-gaps.mjs "$RUNNER_TEMP/gaps.json" ${{ steps.when.outputs.full == 'true' && ' ' || '--new-only' }}
           node scripts/fund-facts-issuer.mjs --tickers-file "$RUNNER_TEMP/gaps.json" --limit 900
+          # Schwab carries no page for many Fidelity classes (Advisor, Freedom
+          # Premier): 358 asserted tickers were re-fetched daily and never
+          # sourced (2026-12-25). Fidelity's own screener serves them on its
+          # ADVISOR channel; this touches ONLY the asserted gap list, never a
+          # stored figure outside it, and refuses company-stock records.
+          node scripts/fund-facts-fidelity.mjs --add-tickers "$RUNNER_TEMP/gaps.json" || echo "fidelity add step reached nothing"
       # 1/3/5/10-year returns are MONTH-END figures from Schwab's performance
       # table. Added 2026-12-22: the first pass sourced 3,042 tickers by hand and
       # nothing refreshed them. Only entries whose trailing figures predate the

@@ -5,7 +5,7 @@
  * for each lives in that JSON, by ticker. A figure here is SOURCED, not
  * estimated, which is the whole reason the page may print it without "est.".
  *
- * 18605 funds · 18433 with an expense ratio · 18112 with a YTD return · 16366 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
+ * 18621 funds · 18448 with an expense ratio · 18128 with a YTD return · 16382 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
  */
 const FUND_FACTS = {
  "AAA":{"er":0.19,"erAsOf":"2026-07-31","ytd":2.33,"ytdAsOf":"2026-06-30","ytdSec":1,"r1y":4.81,"r3y":5.86,"r5y":4.88,"rAsOf":"2026-10-31","cls":"o"},
@@ -4135,6 +4135,7 @@ const FUND_FACTS = {
  "ERBIX":{"er":0.87,"erAsOf":"2026-01-01","ytd":4.35,"ytdAsOf":"2026-11-30","r1y":5.7,"r3y":13.98,"r5y":7.73,"r10y":10.04,"rAsOf":"2026-11-30","cls":"inst"},
  "EREMX":{"er":1.12,"erAsOf":"2026-11-30","ytd":2.67,"ytdAsOf":"2026-11-30","r1y":4.55,"r3y":12.7,"r5y":6.9,"r10y":6.24,"rAsOf":"2026-11-30","cls":"r6"},
  "ERET":{"er":0.3,"erAsOf":"2026-08-21","ytd":12.19,"ytdAsOf":"2026-07-31","ytdSec":1,"erSec":1,"r1y":6.15,"r3y":12.03,"rAsOf":"2026-10-31"},
+ "ERGOX":{"ytd":-1.64,"ytdAsOf":"2026-11-30","r1y":-1.76,"r3y":3.95,"r5y":1.33,"r10y":1.34,"rAsOf":"2026-11-30","cls":"r"},
  "ERHIX":{"er":0.55,"erAsOf":"2026-11-30","ytd":1.71,"ytdAsOf":"2026-11-30","r1y":2.25,"r3y":7.09,"rAsOf":"2026-11-30","cls":"r6"},
  "ERHSX":{"er":1.43,"erAsOf":"2026-11-30","ytd":10.4,"ytdAsOf":"2026-11-30","cls":"r"},
  "ERIBX":{"er":1.21,"erAsOf":"2026-11-30","ytd":0.81,"ytdAsOf":"2026-11-30","cls":"r"},
@@ -4908,8 +4909,22 @@ const FUND_FACTS = {
  "FFOLX":{"er":0.08,"erAsOf":"2026-11-30","ytd":7.31,"ytdAsOf":"2026-11-30","r1y":8.27,"r3y":16.16,"r5y":8.57,"r10y":10.98,"rAsOf":"2026-11-30","cls":"inst"},
  "FFOMX":{"er":0.64,"erAsOf":"2026-11-30","ytd":24.24,"ytdAsOf":"2026-11-30","r1y":25.71,"rAsOf":"2026-11-30","cls":"inst"},
  "FFOPX":{"er":0.08,"erAsOf":"2026-11-30","ytd":7.42,"ytdAsOf":"2026-11-30","r1y":8.39,"r3y":16.19,"r5y":8.6,"r10y":11,"rAsOf":"2026-11-30","cls":"inst"},
+ "FFOVX":{"er":0.24,"erAsOf":"2026-05-30","ytd":2.93,"ytdAsOf":"2026-11-30","r1y":3.17,"r3y":7.2,"r5y":2.86,"r10y":4.34,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFOWX":{"er":0.24,"erAsOf":"2026-05-30","ytd":3.14,"ytdAsOf":"2026-11-30","r1y":3.52,"r3y":8.04,"r5y":3.25,"r10y":5.55,"rAsOf":"2026-11-30","cls":"premier"},
  "FFOX":{"er":1.02,"erAsOf":"2026-01-28","ytd":11.21,"ytdAsOf":"2026-06-30","ytdSec":1,"erSec":1,"r1y":3.31,"rAsOf":"2026-10-31"},
+ "FFOYX":{"er":0.26,"erAsOf":"2026-05-30","ytd":3.56,"ytdAsOf":"2026-11-30","r1y":4.09,"r3y":9.25,"r5y":3.88,"r10y":6.4,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFOZX":{"er":0.28,"erAsOf":"2026-05-30","ytd":4.21,"ytdAsOf":"2026-11-30","r1y":4.84,"r3y":10.55,"r5y":4.54,"r10y":7.21,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPAX":{"er":0.31,"erAsOf":"2026-05-30","ytd":4.84,"ytdAsOf":"2026-11-30","r1y":5.66,"r3y":11.69,"r5y":5.25,"r10y":7.95,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPBX":{"er":0.34,"erAsOf":"2026-05-30","ytd":5.39,"ytdAsOf":"2026-11-30","r1y":6.39,"r3y":12.67,"r5y":6,"r10y":8.91,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPCX":{"er":0.36,"erAsOf":"2026-05-30","ytd":6.24,"ytdAsOf":"2026-11-30","r1y":7.53,"r3y":14.17,"r5y":7.16,"r10y":10.17,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPDX":{"er":0.37,"erAsOf":"2026-05-30","ytd":7.79,"ytdAsOf":"2026-11-30","r1y":9.47,"r3y":16.45,"r5y":8.75,"r10y":11.28,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPEX":{"er":0.37,"erAsOf":"2026-05-30","ytd":8.66,"ytdAsOf":"2026-11-30","r1y":10.63,"r3y":17.63,"r5y":9.49,"r10y":11.66,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPFX":{"er":0.37,"erAsOf":"2026-05-30","ytd":8.71,"ytdAsOf":"2026-11-30","r1y":10.69,"r3y":17.64,"r5y":9.51,"r10y":11.67,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPHX":{"er":0.37,"erAsOf":"2026-05-30","ytd":8.78,"ytdAsOf":"2026-11-30","r1y":10.74,"r3y":17.68,"r5y":9.52,"r10y":11.67,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPKX":{"er":0.37,"erAsOf":"2026-05-30","ytd":8.76,"ytdAsOf":"2026-11-30","r1y":10.74,"r3y":17.68,"r5y":9.52,"rAsOf":"2026-11-30","cls":"premier"},
  "FFPLX":{"er":0.13,"erAsOf":"2026-07-30","ytd":1.67,"ytdAsOf":"2026-11-30"},
+ "FFPMX":{"er":0.37,"erAsOf":"2026-05-30","ytd":8.74,"ytdAsOf":"2026-11-30","r1y":10.72,"r3y":17.68,"r5y":9.51,"r10y":11.65,"rAsOf":"2026-11-30","cls":"premier"},
+ "FFPOX":{"er":0.37,"erAsOf":"2026-05-30","ytd":8.77,"ytdAsOf":"2026-11-30","r1y":10.75,"rAsOf":"2026-11-30","cls":"premier"},
  "FFQAX":{"er":0.78,"erAsOf":"2026-09-01","ytd":-0.58,"ytdAsOf":"2026-11-30","r1y":-0.54,"r3y":2.84,"r5y":-0.04,"r10y":1.82,"rAsOf":"2026-11-30","cls":"a"},
  "FFRAX":{"er":1.02,"erAsOf":"2026-11-30","ytd":0.51,"ytdAsOf":"2026-11-30","r1y":4.08,"r3y":6.16,"r5y":5.72,"r10y":4.7,"rAsOf":"2026-11-30","cls":"a"},
  "FFRHX":{"er":0.73,"erAsOf":"2025-12-30","ytd":3.74,"ytdAsOf":"2026-11-30","r1y":4.38,"r3y":6.46,"r5y":6.03,"r10y":5.01,"rAsOf":"2026-11-30"},
@@ -5807,6 +5822,7 @@ const FUND_FACTS = {
  "FRUSX":{"er":1.2,"erAsOf":"2026-02-01","ytd":5.23,"ytdAsOf":"2026-11-30","r1y":0.33,"r3y":15.99,"r5y":9.85,"r10y":9.5,"rAsOf":"2026-11-30","cls":"c"},
  "FRUT":{"er":0.5,"erAsOf":"2026-09-02","erSec":1},
  "FRVAX":{"er":0.74,"erAsOf":"2026-07-01","ytd":-0.08,"ytdAsOf":"2026-11-30","r1y":-0.11,"r3y":2.4,"r5y":-0.32,"r10y":1.19,"rAsOf":"2026-11-30","cls":"a1"},
+ "FRVBX":{"er":0.92,"erAsOf":"2026-09-29","ytd":11.96,"ytdAsOf":"2026-11-30","r1y":9.75,"r3y":9.21,"r5y":2.35,"r10y":5.77,"rAsOf":"2026-11-30","cls":"a"},
  "FRVFX":{"er":1.72,"erAsOf":"2026-03-01","ytd":16.65,"ytdAsOf":"2026-11-30","r1y":18.69,"r3y":14.82,"r5y":7.85,"r10y":8.11,"rAsOf":"2026-11-30","cls":"c"},
  "FRVLX":{"er":0.97,"erAsOf":"2026-03-01","ytd":17.45,"ytdAsOf":"2026-11-30","r1y":19.58,"r3y":15.69,"r5y":8.67,"r10y":8.92,"rAsOf":"2026-11-30","cls":"a"},
  "FRWD":{"er":0.65,"erAsOf":"2026-07-29","ytd":43.3,"ytdAsOf":"2026-06-30","ytdSec":1},

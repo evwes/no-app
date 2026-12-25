@@ -10,7 +10,7 @@
  * business day, new funds daily). The date defaults to TODAY IN EASTERN TIME,
  * because the job fires at 03:00 ET, when the UTC date may already be the next day.
  */
-import { nthBusinessDay, isBusinessDay, todayET, maxMonthlyAge, holidays } from "./lib-business-day.mjs";
+import { nthBusinessDay, isBusinessDay, todayET, maxMonthlyAge, holidays, currentMonthEndFloor } from "./lib-business-day.mjs";
 
 const argv = process.argv.slice(2);
 const arg = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
@@ -31,6 +31,13 @@ if (argv.includes("--selftest")) {
   eq(nthBusinessDay(2026, 9, 5), "2026-09-08", "Sep 2026: Labor Day Sep 7 -> 1,2,3,4,8");
   eq(nthBusinessDay(2026, 12, 5), "2026-12-07", "Dec 2026: 1,2,3,4,7");
   eq(isBusinessDay(2026, 12, 25), false, "Christmas 2026 is not a business day");
+  // the oldest current YTD as-of date (fund-facts-check's stale floor), by hand:
+  // owed month M-1 from the day AFTER the 5th business day (one day of grace)
+  eq(currentMonthEndFloor("2026-12-07"), "2026-10-30", "Dec 7 2026 is the refresh day itself: October's figure is still current (Oct 30 = last business day)");
+  eq(currentMonthEndFloor("2026-12-08"), "2026-11-30", "Dec 8 2026: November's figure is owed");
+  eq(currentMonthEndFloor("2026-12-25"), "2026-11-30", "Dec 25 2026: November's figure is owed");
+  eq(currentMonthEndFloor("2027-01-08"), "2026-11-30", "Jan 8 2027 (refresh day, Jan 1 a holiday): November still current");
+  eq(currentMonthEndFloor("2027-01-11"), "2026-12-31", "Jan 11 2027: December's figure is owed, across the year");
   const worst = maxMonthlyAge(5, 2026, 5);
   eq(worst >= 37 && worst <= 45, true, `the longest a month-end figure is served under a 5th-business-day refresh is ${worst} days`);
   console.log(bad ? `business-day selftest: ${bad} FAILED` : "business-day selftest: all pass");

@@ -13,11 +13,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { currentMonthEndFloor } from "./lib-business-day.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const file = process.argv[2] || path.join(root, "data", "fund-facts.json");
 const today = new Date().toISOString().slice(0, 10);
-const STALE_DAYS = 10; // ~7 trading days; a warning, not a failure
+/* STALE FOR DISPLAY is keyed on the MONTHLY refresh calendar (owner directive
+ * 2026-12-23: returns refresh on the 5th business day), not on a flat day
+ * count. A flat 10 days warned on every month-end YTD from the 11th of each
+ * month on, 17,878 warnings on 2026-12-25 for figures exactly as fresh as the
+ * cadence makes them, and a warning that always fires is read by nobody. */
+const STALE_FLOOR = currentMonthEndFloor(today); // a warning, not a failure
 
 let doc;
 try { doc = JSON.parse(fs.readFileSync(file, "utf8")); }
@@ -57,7 +63,7 @@ function checkReturns(key, f, bad) {
     else {
       if (f.ytdAsOf > today) bad(`ytdAsOf ${f.ytdAsOf} is in the future`);
       const age = (Date.parse(today) - Date.parse(f.ytdAsOf)) / 86400000;
-      if (age > STALE_DAYS) warns.push(`${key}: ytd as of ${f.ytdAsOf} is ${Math.round(age)} days old (stale for display)`);
+      if (f.ytdAsOf < STALE_FLOOR) warns.push(`${key}: ytd as of ${f.ytdAsOf} is ${Math.round(age)} days old, older than the month-end the monthly refresh owes readers (${STALE_FLOOR}) (stale for display)`);
       if (!f.ytdAsOf.startsWith(today.slice(0, 4))) warns.push(`${key}: ytdAsOf ${f.ytdAsOf} is not this calendar year — a YTD figure from a past year is not "year to date"`);
     }
     if (!isUrl(f.ytdSource || f.source)) bad("ytd has no source URL (ytdSource or source)");

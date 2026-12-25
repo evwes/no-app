@@ -32,8 +32,17 @@
  * is MONTH-END. They differ by whole points. Only the first is ever read here,
  * and `--selftest` asserts that against a pinned record.
  *
+ * TWO CHANNELS (2026-12-25). The RETAIL channel carries no Fidelity Advisor
+ * class at all — measured: 9,330 records, 0 of the page's never-sourced
+ * Fidelity tickers — while `businessChannel: "ADVISOR"` serves 16,979, the
+ * Advisor classes and the Freedom Premier class among them. Both are walked;
+ * a ticker in both is read once (RETAIL first).
+ * `--add-tickers <gaps.json>` touches and adds ONLY tickers in that list — the page's own
+ * asserted, never-sourced symbols from `fund-ticker-gaps.mjs` — so the daily
+ * job can source a symbol the page already prints without ever deciding what
+ * a fund is. `--add` (everything) stays off in CI.
  * Run: node scripts/fund-facts-fidelity.mjs [--limit N] [--dry] [--add]
- *                                           [--pages DIR] [--selftest]
+ *        [--add-tickers FILE] [--channels RETAIL,ADVISOR] [--pages DIR] [--selftest]
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -49,6 +58,13 @@ const DRY = process.argv.includes("--dry");
 const ADD = process.argv.includes("--add");
 const LIMIT = +arg("--limit", "0");
 const PAGES_DIR = arg("--pages", "");   // read saved pages instead of fetching (tests, replay)
+const CHANNELS = String(arg("--channels", "RETAIL,ADVISOR")).split(",").map((c) => c.trim().toUpperCase()).filter(Boolean);
+const ADD_ONLY = (() => {
+  const f = arg("--add-tickers", "");
+  if (!f) return null;
+  const j = JSON.parse(readFileSync(f, "utf8"));
+  return new Set((j.tickers || []).map((g) => String(g.tk || "").toUpperCase()).filter(Boolean));
+})();
 
 /* ---- the one place a record is turned into figures ---------------------- */
 
@@ -119,6 +135,11 @@ export function figuresFrom(rec) {
  * source got there with the fresher date, rather than naming a favourite.
  * Equal dates from DIFFERENT sources resolve to "keep what is stored", which
  * also makes the refresh idempotent instead of flip-flopping. */
+export function isCompanyStock(rec) {
+  const fi = (rec && rec.fundInformation) || {};
+  return fi.assetCategoryCode === "CST" || fi.fundInvestmentTypecd === "RCS" || /COMPANY STOCK/i.test(fi.assetCategoryName || "");
+}
+
 export function mayReplace(oldAsOf, oldSrc, newAsOf, newSrc, ret = false) {
   if (!oldAsOf) return true;
   if (!newAsOf) return false;
@@ -215,6 +236,10 @@ if (IS_MAIN && process.argv.includes("--selftest")) {
     && young.r5y === undefined && young.r10y === undefined;
   console.log(`${okYoung ? "ok  " : "FAIL"} a fund younger than the horizon keeps r1y and loses r3y/r5y/r10y`);
   if (!okYoung) bad++;
+  const stockOk = isCompanyStock({ fundInformation: { assetCategoryCode: "CST", fundInvestmentTypecd: "RCS", assetCategoryName: "COMPANY STOCK" } })
+    && !isCompanyStock({ fundInformation: { assetCategoryCode: "LFC", fundInvestmentTypecd: "MFN", assetCategoryName: "LIFECYCLE" } });
+  console.log(`${stockOk ? "ok  " : "FAIL"} a company-stock record is refused as an add; a lifecycle MUTUAL FUND is not`);
+  if (!stockOk) bad++;
   console.log(`\nfund-facts-fidelity --selftest: ${bad ? bad + " FAILURE(S)" : "all checks passed"}`);
   process.exit(bad ? 1 : 0);
 }
@@ -232,9 +257,9 @@ facts.funds ||= {};
 const have = new Set(Object.keys(facts.funds).map((t) => t.toUpperCase()));
 console.log(`stored: ${have.size.toLocaleString()} ticker entries`);
 
-async function fetchPage(p) {
+async function fetchPage(p, channel) {
   const body = JSON.stringify({ searchFilter: {}, sortBy: "averageAnnualReturnsYear3",
-    sortOrder: "DESC", currentPageNumber: p, businessChannel: "RETAIL",
+    sortOrder: "DESC", currentPageNumber: p, businessChannel: channel,
     noOfRowsPerPage: PAGE_SIZE, subjectAreaCode: SUBJECTS });
   const r = await fetch(ENDPOINT, { method: "POST", body,
     headers: { "Content-Type": "application/json", Accept: "application/json",
@@ -252,14 +277,24 @@ if (PAGES_DIR) {
   }
   console.log(`replayed ${records.length.toLocaleString()} records from ${PAGES_DIR}`);
 } else {
-  for (let p = 1; p <= MAX_PAGES; p++) {
-    let d;
-    try { d = await fetchPage(p); }
-    catch (e) { console.error(`  ${e.message}`); break; }
-    if (!d || !Array.isArray(d.funds) || !d.funds.length) { console.log(`  page ${p}: end of universe`); break; }
-    records.push(...d.funds);
-    if (LIMIT && records.length >= LIMIT) break;
-    await new Promise((s) => setTimeout(s, 300));    // politeness
+  const seenTk = new Set();
+  for (const ch of CHANNELS) {
+    let got = 0;
+    for (let p = 1; p <= MAX_PAGES; p++) {
+      let d;
+      try { d = await fetchPage(p, ch); }
+      catch (e) { console.error(`  ${ch} ${e.message}`); break; }
+      if (!d || !Array.isArray(d.funds) || !d.funds.length) { console.log(`  ${ch} page ${p}: end of universe`); break; }
+      for (const r of d.funds) {
+        const tk = String((r.fundInformation || {}).ticker || "").trim().toUpperCase();
+        if (tk && seenTk.has(tk)) continue;      // one read per ticker, RETAIL first
+        if (tk) seenTk.add(tk);
+        records.push(r); got++;
+      }
+      if (LIMIT && records.length >= LIMIT) break;
+      await new Promise((s) => setTimeout(s, 300));    // politeness
+    }
+    console.log(`  ${ch}: ${got.toLocaleString()} new records`);
   }
   console.log(`fetched ${records.length.toLocaleString()} records`);
 }
@@ -270,15 +305,24 @@ if (!records.length) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-let seen = 0, touched = 0, added = 0, keptEr = 0, keptYtd = 0, skipped = 0;
+let seen = 0, touched = 0, added = 0, keptEr = 0, keptYtd = 0, skipped = 0, stockRefused = 0;
 for (const rec of records) {
   const f = figuresFrom(rec);
   if (!f || !f.src) continue;
   seen++;
   const known = have.has(f.tk);
-  if (!known && !ADD) { skipped++; continue; }
+  /* --add-tickers TOUCHES ONLY ITS LIST: the daily job runs it, and returns
+   * are refreshed monthly (owner 2026-12-23), so a daily run must not move a
+   * stored figure it was not asked about. */
+  if (ADD_ONLY && !ADD_ONLY.has(f.tk)) { skipped++; continue; }
+  if (!known && !ADD && !ADD_ONLY) { skipped++; continue; }
+  /* A COMPANY STOCK IS NOT A FUND. The ADVISOR channel serves employer-stock
+   * records (Exelixis, Glacier Bancorp, Alnylam: assetCategoryCode CST, type
+   * REAL TIME COMPANY STOCK); a stock has no expense ratio and no fund YTD, so
+   * ADDING one publishes a category error. Refused on the record's own type. */
+  if (!known && isCompanyStock(rec)) { skipped++; stockRefused++; continue; }
   const ent = facts.funds[f.tk] || (facts.funds[f.tk] = { name: f.name, updated: today });
-  if (!known) added++;
+  if (!known) { added++; have.add(f.tk); }   // a ticker served twice is added once
   let moved = false;
   if (f.er != null && mayReplace(ent.erAsOf, ent.erSource, f.erAsOf, f.src)) {
     if (ent.er !== f.er || ent.erAsOf !== f.erAsOf) moved = true;
@@ -304,7 +348,8 @@ for (const rec of records) {
 
 console.log(`records with a ticker and a source: ${seen.toLocaleString()}`);
 console.log(`  entries whose figures MOVED: ${touched.toLocaleString()}`);
-console.log(`  added (--add): ${added.toLocaleString()}   not stored and not added: ${skipped.toLocaleString()}`);
+console.log(`  added (${ADD ? "--add" : ADD_ONLY ? `--add-tickers, ${ADD_ONLY.size} asked` : "none asked"}): ${added.toLocaleString()}   not stored and not added: ${skipped.toLocaleString()}`);
+console.log(`  company-stock records refused as adds: ${stockRefused.toLocaleString()}`);
 console.log(`  figures KEPT because a different source holds an equal-or-newer date: er ${keptEr.toLocaleString()}, ytd ${keptYtd.toLocaleString()}`);
 if (DRY) { console.log("--dry: nothing written"); process.exit(0); }
 if (!touched && !added) { console.log("nothing moved — file left untouched"); process.exit(0); }
