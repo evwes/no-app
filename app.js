@@ -4196,7 +4196,12 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
      * withdrawal-suspension rule, Vensure raw Form 5500 table text whose only
      * vest-word is inside VESTED METALS INTERNATIONAL LLC. All 41 publish the
      * quote with NO label above it, so the quote IS the whole answer, and
-     * withholding falls back to the honest "not stated in the audited notes"
+     * withholding falls back to "not extracted from the audited notes" — a
+     * statement about OUR extraction, true by construction. Until 2026-12-24 it
+     * read "not stated in the audited notes", a claim about the FILING that was
+     * false wherever extraction missed or a guard refused (Costco's note 1(d)
+     * states its vesting rule; Cencora's notes state a two-tier match), found
+     * by the 2026-12-23 integrity draw; owner asked to fix it
      * line below. The graded-label enrichment above reads vestingText too and
      * is deliberately NOT gated: it only runs when a graded label exists, and
      * the measurement says 0 of the 41 carry one. */
@@ -4218,7 +4223,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       ${frozenClaimOk(ff.frozen, ff.frozenText, plan.sponsorName) ? `<p class="max-benefit"><strong>⚠ Plan frozen or terminated</strong> — the filing states contributions have been discontinued; details below describe the plan as it operated.</p>${ff.frozenText ? `<blockquote class="quote">“${esc(ff.frozenText)}”</blockquote>` : ""}` : ""}
       ${ff.match ? `<p class="max-benefit">Formula: <strong>${esc(ff.match)}</strong>${ff.safeHarbor === "match" ? " · safe harbor" : ""}${ff.trueUp ? " · with annual true-up" : ""}${/discretionary/i.test(ff.match) && plan.flows.employerM === 0 ? " · <strong>none made this plan year</strong>" : ""}</p>` : ""}
       ${matchQuote ? `<blockquote class="quote">“${esc(matchQuote)}”</blockquote>` : ""}
-      ${!ff.match && !matchQuote ? `<p class="max-benefit">Employer match: <span class="feat-unknown">no formula stated in the audited notes</span> — check the plan's SPD.</p>` : ""}
+      ${!ff.match && !matchQuote ? `<p class="max-benefit">Employer match: <span class="feat-unknown">no formula extracted from the audited notes</span> — check the plan's SPD.</p>` : ""}
       ${ff.nec ? `<p class="max-benefit">Employer nonelective contribution: <strong>${esc(ff.nec)}</strong>${ff.safeHarbor === "nonelective" ? " · safe harbor" : ""}</p>` : ""}
       ${ff.necText ? `<blockquote class="quote">“${esc(ff.necText)}”</blockquote>` : ""}
       ${schRLine(plan)}
@@ -4229,7 +4234,7 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
       ${!ff.vesting && !vestingQuote ? (
         ff.safeHarbor && !/QACA|qualified automatic/i.test((ff.matchText || "") + (ff.necText || ""))
           ? `<p class="max-benefit">Employer-money vesting: <strong>immediate for the safe-harbor contribution</strong> — required by law (IRC §401(k)(12)); the audited notes don't state a schedule for any other employer money.</p>`
-          : `<p class="max-benefit">Employer-money vesting: <span class="feat-unknown">not stated in the audited notes</span> — check the plan's SPD.</p>`) : ""}
+          : `<p class="max-benefit">Employer-money vesting: <span class="feat-unknown">not extracted from the audited notes</span> — check the plan's SPD.</p>`) : ""}
       <p class="contrib-note">ⓘ Quoted from the audited financial statements attached to this plan's Form 5500 filing.</p>
     </div>`;
   }
