@@ -15,7 +15,14 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 222;
+export const PARSER_VERSION = 223;
+/* v223: the text immediately BEFORE a percentage that marks it as an
+ * auto-enrollment ESCALATION STEP or CEILING rather than the default
+ * ("increased by 1 percent", "until the percentage equals 10%", "up to a
+ * maximum contribution rate of 6%", "auto escalate 1%"). A bare "by" is NOT
+ * enough: "compensation is reduced by 4 percent" states Fresenius's default.
+ * Shared with audit-data's `autoenroll-not-default` count. */
+export const AE_NOT_DEFAULT = /(?:\b(?:increas|escalat|rais)\w*[^%.]{0,30}?\bby|\bescalat\w*|\bmaximum\b[^%.]{0,30}|\bmax\.?|\bcap(?:ped)?(?: at| of)?|\buntil\b[^%.]{0,40}|\breach(?:es|ed)?|\bup to\b[^%.]{0,30}|\bnot to exceed|\bno more than|\blimit(?:ed)? (?:of|to))\s*(?:an? )?(?:additional )?$/i;
 
 /* v207: THE QUOTE'S OWN WORDS CAN DENY WHAT THE FLAG ASSERTS, and 76 plans /
  * 175,656 readers were published that way — `afterTax: true` or `roth: true`
@@ -1279,7 +1286,14 @@ const HEADER_FRAG_LINE = /^(?:\(?[a-e]\)|description|of investment|investment|id
  * letter tokens in a row), compare it with every space removed. */
 const HEADER_FRAG_DESPACED = /^(?:[a-e]|description|ofinvestment|investment|identity|ofissue|issuer?|borrower|lessor|or|similar|party|including|maturity|date|rate|of|interest|collateral|par|value|cost|current|fair|shares|units|number|no)+$/;
 const KERNED = /(?:\b[A-Za-z]{1,2} ){2,}/;
-const SKIP_ROW = new RegExp("^(total|subtotal|grand total|schedule|page \\d|form 5500|ein[: ]|employer\\s*[i|!1l]\\.?\\s*d\\.?\\b|employer\\s*ind?entification|employer id|employer i\\.?d\\.?\\s*#|(?:plan )?sponsor id\\b|employer no\\.?\\b|plan ?id\\b|plan ?#|plan no\\.?\\b|sponsor name|name of plan sponsor|plan name\\b|plan sponsor'?s name\\b|plan number|as of|see accompanying|\\(thousands|identity of issue|description of investment|rate of|maturity|cost\\b|current value|sales\\b|purchases\\b|dividends\\b|assets in.transit|investments? at fair value|dividend income|other income|administrative fees|" +
+/* v223: A FUND NAMED "Total …" IS NOT A TOTAL. `^total` dropped FedEx's
+ * `Total Intl Bond Ix Institl` $26,819,894 (a name cell with no house word in
+ * front), Anchor Glass's and CPI Card's the same way (2026-12-25 integrity
+ * draw; <=49 menus / 494,558 readers by corpus count). The exception names a
+ * MARKET or ASSET-CLASS word followed by a fund-shape word, so `Total
+ * investments`, `Total mutual funds` and `Total stock funds` stay totals. */
+const TOTAL_FUND = /^total\s+(?:intl|international|world|bond|stock|stk|market|mkt|return)\s+(?:bond|bd|stock|stk|market|mkt|index|idx|ix|fund|fd)\b/i;
+const SKIP_ROW = new RegExp("^(total(?!\\s+(?:intl|international|world|bond|stock|stk|market|mkt|return)\\s+(?:bond|bd|stock|stk|market|mkt|index|idx|ix|fund|fd)\\b)|subtotal|grand total|schedule|page \\d|form 5500|ein[: ]|employer\\s*[i|!1l]\\.?\\s*d\\.?\\b|employer\\s*ind?entification|employer id|employer i\\.?d\\.?\\s*#|(?:plan )?sponsor id\\b|employer no\\.?\\b|plan ?id\\b|plan ?#|plan no\\.?\\b|sponsor name|name of plan sponsor|plan name\\b|plan sponsor'?s name\\b|plan number|as of|see accompanying|\\(thousands|identity of issue|description of investment|rate of|maturity|cost\\b|current value|sales\\b|purchases\\b|dividends\\b|assets in.transit|investments? at fair value|dividend income|other income|administrative fees|" +
   // the 4i column heading wraps across up to four lines; only its first line
   // ("(c) Description of investment") was covered, so the continuation
   // "including maturity date, rate of" had no value, survived as a name
@@ -3518,6 +3532,17 @@ export function parseRows(section, opts = {}) {
     ? /\$?\s*([0-9][0-9,]*(?:\.\d{1,2})?)\s*$/
     : /\$?\s*([0-9][0-9,]{2,})(?:\.\d{1,2})?\s*$/;
 
+  /* v223: lines that list a provider or transferor plan beside its EIN, in a
+   * run of two or more (blank lines between them allowed) — see the guard in
+   * the loop. */
+  const einRun = new Set();
+  {
+    const EIN_LINE = /[A-Za-z]{2}.*\s\d{2}-\d{7}(?:\s+\d{3})?\s*$/;
+    const NOT_LIST = /\bein\b|\bplan\s*(?:#|no\.?|number)|employer identification/i;
+    const hit = section.map((l) => EIN_LINE.test(String(l)) && !NOT_LIST.test(String(l)));
+    const near = (i, d) => { for (let j = i + d, k = 0; j >= 0 && j < section.length && k < 3; j += d, k++) { if (hit[j]) return true; if (String(section[j]).trim()) return false; } return false; };
+    hit.forEach((h, i) => { if (h && (near(i, -1) || near(i, 1))) einRun.add(i); });
+  }
   for (let li = 0; li < section.length; li++) {
     const raw = section[li];
     // leading "*" is the party-in-interest marker on holding rows — drop it
@@ -3660,6 +3685,26 @@ export function parseRows(section, opts = {}) {
      * a millions-scaled schedule the plan number read as a $40,000,000 row;
      * Trinity's "Exhibit 23" header became a $23,000,000 one. */
     if (/^\s*(?:erisa\s+)?plan\s*(?:#|no\.?|number)\s*:?\s*\d{3}\s*$|^\s*exhibit\s+[\d.]+\s*$/i.test(t)) { nameBuf = []; continue; }
+    /* v223: a line ENDING IN AN EIN is a provider or transferor-plan listing,
+     * never a holding. A PEO's filing prints, after the 4i grand total, every
+     * service provider and every transferor plan beside its EIN
+     * (`Charles Schwab & Co., Inc   94-1737782`, sometimes `… 20-8096835  001`
+     * with the plan number), and valueRe read the EIN's last seven digits as
+     * the value: TriNet HR III published `Slavic Integrated Administration,
+     * Inc.` at $8,096,835 and 34 more (2026-12-25 integrity draw; 4 PEO menus
+     * / 339,219 readers). The ratio stayed at 1.001, so the band could not see
+     * it. An EIN is `NN-NNNNNNN` with no comma, which no holding value is. */
+    /* NOT a page header that states the plan's own EIN (`G&A PARTNERS … PLAN #
+     * 001 … EIN #  76-0461926`): those name the column word and stay on the
+     * path they always took, because skipping them re-ranked three PEO
+     * filings' twin schedules in the corpus differential. And a NAME must
+     * precede the EIN: a form page's lone `01-0233346` line keeps its old path,
+     * because skipping it re-ranked Skeffington's and Compass's candidates.
+     * And only in a RUN of two or more such lines (`einRun`, built before the
+     * loop): the provider table is a list, while a form page prints the
+     * sponsor's own `COMPASS, LLC   68-0390518` once, and skipping those
+     * isolated lines re-ranked eleven small plans' candidates. */
+    if (einRun.has(li)) { nameBuf = []; continue; }
     // SKIP_ROW's statement vocabulary ("contributions?") is unanchored and
     // swallowed master-trust holdings whose NAME contains it — Northrop's
     // "Defined Contribution Plans Master Trust  ** $39,301,997" ($39.3B,
@@ -4270,7 +4315,7 @@ export function parseRows(section, opts = {}) {
     nameBuf = [];
     // wrapped subtotals ("Total Registered Investment" ↵ "Companies  613,913,288")
     // defeat the line-level ^total filter — catch them once assembled
-    if (/^(sub|grand )?total\b/i.test(fullAll)) continue;
+    if (/^(sub|grand )?total\b/i.test(fullAll) && !TOTAL_FUND.test(fullAll)) continue;
     /* NO second ^total test on the reunited description, and that is
      * deliberate: the first draft of v130 added one, and it deleted IBM's
      * $9,827,773,829 "Total Stock Market Index (refer to Exhibit P)" and RW
@@ -9764,7 +9809,7 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
      * through and 342+ plans published only their first tier (NW Ohio
      * Orthopedics, FedEx's "200% … and 100.0% on the next 4.0%", Paychex,
      * Mechanics Bank). `match-tier-dropped` in audit-data counts the class. */
-    const tierRe = /(\d{1,3}(?:\.\d+)?|one hundred|seventy[- ]five|twenty[- ]five|fifty|twenty) ?(?:percent|%) (?:of (?:(?!percent\b)[^.%]){0,60}?|(?:(?:company )?match(?:ing)? )?on the )next (\d{1,2}(?:\.\d+)?|ten|one|two|three|four|five|six|seven|eight|nine) ?(?:percent|%)/gi;
+    const tierRe = /(\d{1,3}(?:\.\d+)?|one hundred|seventy[- ]five|twenty[- ]five|fifty|twenty) ?(?:percent|%) (?:of (?:(?!percent\b)[^.%]){0,60}?|(?:(?:company )?match(?:ing)? )?on the )next (\d{1,2}(?:\.\d+)?|ten|one|two|three|four|five|six|seven|eight|nine) ?(?:percent|%)(?: (?:to|through) (\d{1,2}(?:\.\d+)?) ?(?:percent|%))?/gi;
     // a NEW match head in the following sentence is a separate formula —
     // its tiers must not chain onto this head (5%−4% once fabricated
     // "+ 50% of the next 1%"). Legit continuations ("In addition, … 50%
@@ -9816,8 +9861,17 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
         lastTierEnd = tm.index + tm[0].length;
         break;
       }
-      out.match += ` + ${W(tm[1])}% of the next ${W(tm[2])}%`;
-      lastTierEnd = tm.index + tm[0].length;
+      /* v223: "50% of the next 3% TO 5%" (Nelnet; Home Depot, 468,817
+       * readers) is a band the filing bounds at BOTH ends, and taking only
+       * the lower bound published "50% of the next 3%", which is a different
+       * formula. The band is published as the filing words it, never as a
+       * width computed from it: the two readings (N is the band's width, or
+       * its lower bound in pay) are both found in filings, and the words are
+       * true under either. 31 plans / 523K readers at count (2026-12-25). */
+      out.match += tm[3] ? ` + ${W(tm[1])}% of the next ${W(tm[2])}% to ${+tm[3]}%` : ` + ${W(tm[1])}% of the next ${W(tm[2])}%`;
+      /* the quote's extent stays where it was before the band was read (the
+       * band's upper bound sits in the same sentence), so no quote moves */
+      lastTierEnd = tm.index + (tm[3] ? tm[0].search(/ (?:to|through) \d[^%]*(?:percent|%)$/i) : tm[0].length);
     }
     // QACA/two-part safe harbor phrasing: "…and 50% of the deferral which
     // exceeds 1% up to 6% of compensation" → 50% of the next (6−1)%
@@ -12673,8 +12727,36 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
   }
 
   // ---- automatic enrollment ----
-  const ae = t.match(/automatic(?:ally)? enroll(?:ed|ment|s)?[^.]{0,100}?(\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
-  const ae2 = ae || t.match(/automatic(?:ally)? enroll(?:ed|ment|s)?/i);
+  /* v223: THE ESCALATION STEP AND ITS CAP ARE NOT THE DEFAULT (FedEx, 2026-12-25
+   * integrity draw). The first percentage after the head was taken whatever it
+   * measured, so FedEx RSP II published "1% default deferral" over "the
+   * qualified deferral percentage will be 6% during the first year of automatic
+   * enrollment and will increase automatically by 1% each year until it
+   * reaches 10%". Unchanged wherever the first percentage is not an increment
+   * or a ceiling; where it is, the next one in the window that is neither is
+   * taken, then one EARLIER in the same sentence (FedEx states the default
+   * before the head), and otherwise no percentage at all — `true`, the label
+   * without a figure, which is honest where a wrong figure is not. */
+  const AE_HEAD = /automatic(?:ally)? enroll(?:ed|ment|s)?/gi;
+  const AE_PCT = /(?<![\d.])(\d{1,2}(?:\.\d+)?) ?(?:percent|%)/gi;
+  const aeOk = (s, i) => !AE_NOT_DEFAULT.test(s.slice(Math.max(0, i - 40), i));
+  let ae = null, ae2 = null;
+  for (const h of t.matchAll(AE_HEAD)) {
+    const from = h.index + h[0].length;
+    const win = t.slice(from, from + 100 + 8).match(/^[^.]{0,100}?(\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i);
+    if (!win) continue;                       // the original's lazy match moves to the next head
+    ae2 = h;
+    const seg = t.slice(from, from + win[0].length + 200).split(/\.(?!\d)/)[0];
+    const cands = [...seg.matchAll(AE_PCT)];
+    const okAfter = cands.find((m) => aeOk(seg, m.index));
+    if (okAfter) { ae = okAfter; break; }
+    const sStart = Math.max(t.lastIndexOf(". ", h.index) + 1, 0);
+    const pre = t.slice(sStart, h.index);
+    const okBefore = [...pre.matchAll(AE_PCT)].find((m) => aeOk(pre, m.index));
+    if (okBefore) ae = okBefore;
+    break;
+  }
+  if (!ae2) ae2 = t.match(/automatic(?:ally)? enroll(?:ed|ment|s)?/i);
   if (ae2) {
     out.autoEnroll = ae ? `${+ae[1]}% default deferral` : true;
     out.autoEnrollText = sentence(ae2.index);

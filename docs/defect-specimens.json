@@ -1509,6 +1509,20 @@
    "fixed": "v222",
    "sponsor": "Priority Ambulance, Llc",
    "was": "filed 'Dodge & Cox | Income' published as 'Dodge & Cox' — a lone house row kept the plain name and the one-word product was dropped"
+  },
+  {
+   "ack": "20261011132447NAL0000495187001",
+   "class": "total-named-fund-and-autoenroll-step",
+   "fixed": "v223",
+   "sponsor": "FedEx Corporation",
+   "was": "`Total Intl Bond Ix Institl` $26,819,894 dropped by SKIP_ROW's ^total; and auto-enroll published '1% default deferral' — the escalation step — over 'will be 6% during the first year … increase automatically by 1% … until it reaches 10%'"
+  },
+  {
+   "ack": "20260929094829NAL0019246896001",
+   "class": "match-band-next-n-to-m",
+   "fixed": "v223",
+   "sponsor": "Nelnet, Inc.",
+   "was": "'50% of the next 3% to 5%' published as '+ 50% of the next 3%' — the band's upper bound dropped (also the welded-prefix class of 2026-12-25, still open)"
   }
  ]
 }

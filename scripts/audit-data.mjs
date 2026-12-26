@@ -6,7 +6,7 @@
  * human noticed it on the site. This prints violations after each merge so
  * the run log surfaces them. Informational: it never fails the build. */
 import { readFileSync, writeFileSync, appendFileSync, readdirSync } from "fs";
-import { JUNK_NAME_RE, isGenericTypeName, NOT_FUND_SHAPED, PARSER_VERSION, mergedNameShape } from "./lib-4i.mjs";
+import { JUNK_NAME_RE, isGenericTypeName, NOT_FUND_SHAPED, PARSER_VERSION, mergedNameShape, AE_NOT_DEFAULT } from "./lib-4i.mjs";
 /* the canonical "may this quote be published under a MATCH heading?" test.
  * Imported rather than reimplemented: this rule living in two places is what
  * printed "Match formula, as filed" over 615 static pages, 269 of them over a
@@ -472,6 +472,44 @@ if (formQuotes) {
   if (tierN) flag("warn", "match-tier-dropped", `${tierN} plans / ${tierP.toLocaleString()} readers publish a one-tier match label over a quote stating a second tier (e.g. ${tierEx.join(", ")})`);
   if (scN) flag("warn", "vesting-scope", `${scN} plans / ${scP.toLocaleString()} readers publish an unscoped vesting label over a table or a single-source quote — the candidate pool, must FALL (e.g. ${scEx.join(", ")})`);
   auditCoverage.matchTierDropped = tierN; auditCoverage.matchTierDroppedPpl = tierP;
+  /* v223 — autoenroll-not-default (2026-12-25 integrity draw, FedEx): an
+   * auto-enroll label "N% default deferral" whose N appears in its own quote
+   * ONLY as an escalation step or a ceiling ("increase automatically by 1%",
+   * "until it reaches 10%", "up to 15%"). The parser now refuses those; this
+   * counts any that return. A CONDITION count over stored labels — WARN. */
+  {
+    const NOT_DEF = AE_NOT_DEFAULT;   // lib-4i's own predicate, never a copy
+    let aeN = 0, aeP = 0; const aeEx = [];
+    for (const [ack, e] of Object.entries(entriesByAckCov)) {
+      const f = e && e.features;
+      const m = f && typeof f.autoEnroll === "string" && /^(\d+(?:\.\d+)?)% default deferral$/.exec(f.autoEnroll);
+      if (!m || !f.autoEnrollText) continue;
+      const q = f.autoEnrollText;
+      const hits = [...q.matchAll(/(?<![\d.])(\d{1,2}(?:\.\d+)?) ?(?:percent|%)/gi)].filter((h) => +h[1] === +m[1]);
+      if (hits.length && hits.every((h) => NOT_DEF.test(q.slice(Math.max(0, h.index - 40), h.index)))) {
+        aeN++; aeP += pplByAck.get(ack) || 0; if (aeEx.length < 5) aeEx.push(ack.slice(0, 20));
+      }
+    }
+    if (aeN) flag("warn", "autoenroll-not-default", `${aeN} plans / ${aeP.toLocaleString()} readers publish an auto-enroll default that their own quote states only as an escalation step or cap (e.g. ${aeEx.join(", ")})`);
+    auditCoverage.autoEnrollNotDefault = aeN; auditCoverage.autoEnrollNotDefaultPpl = aeP;
+  }
+  /* v223 — match-range-tier (2026-12-25 integrity draw, Nelnet / Home Depot):
+   * a label "… of the next N%" over a quote that bounds that tier at both ends,
+   * "next N% to M%". The parser now publishes the band as worded; this counts
+   * any label that drops the upper bound again. WARN, a condition count. */
+  {
+    let rtN = 0, rtP = 0; const rtEx = [];
+    for (const [ack, e] of Object.entries(entriesByAckCov)) {
+      const f = e && e.features;
+      if (!f || typeof f.match !== "string" || !f.matchText) continue;
+      const bands = [...f.matchText.matchAll(/next (\d{1,2}(?:\.\d+)?) ?(?:percent|%) (?:to|through) (\d{1,2}(?:\.\d+)?) ?(?:percent|%)/gi)];
+      if (bands.some((b) => new RegExp(`of the next ${b[1].replace(".", "\\.")}%(?! to)`).test(f.match))) {
+        rtN++; rtP += pplByAck.get(ack) || 0; if (rtEx.length < 5) rtEx.push(ack.slice(0, 20));
+      }
+    }
+    if (rtN) flag("warn", "match-range-tier", `${rtN} plans / ${rtP.toLocaleString()} readers publish "of the next N%" over a quote stating "next N% to M%" (e.g. ${rtEx.join(", ")})`);
+    auditCoverage.matchRangeTier = rtN; auditCoverage.matchRangeTierPpl = rtP;
+  }
   /* v222 — sh-match-no-formula: a plan tagged safeHarbor "match" whose page
    * shows NO formula (no label, or only the bare "Discretionary — set year to
    * year"). Owner 2026-12-25; 2,409 plans / 2,598,064 readers on v221 data
