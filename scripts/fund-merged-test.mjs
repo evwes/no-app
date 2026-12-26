@@ -28,6 +28,17 @@ const m = row("International Capital Appreciation Fund", "Fidelity");
 say(m.tk === "FIVFX", `merged row keeps the filed ticker FIVFX (got ${m.tk})`);
 say(m.mergedInto === "FICQX", `merged row names its successor FICQX (got ${m.mergedInto})`);
 say(!!(m.ytdSourced && m.ytdSourced.ytd === facts.FICQX.ytd), `merged row prints FICQX's own YTD ${facts.FICQX.ytd} (got ${m.ytdSourced && m.ytdSourced.ytd})`);
+/* 2026-12-26: the Fidelity Advisor reorganizations into Select Portfolios and
+ * the Fidelity-branded funds (SEC notice per family in statusSource). The
+ * motivating row, by its filed spelling: the page printed FIKHX — a symbol
+ * Fidelity no longer lists — with no figure at all. */
+/* carried out of the store (data/lineups/54.json, ack
+ * 20260805091937NAL0002775328001) with its merge-decided `tkd`, because the
+ * symbol is decided at merge and a synthetic name alone never reaches it */
+const z = R.renderRow(plan, { name: R.clean("Fidelity Advisor T echnology Fund (Z)"), nameRaw: "Fidelity Advisor T echnology Fund (Z)",
+  type: "", value: 25424, stk: "FIKHX", tkd: "FIKHX:s" }, "menu", 1e8);
+say(z.tk === "FIKHX" && z.mergedInto === "FFOTX", `Advisor Technology Z keeps FIKHX and names FFOTX (got ${z.tk}, ${z.mergedInto})`);
+say(!!(z.ytdSourced && z.ytdSourced.ytd === facts.FFOTX.ytd), `FIKHX row prints FFOTX's own YTD ${facts.FFOTX.ytd} (got ${z.ytdSourced && z.ytdSourced.ytd})`);
 const lq = row("MassMutual US Government Money Market Fund", "");
 say(lq.tk === "MKSXX" && lq.liquidated === true, `liquidated fund is labelled (${lq.tk}, liquidated=${lq.liquidated})`);
 say(lq.erShown == null, `liquidated fund shows no fee — the pattern estimate is withdrawn (got ${lq.erShown})`);
