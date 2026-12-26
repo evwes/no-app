@@ -1061,7 +1061,7 @@ old-version tail. A second large `pv` cohort means a PARTIAL store
 harsher threshold because a 403 PRESERVES the stored entry and an extraction
 failure DESTROYS it.
 
-**THE HIGH BASELINE IS 7 — SO DERIVE IT FROM THE TRAIL'S `high` KEY AND NEVER
+**THE HIGH BASELINE IS 6 — SO DERIVE IT FROM THE TRAIL'S `high` KEY AND NEVER
 FROM THIS SENTENCE.** It has read 4, 7, 6, 13 and 12 inside a fortnight, and
 **the 13 and the 12 each appear on EXACTLY ONE LINE** — v206's and v207's CI
 merges, where `reparse-loss` findings are raised from a run artifact that exists
