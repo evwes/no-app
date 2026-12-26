@@ -68013,3 +68013,20 @@ consumer that swaps names launders a class, which is the Black Hills hazard.
 - **Erh** (1,102) shows "Discretionary — set year to year" over "The Company contributes a discretionary match of 50% of employee contribution up to a 6% deferral". The word sits INSIDE the formula sentence. This is the queued 12-25 SkyWest/Allegis class (prefer a stated formula) in a new spelling.
 - **A miss, not a wrong label:** Delta Pilots (32,024) states "monthly nonelective contributions equal to 17% of eligible earnings" and no match. `ft.nec` is unset, so the card says the formula "lives in the plan document". Scored wrong because the filing states the employer contribution. Cause NOT traced. A guess (the NEC arm keys on `compensation`, and this filing says `earnings`) is not a cause; trace it before fixing.
 - **Row oddities below the floor, recorded:** Cintas `Interest-bearing cash within the Cintas Corporation` (a section header used as the name of `Fifth Third Banksafe Cash Deposit Account`, $21.3M) is typed Company stock with **CTAS**; that is 1 row in the universe. Erh's OCR names carry the cost column's `X` (`…2030 FD | x`, `…Instl xX`) on 21 of 23 rows and drop 11 small rows; 189 rows / 32 menus / 55,719 readers carry that debris.
+
+## 2026-12-26 — v223 delivered and mirrored (44c7bd9a, Pages run 1520)
+
+- **Run** 51967372174 on fef22e89, all jobs success; dominant pv 223 at 99.7%, 210
+  download failures (0.29%), REPARSE VERDICT confident -3 / match 0 / vesting -1 /
+  lineups -3 "improved or held".
+- **Against the pre-registration:** `autoEnrollNotDefault` 0 (registered ≤40),
+  `matchRangeTier` 0 (≤3), undershoot 2,062 -> 2,047 (registered −0 to −60). Specimens read
+  in the store: TriNet HR III has 0 EIN-shaped rows; FedEx carries `Total Intl Bond Ix
+  Institl` $26,819,894 and "6% default deferral"; Nelnet reads "+ 50% of the next 3% to 5%".
+- **Losses** were exactly the four recurring degraded reads (WD Management, Belay, St. Vincent
+  De Paul, Impact Wellness), plus one rows-dropped WARN (20261014113947NAL0002803763001,
+  33 -> 28 rows, ratio 1.000 -> 0.960) not yet read. The four were repaired with ONLY_ACKS_4I
+  (30/36/23/25 rows, all ok) and a local merge: confident 61,531 -> 61,535. Collateral: 39
+  name-repair rows in 32 other acks, each read, the recorded shapes.
+- **Mirror:** mirror-gate 0 plans / 0 participants stop being served; site-test run #572
+  green on the exact head; also carries the merged-Fidelity-successor ship (3d27eb5f).
