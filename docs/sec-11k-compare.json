@@ -2108,10 +2108,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 166,
-   "nOurs": 26,
+   "nOurs": 27,
    "url": "https://www.sec.gov/Archives/edgar/data/1659166/000165916626000016/ftv-20260622.htm",
    "k11Total": 1557720584,
-   "oursTotal": 1610155543,
+   "oursTotal": 1610204145,
    "aggCredited": 202477406,
    "matchedShare": 1
   },
@@ -2768,10 +2768,10 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 35,
-   "nOurs": 53,
+   "nOurs": 52,
    "url": "https://www.sec.gov/Archives/edgar/data/1694028/000169402826000031/lbrt-20260623.htm",
    "k11Total": 427656000,
-   "oursTotal": 429023744,
+   "oursTotal": 428457057,
    "matchedShare": 1
   },
   {
@@ -5300,5 +5300,5 @@
    "matchedShare": 1
   }
  ],
- "generated": "2026-12-24T17:57:50.440Z"
+ "generated": "2026-12-25T18:01:43.478Z"
 }
