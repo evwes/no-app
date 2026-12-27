@@ -796,6 +796,49 @@ const FEATURE_SPECIMENS = [
     "20260729125352NAL0021068481001", { match: "100% of the first 4% of pay" }, "Sensata Technologies, Inc."],
   ["v222: English Language Institute/China — '100% of the first 13%' was a head that ran past 'first 5%'",
     "20260825092646NAL0031634034001", { match: "100% of the first 5% of pay + 50% of the next 8%" }, "English Language Institute/China"],
+  /* v224 — the 2026-12-26 integrity draw's plan-term shapes. Each was read in
+   * its filing; each counter-specimen is a filing the change must NOT move. */
+  // (1) "Discretionary" over a stated rate. Read: "During 2025, the Company matched 100% of each
+  // eligible participant's salary deferral contribution up to levels ranging from 2% to 12% of
+  // compensation, based on position …" and, separately, "an ADDITIONAL discretionary matching contribution"
+  ["v224: SkyWest — the stated 2%–12% formula, not 'Discretionary'",
+    "20260611175353NAL0005489521001", { match: "100% of deferrals up to 2%–12% of pay (the cap varies, per the filing); a discretionary match may also be made, set year to year" }, "Skywest, Inc."],
+  // read: five per-employer formulas ("For employees of Allegis Employers, … 100% of the first
+  // $1,000 …"); the old label quoted an HCE-only "separate discretionary matching contribution"
+  ["v224: Allegis III — five per-employer formulas: no label, the first formula quoted",
+    "20261015153832NAL0008007281001", { match: null, quote: true }, "Allegis Group, Inc."],
+  ["v224: Allegis I — Erickson's formula is one participating employer's, not the plan's",
+    "20261015153410NAL0009296162001", { match: "Varies by employer group" }, "Allegis Group, Inc."],
+  ["v224 control: Full Swing Golf — a discretionary CEILING ('up to a maximum of 4%') stays Discretionary",
+    "20261009120036NAL0038535874001", { match: "Discretionary — set year to year" }, "Full Swing Golf, Inc."],
+  // (2) vesting that covers part of the employer money
+  ["v224: Capital One — safe-harbor nonelective immediate; the match 'vest[s] after two years' is quoted",
+    "20260908121459NAL0002933393001", { vesting: "Immediate (basic safe-harbor non-elective contributions); other employer contributions vest as quoted" }, "Capital One Financial Corporation"],
+  ["v224: Paychex PEP — other employer money follows each adopting employer's schedule",
+    "20261015111317NAL0013482034001", { vesting: "Immediate (traditional safe harbor contributions); other employer contributions vest as quoted" }, "Paychex Retirement Llc"],
+  ["v224: TriNet III — 'Employers may elect an alternative vesting schedule for additional discretionary contributions'",
+    "20261015114803NAL0007909523001", { vesting: "Immediate (safe harbor contributions); other employer contributions vest as quoted" }, "Trinet Hr Iii, Inc."],
+  ["v224: Cintas — the match's 2-to-5-year table beside the ESOP / profit-sharing cliff",
+    "20260630074922NAL0012464977001", { vesting: "Graded schedule (matching contributions); 3-year cliff (ESOP and profit-sharing contributions)" }, "Cintas Corporation"],
+  ["v224 control: eBay — safe-harbor money only, vested immediately: stays Immediate",
+    "20260929163749NAL0018522433001", { vesting: "Immediate" }, "Ebay Inc."],
+  ["v224 control: Redstone Federal Credit Union — a NAME is not a union scope",
+    "20260831154349NAL0007225312001", { vesting: "Immediate" }, "Redstone Federal Credit Union"],
+  // (3) after-tax from the Roth definition
+  ["v224: LG — 'Roth deferral contributions, which are after-tax contributions' is not after-tax money",
+    "20261013102621NAL0004368994001", { afterTax: null }, "Lg Electronics Usa, Inc."],
+  ["v224 control: Ryan Specialty — a Roth definition AND 'further after-tax contributions': stays",
+    "20261007121711NAL0035266098001", { afterTax: true }, "Ryan Specialty, Llc"],
+  // (4) a union group's rule
+  ["v224: Alltech — the non-union formula, not the Huron union plant's 50%/8%",
+    "20261117100531NAL0011371568001", { match: "100% of the first 6% of pay (non-union participants; union locations' formulas differ, per the filing)" }, "Alltech, Inc."],
+  ["v224 control: Ametek — a quote naming the non-union group itself does not move",
+    "20260728084943NAL0030290578001", { match: "100% of the first 4% of pay" }, "Ametek, Inc."],
+  ["v224: Lineage — 'Union participants are 100% vested … after six years' is the union group's rule",
+    "20261014121446NAL0006934032001", { vesting: "6-year schedule (union participants; shape not stated)" }, "Lineage Logistics Holdings, Llc"],
+  // (5) a 17% nonelective rate of pay (read: "monthly nonelective contributions equal to 17% of eligible earnings")
+  ["v224: Delta Pilots — a 17% nonelective contribution, above the old 15% ceiling",
+    "20261014140340NAL0010782050001", { nec: "17% of pay" }, "Delta Air Lines, Inc."],
 ];
 
 const SPECIMENS = [

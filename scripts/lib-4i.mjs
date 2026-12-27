@@ -341,7 +341,7 @@ export const SPONSOR_TWO_CLAIM = /\b(?:years?|months?)\s+of\s+(?:vesting |credit
  * a second scoped rule: a label that was true stays true, and nothing here can
  * withdraw a label or a quote. `docs/accuracy-log.md` 2026-12-25. */
 export const VEST_SRC_MATCH = /\bmatch(?:ing|ed)?\b/i;
-export const VEST_SRC_OTHER = /\bprofit[- ]?sharing\b|\bnon[- ]{0,2}elective\b|\bnonelective\b|\bdiscretionary\b|\bprior[- ]employer\b|\bsafe[- ]?harbor\b|\bQNECs?\b|\bQMACs?\b|\bqualified non[- ]?elective\b|\btransition(?:al)?\b|\bpredecessor\b|\bprevailing[- ]wage\b|\bage[- ]weighted\b|\bmoney purchase\b/i;
+export const VEST_SRC_OTHER = /\bbonus\b|\bESOP\b|\bprofit[- ]?sharing\b|\bnon[- ]{0,2}elective\b|\bnonelective\b|\bdiscretionary\b|\bprior[- ]employer\b|\bsafe[- ]?harbor\b|\bQNECs?\b|\bQMACs?\b|\bqualified non[- ]?elective\b|\btransition(?:al)?\b|\bpredecessor\b|\bprevailing[- ]wage\b|\bage[- ]weighted\b|\bmoney purchase\b/i;
 const VEST_GENERIC_ER = /\b(?:employer|company|corporation|sponsor|bank|partnership|association|organization|university|college|hospital|firm)\b/i;
 const VEST_EE_ONLY = /^(?:(?:their|his or her|his|her|its|the participant['’]?s?|participant|employee|own|elective|salary|deferral|voluntary|rollover|pre-?tax|after-?tax|roth|catch-?up)\s*)+$/i;
 const vestTidy = (x) => String(x)
@@ -358,6 +358,12 @@ export function vestScopePhrase(lead) {
   const cands = [];
   for (const m of x.matchAll(/\b(?:in|of|for)\s+((?:[A-Za-z’'\-]+\s+){0,7}?)(?:contributions?|accounts?|portion)\b/gi)) cands.push(m[1]);
   for (const m of x.matchAll(/(?:^|[.;:]\s*)((?:[A-Za-z’'\-]+\s+){1,7}?)(?:contributions?|accounts?)(?:,? plus [^.;]{0,40}?)?\s+(?:vest|are vested|is vested|shall vest|will vest|become vested|are subject to)/gi)) cands.push(m[1]);
+  /* v224: "In the event the Company MAKES A discretionary, non-elective
+   * contribution …, vesting in the contribution … is based on years of
+   * continuous service as follows:" (Martin Resource) names the money as the
+   * object of the sponsor's verb, and the table's own "in the contribution"
+   * is a bare pronoun-noun. Read last, so the two shapes above still win. */
+  if (!cands.length) for (const m of x.matchAll(/\b(?:makes?|made|making|provides?)\s+(?:an?\s+|any\s+)?((?:[A-Za-z’'\-]+,?\s+){1,5}?)contributions?\b/gi)) cands.push(m[1].replace(/,/g, ""));
   for (const c of cands.reverse()) {
     const ph = vestTidy(c);
     if (!ph || ph.length > 60) continue;
@@ -386,10 +392,16 @@ export function vestImmObjects(s) {
     const m2 = x.match(/((?:[A-Za-z’'\-]+\s+){1,7}?(?:contributions?|accounts?))(?:,? plus[^.]{0,40}?)?\s+(?:are|is|shall be|will be)\s+(?:also\s+)?(?:always |immediately |100 ?% |fully ){1,3}vested\b/i)
       // "VESTING IN the Company safe harbor matching contribution portion of
       // their accounts … is also immediately vested" (NW Ohio Orthopedics)
-      || x.match(/\bvesting in\s+([^.;]{0,170}?)\s+(?:is|are)\s+(?:also\s+)?(?:immediate(?:ly vested)?|(?:100 ?%|fully) vested)\b/i);
+      || x.match(/\bvesting in\s+([^.;]{0,170}?)\s+(?:is|are)\s+(?:also\s+)?(?:immediate(?:ly vested)?|(?:100 ?%|fully) vested)\b/i)
+      /* v224: the VERB form — "Participant contributions and the Company's
+       * basic safe-harbor non-elective contributions VEST IMMEDIATELY"
+       * (Capital One, whose match vests after two years) */
+      || x.match(/((?:[A-Za-z’'\-]+\s+){1,9}?(?:contributions?|accounts?))(?:,? (?:plus|along with)[^.]{0,40}?)?\s+vests?\s+(?:immediately|(?:100 ?%|fully)(?: and immediately)?)\b/i);
     if (m2) obj = m2[1];
   }
   if (!obj) return null;
+  // a "Vesting" HEADING glued to the subject (Capital One) is not part of it
+  obj = obj.replace(/^\s*[Vv]esting\s*[-–—:]?\s+(?=[A-Z])/, "");
   const except = /\b(?:except|other than|with the exception of)\b/i.test(obj);
   obj = obj.split(/\b(?:vest\w*|are|is|become|subject|after|upon|based|according|which|except|other than|with the exception|but|however|while|whereas|regardless|once|when|if|unless|until|as defined|as described)\b/i)[0];
   const items = obj.split(/,|;|\band\b|\bas well as\b|\bplus\b/i).map((y) => y.trim()).filter(Boolean)
@@ -8975,6 +8987,68 @@ export function shmParseRates(s0) {
   }
   return { formula: f, head: best[0], tiers: nx || bd || (cu && +cu[2] > c1) ? 2 : 1 };
 }
+/* ---- v224: "DISCRETIONARY" OVER A STATED RATE --------------------------------
+ * The bare label "Discretionary — set year to year" is written by the `disc`
+ * arm when no formula arm fired. It is FALSE where the notes also state a
+ * fixed rate of the participant's deferrals that no formula arm could read:
+ *   SkyWest  (18,854)  "the Company matched 100% of each eligible participant's
+ *                       salary deferral contribution up to levels ranging from
+ *                       2% to 12% of compensation, based on position…" — the
+ *                       discretionary sentence is an ADDITIONAL match
+ *   Allegis III (37,564) five stated per-employer formulas; the label quoted an
+ *                       HCE-only "separate discretionary matching contribution"
+ *   Erh       (1,268)  "a discretionary match of 50% of employee contribution
+ *                       up to a 6% deferral" — the word sits INSIDE the formula
+ * A rate OF THE PARTICIPANT'S DEFERRALS is what a match is, so that is the
+ * witness — never a rate of pay (a profit-sharing or nonelective rate), and
+ * never a rate that is itself a CEILING ("a discretionary match of up to 50%
+ * of deferrals" is a discretionary match, and the label is right). Refused:
+ * HCE-only, union-only, true-up, vesting, forfeiture, a removed / prior /
+ * suspended arrangement, a sentence saying none was made, a separate plan.
+ * Where one of two shapes the formula chain never had is stated, it is the
+ * label; otherwise the label is WITHHELD and the rate sentence is quoted
+ * beside the discretionary one — the page loses a false label and gains the
+ * filing's own rate. `docs/accuracy-log.md` 2026-12-27. */
+const DSR_RATE = /\b(\d{1,3}(?:\.\d+)?) ?(?:percent|%)(?: \(\d{1,3}%\))? of (?:the first \$[\d,]+ of |the lesser of \(?(?:i|1|a)\)? )?(?:the |a |each |their |his or her |all )?(?:eligible )?(?:participant|employee|member|associate)s?['’]?s?['’]? (?:own )?(?:eligible )?(?:salary deferral |elective deferral |elective |deferral |before-tax |pre-tax |salary reduction |401\(k\) )?(?:contributions?|deferrals?)\b/gi;
+const DSR_REFUSE = /\bhighly compensated\b|\bHCEs?\b|\bnon-?union\b|\bunion\b|\bcollective(?:ly)? bargain|\btrue[- ]?up\b|\bvest|\bforfeit|\b(?:remov|eliminat|discontinu|replac|suspend)\w*|\bno longer\b|\bceas\w*|\bpreviously\b|\bformerly\b|\b(?:prior to|before|until)\b(?![- ]tax)[^.]{0,30}\b(?:19|20)\d\d\b|\bdid not\b|\bwere not\b|\bwas not\b|\bno (?:matching|match|employer|company)\b|\b(?:separate|another|other) (?:defined contribution )?plan\b|\bESOP\b|\bcatch-?up\b|\brollover/i;
+export function discStatedRate(t, { boiler = null, sentenceAt } = {}) {
+  for (const m of String(t).matchAll(DSR_RATE)) {
+    const r = +m[1];
+    if (!(r > 0 && r <= 200)) continue;
+    // the rate is a CEILING on a discretionary match, not a stated rate
+    // ("shall not exceed the lesser of (1) 50% of the eligible employee's
+    // elective deferrals … or (2) 5%", Arkansas Children's)
+    if (/\b(?:up to|not (?:to )?exceed|maximum of|max(?:imum)?|as much as|no more than|limited to|lesser of)\b[^.%]{0,20}$/i.test(t.slice(Math.max(0, m.index - 44), m.index))) continue;
+    const s = sentenceAt(m.index);
+    if (boiler && boiler.test(s)) continue;
+    if (DSR_REFUSE.test(s)) continue;
+    // the sentence must be about the EMPLOYER's money going in: a match word,
+    // or the sponsor contributing / its "contribution amount"
+    if (!/\bmatch(?:ing|ed|es)?\b|\b(?:company|employer|plan sponsor|sponsor|corporation|bank)(?:['’]s)? (?:\w+ )?contribut\w+|\bcontribution amount\b/i.test(s)) continue;
+    if (/\bprofit[- ]?sharing\b/i.test(s) && !/\bmatch/i.test(s)) continue;
+    const after = t.slice(m.index + m[0].length, m.index + m[0].length + 140);
+    let formula = null;
+    // "50% of employee contribution up to a 6% deferral" (Erh)
+    // and the common caps: "…, up to the first 6 percent of the employee's
+    // compensation" (Transcore), "not to exceed 4 percent of the participant's
+    // compensation" (S & S Activewear), "up to a maximum of 4%" — one tier
+    // only: a sentence going on to a SECOND rate is left to the quote
+    const c1 = after.match(/^[^.%]{0,40}?\b(?:up to|not to exceed|not exceeding|that do(?:es)? not exceed|limited to|to a maximum of)(?: a maximum of)? (?:an? |the first )?(\d{1,2}(?:\.\d+)?) ?(?:percent|%) (?:deferral|of (?:the |their |his or her |each )?(?:(?:eligible )?(?:participant|employee)s?['’]?s? )?(?:eligible |annual |base |plan |covered )?(?:compensation|pay|salary|earnings|wages))\b(?![^.]{0,80}?\d ?(?:percent|%))/i);
+    // "… up to levels ranging from 2% to 12% of compensation, based on
+    // position and years of service" (SkyWest)
+    const c2 = !c1 && after.match(/^[^.%]{0,40}?\bup to (?:levels |amounts |limits )?ranging from (\d{1,2}(?:\.\d+)?) ?(?:percent|%) to (\d{1,2}(?:\.\d+)?) ?(?:percent|%) of (?:their |the participant['’]?s? )?(?:eligible |annual |base )?(?:compensation|pay|salary|earnings)\b/i);
+    // "matched THE FIRST 4% of participants' contributions" — that number is a cap
+    const capLike = /\bfirst\s*$/i.test(t.slice(Math.max(0, m.index - 10), m.index));
+    if (capLike) { /* witness only, never a formula */ }
+    else if (c1 && +c1[1] > 0 && +c1[1] <= 25 && r <= 200) formula = `${r}% of the first ${+c1[1]}% of pay`;
+    else if (c2 && +c2[1] < +c2[2] && +c2[2] <= 25) formula = `${r}% of deferrals up to ${+c2[1]}%–${+c2[2]}% of pay (the cap varies, per the filing)`;
+    return { idx: m.index, s, formula, discInside: /\bdiscretionary\b/i.test(s) };
+  }
+  return null;
+}
+/* v224: the definitional Roth clause ending right before after-tax words — see
+ * the after-tax arms in extractPlanFeatures. */
+export const ROTH_DEF_PRE = /\broth\b[^.;]{0,80}?\b(?:which|that|these|they)\s+(?:are|is)\s+(?:also\s+|both\s+|considered\s+|treated as\s+)?(?:made\s+(?:on|as|with)\s+)?(?:an?\s+)?$|\broth\b[^.;,]{0,50}?\b(?:contributions?|deferrals?)\s+(?:are|is)\s+(?:also\s+|considered\s+|treated as\s+)?(?:made\s+(?:on|as|with)\s+)?(?:an?\s+)?$/i;
 const SHM_SH = /safe[- ]?harbou?r/gi;
 const SHM_ABOUT_TIGHT = /safe[- ]?harbou?r[^.%]{0,60}?\bmatch|\bmatch(?:ing|es)?\b[^.]{0,60}?safe[- ]?harbou?r|\bQACA\b[^.]{0,40}?\bmatch/i;
 const SHM_ABOUT_MATCH = /safe[- ]?harbou?r[^.%]{0,60}?\bmatch|\bmatch(?:ing|es)?\b[^.]{0,160}?safe[- ]?harbou?r|\bQACA\b[^.]{0,40}?\bmatch/i;
@@ -9773,7 +9847,15 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     // same-sentence test tolerates abbreviation periods ("Corp., the …");
     // only a period followed by a space and a capital ends the sentence
     const sm = scopePre.match(/for (?:participants|employees) (?:of|employed by|at) [A-Z]|(?:those|these) (?:union )?participants? who are employed by|for these (?:union |non-union )?participants/i);
-    if (sm && !/\. +[A-Z]/.test(scopePre.slice(sm.index))) {
+    /* v224: the scope can sit INSIDE the matched span, between the heading word
+     * the arm anchored on and the rate — Allegis One's "Company Matching
+     * Contributions – continued The Company contribution amount for employees
+     * of Erickson, a PARTICIPATING EMPLOYER in the Plan, is 100% … up to a
+     * maximum of 3%" published Erickson's formula as the plan's, over four
+     * other employers' formulas. Only the named-participating-employer form is
+     * read here; the pre-window test above is unchanged. */
+    const smIn = !sm && String(mf[0]).match(/for (?:participants|employees) (?:of|employed by|at) [A-Z][^.]{0,60}?,? an? (?:participating|adopting) employer\b/i);
+    if (sm && !/\. +[A-Z]/.test(scopePre.slice(sm.index)) || smIn) {
       out.match = "Varies by employer group";
       out.matchText = sentence(mf.index);
     } else {
@@ -10241,6 +10323,75 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     const sh = shMatchFormula(t, { boiler: BOILER });
     if (sh) applySh(sh);
   }
+  /* v224 — A UNION LOCATION'S FORMULA IS NOT THE PLAN'S MATCH. Alltech (1,866)
+   * published "50% of the first 8% of pay (formula in effect prior to 2024 per
+   * the filing)": 50%/8% is the Huron, SD union plant, read out of "The Plan
+   * Sponsor contributions, as agreed upon in the union collective bargaining
+   * agreements, are summarized below by each union plant location", and the
+   * "prior to 2024" belongs to the next plant's row. The non-union rule — "The
+   * Plan Sponsor contributes 100% of the first 6% of base compensation that a
+   * non-union participant contributes" — is stated one paragraph earlier. A
+   * formula whose quote is UNION-scoped, in a filing that also speaks of
+   * non-union participants, is replaced by the non-union formula where one is
+   * stated, scoped so; otherwise the label says the terms differ and the quote
+   * stays. A plan with no non-union population (no "non-union" anywhere) is
+   * untouched: its union formula IS the plan's. */
+  // a quote that itself names the non-union group ("each eligible non-union
+  // participant and certain union participants", Ametek) is already that rule
+  if (out.match && out.matchText && /\bnon-?union\b/i.test(t) && !/\bnon-?union\b/i.test(out.matchText)) {
+    const uq = String(out.matchText);
+    // a NAME is not a scope: "Union Pacific", "the Credit Union" match bare \bunion\b
+    if (/(?<!credit )\bunion (?:participants?|employees?|members?|plants?|locations?|groups?|workers|collective|contracts?|agreements?|represented)\b|\bcollective(?:ly)? bargain|\bbargaining unit/i.test(uq)) {
+      let nu = null;
+      for (const m of t.matchAll(/\bnon-?union\b/gi)) {
+        const s0 = sentence(m.index);
+        if (/\bnot eligible\b|\bexclud/i.test(s0)) continue;
+        const f = s0.match(/(\d{1,3}(?:\.\d+)?) ?(?:percent|%) of (?:the )?first (\d{1,2}(?:\.\d+)?) ?(?:percent|%)/i)
+          // "Nonunion employees will receive a safe harbor match of 100% of
+          // employee deferrals up to 6% of eligible compensation" (DS Smith)
+          || s0.match(/(\d{1,3}(?:\.\d+)?) ?(?:percent|%) of (?:the |their |each )?(?:eligible )?(?:employee|participant)?s?['’]?s? ?(?:elective |salary )?(?:deferrals?|contributions?)[^.%]{0,20}?\bup to (?:a maximum of )?(\d{1,2}(?:\.\d+)?) ?(?:percent|%) of\b/i);
+        if (f && +f[1] <= 200 && +f[2] <= 25 && (/\bmatch|\bcontribut/i.test(s0))) { nu = { s: s0, r: +f[1], c: +f[2] }; break; }
+      }
+      if (nu) {
+        out.match = `${nu.r}% of the first ${nu.c}% of pay (non-union participants; union locations' formulas differ, per the filing)`;
+        out.matchText = nu.s;
+      } else {
+        // a formula the misread gates below would withdraw stays theirs to
+        // withdraw: this pass must not turn a withheld misread into a label
+        const h = String(out.match).replace(/ \+ .*$/, "");
+        if (!(mfMisreadRateUnderCap(h, out.matchText) || mfMisreadCompoundCap(h, out.matchText)))
+          out.match = "Varies by employee group (union and non-union formulas differ, per the filing)";
+      }
+    }
+  }
+  /* v224 — see discStatedRate. Asked only of the BARE label, after the
+   * safe-harbor arm has had its chance, so it can never displace a formula. */
+  if (out.match === "Discretionary — set year to year") {
+    const ds = discStatedRate(t, { boiler: BOILER, sentenceAt: (i) => sentence(i) });
+    if (ds) {
+      const dq = out.matchText || "";
+      const rq = ds.s;
+      const both = dq && !rq.includes(dq.replace(/…$/, "")) && !dq.includes(rq.replace(/…$/, ""));
+      // a stated rate beside "there were no discretionary matching
+      // contributions made in 2024 or 2025" (S & S Activewear) is a rate that
+      // was not paid — quote both, label neither
+      // (only where the rate sentence IS the discretionary match: SkyWest's
+      // "did not make a discretionary match" is about the ADDITIONAL one)
+      if (ds.formula && ds.discInside && (/\b(?:no|not)\b[^.]{0,60}?\b(?:made|make|paid)\b|\bdid not\b/i.test(`${dq} ${rq}`) ||
+          /\bno (?:discretionary )?(?:employer |company )?match(?:ing)? contributions? (?:were|was|have been|has been) (?:made|paid)|\b(?:were|was) no (?:discretionary )?(?:employer |company )?match(?:ing)? contributions?|\bdid not make (?:a |any )?(?:discretionary )?(?:employer |company )?match/i.test(t))) ds.formula = null;
+      if (ds.formula) {
+        // the discretionary sentence names a SECOND match only when it says so
+        // ("an ADDITIONAL discretionary matching contribution", SkyWest);
+        // Transcore's "changed … to a discretionary uniform percentage formula"
+        // describes the stated rate itself
+        const second = both && /\b(?:additional|separate|supplemental|also|further)\b/i.test(dq);
+        out.match = ds.discInside || (both && !second)
+          ? `${ds.formula} (a discretionary match; the rate as stated in the filing)`
+          : `${ds.formula}${second ? "; a discretionary match may also be made, set year to year" : ""}`;
+      } else delete out.match;
+      out.matchText = both ? cap(`${rq} … ${dq}`, 640) : rq;
+    }
+  }
   const misread = (f, q) => { const h = String(f || "").replace(/ \+ .*$/, ""); return mfMisreadRateUnderCap(h, q) || mfMisreadCompoundCap(h, q); };
   if (out.match && misread(out.match, out.matchText || t)) {
     out.matchMisread = out.match;
@@ -10694,7 +10845,7 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     // "Years of Service Vested %" (Transdigm), reversed "Percent Years of
     // vesting service vested" (Weyerhaeuser), "Vested Percentage Years of
     // service" (Rollins)
-    const TH_RE = /years of\s+percent\s+(?:credited |continuous |vesting )?service\s+vested|years of (?:credited |continuous )?(?:service|vesting service)\s+(?:vesting|vested) percentage|following vesting schedule:?\s+years\s+(?:employer|vested|vesting)|vested\s+years of service\s+percentage|following schedule:?\s*vested\s+years of service\s+percentage|years of service\s+percentage|(?:vesting|vested)\s+(?:years of (?:credited |continuous )?service|service)\s+percentage|(?:completed )?years of (?:credited |continuous )?service\s+percent(?:age)? vested|years of service\s+vesting\b|years of (?:credited |continuous )?service\s+vested ?%?|percent\s+years of (?:vesting |credited |continuous )?service\s+vested|vested percentage\s+years of service|years of (?:credited |continuous )?service\s+%\s*vested|years\s+percentage\s+of service\s+vested|vested\s+(?:completed\s+)?years of (?:credited |continuous )?service\s+percent/i;
+    const TH_RE = /years of\s+percent\s+(?:credited |continuous |vesting )?service\s+vested|years of (?:credited |continuous )?(?:service|vesting service)\s+(?:vesting|vested) percentage|following vesting schedule:?\s+years\s+(?:employer|vested|vesting)|vested\s+years of service\s+percentage|following schedule:?\s*vested\s+years of service\s+percentage|years of service\s+percentage|(?:vesting|vested)\s+(?:years of (?:credited |continuous )?service|service)\s+percentage|(?:completed )?years of (?:credited |continuous |vesting )?service\s+percent(?:age)? vested|years of service\s+vesting\b|years of (?:credited |continuous )?service\s+vested ?%?|percent\s+years of (?:vesting |credited |continuous )?service\s+vested|vested percentage\s+years of service|years of (?:credited |continuous )?service\s+%\s*vested|years\s+percentage\s+of service\s+vested|vested\s+(?:completed\s+)?years of (?:credited |continuous )?service\s+percent/i;
     const th = t.match(TH_RE);
     /* v221: a SECOND header table whose lead-in names the MATCH outranks a
      * first one introduced as another source's (see vestScopePass). Only
@@ -10717,6 +10868,8 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
       // "2 years but less than 3 years 25%" states the year the percentage
       // STARTS at; read as "less than 3 years 25%" it moved Cencora's whole
       // schedule a year later (the v99 US Foods defect in a second spelling)
+      // v224: "Fewer than 2 years 0% / 2 years but fewer than 3 years 20%" (Cintas)
+      win = win.replace(/\bfewer than\b/gi, "less than");
       win = win.replace(/\b(\d{1,2})(?: years?)?,? but less than \d{1,2}(?: years?)?/gi, "$1 years")
         .replace(/\b(\d{1,2}) years? or more\b/gi, "$1 or more")
         .replace(/\b(\d{1,2}) (?:and|or) (?:over|above|thereafter)\b/gi, "$1 or more");
@@ -11960,10 +12113,33 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
         } else out.vesting = `${out.vesting} (${ph} contributions)`;
       }
     } else if (out.vesting === "Immediate" && out.vestingText) {
-      const o = vestImmObjects(out.vestingText);
+      /* v224: a sentence that hands the OTHER money's rule to each adopting
+       * employer — "Other employer contributions … vest in accordance with the
+       * schedule specified in each employer's adoption agreement" (Paychex
+       * PEP, 743,290), "Employers may elect an alternative vesting schedule for
+       * additional discretionary contributions" (TriNet). `vestSentences`
+       * drops "alternative vesting" on purpose (a top-heavy fallback), so this
+       * reads the whole text, and only sentences that name employer money. */
+      const ADOPTER_SCHED = /\b(?:other|remaining|all other|additional|discretionary|matching|profit[- ]?sharing|non-?elective|employer)\b[^.]{0,120}?\bvest\w*\b[^.]{0,60}?\b(?:in accordance with|according to|pursuant to|as (?:set forth|specified|provided) in)\b[^.]{0,60}?\b(?:schedule|adoption agreement)\b|\bemployers? (?:may|can) (?:elect|adopt|choose|select)\b[^.]{0,40}?\b(?:an? )?(?:alternative |different |separate |its own )?vesting schedules?\b[^.]{0,60}?\b(?:for|on|applicable to)\b[^.]{0,40}?\b(?:contributions?|match\w*)\b/i;
+      const adopterS = (() => {
+        for (const m of t.matchAll(/[^.]{0,260}\bvest\w*\b[^.]{0,200}\./gi)) {
+          const sx = clean(m[0]);
+          if (BOILER.test(sx) || !ADOPTER_SCHED.test(sx)) continue;
+          return sx.replace(/^[^A-Z]{0,40}(?=[A-Z])/, "");
+        }
+        return null;
+      })();
+      let o = vestImmObjects(out.vestingText);
+      // TriNet's quote is a plan-DESIGN sentence ("an option for Employers to
+      // adopt a safe harbor plan design whereby a … contribution is made …
+      // that will be 100% vested immediately") with no object vestImmObjects
+      // can read; its money is the safe-harbor contribution by construction
+      if (!o && adopterS && /safe[- ]?harbou?r/i.test(out.vestingText) && !/\ball (?:employer |company )?contributions\b|\baccounts?\b/i.test(out.vestingText))
+        o = { phrase: "safe harbor", generic: false, except: false };
       if (o && !o.generic) {
         const q = out.vestingText.replace(/\s+/g, " ");
         const after = (() => { const k = q.toLowerCase().indexOf(o.phrase.split(" and ").pop().toLowerCase()); return k >= 0 ? q.slice(k) : ""; })();
+        let otherS = null;
         const other = vestSentences.some((sx) => {
           if (cap(sx) === out.vestingText || /forfeit/i.test(sx) || supersededRule(sx)) return false;
           // a schedule confined to a past ERA ("contributions allocated for plan
@@ -11972,9 +12148,52 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
           if (/\b(?:prior to|before|through|until)\s+(?:[A-Z][a-z]+\s+\d{1,2},?\s+)?(?:19|20)\d\d\b/.test(sx)) return false;
           if (!VEST_OTHER_SCHED.test(sx)) return false;
           if (!/\b(?:match\w*|profit[- ]?sharing|discretionary|non[- ]?elective|employer|company|sponsor|other|remain\w*|balance)\b/i.test(sx)) return false;
+          /* v224: a rule a CHANGE replaced — "Prior to the amendment, vesting in
+           * employer nonelective contributions was based on years of credited
+           * service" (Blacksky) — is not a rule any current money follows.
+           * Tense alone is NOT the test: auditors write "was based on" for a
+           * live rule (Fiduciary Counselling) and a terminated plan's whole
+           * note is past tense (Stuart Petroleum). */
+          if (/\bprior to (?:the |this |such |its )?(?:amendment|merger|restatement|change|acquisition|transfer)\b/i.test(sx)) return false;
+          // a service-COUNTING rule ("Years of Vesting Service before the
+          // Employer maintained the Plan … are excluded") is not a schedule
+          if (/\b(?:are|is) (?:excluded|disregarded|not counted)\b/i.test(sx)) return false;
+          otherS = sx;
           return true;
-        }) || (VEST_OTHER_SCHED.test(after) && /\b(?:profit[- ]?sharing|discretionary|non[- ]?elective|other)\b/i.test(after));
-        if (other) out.vesting = `Immediate (${o.phrase} contributions${o.except ? ", with exceptions stated in the filing" : ""})`;
+        }) || (VEST_OTHER_SCHED.test(after) && /\b(?:profit[- ]?sharing|discretionary|non[- ]?elective|other)\b/i.test(after))
+          || !!(adopterS && (otherS = adopterS))
+          /* v224: a schedule sentence that runs into its own TABLE has no full
+           * stop within reach, so `vestSentences` never holds it — Advantage
+           * Controls' "Nonelective contributions and related earnings vest
+           * based on Years of Vesting Service under a 2-to-6 year graded vesting
+           * schedule as follows: Service Years Nonelective <1 0% …". Read as a
+           * window, and only for a money the immediate claim did NOT name. */
+          || (() => {
+            const named = o.phrase.toLowerCase();
+            for (const m of t.matchAll(/\b((?:[A-Za-z’'\-]+ ){0,3}(?:non-?elective|nonelective|profit[- ]?sharing|discretionary)(?: [A-Za-z’'\-]+){0,2} contributions?)\b[^.:]{0,60}?\bvest\w*\b[^.:]{0,60}?\b(?:years? of (?:vesting |credited |continuous )?service|graded|cliff)\b[^.:]{0,80}/gi)) {
+              const noun = m[1].toLowerCase();
+              if (/safe[- ]?harbou?r|qualified/.test(noun) || named.includes(noun.replace(/ contributions?$/, "").trim())) continue;
+              const w = clean(m[0]);
+              if (BOILER.test(w) || /forfeit|terminat|prior to/i.test(w)) continue;
+              otherS = w.replace(/^[a-z]/, (c) => c.toUpperCase()) + (/[.]$/.test(w) ? "" : " …");
+              return true;
+            }
+            return false;
+          })();
+        /* v224: STATE THAT THE REST DIFFERS, AND QUOTE IT. v221 narrowed the
+         * label to the named money and left the quote holding only that money's
+         * sentence, so Capital One read "Immediate (…safe-harbor non-elective
+         * contributions)" with nothing on the page saying its MATCH waits two
+         * years. The other money's own sentence now follows in the quote, and
+         * the label says so — a claim true by construction, because the quote
+         * carries it. Nothing is withdrawn. */
+        if (other) {
+          out.vesting = `Immediate (${o.phrase} contributions${o.except ? ", with exceptions stated in the filing" : ""}); other employer contributions vest as quoted`;
+          if (otherS) {
+            const os = otherS.replace(/\s+/g, " ").replace(/^[a-z]/, (c) => c.toUpperCase());
+            if (!q.includes(os.slice(0, 60))) out.vestingText = cap(`${cap(q, 300)} ${cap(os, 300)}`, 600);
+          }
+        }
       }
     }
   }
@@ -12010,6 +12229,52 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
       if (scope && scope.length <= 60) out.vesting += ` (${scope} contributions)`;
     }
   }
+
+  /* v224 — A SENTENCE RULE FOR ONE MONEY DOES NOT OUTRANK THE MATCH'S TABLE.
+   * Cintas (61,019) published "3-year cliff" from "Participants' vesting for
+   * their balances in the ESOP contributions account and profit-sharing
+   * contributions account are 100% vested after three years of vesting
+   * service", and the NEXT sentence — "A Participant is vested in his or her
+   * Company matching contribution account with the following schedule: …
+   * Fewer than 2 years 0% / 2 years but fewer than 3 years 20% / … 5 years or
+   * more 100%" — was never read, because the sentence readers set a label
+   * first and every table reader runs only on an empty one. Where the quoted
+   * rule names ONLY non-match money and a table introduced as the MATCH's
+   * follows, both rules are stated, each scoped to the money its own words
+   * name, and the quote carries both. Additive: the first rule stays. */
+  if (out.vesting && out.vestingText && !/\(|;/.test(out.vesting) && !/^Immediate|^Vesting schedule as filed/i.test(out.vesting + " " + out.vestingText) &&
+      VEST_SRC_OTHER.test(out.vestingText) && !VEST_SRC_MATCH.test(out.vestingText)) {
+    const mt = t.match(/\b(?:is|are|become|becomes) (?:\w+ )?vested in (?:his or her |their |the )?(?:company |employer |sponsor )?(match(?:ing)? contributions?(?: accounts?)?)[^.:]{0,80}?\b(?:following schedule|as follows|schedule below)\s*:?/i);
+    if (mt) {
+      const win = t.slice(mt.index + mt[0].length, mt.index + mt[0].length + 360)
+        .replace(/\bfewer than\b/gi, "less than")
+        .replace(/\b(\d{1,2})(?: years?)?,? but less than \d{1,2}(?: years?)?/gi, "$1 years")
+        .replace(/\b(\d{1,2}) years? or more\b/gi, "$1 or more");
+      const rows = [...win.matchAll(/(less than \d{1,2}|\d{1,2}(?: or more)?)(?: years?(?: of (?:vesting )?service)?)? +(\d{1,3}) ?%/gi)].map((r) => [r[1].toLowerCase(), +r[2]]);
+      const mono = rows.every(([, pc], i2) => i2 === 0 || pc >= rows[i2 - 1][1]);
+      if (rows.length >= 3 && mono && rows[rows.length - 1][1] === 100 && rows[0][1] <= 25) {
+        // the money the sentence names, in its own words ("ESOP", "profit-sharing")
+        const srcRe = new RegExp(VEST_SRC_OTHER.source, "gi");
+        const sc = [...new Set([...out.vestingText.matchAll(srcRe)].map((x) => x[0]))].join(" and ");
+        if (sc && VEST_SRC_OTHER.test(sc) && sc.length <= 60) {
+          const lead = sentence(mt.index).replace(/\s+/g, " ");
+          out.vesting = `Graded schedule (matching contributions); ${out.vesting} (${sc} contributions)`;
+          out.vestingText = cap(`${cap(out.vestingText, 260)} ${cap(lead.split(/:/)[0], 160)}: ${rows.map(([y, pc]) => `${y} yr: ${pc}%`).join(", ")}`, 600);
+        }
+      }
+    }
+  }
+
+  /* v224 — A UNION GROUP'S RULE IS NOT THE PLAN'S. Lineage (10,204) published
+   * "6-year schedule (shape not stated)" from "Union participants are 100%
+   * vested in the Company's contribution after six years of credited
+   * service"; its non-union safe-harbor money is immediately vested. Where the
+   * quoted rule's own subject is a union group, the label names that group —
+   * the same scoping the money-source passes above give a money source. */
+  if (out.vesting && out.vestingText && !/union/i.test(out.vesting) &&
+      /^(?:[^.]{0,40}?\b)?(?:(?<!credit )union participants|(?<!credit )union employees|participants who are (?:members of|covered by) [^.]{0,40}?(?<!credit )union\b|(?:participants|employees) covered by (?:a |the )?collective bargaining)/i.test(String(out.vestingText).replace(/\bnon-?union\b/gi, "x")) &&
+      /\bnon-?union\b|\bunless\b[^.]{0,60}\b(?<!credit )union\b|\bcertain union\b/i.test(t))
+    out.vesting = /\)$/.test(out.vesting) ? out.vesting.replace(/\(([^()]*)\)$/, "(union participants; $1)") : `${out.vesting} (union participants)`;
 
   // ---- Roth / voluntary after-tax (only positive evidence counts) ----
   // "designate … deferral contributions as after-tax contributions into a
@@ -12214,8 +12479,24 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     !/\broth\b/i.test(s) &&
     !/(voluntary|traditional|regular|non-?deductible|thrift|additional)/i.test(s);
 
+  /* v224 — THE DEFINITION OF ROTH IS NOT A SECOND CONTRIBUTION TYPE. LG
+   * Electronics (4,191) files "Participants may designate all or a portion of
+   * their deferral contributions as Roth deferral contributions, WHICH ARE
+   * after-tax contributions that are also subject to certain IRC limitations"
+   * and says nothing else about after-tax money; the page printed "Voluntary
+   * After-Tax: Available". `rothModifies` below looks back only 30 characters
+   * from the phrase, and a relative clause puts the Roth word 38 back. So the
+   * test here is the DEFINITIONAL clause itself — "Roth … , which/that are",
+   * "Roth … contributions are" — ending immediately before the after-tax
+   * words. A list separator ("Roth, and after-tax contributions") or a
+   * sibling verb ("are also permitted to make after-tax contributions") does
+   * not end that way, so neither is refused. Each arm `continue`s, so a REAL
+   * after-tax sentence later in the notes still wins. 2026-12-26 integrity
+   * draw; `docs/accuracy-log.md` 2026-12-27. */
+  // ROTH_DEF_PRE: module scope (exported for audit-data's per-refresh count)
   for (const at of t.matchAll(/(?:voluntary |additional |employee )?after[- ]tax (?:deferral |employee |savings )?contributions?/gi)) {
     const pre = t.slice(Math.max(0, at.index - 40), at.index);
+    if (ROTH_DEF_PRE.test(t.slice(Math.max(0, at.index - 140), at.index))) continue;  /* v224 */
     const rothModifies = /roth\b[^.]{0,30}$/i.test(pre) && !/(?:,|\band\b|\bor\b)\s*$/i.test(pre);
     const post = t.slice(at.index + at[0].length, at.index + at[0].length + 45);
     const ri = post.search(/\broth\b/i);
@@ -12254,6 +12535,7 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
       const ri2 = post2.search(/\broth\b/i);
       const rothTarget2 = ri2 >= 0 && !/[.,;]|\b(?:and|or)\b/i.test(post2.slice(0, ri2));
       if (rothMod || rothTarget2 || !/contribut\w+[^.]{0,80}$/i.test(pre)) continue;
+      if (ROTH_DEF_PRE.test(t.slice(Math.max(0, m2.index - 140), m2.index))) continue;  /* v224 */
       if (futureEffectiveGrant(sentence(m2.index), PYE, "afterTax")) continue;  /* v208 */
       out.afterTax = true; out.afterTaxText = sentence(m2.index); break;
     }
@@ -12268,6 +12550,7 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     for (const m3 of t.matchAll(/\bafter[- ]tax\b(?=\s*(?:,|\bor\b|\band\b))[^.]{0,60}?contributions?/gi)) {
       const pre = t.slice(Math.max(0, m3.index - 80), m3.index);
       if (!/(?:before[- ]tax|pre[- ]tax|roth|combination of|may (?:make|contribute|elect)|contribute)\b/i.test(pre)) continue;
+      if (ROTH_DEF_PRE.test(t.slice(Math.max(0, m3.index - 140), m3.index))) continue;  /* v224 */
       if (DEFERRAL_ROTH(sentence(m3.index))) continue;
       if (futureEffectiveGrant(sentence(m3.index), PYE, "afterTax")) continue;  /* v208 */
       out.afterTax = true; out.afterTaxText = sentence(m3.index); break;
@@ -12374,6 +12657,17 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
     // 3% of compensation" (Eiwa) — a safe-harbor nonelective with neither
     // "nonelective" nor "safe harbor nonelective" in the sentence
     t.match(/(?:company|employer) contributions? under the safe harbor provision (?:is|are) equal to (\d{1,2}(?:\.\d+)?) ?(?:percent|%) of/i);
+  /* v224 — A RATE ABOVE 15% IS READ ONLY WHEN THE FILING SAYS IT IS A RATE OF
+   * PAY. Delta's pilots' plan (17,776) files "The Company makes monthly
+   * nonelective contributions equal to 17% of eligible earnings for each
+   * participant" and no match; the 15% ceiling below refused it, so the card
+   * said the employer formula "lives in the plan document" over a filing that
+   * states it. The ceiling exists because the first arm's 140-character reach
+   * can land on an unrelated percentage; the statute allows up to 25% of pay
+   * (IRC 404(a)(3)), so 16–25 is admitted only where the number is followed
+   * directly by "of <eligible/annual/base> compensation|earnings|pay|salary". */
+  const necOfPayHigh = (m) => +m[1] <= 25 &&
+    /^\s*of (?:the |each |a |their |his or her )?(?:participant['’]?s?['’]? |employee['’]?s?['’]? |eligible |annual |base |plan |such )*(?:compensation|earnings|pay|salary|wages)\b/i.test(t.slice(m.index + m[0].length, m.index + m[0].length + 80));
   // an ENUMERATED rate ("a non-elective contribution of 3, 4 or 5 percent of
   // eligible compensation", Caterpillar — the rate depends on an age +
   // service point total) must not be reported as its largest member: the
@@ -12384,7 +12678,7 @@ export function extractPlanFeatures(text, sponsorName = "", planYear = {}) {
   if (necRange && +necRange[1] >= 1 && +necRange[2] <= 15 && +necRange[1] < +necRange[2]) {
     out.nec = `${+necRange[1]}%–${+necRange[2]}% of pay (rate varies per the filing)`;
     out.necText = sentence(necRange.index);
-  } else if (nec && +nec[1] >= 1 && +nec[1] <= 15) { out.nec = `${+nec[1]}% of pay`; out.necText = sentence(nec.index); }
+  } else if (nec && +nec[1] >= 1 && (+nec[1] <= 15 || necOfPayHigh(nec))) { out.nec = `${+nec[1]}% of pay`; out.necText = sentence(nec.index); }
   // tenure-graded nonelective tables — "Employer contributes a percentage
   // of base compensation based on the following schedule: ≤7 yrs 6% … >10
   // yrs 10%" (Colorado Academy): state the range, quote the table

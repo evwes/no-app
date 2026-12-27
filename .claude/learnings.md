@@ -31,6 +31,11 @@ in CLAUDE.md — point at it.
 - A class stated mid-name ("Freedom 2040 Z Fund", "FID VALUE K ¹") is still a
   stated class. accuracy-log 2026-12-15.
 
+- "Discretionary" is not a formula's absence: a rate OF DEFERRALS stated
+  elsewhere outranks it (label or withheld quote); a ceiling ("up to 50% of
+  deferrals") does not. A narrowed `Immediate (X)` quotes the other money's
+  sentence; "Credit Union" is a name, not a union scope. accuracy-log 2026-12-27.
+
 ## Schedule H & OCR Quirks
 
 - 4i rounded to $1,000 (Amazon, Costco) and a uniform % gap (Kelly 0.10%) are
