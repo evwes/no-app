@@ -20,7 +20,7 @@
  */
 import { mfWidened, mfMixedFraction, mfEqualTo, mfEqualToWords, mfMisreadRateUnderCap,
   mfMisreadCompoundCap, mfFiniteVerb, MF_FVERB, discMatchWidened, DW_ARMS,
-  extractPlanFeatures as extractPlanFeatures205, shMatchFormula } from "./lib-4i.mjs";
+  extractPlanFeatures as extractPlanFeatures205, shMatchFormula, discStatedRate } from "./lib-4i.mjs";
 
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
@@ -758,6 +758,50 @@ for (const [name, sent] of SH_REFUSE) { n222++; const r = shMatchFormula(sent); 
 ok(shMatchFormula("The Company makes a safe harbor matching contribution of 100% of the first 6% of compensation.") !== null,
   "v222 control: a 6% cap is inside the statutory bound and must read");
 console.log(`match-formula: v222 — ${n222} assertions (${SH_READ.length} safe-harbor sentences read, ${SH_REFUSE.length} refused, composed label + quote, escalation, each-additional tiers)`);
+
+/* v224 — "Discretionary" over a stated rate, and a union location's formula
+ * as the plan's (2026-12-26 integrity draw). Sentences read in the filings;
+ * Erh's is OCR'd notes, so it can only be pinned here, never in parser-gate. */
+let n224 = 0;
+const is224 = (c, m) => { n224++; if (!c) fails.push(m); };
+const fx = (t, sp = "") => extractPlanFeatures205(t, sp) || {};
+{
+  const ERH = "Participants direct the investment of their contributions into various investment options offered by the Plan. The Company contributes a discretionary match of 50% of employee contribution up to a 6% deferral. If the employee contributes more than 6%, then the employer's match is 3% of compensation. Additional profit sharing amounts may be contributed at the option of the Eagle Railcar Services.";
+  const f = fx(ERH, "Erh, Llc");
+  is224(f.match === "50% of the first 6% of pay (a discretionary match; the rate as stated in the filing)", `v224 Erh MUST read the formula inside the discretionary sentence, got ${f.match}`);
+  is224(/50% of employee contribution up to a 6% deferral/.test(f.matchText || ""), "v224 Erh's quote must carry the formula sentence");
+  const SKY = "Employees must make contributions to the Plan in order to receive the Company match. During 2025, the Company matched 100% of each eligible participant’s salary deferral contribution up to levels ranging from 2% to 12% of compensation, based on position and years of service. Eligible employees who are pilots are eligible for non-elective profit sharing contributions ranging from 0% to 20%. Each year the Company may make an additional discretionary matching contribution. Discretionary matching contributions are recorded when authorized by the Company’s Board of Directors.";
+  const g = fx(SKY, "Skywest, Inc.");
+  is224(g.match === "100% of deferrals up to 2%–12% of pay (the cap varies, per the filing); a discretionary match may also be made, set year to year", `v224 SkyWest MUST publish the stated range, got ${g.match}`);
+  // a rate stated where none was paid: quote both, label neither (S & S Activewear)
+  const SS = "The Company may make discretionary employer contributions of 100 percent of each eligible participant's elective deferrals, not to exceed 4 percent of the participant's compensation. There were no discretionary employer matching contributions made in 2024 or 2025. The Company may make a discretionary matching contribution.";
+  const h = fx(SS);
+  is224(!h.match && /100 percent of each eligible participant/.test(h.matchText || ""), `v224 S&S MUST withhold the label and quote the rate, got ${h.match}`);
+  // counter-specimens: a CEILING on a discretionary match is not a stated rate
+  const FSG = "Employer discretionary matching contributions: The Company may make an employer discretionary matching contribution to all eligible participants up to a maximum of 4% of the employees eligible compensation.";
+  is224(fx(FSG).match === "Discretionary — set year to year", `v224 control: a ceiling ('up to a maximum of 4%') MUST stay Discretionary, got ${fx(FSG).match}`);
+  const HCE = "The Company may make discretionary matching contributions as determined by the Board. The Company may contribute a separate discretionary matching contribution on behalf of each eligible highly compensated participant, equal to 50% of the participant's elective contributions.";
+  is224(fx(HCE).match === "Discretionary — set year to year", `v224 control: an HCE-only rate is not the plan's formula, got ${fx(HCE).match}`);
+  is224(discStatedRate("The Company may make a discretionary match of up to 50% of participant deferrals.", { sentenceAt: () => "The Company may make a discretionary match of up to 50% of participant deferrals." }) === null, "v224 control: 'up to 50% of deferrals' is a ceiling");
+  // union: Alltech's two paragraphs, and Ametek's mixed-group quote that must not move
+  const ALL = "Contributions The Plan Sponsor contributes 100% of the first 6% of base compensation that a non-union participant contributes to the Plan. Contributions for union employees are based upon the individual union collective bargaining agreements. The Plan Sponsor contributions, as agreed upon in the union collective bargaining agreements, are summarized below by each union plant location: Huron, South Dakota Participants may contribute to the Plan, with the Plan Sponsor matching 50% of the first 8% of base compensation. Mankato, Minnesota Prior to July 1, 2024, employees received a match by the Plan Sponsor, up to a 3%.";
+  is224(fx(ALL, "Alltech, Inc.").match === "100% of the first 6% of pay (non-union participants; union locations' formulas differ, per the filing)", `v224 Alltech MUST publish the non-union formula, got ${fx(ALL, "Alltech, Inc.").match}`);
+  const AME = "Effective January 1, 2025 the Plan provides for a Safe Harbor Company matching contributions equal to 100% of the first 4% of compensation contributed by each eligible non-union participant and certain union participants.";
+  is224(fx(AME).match === "100% of the first 4% of pay", `v224 control: Ametek's quote names the non-union group itself and MUST NOT move, got ${fx(AME).match}`);
+  const UP = "Union Pacific matches 100% of the first 6% of compensation that a participant contributes. Non-union employees and agreement employees participate.";
+  is224(fx(UP).match === "100% of the first 6% of pay", `v224 control: a company NAMED Union is not a union scope, got ${fx(UP).match}`);
+  // the NEC ceiling: 17% "of eligible earnings" reads; a rate not of pay does not
+  const DP = fx("Company Contributions - The Company makes monthly nonelective contributions equal to 17% of eligible earnings for each participant.");
+  is224(DP.nec === "17% of pay", `v224 Delta Pilots MUST read the 17% nonelective rate, got ${DP.nec}`);
+  const DP2 = fx("The Company makes nonelective contributions to participants who have completed one year of service; 18% of participants received the contribution.");
+  is224(!DP2.nec, `v224 control: an 18% that is not a rate of pay MUST NOT read, got ${DP2.nec}`);
+  // after-tax from the Roth DEFINITION (LG), and a real after-tax beside it (Ryan Specialty)
+  const LG = fx("Participants may designate all or a portion of their deferral contributions as Roth deferral contributions, which are after-tax contributions that are also subject to certain IRC limitations.");
+  is224(!LG.afterTax && LG.roth === true, `v224 LG: the Roth definition MUST NOT publish after-tax, got afterTax=${LG.afterTax}`);
+  const RY = fx("Participants may designate a portion of their contributions as Roth 401(k) contributions, which are after-tax contributions. The Plan allows participants to make further after-tax contributions to the Plan which are taxable upon contribution.");
+  is224(RY.afterTax === true && /further after-tax/.test(RY.afterTaxText || ""), `v224 control: a real after-tax sentence after the Roth definition MUST still win, got ${RY.afterTax}`);
+}
+console.log(`match-formula: v224 — ${n224} assertions (Erh, SkyWest, S&S, two ceilings, HCE, Alltech, Ametek, Union Pacific, Delta Pilots + control, LG + Ryan)`);
 
 if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
 console.log(`\nmatch-formula: ${EXTRACT.length + REFUSE.length + SILENT.length} v198 assertions `

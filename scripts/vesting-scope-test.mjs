@@ -33,8 +33,27 @@ Vesting Participants are immediately vested in their contributions plus actual e
 const nwo = ff(NWO, "Northwest Ohio Orthopedics And Sports Medicine, Inc.");
 check("NW Ohio: the second tier is stated, bounded by the MATCH cap as filed",
   nwo.match, "100% of the first 3% of pay + 50% of additional deferrals (max match 4% of pay)");
+// v224 moved this: the narrowed label now says the rest differs, and the quote
+// carries the other money's own sentence (read: "Any Company matching or profit
+// sharing contributions made are vested based on years of continuous service")
 check("NW Ohio: 'Immediate' is narrowed to the safe-harbor match it quotes",
-  nwo.vesting, "Immediate (safe harbor matching contributions)");
+  nwo.vesting, "Immediate (safe harbor matching contributions); other employer contributions vest as quoted");
+check("NW Ohio (v224): the quote carries the other money's schedule sentence",
+  /vested based on years of continuous service/.test(nwo.vestingText || ""), true);
+// v224: the VERB form and the adopting-employer schedule (Capital One, Paychex PEP)
+const CAP1 = `Vesting Participant contributions and the Company’s basic safe-harbor non-elective contributions vest immediately, along with earnings on those contributions. The Company’s matching contributions plus actual earnings thereon vest after two years of service. Forfeited Accounts Excess forfeited balances are used to reduce future Company contributions.`;
+check("v224 Capital One: 'X contributions vest immediately' names its money; the match's two years are quoted",
+  ff(CAP1, "Capital One Financial Corporation").vesting, "Immediate (basic safe-harbor non-elective contributions); other employer contributions vest as quoted");
+const PAY = `Vesting - Participants are immediately vested in their own contributions and any traditional safe harbor contributions made by their employer, plus actual earnings thereon. Other employer contributions made on behalf of participants, and earnings thereon, vest in accordance with the schedule specified in each employer’s adoption agreement.`;
+check("v224 Paychex PEP: 'the schedule specified in each employer's adoption agreement' is another rule",
+  ff(PAY, "Paychex Retirement Llc").vesting, "Immediate (traditional safe harbor contributions); other employer contributions vest as quoted");
+// COUNTER (v224): a rule a CHANGE replaced is not another current rule (Blacksky)
+const BSK = `Vesting - Participants are immediately 100% vested in their own contributions, employer matching contributions, employer nonelective contributions, and actual earnings thereon. Prior to the amendment, vesting in employer nonelective contributions was based on years of credited service, as defined in the Plan document.`;
+check("v224 counter: Blacksky's pre-amendment rule adds no 'vest as quoted'",
+  /vest as quoted/.test(ff(BSK).vesting || ""), false);
+// COUNTER (v224): a sponsor NAMED a credit union is not a union group (Redstone)
+const RFCU = `6 Redstone Federal Credit Union Employees’ Vesting Participants are vested immediately in their contributions and the Credit Union’s contributions plus actual earnings thereon. Certain union-represented employees of affiliates are excluded.`;
+check("v224 counter: 'Credit Union' is a name, not a union scope", ff(RFCU, "Redstone Federal Credit Union").vesting, "Immediate");
 
 // COUNTER: the same safe-harbor sentence with NO second scheduled source is the
 // whole answer and must stay plain "Immediate"

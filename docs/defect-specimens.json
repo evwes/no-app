@@ -1523,6 +1523,76 @@
    "fixed": "v223",
    "sponsor": "Nelnet, Inc.",
    "was": "'50% of the next 3% to 5%' published as '+ 50% of the next 3%' — the band's upper bound dropped (also the welded-prefix class of 2026-12-25, still open)"
+  },
+  {
+   "ack": "20260611175353NAL0005489521001",
+   "class": "match-discretionary-over-stated-rate",
+   "fixed": "v224",
+   "sponsor": "Skywest, Inc.",
+   "was": "'Discretionary — set year to year' from an ADDITIONAL discretionary sentence over 'matched 100% of each eligible participant's salary deferral contribution up to levels ranging from 2% to 12% of compensation'"
+  },
+  {
+   "ack": "20261015153832NAL0008007281001",
+   "class": "match-discretionary-over-stated-rate",
+   "fixed": "v224",
+   "sponsor": "Allegis Group, Inc.",
+   "was": "'Discretionary' quoting an HCE-only 'separate discretionary matching contribution' over five stated per-employer formulas; now withheld with the first formula quoted"
+  },
+  {
+   "ack": "20261015153410NAL0009296162001",
+   "class": "match-participating-employer-formula",
+   "fixed": "v224",
+   "sponsor": "Allegis Group, Inc.",
+   "was": "'100% of the first 3% of pay' was Erickson's formula ('for employees of Erickson, a participating employer') published as the plan's"
+  },
+  {
+   "ack": "20260908121459NAL0002933393001",
+   "class": "vesting-partial-source-immediate",
+   "fixed": "v224",
+   "sponsor": "Capital One Financial Corporation",
+   "was": "bare 'Immediate' from 'basic safe-harbor non-elective contributions vest immediately' while 'matching contributions … vest after two years of service'"
+  },
+  {
+   "ack": "20261015111317NAL0013482034001",
+   "class": "vesting-partial-source-immediate",
+   "fixed": "v224",
+   "sponsor": "Paychex Retirement Llc",
+   "was": "bare 'Immediate' while 'Other employer contributions … vest in accordance with the schedule specified in each employer's adoption agreement'"
+  },
+  {
+   "ack": "20260630074922NAL0012464977001",
+   "class": "vesting-sentence-over-match-table",
+   "fixed": "v224",
+   "sponsor": "Cintas Corporation",
+   "was": "'3-year cliff' (ESOP / profit-sharing money) published unscoped; the match's 'Fewer than 2 years 0% … 5 years or more 100%' table never read"
+  },
+  {
+   "ack": "20261013102621NAL0004368994001",
+   "class": "aftertax-from-roth-definition",
+   "fixed": "v224",
+   "sponsor": "Lg Electronics Usa, Inc.",
+   "was": "after-tax 'Available' from 'Roth deferral contributions, which are after-tax contributions' — the filing's only after-tax words"
+  },
+  {
+   "ack": "20261117100531NAL0011371568001",
+   "class": "match-union-location-formula",
+   "fixed": "v224",
+   "sponsor": "Alltech, Inc.",
+   "was": "'50% of the first 8% of pay (formula in effect prior to 2024 …)' — the Huron union plant's row; the non-union match is 100% of the first 6%"
+  },
+  {
+   "ack": "20261014121446NAL0006934032001",
+   "class": "vesting-union-group-rule",
+   "fixed": "v224",
+   "sponsor": "Lineage Logistics Holdings, Llc",
+   "was": "'6-year schedule' from 'Union participants are 100% vested … after six years' published as the plan's rule"
+  },
+  {
+   "ack": "20261014140340NAL0010782050001",
+   "class": "nec-above-15pct",
+   "fixed": "v224",
+   "sponsor": "Delta Air Lines, Inc.",
+   "was": "'monthly nonelective contributions equal to 17% of eligible earnings' refused by a 15% ceiling; card said the formula 'lives in the plan document'"
   }
  ]
 }

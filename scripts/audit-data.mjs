@@ -6,7 +6,7 @@
  * human noticed it on the site. This prints violations after each merge so
  * the run log surfaces them. Informational: it never fails the build. */
 import { readFileSync, writeFileSync, appendFileSync, readdirSync } from "fs";
-import { JUNK_NAME_RE, isGenericTypeName, NOT_FUND_SHAPED, PARSER_VERSION, mergedNameShape, AE_NOT_DEFAULT } from "./lib-4i.mjs";
+import { JUNK_NAME_RE, isGenericTypeName, NOT_FUND_SHAPED, PARSER_VERSION, mergedNameShape, AE_NOT_DEFAULT, ROTH_DEF_PRE } from "./lib-4i.mjs";
 /* the canonical "may this quote be published under a MATCH heading?" test.
  * Imported rather than reimplemented: this rule living in two places is what
  * printed "Match formula, as filed" over 615 static pages, 269 of them over a
@@ -509,6 +509,61 @@ if (formQuotes) {
     }
     if (rtN) flag("warn", "match-range-tier", `${rtN} plans / ${rtP.toLocaleString()} readers publish "of the next N%" over a quote stating "next N% to M%" (e.g. ${rtEx.join(", ")})`);
     auditCoverage.matchRangeTier = rtN; auditCoverage.matchRangeTierPpl = rtP;
+  }
+  /* v224 — four plan-term classes from the 2026-12-26 integrity draw, each a
+   * CONDITION count over stored labels (WARN, never HIGH), so a fix shows as a
+   * fall and a return shows at all.
+   *   disc-over-stated      the bare "Discretionary — set year to year" label
+   *                         over a quote that states a rate OF DEFERRALS, or
+   *                         calls itself an ADDITIONAL / SEPARATE / HCE match
+   *                         (SkyWest, Allegis, Erh) — the candidate pool
+   *   vesting-partial-imm   bare "Immediate" over a quote naming only
+   *                         safe-harbor / nonelective money and never the match
+   *                         or employer money generally (Capital One, Paychex);
+   *                         984 plans / 1.58M on v223 — an UPPER bound
+   *   aftertax-roth-def     afterTax true where every after-tax phrase in its
+   *                         quote ends a Roth DEFINITION ("Roth deferral
+   *                         contributions, which are after-tax contributions",
+   *                         LG) — WRONG wherever it is the only evidence
+   *   union-scoped-term     a match or vesting label with no union scope whose
+   *                         quote's rule is a union group's (Alltech, Lineage)
+   * And `necHigh` (coverage only): plans publishing a nonelective rate above
+   * 15% of pay (Delta Pilots, 17%) — a POSITIVE count; a fall to 0 means the
+   * v224 arm stopped reaching the data. */
+  {
+    const DSR = /\b\d{1,3}(?:\.\d+)? ?(?:percent|%) of (?:the first \$[\d,]+ of )?(?:the |a |each |their )?(?:eligible )?(?:participant|employee)s?['’]?s?['’]? (?:\w+ )?(?:contributions?|deferrals?)\b/i;
+    const ADDL = /\b(?:an? )?(?:additional|separate|supplemental)\b[^.]{0,30}?\bdiscretionary\b|\bdiscretionary\b[^.]{0,30}?\b(?:additional|separate|supplemental)\b|\bhighly compensated\b/i;
+    const SH_NEC = /safe[- ]?harbou?r|non[- ]?elective/i;
+    const BROAD = /\bmatch\w*\b|\ball (?:employer |company )?contributions\b|\b(?:employer|company)(?:['’]s)? contributions\b|\baccounts?\b/i;
+    const UNION_Q = /(?<!credit )\bunion (?:participants?|employees?|members?|plants?|locations?|groups?)\b|\bcollective(?:ly)? bargain|\bbargaining unit/i;
+    const c = { dsc: [0, 0, []], vpi: [0, 0, []], atr: [0, 0, []], uni: [0, 0, []] };
+    let necHigh = 0;
+    const hit = (k, ack, pp) => { c[k][0]++; c[k][1] += pp; if (c[k][2].length < 5) c[k][2].push(ack.slice(0, 20)); };
+    for (const [ack, e] of Object.entries(entriesByAckCov)) {
+      const f = e && e.features;
+      if (!f) continue;
+      const pp = pplByAck.get(ack) || 0;
+      if (f.match === "Discretionary — set year to year" && f.matchText && (DSR.test(f.matchText) || ADDL.test(f.matchText))) hit("dsc", ack, pp);
+      if (f.vesting === "Immediate" && f.vestingText && SH_NEC.test(f.vestingText) && !BROAD.test(f.vestingText.replace(/safe[- ]?harbou?r[^.]{0,20}?match\w*/gi, " "))) hit("vpi", ack, pp);
+      if (f.afterTax && f.afterTaxText) {
+        const q = f.afterTaxText;
+        const at = [...q.matchAll(/after[- ]tax/gi)];
+        if (at.length && at.every((m) => ROTH_DEF_PRE.test(q.slice(Math.max(0, m.index - 140), m.index)))) hit("atr", ack, pp);
+      }
+      const uq = (x) => String(x || "").replace(/\bnon-?union\b/gi, " ");
+      if ((f.match && !/union/i.test(f.match) && UNION_Q.test(uq(f.matchText))) || (f.vesting && !/union/i.test(f.vesting) && /^(?:[^.]{0,40}?\b)?union (?:participants|employees)/i.test(uq(f.vestingText)))) hit("uni", ack, pp);
+      if (typeof f.nec === "string" && /^(\d+(?:\.\d+)?)% of pay$/.test(f.nec) && +f.nec.match(/^(\d+(?:\.\d+)?)/)[1] > 15) necHigh++;
+    }
+    const say = (k, code, what) => { if (c[k][0]) flag("warn", code, `${c[k][0]} plans / ${c[k][1].toLocaleString()} readers ${what} (e.g. ${c[k][2].join(", ")})`); };
+    say("dsc", "disc-over-stated", `publish the bare "Discretionary" label over a quote stating a rate of deferrals or an ADDITIONAL/HCE discretionary match — the pool, must FALL`);
+    say("vpi", "vesting-partial-imm", `publish a bare "Immediate" over a quote naming only safe-harbor/nonelective money — an upper bound, must FALL`);
+    say("atr", "aftertax-roth-def", `publish after-tax: yes from a quote whose only after-tax words DEFINE Roth`);
+    say("uni", "union-scoped-term", `publish an unscoped match/vesting label over a union group's rule`);
+    auditCoverage.discOverStated = c.dsc[0]; auditCoverage.discOverStatedPpl = c.dsc[1];
+    auditCoverage.vestPartialImm = c.vpi[0]; auditCoverage.vestPartialImmPpl = c.vpi[1];
+    auditCoverage.afterTaxRothDef = c.atr[0]; auditCoverage.afterTaxRothDefPpl = c.atr[1];
+    auditCoverage.unionScopedTerm = c.uni[0]; auditCoverage.unionScopedTermPpl = c.uni[1];
+    auditCoverage.necHigh = necHigh;
   }
   /* v222 — sh-match-no-formula: a plan tagged safeHarbor "match" whose page
    * shows NO formula (no label, or only the bare "Discretionary — set year to
