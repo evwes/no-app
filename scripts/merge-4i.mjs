@@ -148,7 +148,7 @@ try {
   if (ci !== -1) {
     const byAck = new Map();
     for (const r of pa.plans) if (r[ci]) byAck.set(r[ai], new Set(String(r[ci]).split(" ").map(Number)));
-    let plansTyped = 0, rowsTyped = 0;
+    let plansTyped = 0, rowsTyped = 0, nearTyped = 0;
     for (let i = 0; i < SHARDS; i++) {
       for (const [ack, e] of Object.entries(buckets[i])) {
         const vals = byAck.get(ack);
@@ -160,10 +160,41 @@ try {
           f.type = "Collective trust";
           hit++;
         }
+        hit += citNearMiss(e.funds, vals);
         if (hit) { plansTyped++; rowsTyped += hit; }
       }
     }
-    console.log(`Schedule D collective-trust typing: ${rowsTyped} holdings retyped across ${plansTyped} plans`);
+    console.log(`Schedule D collective-trust typing: ${rowsTyped} holdings retyped across ${plansTyped} plans (${nearTyped} by a unique ±$2 match)`);
+    /* v224: A ROUNDING DOLLAR IS NOT A DIFFERENT TRUST. Alltech files its 2045
+     * Vanguard Target Retirement row at $17,345,903 on 4i and $17,345,904 on
+     * Schedule D; the exact-match rule above retyped eleven of its twelve
+     * vintages and left 2045 a `Mutual fund` carrying VTIVX and the mutual
+     * fund's fee. Within ±$2 the match is accepted only when it is UNIQUE BOTH
+     * WAYS — one Schedule D value near the row, and no other row in the menu
+     * near that value — and never on a row typed as a vehicle that is not a
+     * fund (stock, brokerage, managed account, loans) or an insurer's
+     * account (pooled separate account, stable value), where a near value is
+     * weaker evidence. The ticker decision below reads the new type, so the
+     * retyped row is re-decided: measured on the v223 store, 3,214 rows /
+     * 1,358 menus change their shown type and the 156 of them carrying an
+     * exact mutual-fund symbol keep 0 (each becomes a comparable or none). */
+    function citNearMiss(funds, vals) {
+      const sv = [...vals].filter((v) => v > 0);
+      let n = 0;
+      for (const f of funds) {
+        const v = +f.value;
+        if (!(v >= 1000) || f.cit || vals.has(v)) continue;
+        if (/^(?:company stock|brokerage window|managed account|participant loans|pooled separate account|separate account|stable value \/ gic)$/i.test(String(f.type || ""))) continue;
+        const near = sv.filter((x) => Math.abs(x - v) <= 2);
+        if (near.length !== 1) continue;
+        const x = near[0];
+        if (funds.some((g) => g !== f && Math.abs((+g.value) - x) <= 2)) continue;
+        f.cit = 1;
+        f.type = "Collective trust";
+        n++; nearTyped++;
+      }
+      return n;
+    }
   }
 } catch (e) { console.warn("CIT typing skipped: " + e.message); }
 
@@ -2135,7 +2166,9 @@ try {
         if (ftk) { f.ftk = ftk; filed++; filedAcks.add(ack); }
         else if (ttk) { f.ftk = ttk; trail++; trailAcks.add(ack); }
         else delete f.ftk;
-        if (!secTypeAdmits(t)) continue;               // the FILING contradicts
+        /* v224: a row the Schedule D retype just made a collective trust must
+         * not keep the mutual-fund symbol an earlier merge stored for it */
+        if (!secTypeAdmits(t)) { delete f.stk; continue; } // the FILING contradicts
         const r = resolveHolding(idx, f.name, f.iss);
         if (!r || r.comparable) { delete f.stk; continue; }
         f.stk = r.ticker; named++; if (!t) blank++; acks.add(ack);
