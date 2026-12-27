@@ -49,6 +49,9 @@ in CLAUDE.md — point at it.
   `TYPE count a` description are not holdings; a lone `House | Product` row takes
   its product. Name changes inside the pass move region SCORES (`houseShare`):
   replay them, one flip found (Phillips). accuracy-log 2026-12-25 v222 (A-D).
+- A wrapped line can belong to the row ABOVE (`reattachDownWraps`): decide the
+  direction per RUN of rows, never per row — a per-row rule re-paired names one
+  row off and merged half-moved vintages. accuracy-log 2026-12-27 v224.
 - OCR re-rolls: a forced re-parse (`ONLY_ACKS_4I`) restores degraded acks. CLAUDE.md gotchas.
 - Prior-year fallback lists are disclosed but can be two years old (Meta). Owner
   decision pending.

@@ -1368,6 +1368,82 @@ try {
   else if (mergedEx.length)
     flag("warn", "merged-name", `${Object.values(mergedBy).reduce((a, v) => a + v.plans, 0)} plan-shapes publish a row naming no single fund — known open class, docs/accuracy-log.md 2026-12-23: ${mergedEx.slice(0, 3).map((x) => x[2]).join("; ")}`);
 
+  /* FOUR ROW-CORRECTNESS SHAPES FROM THE 2026-12-25/26 INTEGRITY DRAWS, counted
+   * every refresh over SERVED menus (own lineup if confident, else the linked
+   * trust's). Each is a WARN with a written baseline that must FALL; a rise
+   * past 5% + 2 menus is HIGH. Baselines are the v223 store, measured
+   * 2026-12-27 before the v224 fixes landed (docs/accuracy-log.md 2026-12-27).
+   *   welded-prefix      a name that OPENS with the row above's class line
+   *                      (`Retail Class Vanguard Mid-Cap Index Fund`, Lineage)
+   *   dup-value          two rows >= $1M within $2 under different names, one
+   *                      of them CUSIP- or $-led (an appendix read with its
+   *                      schedule, Capital One). The any-name pair count is
+   *                      printed too, and is only an UPPER BOUND: Oracle's own
+   *                      filing prints a genuine duplicate.
+   *   income-caption-row a Schedule H Part II caption as a holding (Delta's
+   *                      `NET GAIN(LOSS) ON SALE OF ASSETS AGGREGATE PROCEEDS`)
+   *   schd-cct-near-miss a row Schedule D lists as a collective trust within
+   *                      +/-$2, unique both ways, still typed something else
+   *                      (Alltech 2045). merge-4i retypes these, so it reads 0
+   *                      unless the merge arm stops firing. */
+  {
+    const WELD = /^(?:(?:retail|institutional|inst'?l|instl|investor|admiral|premium|service|advisor|founders)\s+(?:shares?|shr|class)|(?:class|cl)\s+[a-z0-9-]{1,4}|(?:shares|trust|admiral|instl)(?=\s+(?:the\s+)?(?:vanguard|fidelity|american|t\.?\s*rowe|blackrock|schwab|jp|dodge|pimco|metwest|victory|federated|principal)))\s+\S/i;
+    const INCOME_CAP = /^(?:net gain\s*\(?\s*loss|aggregate proceeds|aggregate carrying amount|received or receivable|net investment gain)/i;
+    const CUSIPISH = /^(?:\$|[0-9][0-9A-Z]{5,8}\b)/;
+    const NEAR_SKIP = /^(?:collective trust|company stock|brokerage window|managed account|participant loans|pooled separate account|separate account|stable value \/ gic)$/i;
+    const RC_BASELINE = { "welded-prefix": 882, "dup-value": 5, "income-caption-row": 10, "schd-cct-near-miss": 1339 };
+    const rc = {}; const rcEx = {}; let dupAll = 0, dupAllPpl = 0, weldExact = 0;
+    const bump = (k, ppl, ex) => {
+      const m = rc[k] || (rc[k] = { plans: 0, ppl: 0 }); m.plans++; m.ppl += ppl;
+      if (!rcEx[k]) rcEx[k] = [];
+      if (rcEx[k].length < 6) rcEx[k].push(ex);
+    };
+    for (const r of d.plans) {
+      const own = g(r, "ack"), mt = g(r, "mtiaAck");
+      const pick = [own, mt].find((a) => a && entriesByAckCov[a] && entriesByAckCov[a].confident);
+      const e = pick && entriesByAckCov[pick];
+      if (!e || !Array.isArray(e.funds) || !e.funds.length) continue;
+      const ppl = g(r, "partEOY") || g(r, "participants") || 0;
+      const who = `${g(r, "sponsorName")} ${ppl.toLocaleString()}p`;
+      const weld = e.funds.filter((f) => WELD.test(String(f.name || "")));
+      if (weld.length) {
+        bump("welded-prefix", ppl, `${who} "${String(weld[0].name).slice(0, 40)}"`);
+        weldExact += weld.filter((f) => typeof f.tkd === "string" && /^[^:*]+:/.test(f.tkd)).length;
+      }
+      const inc = e.funds.find((f) => INCOME_CAP.test(String(f.name || "")));
+      if (inc) bump("income-caption-row", ppl, `${who} "${String(inc.name).slice(0, 40)}" $${(+inc.value || 0).toLocaleString()}`);
+      const big = e.funds.filter((f) => (+f.value || 0) >= 1e6).sort((x, y) => x.value - y.value);
+      let anyDup = false, cuDup = null;
+      for (let i = 1; i < big.length; i++) {
+        const x = big[i - 1], y = big[i];
+        if (y.value - x.value > 2 || String(x.name) === String(y.name)) continue;
+        anyDup = true;
+        if (!cuDup && (CUSIPISH.test(String(x.name)) || CUSIPISH.test(String(y.name)))) cuDup = [x, y];
+      }
+      if (anyDup) { dupAll++; dupAllPpl += ppl; }
+      if (cuDup) bump("dup-value", ppl, `${who} "${String(cuDup[0].name).slice(0, 28)}" = "${String(cuDup[1].name).slice(0, 28)}" $${(+cuDup[1].value).toLocaleString()}`);
+      if (pick === own) {
+        const vals = String(g(r, "cctVals") || "").split(" ").map(Number).filter((v) => v > 0);
+        if (vals.length) {
+          const exact = new Set(vals);
+          const miss = e.funds.find((f) => {
+            const v = +f.value;
+            if (!(v >= 1000) || f.cit || exact.has(v) || NEAR_SKIP.test(String(f.type || ""))) return false;
+            const near = vals.filter((x) => Math.abs(x - v) <= 2);
+            return near.length === 1 && !e.funds.some((h) => h !== f && Math.abs((+h.value) - near[0]) <= 2);
+          });
+          if (miss) bump("schd-cct-near-miss", ppl, `${who} "${String(miss.name).slice(0, 36)}" ${miss.type || "untyped"}`);
+        }
+      }
+    }
+    const RC_KEYS = ["welded-prefix", "dup-value", "income-caption-row", "schd-cct-near-miss"];
+    console.log(`== ROW-CORRECTNESS SHAPES (served menus): ${RC_KEYS.map((k) => `${k} ${(rc[k] || { plans: 0 }).plans} menus / ${((rc[k] || { ppl: 0 }).ppl).toLocaleString()} ppl (baseline ${RC_BASELINE[k]})`).join("; ")}; welded rows with an exact symbol ${weldExact}; any-name dup-value ${dupAll} menus / ${dupAllPpl.toLocaleString()} ppl (upper bound)`);
+    for (const [k, v] of Object.entries(rc)) {
+      if (v.plans > Math.ceil(RC_BASELINE[k] * 1.05) + 2) flag("high", k, `${v.plans} served menus (${v.ppl.toLocaleString()} ppl) carry the ${k} shape, up from a baseline of ${RC_BASELINE[k]} (2026-12-27): ${rcEx[k].join("; ")}`);
+      else flag("warn", k, `${v.plans} served menus (${v.ppl.toLocaleString()} ppl) carry the ${k} shape, known open class, docs/accuracy-log.md 2026-12-27: ${rcEx[k].slice(0, 3).join("; ")}`);
+    }
+  }
+
   console.log(`\n== FABRICATED-HOLDING SHAPES: ${genericPlans} generic-named, ${dominantPlans} dominant non-fund`);
   /* THE THRESHOLD IS DELIBERATELY NOT MOVED, and v196 crosses it. Widening
    * `isGenericTypeName` to the measurement-basis family took this count from

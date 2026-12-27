@@ -1593,6 +1593,41 @@
    "fixed": "v224",
    "sponsor": "Delta Air Lines, Inc.",
    "was": "'monthly nonelective contributions equal to 17% of eligible earnings' refused by a 15% ceiling; card said the formula 'lives in the plan document'"
+  },
+  {
+   "ack": "20261014121446NAL0006934032001",
+   "class": "welded-prefix (wrapped class line moved to the NEXT row)",
+   "fixed": "v224",
+   "sponsor": "Lineage Logistics Holdings, Llc",
+   "was": "`Retail Class Vanguard Mid-Cap Index Fund` (VIMAX, filed Institutional = VMCIX) and `Institutional Shares Vanguard Small-Cap Index Fund` (VSCIX, filed Admiral = VSMAX), each with a sourced fee; Pioneer Strategic Income lost `Class K`"
+  },
+  {
+   "ack": "20261012085016NAL0000790339001",
+   "class": "welded-prefix (wrapped class line moved to the NEXT row)",
+   "fixed": "v224",
+   "sponsor": "Amentum Services, Inc.",
+   "was": "`Institutional Shares BlackRock Small Cap Value Fund II` resolved to PPVIX (Principal) with its fee; `Fidelity Government Money Market` lost `Premium Class` and showed SPAXX; issuers read `Management Trust Company Fidelity …`"
+  },
+  {
+   "ack": "20260908121459NAL0002933393001",
+   "class": "4i read together with its appendix",
+   "fixed": "v224",
+   "sponsor": "Capital One Financial Corporation",
+   "was": "State Street S&P 500 ($4.38B) and the company stock ($602M) counted twice, the white-label funds replaced by appendix fragments (`ICB482000`, `CO AMERICA ACT`), BrokerageLink $553.6M missing; ratio 1.024 hid it"
+  },
+  {
+   "ack": "20261014141202NAL0006248755001",
+   "class": "income-statement caption as a holding",
+   "fixed": "v224",
+   "sponsor": "THE DELTA AIR LINES, INC. DEFINED CONTRIBUTION PLANS MASTER TRUST",
+   "was": "`NET GAIN(LOSS) ON SALE OF ASSETS AGGREGATE PROCEEDS` $7,817,951,750 (ten accounts' sale proceeds summed) at 18.5% of the menu, served to 6 member plans"
+  },
+  {
+   "ack": "20261117100531NAL0011371568001",
+   "class": "schd-cct-near-miss (Schedule D retype needed an exact dollar)",
+   "fixed": "v224 (merge-4i)",
+   "sponsor": "Alltech, Inc.",
+   "was": "Vanguard Target Retirement 2045 filed $17,345,903 on 4i and $17,345,904 on Schedule D stayed `Mutual fund` with VTIVX and the fund's fee while its eleven sister vintages were retyped collective trust"
   }
  ]
 }
