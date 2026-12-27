@@ -10,12 +10,13 @@
  "few": 7,
  "usable": 380,
  "sameYear": 366,
- "agree": 353,
- "partial": 13,
+ "agree": 355,
+ "partial": 11,
  "disagree": 0,
  "otherYear": 11,
  "scaled": 1,
  "aggCredited": 14,
+ "splitCredited": 4,
  "rescue": [
   {
    "plan": "231483991|224",
@@ -314,7 +315,13 @@
    "url": "https://www.sec.gov/Archives/edgar/data/109563/000010956326000025/ait-20260616.htm",
    "k11Total": 926877867,
    "oursTotal": 926877867,
-   "matchedShare": 0.767
+   "splitCredited": 11,
+   "splitLabels": [
+    "large value stock fund",
+    "mid cap core stock fund",
+    "small cap core stock fund"
+   ],
+   "matchedShare": 0.802
   },
   {
    "plan": "363853103|002",
@@ -731,11 +738,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 57,
-   "nOurs": 53,
+   "nOurs": 57,
    "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572526000046/bsc-20260624.htm",
    "k11Total": 7863016000,
-   "oursTotal": 7856806000,
-   "matchedShare": 0.999
+   "oursTotal": 7863016000,
+   "matchedShare": 1
   },
   {
    "plan": "133163498|001",
@@ -1100,7 +1107,11 @@
    "url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000023/ctas-20260625.htm",
    "k11Total": 4368413875,
    "oursTotal": 4368413875,
-   "matchedShare": 0.991
+   "splitCredited": 3,
+   "splitLabels": [
+    "fixed income term fund 2028"
+   ],
+   "matchedShare": 0.994
   },
   {
    "plan": "521568099|004",
@@ -2024,11 +2035,11 @@
    "ourYear": "2025",
    "k11Year": "2025",
    "nK": 40,
-   "nOurs": 39,
+   "nOurs": 40,
    "url": "https://www.sec.gov/Archives/edgar/data/352825/000035282526000040/fstr-20260616.htm",
    "k11Total": 102140470,
-   "oursTotal": 99801405,
-   "matchedShare": 0.977
+   "oursTotal": 102140470,
+   "matchedShare": 1
   },
   {
    "plan": "350827455|007",
@@ -4218,7 +4229,11 @@
    "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000036/spgi-20260625.htm",
    "k11Total": 5948262000,
    "oursTotal": 6286374000,
-   "matchedShare": 0.868
+   "splitCredited": 3,
+   "splitLabels": [
+    "large cap u.s. equity fund"
+   ],
+   "matchedShare": 0.932
   },
   {
    "plan": "250776600|002",
@@ -5241,7 +5256,11 @@
    "url": "https://www.sec.gov/Archives/edgar/data/74260/000007426026000085/ori-20260713.htm",
    "k11Total": 2388450563,
    "oursTotal": 2397862034,
-   "matchedShare": 0.672
+   "splitCredited": 3,
+   "splitLabels": [
+    "employer securities"
+   ],
+   "matchedShare": 1
   },
   {
    "plan": "220784760|002",
@@ -5300,5 +5319,5 @@
    "matchedShare": 1
   }
  ],
- "generated": "2026-12-26T17:05:29.596Z"
+ "generated": "2026-12-27T13:03:37.852Z"
 }

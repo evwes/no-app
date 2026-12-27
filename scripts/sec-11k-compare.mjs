@@ -38,7 +38,7 @@ for (const p of L.plans) {
 }
 
 const res = { joined: 0, how: { einpn: 0, assets: 0 }, unjoined: 0, masterTrust: 0, notFlat: 0, few: 0, usable: 0,
-  sameYear: 0, agree: 0, partial: 0, disagree: 0, otherYear: 0, scaled: 0, aggCredited: 0, rescue: [], rows: [] };
+  sameYear: 0, agree: 0, partial: 0, disagree: 0, otherYear: 0, scaled: 0, aggCredited: 0, splitCredited: 0, rescue: [], rows: [] };
 res.generated = new Date().toISOString();
 const seen = new Set();
 for (const x of S.plans) {
@@ -96,6 +96,49 @@ for (const x of S.plans) {
     for (let a = 0; a < hv.length; a++) { if (hit[a]) continue;
       for (let b = a + 1; b < hv.length; b++) if (!hit[b] && near(hv[a] + hv[b], w)) { hit[a] = hit[b] = true; used[k] = true; return; } }
   });
+  /* AN N-WAY SPLIT UNDER A SHARED LABEL THAT NAMES OUR ROW (2026-12-27).
+   * The pair matcher above sums at most TWO rows, so a white-label fund the
+   * 11-K itemizes by manager (S&P Global: `T. Rowe Price | Large Cap U.S.
+   * Equity Fund` + Winslow + Columbia = our `Large Cap U.S. Equity Fund`) or
+   * employer stock tagged in three pools (Old Republic) read as a miss with
+   * every dollar present. Credited ONLY when (1) the unmatched 11-K rows
+   * carrying one `|`-segment S number >= 2, (2) every distinctive word of S
+   * is in our row's name — so `Large Value Stock Fund` cannot credit `Large
+   * Core Stock Fund` — and (3) they sum to that ONE unmatched row within the
+   * tighter 0.1% / $1,000. A row we label a subtotal or total is never credited
+   * (CVS's `Stable Value Fund Subtotal` is our defect, not a split), nor a
+   * row naming no fund (Everus's `Registered Investment Company FIDELITY`:
+   * S `Mutual Funds` has no distinctive word in it). Counted separately as
+   * splitCredited, never folded silently into agree. */
+  const STOPW = new Set(["fund", "funds", "the", "and", "of", "inc", "co", "securities", "stock", "stocks", "common", "shares", "class", "a", "an", "in"]);
+  const words = (t) => String(t || "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
+  const segsOf = (d) => String(d || "").split("|").map((z) => z.trim()).filter(Boolean);
+  const okFund0 = funds.filter((f) => (+f.value || 0) > 0);
+  okFund0.forEach((f, k) => {
+    if (used[k] || /\b(sub)?total\b/i.test(String(f.name || ""))) return;
+    const nameW = new Set(words(f.name));
+    const groups = new Map();
+    hv.forEach((v, i) => {
+      if (hit[i]) return;
+      for (const sg of new Set(segsOf(x.holdings[i].d))) {
+        const dw = words(sg).filter((w) => !STOPW.has(w));
+        if (!dw.length || !dw.every((w) => nameW.has(w))) continue;
+        const key = sg.toLowerCase();
+        (groups.get(key) || groups.set(key, []).get(key)).push(i);
+      }
+    });
+    for (const [sg, idx] of groups) {
+      if (idx.length < 2 || idx.some((i) => hit[i])) continue;
+      // tighter than `near`: a true split reconciles to rounding. Renasant's
+      // `Growth Advantage R6` is the direct holding plus model-account slices
+      // that sum 0.16% off our row, which is not a split we can vouch for.
+      if (Math.abs(idx.reduce((a, i) => a + hv[i], 0) - ours[k]) > Math.max(1000, ours[k] * 0.001)) continue;
+      idx.forEach((i) => { hit[i] = true; }); used[k] = true;
+      row.splitCredited = (row.splitCredited || 0) + idx.length; (row.splitLabels ||= []).push(sg);
+      break;
+    }
+  });
+  if (row.splitCredited) res.splitCredited++;
   /* A MANAGED-ACCOUNT OR BROKERAGE TOTAL AGAINST ITS ITEMIZED CONTENTS.
    * We publish such a window as one row ("Managed account holdings (559
    * positions)", "Self-Directed Brokerage Account"); the 11-K tags every stock
@@ -136,7 +179,23 @@ for (const x of S.plans) {
 const PINS = [
   ["541345888|002", (r) => r.scaled === 1000, "CACI's thousands-stated 11-K is rescaled"],
   ["591995548|004", (r) => r.aggCredited > 0, "Danaher's managed-account total is credited"],
-  ["362678171|002", (r) => !r.aggCredited && r.matchedShare < 0.9, "Old Republic's EMPLOYER STOCK labelled managed account stays a miss"],
+  /* Old Republic's employer stock must NOT be credited as itemized
+   * securities (it is not a managed account); since 2026-12-27 it IS credited
+   * as an N-way split of its own EMPLOYER SECURITIES label, which is what the
+   * three tagged pools are. Until then this pin asserted it stayed a miss. */
+  ["362678171|002", (r) => !r.aggCredited && r.splitCredited === 3, "Old Republic's three EMPLOYER SECURITIES pools are a split, not itemized securities"],
+  ["131026995|002", (r) => r.splitCredited >= 3, "S&P Global's manager-itemized white-label funds are credited as splits"],
+  // NEGATIVE: each of these is OUR miss and must stay one
+  // CVS is held today by the sum tolerance; the subtotal refusal is INERT on
+  // the current data (measured 2026-12-27 by mutation), kept as a refusal.
+  ["050494040|017", (r) => !r.splitCredited, "CVS's `Stable Value Fund Subtotal` row is never credited as a split"],
+  // the ONLY case the distinctive-word rule protects: five different stable-
+  // value funds share their wrap issuer's label `Lincoln Financial Group,
+  // BVW0010G`, and without the rule they credit against one of our rows
+  ["410518860|002", (r) => !r.splitCredited, "Travelers' wrap-issuer label is not a split of one fund"],
+  ["510275712|001", (r) => !r.splitCredited && r.matchedShare < 0.9, "BMO's lone `Non-Lendable Fund H` row names no vintage and stays a miss"],
+  ["991952207|001", (r) => !r.splitCredited, "Everus's nameless `Registered Investment Company FIDELITY` row is not credited"],
+  ["640220550|004", (r) => !r.splitCredited, "Renasant's Growth Advantage slices sum 0.16% off our row and are not credited"],
   /* v220 split Ameriprise's Voya Target Solution trusts out of the managed-
    * account fold, so they now match the 11-K row for row and only real
    * securities are credited: it must AGREE. (Until v220 this pin asserted it
@@ -149,14 +208,14 @@ const PINS = [
 for (const [k, ok, what] of PINS) {
   const r = res.rows.find((z) => z.plan === k);
   if (!r) throw new Error(`pin ${k} (${what}) is not among the same-year rows`);
-  if (!ok(r)) throw new Error(`pin FAILED: ${what} — ${JSON.stringify({ k, ms: r.matchedShare, scaled: r.scaled, agg: r.aggCredited })}`);
+  if (!ok(r)) throw new Error(`pin FAILED: ${what} — ${JSON.stringify({ k, ms: r.matchedShare, scaled: r.scaled, agg: r.aggCredited, split: r.splitCredited })}`);
 }
 console.log(`  pins: ${PINS.length} hold`);
 const ppl = (xs) => Math.round(xs.reduce((a, r) => a + r.ppl, 0)).toLocaleString();
 console.log(`11-K plans read: ${S.plans.length}; joined to wampo ${res.joined} (EIN+PN ${res.how.einpn}, EIN+assets ${res.how.assets}), unjoined ${res.unjoined}`);
 console.log(`  not usable as rows: master-trust interest ${res.masterTrust}, <3 holdings ${res.few}, subtotals tagged (sum not ~net assets) ${res.notFlat}`);
 console.log(`  usable ${res.usable}: same plan year as our parse ${res.sameYear} (agree >=90% of value ${res.agree}, partial ${res.partial}, disagree ${res.disagree}); different year ${res.otherYear}`);
-console.log(`  instrument: ${res.scaled} schedule(s) stated in thousands rescaled; ${res.aggCredited} managed-account/brokerage total(s) credited against itemized securities`);
+console.log(`  instrument: ${res.scaled} schedule(s) stated in thousands rescaled; ${res.aggCredited} managed-account/brokerage total(s) credited against itemized securities; ${res.splitCredited} plan(s) credited an N-way split under a shared label naming our row`);
 console.log(`  RESCUE candidates (we withhold or lack a menu; the 11-K has a flat schedule): ${res.rescue.length} plans / ${ppl(res.rescue)} participants`);
 for (const r of res.rescue.sort((a, b) => b.ppl - a.ppl).slice(0, SHOW)) {
   console.log(`\n  ${r.name} ${r.plan} — ${Math.round(r.ppl).toLocaleString()} ppl, ours ${r.state} (${r.nOurs} rows, ${r.ourYear}), 11-K ${r.nK} holdings ${r.k11Year}`);
