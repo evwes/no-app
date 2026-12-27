@@ -1,11 +1,11 @@
 {
- "d": "2026-12-26",
- "generated": "2026-12-26T17:05:21.475Z",
+ "d": "2026-12-27",
+ "generated": "2026-12-27T17:33:40.422Z",
  "universe": {
   "plans": 114894,
-  "servedMenus": 61427,
-  "renderedRows": 1768012,
-  "distinctRenders": 701895
+  "servedMenus": 61428,
+  "renderedRows": 1768541,
+  "distinctRenders": 702093
  },
  "surfaces": {
   "report": "app.js renderRow (tab menu) over servedLineup",
@@ -40,7 +40,7 @@
    "plans": 2474,
    "rows": 5805,
    "readers": 3791641,
-   "sourcedRows": 5800,
+   "sourcedRows": 5802,
    "dollars": 17954303798,
    "examples": [
     {
@@ -60,7 +60,7 @@
      "filedCls": "institutional premium",
      "er": "0.015% ✓",
      "rows": 109,
-     "w": 7986,
+     "w": 7988,
      "plans": 109
     },
     {
@@ -426,11 +426,11 @@
    ]
   },
   "1 stated-class: institutional-family": {
-   "plans": 350,
-   "rows": 759,
-   "readers": 690706,
-   "sourcedRows": 757,
-   "dollars": 3223461001,
+   "plans": 349,
+   "rows": 758,
+   "readers": 688353,
+   "sourcedRows": 756,
+   "dollars": 3221122344,
    "examples": [
     {
      "filed": "T. Rowe Price Instl Large Cap Growth",
@@ -488,9 +488,9 @@
      "tkCls": "U.S. Targeted Value Portfolio - Institutional Class",
      "filedCls": "i",
      "er": "0.26% ✓",
-     "rows": 45,
-     "w": 1462,
-     "plans": 46
+     "rows": 44,
+     "w": 1325,
+     "plans": 45
     },
     {
      "filed": "Institutional Large Cap Growth Fund",
@@ -902,9 +902,9 @@
    ]
   },
   "2 no-ticker: allcaps-abbreviated": {
-   "plans": 6076,
-   "rows": 27862,
-   "readers": 11061925,
+   "plans": 6071,
+   "rows": 27850,
+   "readers": 11044779,
    "examples": [
     {
      "filed": "FIDELITY TOT MK IP",
@@ -999,9 +999,9 @@
    ]
   },
   "2 no-ticker: allcaps-full": {
-   "plans": 6258,
-   "rows": 23399,
-   "readers": 12281537,
+   "plans": 6254,
+   "rows": 23385,
+   "readers": 12264696,
    "examples": [
     {
      "filed": "BLACKROCK MSCI ACWI EX US",
@@ -1096,9 +1096,9 @@
    ]
   },
   "2 no-ticker: mixed-case": {
-   "plans": 34808,
-   "rows": 220935,
-   "readers": 54527419,
+   "plans": 34817,
+   "rows": 221271,
+   "readers": 54544388,
    "examples": [
     {
      "filed": "BlackRock Institutional Trust Company, . LIFEPATH INDEX 2050 NL FUND F",
@@ -1121,7 +1121,7 @@
     {
      "filed": "Washington Mutual",
      "rows": 29,
-     "w": 21529,
+     "w": 21527,
      "plans": 29
     },
     {
@@ -1193,9 +1193,9 @@
    ]
   },
   "3 menu-vs-schH: over": {
-   "plans": 1107,
-   "rows": 1107,
-   "readers": 1385080,
+   "plans": 1109,
+   "rows": 1109,
+   "readers": 1390571,
    "examples": [
     {
      "plan": "Trustees Of The Culinary And Bartenders 401(K) Trust",
@@ -1477,9 +1477,9 @@
    ]
   },
   "3 menu-vs-schH: under": {
-   "plans": 5305,
-   "rows": 5305,
-   "readers": 9257110,
+   "plans": 5240,
+   "rows": 5240,
+   "readers": 9179793,
    "examples": [
     {
      "plan": "Amazon.Com Services, Llc",
@@ -2750,9 +2750,9 @@
    "readers": 43058
   },
   "1 stated-class: institutional-family": {
-   "plans": 350,
-   "rows": 759,
-   "readers": 690706
+   "plans": 349,
+   "rows": 758,
+   "readers": 688353
   },
   "1 stated-class: not-in-registry": {
    "plans": 109,
@@ -2765,24 +2765,24 @@
    "readers": 13215
   },
   "2 no-ticker: allcaps-abbreviated": {
-   "plans": 6076,
-   "rows": 27862,
-   "readers": 11061925
+   "plans": 6071,
+   "rows": 27850,
+   "readers": 11044779
   },
   "2 no-ticker: allcaps-full": {
-   "plans": 6258,
-   "rows": 23399,
-   "readers": 12281537
+   "plans": 6254,
+   "rows": 23385,
+   "readers": 12264696
   },
   "2 no-ticker: mixed-case": {
-   "plans": 34808,
-   "rows": 220935,
-   "readers": 54527419
+   "plans": 34817,
+   "rows": 221271,
+   "readers": 54544388
   },
   "3 menu-vs-schH: over": {
-   "plans": 1107,
-   "rows": 1107,
-   "readers": 1385080
+   "plans": 1109,
+   "rows": 1109,
+   "readers": 1390571
   },
   "3 menu-vs-schH: severe (<50%)": {
    "plans": 54,
@@ -2790,9 +2790,9 @@
    "readers": 68211
   },
   "3 menu-vs-schH: under": {
-   "plans": 5305,
-   "rows": 5305,
-   "readers": 9257110
+   "plans": 5240,
+   "rows": 5240,
+   "readers": 9179793
   },
   "4 recordkeeper: >=2 providers coded 15/64": {
    "plans": 6039,
@@ -2830,5 +2830,5 @@
    "readers": 80895
   }
  },
- "runtimeSec": 674
+ "runtimeSec": 492
 }
