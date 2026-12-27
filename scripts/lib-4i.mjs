@@ -15,7 +15,7 @@ import { vestingQuoteOk, matchQuoteOk, rateInMatchPosition, accelerationOnlyVest
 import { futureEffectiveGrant, catchupMandateRefusal, planYearEnd } from "./lib-effective-date.mjs";
 
 // Bump to invalidate previously parsed lineups.json entries and force a reparse.
-export const PARSER_VERSION = 223;
+export const PARSER_VERSION = 224;
 /* v223: the text immediately BEFORE a percentage that marks it as an
  * auto-enrollment ESCALATION STEP or CEILING rather than the default
  * ("increased by 1 percent", "until the percentage equals 10%", "up to a
