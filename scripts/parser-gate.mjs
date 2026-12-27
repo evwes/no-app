@@ -1310,6 +1310,51 @@ const SPECIMENS = [
     { found: true, n: 31, sum: 20037479, names: ["Dodge & Cox Stock Fund", "Dodge & Cox International", "Fidelity Contrafund"], noNames: ["Dodge & Cox"] }],
   ["v222 control: Huntington Learning — a fund welded to the NAV caption survives", "20260918165508NAL0005569569001", 14192579,
     { found: true, n: 23, sum: 14020003, names: ["Investments valued at NAV Morley Stable Value"] }],
+  /* v224: ROW-CORRECTNESS pins from the 2026-12-25/26 integrity draws
+   * (docs/accuracy-log.md 2026-12-27). Each `noNames` entry is the row v223
+   * published. */
+  // a wrapped class line welded onto the NEXT row: nine `Trust Vanguard …`
+  // names, and an annuity owner's name merged into a $101M Vanguard fund
+  // that published as "Participant brokerage holdings (2 positions)"
+  ["v224 Nelnet (wrapped class line attached to the row ABOVE)", "20260929094829NAL0019246896001", 808463883,
+    { found: true, n: 31, sum: 808455128, maxRow: 101066278,
+      names: ["Vanguard Growth Index Fund Instl", "Vanguard Mid Cap Growth Index Fund Admiral Shares", "Vanguard Target Retirement 2050 Trust II"],
+      noNames: ["Participant brokerage holdings (2 positions)", "Trust Vanguard Target Retirement 2050 Trust II", "Admiral Vanguard Emerging Markets Stock Index Fund"] }],
+  // the same shift in the DESCRIPTION column, each with a sourced fee: VIMAX
+  // where the filing says Institutional, VSCIX where it says Admiral
+  ["v224 Lineage (wrapped class line, description column)", "20261014121446NAL0006934032001", 591954766,
+    { found: true, n: 29, sum: 566732361,
+      names: ["Vanguard Mid-Cap Index Fund Institutional Shares", "Vanguard Small-Cap Index Fund Admiral Shares", "Pioneer Strategic Income Fund; Class K", "MFS Mid Cap Value Fund; Class 2W"],
+      noNames: ["Retail Class Vanguard Mid-Cap Index Fund", "Institutional Shares Vanguard Small-Cap Index Fund"] }],
+  // `Institutional Shares BlackRock Small Cap Value Fund II` reached PPVIX
+  // (Principal); `Premium Class` dropped off Fidelity Government MM (SPAXX)
+  ["v224 Amentum (wrapped class line + identity wrap)", "20261012085016NAL0000790339001", 4900959807,
+    { found: true, n: 32, sum: 2927441320,
+      names: ["BlackRock Small Cap Value Fund II Institutional Shares", "Fidelity Government Money Market Premium Class", "Victory Sycamore Established Value Fund Class R6"],
+      noNames: ["Institutional Shares BlackRock Small Cap Value Fund II", "Fund Class R6 Vanguard Real Estate Index Fund"] }],
+  // the 4i read together with its "Appendix to Schedule H, Line 4i": the
+  // $4.38B State Street fund and the $602M stock counted twice, appendix
+  // fragments in place of the white-label funds; the sum is the filing's
+  // own "Total investments 14,436,378,403"
+  ["v224 Capital One (schedule + its appendix, read once)", "20260908121459NAL0002933393001", 18348489170,
+    { found: true, n: 30, sum: 14436378403,
+      names: ["U.S. Small/Mid Cap Equity Fund", "International Equity Fund", "State Street S&P 500 Index Fund"],
+      noNames: ["$4,377,590,614.97 857444590 Series Fund", "FINANCIAL CORP", "ICB482000", "CO AMERICA ACT", "Self-managed funds"] }],
+  // a trustee income statement's sale-proceeds caption, ten accounts summed
+  ["v224 Delta DC master trust (income caption as a $7.8B holding)", "20261014141202NAL0006248755001", 43193314761,
+    { found: true, n: 61, sum: 34405434945,
+      noNames: ["NET GAIN(LOSS) ON SALE OF ASSETS AGGREGATE PROCEEDS", "AGGREGATE PROCEEDS"] }],
+  /* COUNTER-SPECIMENS — what v224 must NOT change. Museum of Flight files the
+   * sponsor in column (b), the fund in (c) and the TYPE on the line below
+   * (`Registered Investment Company`); Iberia files a two-line type
+   * (`Participation in an insurance company pooled` / `separate account (group
+   * annuity contract)`). Appending either type line to the row above moved the
+   * name to the wrong column and MERGED the menus (Museum 52 -> 45 rows, Iberia
+   * 35 -> 9), so a multi-word type line leaves the group as filed. */
+  ["v224 control: Museum of Flight — type line below the fund stays put", "20261013173815NAL0008171538001", 17687215,
+    { found: true, n: 52, sum: 17527172, names: ["Mid Cap Strategic Gwth", "Mid Cap Index Fund"] }],
+  ["v224 control: Iberia — two-line pooled-account type stays put", "20260313111547NAL0008904210001", 11831959,
+    { found: true, n: 35, sum: 11740306, names: ["JH Lifetime Blend 2045", "JH Lifetime Blend 2025"] }],
 ];
 
 const work = mkdtempSync(path.join(tmpdir(), "gate-"));

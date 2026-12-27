@@ -1309,6 +1309,14 @@ const SKIP_ROW = new RegExp("^(total(?!\\s+(?:intl|international|world|bond|stoc
    * North America plans they are two of the three rows shown. Same family as
    * the ZIP+4 rows v132 removed from Delta's menu, a different page of the
    * same filing. Values are small, so no coverage metric ever moved. */
+  /* v224 (lineup C): A TRUSTEE'S INCOME STATEMENT IS NOT A SCHEDULE OF
+   * ASSETS. Delta's DC master trust prints a Schedule H Part II income block
+   * under every account, and `NET GAIN(LOSS) ON SALE OF ASSETS` (a valueless
+   * caption) welded onto `AGGREGATE PROCEEDS`; the ten accounts' lines summed
+   * into one $7,817,951,750 "holding" (line 2b(4)(A) is sale PROCEEDS, not an
+   * asset), served to 32,437 readers. Every phrase is a Part II caption and
+   * none opens a fund's name. */
+  "aggregate proceeds|aggregate carrying amount|net gain\\s*\\(?\\s*loss\\s*\\)?\\s*on sale|received or receivable from|net investment gain\\s*\\(\\s*loss|" +
   "washington,? ?d\\.? ?c\\.?|commission file (?:number|no)|securities and exchange commission|annual report pursuant to section|pursuant to section 15\\(d\\)|" +
   /* v193: THE FORM 5500 COVER PAGE IS NOT A SCHEDULE OF ASSETS EITHER — the
    * exact sibling of the 11-K block above, one form along. When no readable
@@ -3450,7 +3458,170 @@ function nameQuality(rows) {
   return 0.5 * (lower / rows.length) + 0.5 * (toks ? vowel / toks : 0);
 }
 
+/* v224 (lineup A): A NAME THAT WRAPS DOWNWARD WHILE THE NEXT ROW HAS NO WRAP
+ * OF ITS OWN — the continuation belongs to the row ABOVE.
+ *
+ * The buffer model below reads a valueless line as the HEAD of the next value
+ * row (Amgen, Walmart). Nelnet, Lineage and Amentum lay the schedule out the
+ * other way: each value line carries the whole identity + description head,
+ * and the fund's second line (its share class, `Admiral`, `Institutional
+ * Shares`, `Premium Class`, `Management Trust Company`, the type cell's
+ * `Trust`) sits UNDER it. Read upward, every class word moved one fund down:
+ * Lineage showed `Retail Class Vanguard Mid-Cap Index Fund` with VIMAX where
+ * the filing says Institutional (VMCIX); Amentum's `Institutional Shares
+ * BlackRock Small Cap Value Fund II` reached PPVIX, another house; Nelnet's
+ * `Wayne Berve` (an annuity's owner) welded onto `Vanguard Growth Index Fund
+ * Instl` and $101M became "Participant brokerage holdings".
+ *
+ * The rewrite moves such a line back INTO the cell it continues, on the value
+ * line above, so every later stage reads a one-line row. The decision is made
+ * per RUN of rows (see pass 2 below); a line READS AS A TAIL on two pieces of
+ * evidence:
+ *   - the line is one cell, sits under a text cell of the value line above
+ *     (±2 columns), and reads as a continuation — it opens with a share-class
+ *     or vehicle word (`Shares`, `Class K`, `Instl`, `Trust`), a lowercase
+ *     word (`fbo …`), an institution suffix under the identity cell
+ *     (`Management Trust Company`), or names a share class the cell above
+ *     does not (`Markets Fund; Class Z`) — and never ends with a hyphen;
+ *   - the NEXT value line has its OWN cell in that column, and that cell is
+ *     a head (capitalised, not itself a fragment), so it is not missing the
+ *     text. A group ended by a blank is v220's `_dd` shape and is left alone.
+ * Hard refusals (a hyphen-ended head, a total, a multi-word type line, a tail
+ * that makes the name a firm) keep a line as filed whatever its run decides. */
+/* a VALUE cell as the row parser reads one: three or more digit characters (valueRe) */
+const DW_MONEY = /^\$?\s*\(?\d[\d,]{2,}(?:\.\d{1,2})?\)?\**$/;
+const DW_TAIL_START = /^(?:fund|funds|fd|shares?|shs|shr|class|cl|institutional|instl|inst'?l|inst|investor|inv|admiral|adm|premium|prem|retail|service|svc|advisor|select|series|portfolio|port|trust|tr|units?|plus|r-?\d|k\d?|i{1,3}|iv|y|z|cit|idx)(?![a-z])/i;
+const DW_INST_TAIL = /^(?:company|co\.?|corporation|corp\.?|inc\.?|llc|l\.l\.c\.|n\.\s?a\.?|ltd\.?|l\.?p\.?|management(?:\s+trust)?(?:\s+company)?|trust\s+company|asset\s+management|investments?|advisors?|group|bank)(?![a-z])/i;
+const DW_TYPE_TAIL = /^\(?(?:trusts?|funds?|registered investment compan(?:y|ies)|investment compan(?:y|ies)|(?:pooled )?separate accounts?|(?:group )?annuity contracts?|(?:common[\/ ]?)?collective (?:investment )?trusts?(?: funds?)?|mutual funds?|common stocks?|money market(?: funds?)?)(?:\s*\([^)]*\))?\s*$/i;
+/* a target-date VINTAGE opening a line is a tail (`2055 Trust II`), never a head */
+const DW_VINTAGE = /^(?:19|20)\d\d\b/;
+/* a share class stated at the END of the line (`Markets Fund; Class Z`,
+ * `Index Fund: Inst'l Shr`, `Insights CIT; Cl Inst 1`, `Founders Class`) */
+const DW_CLASS_IN = /(?:\b(?:class|cl)(?:\s+[a-z0-9-]{1,4})?|\bshares?|\bshr|\binst'?l|\binstl|\badmiral|\bpremium|\binstitutional|\bk6|\br6|\binst\s+\d)\s*$/i;
+/* cells = runs separated by 2+ spaces (pdftotext's narrowest column gap) */
+function dwCells(line) {
+  const out = [];
+  const re = /\S+(?: \S+)*/g;
+  for (let m = re.exec(line); m; m = re.exec(line)) out.push({ t: m[0], col: m.index, end: m.index + m[0].length });
+  return out;
+}
+function dwTextCell(c) {
+  const t = c.t;
+  if (/^(?:[*^†‡#]+|[a-z]|\(?[a-z]\)|n\/[ra]|\*\*|-+|\$|-0-)$/i.test(t)) return false;
+  if (/^[\s$()\d,.*%-]+$/.test(t)) return false;
+  return /[A-Za-z]{2}/.test(t);
+}
+export function reattachDownWraps(section) {
+  const L = section.map((l) => String(l).replace(/\t/g, "    "));
+  const isVal = (s) => { const c = dwCells(s); return c.length >= 2 && DW_MONEY.test(c[c.length - 1].t) && c.some(dwTextCell); };
+  /* pass 1: every value line, the valueless lines under it, and whether the
+   * NEXT value line follows them directly (`b`) or a blank ends them */
+  const ents = [];
+  for (let i = 0; i < L.length; i++) {
+    if (!L[i].trim() || !isVal(L[i])) continue;
+    let j = i + 1;
+    while (j < L.length && L[j].trim() && !isVal(L[j])) j++;
+    const b = j < L.length && L[j].trim() ? L[j] : null;
+    ents.push({ i, j, grp: L.slice(i + 1, j), b });
+  }
+  /* judge one group: null = it may not move at all (a hard refusal); else the
+   * plan, and whether it ALSO reads as a tail on its own (`tail`) */
+  const judge = (e) => {
+    const aCells = dwCells(L[e.i]).filter(dwTextCell);
+    const bCells = e.b ? dwCells(e.b).filter(dwTextCell) : [];
+    if (!e.grp.length || e.grp.length > 3 || !aCells.length) return null;
+    const plan = [];
+    let tail = true;
+    for (const g of e.grp) {
+      for (const gc of dwCells(g)) {
+        /* the second render of a `b`-marked schedule glues the marker to the
+         * wrap (`Opportunities Fundb`, Medical Solutions); left on, the two
+         * renders no longer dedup and the fund is counted twice */
+        const t = gc.t.replace(/\b(Fund|Trust|Shares|Class|Portfolio|Index)b$/, "$1");
+        if (t.length > 60 || /-$/.test(t) || /^(?:sub|grand )?totals?\b/i.test(t) ||
+            SKIP_ROW.test(t) || DATE_LINE.test(t) || /^[\d$,.()\s*-]+$/.test(t)) return null;
+        const ci = aCells.findIndex((c) => Math.abs(c.col - gc.col) <= 2);
+        if (ci < 0) return null;
+        const cell = aCells[ci];
+        const isFirst = ci === 0;
+        if (e.b) {
+          const bc = bCells.find((c) => Math.abs(c.col - cell.col) <= 2);
+          if (!bc || !/^[A-Z("'*]/.test(bc.t) || DW_TAIL_START.test(bc.t) || DW_VINTAGE.test(bc.t) ||
+              (isFirst && DW_INST_TAIL.test(bc.t))) return null;
+        }
+        /* A TYPE line under the description cell is the row's TYPE, never its
+         * name. A one-word one (Nelnet's `Trust` under `Common Collective`) is
+         * consumed so it cannot weld onto the next row. A longer one
+         * (`Registered Investment Company`, `separate account (group annuity
+         * contract)`) leaves the group as filed: appended, it changed which
+         * column names the fund and Iberia's 26 pooled accounts merged into
+         * one `Participation in an insurance company pooled separate account`;
+         * dropped, the rows lost the type the old reading gave them. */
+        const isType = !isFirst && /[a-z]{3}/i.test(t) && (DW_TYPE_TAIL.test(t) || typeOnly(t) || typeOnly(cell.t + " " + t));
+        if (isType && /\s/.test(t)) return null;
+        /* a tail that turns a fund name into a FIRM (`Vanguard Target Retirement`
+         * + `2020 Investment` ends in an institution word) would hand the name
+         * to the type cell; only a deliberate institution tail may do that */
+        if (isFirst && !DW_INST_TAIL.test(t) && isHouseName(cell.t + " " + t) && !isHouseName(cell.t)) return null;
+        const tailish = DW_TAIL_START.test(t) || /^[a-z]/.test(t) || /^[A-Za-z0-9]{1,3}$/.test(t) || DW_VINTAGE.test(t) ||
+          /(?:[;,:&\/]|\b(?:and|of|the|for|in))$/i.test(cell.t) ||
+          (isFirst && aCells.length > 1 && DW_INST_TAIL.test(t)) ||
+          (DW_CLASS_IN.test(t) && !DW_CLASS_IN.test(cell.t) && !isHouseName(t)) || isType;
+        if (!tailish) tail = false;
+        plan.push({ ci, t, drop: isType });
+      }
+    }
+    return plan.length ? { plan, tail, aCells } : null;
+  };
+  /* pass 2: BLOCKS. A layout wraps the same way down a whole run of rows, so
+   * the direction is decided per run (value lines chained with no blank
+   * between them), never per row: applying it to some rows of a run and not
+   * others re-pairs names one row off (Enhanced Environmental's 20 American
+   * Funds options, where `…Growth Opportunities Z` reads as a head on its own
+   * and `…New World R6` as a tail). A run moves when it has two or more
+   * wrapped groups and at least 60% of them read as tails on their own; then
+   * every group in it that passes the hard refusals moves, the run's last
+   * (blank-ended) group included. A run with ONE wrapped group moves only if
+   * that group reads as a tail AND the next value line follows it directly —
+   * a lone blank-ended group is v220's `_dd` shape (ConocoPhillips' twelve
+   * vintages) and stays as filed. */
+  const moves = new Map();
+  for (let k = 0; k < ents.length;) {
+    let m = k;
+    while (m + 1 < ents.length && ents[m].b && ents[m + 1].i === ents[m].j) m++;
+    const run = ents.slice(k, m + 1);
+    const wrapped = run.filter((e) => e.grp.length);
+    const judged = wrapped.map((e) => [e, judge(e)]);
+    const tails = judged.filter(([, v]) => v && v.tail).length;
+    if (wrapped.length >= 2 && tails / wrapped.length >= 0.6) {
+      for (const [e, v] of judged) if (v) moves.set(e.i, [e, v]);
+    } else if (wrapped.length === 1 && judged[0][1] && judged[0][1].tail && judged[0][0].b) {
+      moves.set(judged[0][0].i, judged[0]);
+    }
+    k = m + 1;
+  }
+  const out = [];
+  for (let i = 0; i < L.length; i++) {
+    const mv = moves.get(i);
+    if (!mv) { out.push(section[i]); continue; }
+    const [e, { plan, aCells }] = mv;
+    /* insert right-to-left so earlier cell offsets stay valid */
+    let line = L[i];
+    for (const ci of [...new Set(plan.map((p) => p.ci))].sort((x, y) => y - x)) {
+      const add = plan.filter((p) => p.ci === ci && !p.drop).map((p) => p.t).join(" ");
+      if (!add) continue;
+      /* a cost cell glued to the name with one space (`…Growth N/R`) stays last */
+      const nr = / N\/[RA]$/i.exec(aCells[ci].t);
+      const end = aCells[ci].end - (nr ? nr[0].length : 0);
+      line = line.slice(0, end) + " " + add + line.slice(end);
+    }
+    out.push(line);
+    i = e.j - 1;
+  }
+  return out;
+}
 export function parseRows(section, opts = {}) {
+  section = reattachDownWraps(section);
   const rows = [];
   let sdba = false;
   let nameBuf = [];
@@ -4236,7 +4407,12 @@ export function parseRows(section, opts = {}) {
         for (const b of buf) if (!b.wide) idParts.push(b.t);
       } else if (nameCol && last && last.desc && last.name &&
           last.dcol >= 0 && lead >= last.dcol - 3 && lead <= last.dcol + 10 &&
-          /[a-z]{3}/i.test(last.desc) && wrapHeadOk(last.desc)) {
+          /[a-z]{3}/i.test(last.desc) && (wrapHeadOk(last.desc) ||
+            /* v224: `Fidelity BrokerageLink | Various mutual funds` ↵ `and
+             * common stocks  553,611,158` (Capital One) — a composition
+             * description fails the head test, but a brokerage identity above
+             * a description-column value line is that row's own wrap */
+            (/^various\b/i.test(last.desc) && classify(last.name) === "SDBA"))) {
         /* anything still to the right of the continuation is a cost/units
          * column ("-$0-", "(a)", "242,648 units"); keep it only if it carries
          * words, since cleanDesc can then strip it as a type phrase */
@@ -4335,8 +4511,13 @@ export function parseRows(section, opts = {}) {
      * accounts" into "Brokerage accounts Brokerage accounts", which stopped
      * USAA's $323.9M row classifying as a self-directed brokerage account at
      * all — 52,789 participants would have lost the brokerage-window flag. */
-    const type = classify([descCol, fullAll, fullAll.includes(full) ? "" : full]
+    let type = classify([descCol, fullAll, fullAll.includes(full) ? "" : full]
       .filter(Boolean).join(" "));
+    /* v224: `Various RIC, CIT, and common stocks` lists a white-label fund's
+     * MIXED holdings; its last noun is not the row's vehicle (Capital One's
+     * $539M U.S. Small/Mid Cap Equity Fund typed Company stock). */
+    if (type && type !== "SDBA" && type !== "Participant loans" &&
+        /^\s*various\b.*(?:,|\band\b)/i.test(String(descCol))) type = "";
     if (type === "SDBA") { sdba = true; rows.push({ name: "Self-Directed Brokerage Account", type: "Brokerage window", value }); continue; }
     if (type === "Participant loans") continue;
 
@@ -4511,7 +4692,12 @@ export function parseRows(section, opts = {}) {
      * cases (`Vanguard | Target Date Retirement`) never reach this clause
      * because a category is not a house name. */
     const dHouseOnly = dClean && isHouseName(dClean) && nc && !isHouseName(nc);
-    const dUsable = dClean && !dHouseOnly && (!typeOnly(dClean) || (catDesc && isHouseName(nc))) &&
+    /* v224 (lineup B): `Various RIC, CIT, and common stocks` describes what a
+     * white-label fund HOLDS; it is not the fund's name, and it beat
+     * Capital One's `U.S. Small/Mid Cap Equity Fund` ($539M) in the identity. */
+    const dVarious = dClean && /^various\b/i.test(dClean) && nc && /[a-z]{3}/i.test(nc) &&
+      !isHouseName(nc) && !typeOnly(nc) && nc.split(/\s+/).length >= 2;
+    const dUsable = dClean && !dHouseOnly && !dVarious && (!typeOnly(dClean) || (catDesc && isHouseName(nc))) &&
       /* v163: a HYPHEN joins words too. `High-Yield-Rtmt` is one token by the
        * space test and so failed the two-word bar, and the name fell back to
        * the bare identity — which is how `TIAA-CREF High-Yield-Rtmt` became
@@ -4615,6 +4801,9 @@ export function parseRows(section, opts = {}) {
           full.replace(/[^a-z]/gi, "").length > fullAll.replace(/[^a-z]/gi, "").length &&
           (typeOnly(faTrim) || fullAll.replace(/[^a-z]/gi, "").length < 8) &&
           dClean && dClean.toLowerCase().includes(faTrim.toLowerCase())) base = full;
+      /* v224: the `Various …` description refused above sat partly on the line
+       * ABOVE (its column's wrap); that half is description too, not identity */
+      if (dVarious && descPre && full && fullAll.startsWith(descPre)) base = full;
       name = base;
       for (const [re] of TYPE_PATTERNS) {
         const m = base.match(re);
@@ -5653,6 +5842,20 @@ export function parseRows(section, opts = {}) {
       for (const r of rs) r.name = bare;
     }
   }
+  /* v224 (lineup E): THE OCR'D COST COLUMN'S "x". Erh (Eagle Railcar) marks
+   * the cost column with an `x` on every participant-directed row, and OCR
+   * reads it into the name: `Vanguard Target Retirement 2030 FD | x`,
+   * `Dodge & Cox Income F xX` — 21 of 23 rows, none of which resolves. Taken
+   * off only when THREE or more rows in the region carry it, and never a lone
+   * capital `X`, which is Dodge & Cox's real share class. */
+  {
+    const COST_X = /(?:\s+\|)?\s+(?:x|xX|xx|XX|Xx)$/;
+    const hits = leaves.filter((r) => COST_X.test(String(r.name || "")));
+    if (hits.length >= 3) for (const r of hits) {
+      const nn = String(r.name).replace(COST_X, "").replace(/[\s|]+$/, "").trim();
+      if (nn.replace(/[^a-z]/gi, "").length >= 4) r.name = nn;
+    }
+  }
   const seen = new Map();
   const seenStem = new Map();
   /* v216: A SHARED DESCRIPTION MAY NOT MERGE HOLDINGS WHOSE IDENTITIES ARE
@@ -6328,9 +6531,19 @@ function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed 
   }
   // merged regions: multi-page attachments repeat the 4i header on every page,
   // so cluster nearby headings and score the whole span as one table too
+  /* v224 (lineup B): AN APPENDIX THAT ITEMISES THE SCHEDULE IS NOT MORE OF IT.
+   * Capital One prints its 4i, footnotes `**` rows "Detailed holding listing
+   * follows", then an "Appendix to Schedule H, Line 4i" listing each `**`
+   * row's securities. The cluster joined the two as one table: the State
+   * Street fund ($4.38B) and the company stock ($602M) appeared twice, the
+   * white-label funds the appendix details were replaced by fragments of it,
+   * and the ratio still read 1.024. An appendix heading starts a new cluster,
+   * so the schedule and the appendix compete as separate candidates. */
+  const APPENDIX_HEAD = /^\s*appendix\b[^a-z]*(?:to\s+)?(?:the\s+)?schedule\s+h\b/i;
   const clusters = [[starts[0]]];
   for (let k = 1; k < starts.length; k++) {
-    if (starts[k] - starts[k - 1] < 400) clusters[clusters.length - 1].push(starts[k]);
+    if (APPENDIX_HEAD.test(String(lines[starts[k]]))) clusters.push([starts[k]]);
+    else if (starts[k] - starts[k - 1] < 400) clusters[clusters.length - 1].push(starts[k]);
     else clusters.push([starts[k]]);
   }
   for (const cl of clusters) {
@@ -6342,13 +6555,22 @@ function parse4iPass(text, assetsEOY, sponsorName = "", codes = "", captionSeed 
     for (let i = lastStart + 3; i < end; i++) {
       if (endRe.test(lines[i]) || atStop(lines[i], true)) { end = i; break; }
     }
-    candidates.push([cl[0], end]);
+    /* v224 (lineup B): once the appendix no longer pads the schedule out of
+     * the band, a cluster that chains the table of contents and the AUDITED
+     * NOTES onto the schedule can win instead — Capital One's two-year
+     * parties-in-interest table then adds every white-label fund a second time
+     * plus its 2024 column. So for a cluster ENDED BY AN APPENDIX heading, a
+     * span that crosses a `Note N —` heading is not offered. */
+    const NOTE_HEAD = /^\s*(?:Note|NOTE)\s+\d{1,2}\s*[\u2014\u2013:.-]+\s*[A-Z]/;
+    const byAppendix = nxt && APPENDIX_HEAD.test(String(lines[nxt])) && end === nxt;
+    const crossesNotes = (a) => { for (let i = a; i < lastStart; i++) if (NOTE_HEAD.test(lines[i])) return true; return false; };
+    if (!(byAppendix && crossesNotes(cl[0]))) candidates.push([cl[0], end]);
     // SUFFIX candidates: a cluster often chains a TOC line and statement
     // pages onto the real multi-page attachment (headings all <400 apart),
     // and the polluted whole can never outscore fragments. Every suffix
     // gets to compete so the attachment-only span exists as a candidate
     // (ClinicalMind: [attachment..end] is the real 29-fund menu).
-    for (let k = 1; k < Math.min(cl.length, 12); k++) candidates.push([cl[k], end]);
+    for (let k = 1; k < Math.min(cl.length, 12); k++) if (!(byAppendix && crossesNotes(cl[k]))) candidates.push([cl[k], end]);
   }
 
   let best = null;
