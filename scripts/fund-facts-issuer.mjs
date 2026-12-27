@@ -144,7 +144,20 @@ const detag = (s) => s.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/
  * fallback is a refuted pattern that still ships, and this one fails in the
  * direction that publishes a confident wrong number. A page that does not match
  * is reported as a miss instead. */
-const QUOTE_GROUP = /\$\s?([\d,]+\.\d{2})\s+([-+]?[\d.]+)\s+\(\s*([-+]?[\d.]+)\s*%\s*\)\s+([\d.]+)\s*%\s+([-+]?[\d.]+)\s*%/;
+/* A PRICE MAY CARRY FOUR DECIMALS (2026-12-27): POIXX quotes $0.9999,
+ * DEERX $12.8878, KRMA $48.6855, and `\.\d{2}` then failed to match at all,
+ * so their dated fee and YTD were never read. The value group's POSITIONS are
+ * unchanged; only the price's precision is widened. */
+const QUOTE_GROUP = /\$\s?([\d,]+\.\d{2,4})\s+([-+]?[\d.]+)\s+\(\s*([-+]?[\d.]+)\s*%\s*\)\s+([\d.]+)\s*%\s+([-+]?[\d.]+)\s*%/;
+/* THE SAME GROUP WITH A COLUMN PRINTED AS "--" (2026-12-27). A money-market
+ * page prints no price or change (`-- -- -- 0.27% 3.23%`, SWPXX), and a class
+ * with no YTD yet prints its fee and `--` (`$24.77 +0.15 (0.61%) 0.92% --`,
+ * BPSRX). QUOTE_GROUP needs every column, so the DATED FEE beside the dash
+ * was dropped too. Tried only when QUOTE_GROUP fails, with the same five
+ * positions, and ANCHORED on the "Quote data as of" that follows the header
+ * on every saved page, so a run of dashes elsewhere cannot stand in for it.
+ * The fee column must still be a number: a page of all dashes is a miss. */
+const QUOTE_DASH = /(?:\$\s?([\d,]+\.\d{2,4})|--)\s+(?:([-+]?[\d.]+)|--)\s+(?:\(\s*([-+]?[\d.]+)\s*%\s*\)|--)\s+([\d.]+)\s*%\s+(?:([-+]?[\d.]+)\s*%|--)\s+Quote\s+data\s+as\s+of/;
 const AS_OF = /Quote\s+data\s+as\s+of\s+(?:close\s+)?(\d{2}\/\d{2}\/\d{4})/i;
 
 /* THE HEADER'S YTD IS A MONTH-END FIGURE AND THE QUOTE DATE DOES NOT DATE IT.
@@ -246,7 +259,8 @@ function etNow(d = new Date()) {
 
 function extract(text, url, now = etNow()) {
   const out = { src: url };
-  const g = QUOTE_GROUP.exec(text);
+  let g = QUOTE_GROUP.exec(text);
+  if (!g) { g = QUOTE_DASH.exec(text); if (g) out._dash = true; }
   if (!g) {
     out._win = "(the quote value group did not match — layout may have changed)";
     return out;
@@ -256,7 +270,7 @@ function extract(text, url, now = etNow()) {
   const quoteDate = isoDate(AS_OF.exec(text) || DATE_ANY.exec(out._win));
   const er = +erPct;
   out._er = er; out._chgPct = +chgPct; out._price = price;
-  out._headerYtd = +ytdPct;          // kept for the report, NEVER written
+  out._headerYtd = ytdPct === undefined ? null : +ytdPct;   // a "--" column is absent, not zero
   out._quoteDate = quoteDate;
 
   /* THE DETAIL BLOCK'S YTD, WITH ITS OWN DATE, AND ITS UNIQUENESS ASSERTED.
@@ -303,6 +317,9 @@ function extract(text, url, now = etNow()) {
    * quote date (the 2026-11-13 mislabelling). The daily detail figure is kept
    * for the report only. */
   if (out._headerYtd != null && erDate && out._headerYtd !== +chgPct) { out.ytd = out._headerYtd; out.ytdAsOf = erDate; return out; }
+  /* A DASHED header YTD falls back to nothing: the detail block's figure is
+   * the DAILY series, which the month-end directive above refuses. */
+  if (out._dash) return out;
   if (ytd != null && ytdDate && ytdDate >= now.day && now.min < SETTLED_AFTER_ET) {
     out._unsettled = ytdDate;
     return out;

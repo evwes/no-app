@@ -84,6 +84,26 @@ CASES.push({ tk: "SYNTH-NEG-HDR",
   text: "Net Expense Ratio YTD Return blah. $10.00 -0.05 (-0.50%) 0.450% -4.00% Quote data as of close 11/03/2026 As of 10/31/2026 Prospectus ",
   er: 0.45, erAsOf: "2026-10-31", ytd: -4, ytdAsOf: "2026-10-31", headerYtd: -4, detailYtd: null });
 
+/* A COLUMN PRINTED AS "--" (real spans, captured 2026-12-27). QUOTE_GROUP
+ * needs all five columns, so a money market with no price (SWPXX) and a class
+ * with no YTD yet (BPSRX) lost the DATED FEE printed beside the dash; POIXX
+ * quotes a four-decimal price and failed to match at all. 8 never-sourced
+ * tickers / 29,899 reader-slots were these shapes. The detail block's daily
+ * YTD must still NOT be taken where the header YTD is dashed. */
+CASES.push({ tk: "SWPXX", text: "NAV Change Net Expense Ratio YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. -- -- -- 0.27% 3.23% Quote data as of close 12/26/2026 As of 11/30/2026 Prospectus ... 52 Week Range -- - -- YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. -- as of 12/26/2026 ",
+  er: 0.27, erAsOf: "2026-11-30", ytd: 3.23, ytdAsOf: "2026-11-30", headerYtd: 3.23, detailYtd: null });
+CASES.push({ tk: "BPSRX", text: "NAV Change Net Expense Ratio YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. $24.77 +0.15 (0.61%) 0.92% -- Quote data as of close 12/24/2026 As of 11/30/2026 Prospectus ... 52 Week Range $23.68 - $31.57 YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. -- as of 12/24/2026 ",
+  er: 0.92, erAsOf: "2026-11-30", ytd: undefined, ytdAsOf: undefined, headerYtd: null, detailYtd: null });
+CASES.push({ tk: "POIXX", text: "NAV Change Net Expense Ratio YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. $0.9999 0 (0.00%) 0.20% 3.42% Quote data as of close 12/24/2026 As of 11/30/2026 Prospectus ... 52 Week Range $1.00 - $1.00 YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. 3.59% as of 12/24/2026 ",
+  er: 0.2, erAsOf: "2026-11-30", ytd: 3.42, ytdAsOf: "2026-11-30", headerYtd: 3.42, detailYtd: 3.59 });
+
+/* SYNTHETIC, because no saved page has it yet: a DASHED header YTD beside a
+ * DATED detail figure. The detail is the daily series, so the fee is written
+ * and the YTD is not (the `_dash` return in extract). */
+CASES.push({ tk: "SYNTH-DASH",
+  text: "Net Expense Ratio YTD Return x. $24.77 +0.15 (0.61%) 0.92% -- Quote data as of close 12/24/2026 As of 11/30/2026 Prospectus ... 52 Week Range $23.68 - $31.57 YTD Return x. 5.10% as of 12/24/2026 ",
+  er: 0.92, erAsOf: "2026-11-30", ytd: undefined, ytdAsOf: undefined, headerYtd: null, detailYtd: 5.1 });
+
 /* MUST REFUSE. Each is the shape of a real failure rather than a typo: the
  * quote-echo that fooled the first version, a column shift that would publish
  * a 12% index fund, and a page whose value group is absent entirely. */
@@ -101,6 +121,14 @@ const REFUSE = [
   { why: "two dated percentages — the anchor no longer identifies the YTD",
     text: "Net Expense Ratio YTD Return x. $10.00 +0.05 (0.50%) 0.450% 4.00% Quote data as of close 11/03/2026 As of 10/31/2026 Prospectus "
         + "... 5.00% as of 11/03/2026 ... and later 6.00% as of 11/03/2026" },
+  /* ALL FIVE COLUMNS DASHED (CGTRX, real span 2026-12-27): the dashed-column
+   * fallback must still require a NUMERIC fee, or a dead page reads as data. */
+  { why: "every header column '--' (CGTRX) — nothing to read",
+    text: "NAV Change Net Expense Ratio YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. -- -- -- -- -- Quote data as of close -- As of -- Prospectus ... 52 Week Range -- - -- YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. -- as of -- " },
+  /* A STALE PAGE (SSBOX, last quoted 2025-03-30): price present, fee and YTD
+   * dashed and the prospectus date dashed. Nothing may be written. */
+  { why: "fee and YTD '--' under a 2025 quote (SSBOX) — nothing to read",
+    text: "NAV Change Net Expense Ratio YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. $10.71 +0.02 (0.19%) -- -- Quote data as of close 03/30/2025 As of -- Prospectus ... 52 Week Range $10.71 - $10.71 YTD Return YTD Return is adjusted for possible sales charges, and assumes reinvestment of dividends and capital gains. -- as of 03/30/2025 " },
   /* A header with NO prospectus month-end date gives the YTD nothing to be
    * dated by, so it must not be written (the fee has no date either). */
   { why: "header YTD with no 'As of … Prospectus' month-end — undated, refused",
