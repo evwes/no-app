@@ -1,6 +1,6 @@
 {
- "d": "2026-12-27",
- "generated": "2026-12-27T17:33:40.422Z",
+ "d": "2026-12-28",
+ "generated": "2026-12-28T21:43:19.296Z",
  "universe": {
   "plans": 114894,
   "servedMenus": 61428,
@@ -1000,7 +1000,7 @@
   },
   "2 no-ticker: allcaps-full": {
    "plans": 6254,
-   "rows": 23385,
+   "rows": 23382,
    "readers": 12264696,
    "examples": [
     {
@@ -1096,9 +1096,9 @@
    ]
   },
   "2 no-ticker: mixed-case": {
-   "plans": 34817,
-   "rows": 221271,
-   "readers": 54544388,
+   "plans": 34815,
+   "rows": 221102,
+   "readers": 54542775,
    "examples": [
     {
      "filed": "BlackRock Institutional Trust Company, . LIFEPATH INDEX 2050 NL FUND F",
@@ -2771,13 +2771,13 @@
   },
   "2 no-ticker: allcaps-full": {
    "plans": 6254,
-   "rows": 23385,
+   "rows": 23382,
    "readers": 12264696
   },
   "2 no-ticker: mixed-case": {
-   "plans": 34817,
-   "rows": 221271,
-   "readers": 54544388
+   "plans": 34815,
+   "rows": 221102,
+   "readers": 54542775
   },
   "3 menu-vs-schH: over": {
    "plans": 1109,
@@ -2830,5 +2830,5 @@
    "readers": 80895
   }
  },
- "runtimeSec": 492
+ "runtimeSec": 555
 }
