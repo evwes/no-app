@@ -507,7 +507,11 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 20px 48px; }
 .map-stats span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .map-stats strong { font-size: 19px; font-variant-numeric: tabular-nums; }
 .map-canvas { position: relative; margin-top: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.map-canvas svg { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; }
+/* aspect-ratio pins the box to the drawing (MAP_W x MAP_H in app.js). With
+ * height:auto alone, a browser that gives an attribute-less inline SVG the
+ * default 150px replaced height (WebKit does) shows a thin strip of the map,
+ * and every zoom then looks broken. */
+.map-canvas svg { display: block; width: 100%; height: auto; aspect-ratio: 960 / 600; touch-action: none; cursor: grab; }
 .map-canvas svg:active { cursor: grabbing; }
 .map-loading { padding: 60px 0; text-align: center; color: var(--muted); font-size: 14px; }
 /* internal borders must survive every theme: with fill and stroke both from

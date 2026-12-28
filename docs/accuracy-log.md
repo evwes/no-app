@@ -68102,3 +68102,18 @@ consumer that swaps names launders a class, which is the Black Hills hazard.
 - **Cliff label over two money types.** Haier "2-year cliff" over "two years … for safe harbor matching contributions and three years … for employer non-elective contributions". Unscoped labels over such sentences: **78 plans / 73,011 readers** (UL, Vivint, Atmos, WEC). v224's part-of-the-money fix covers only `Immediate`. **"Graded schedule" over a 0%/100% table** (Aylo: 1 yr 0%, 2 yr 0%, 3 yr 100%, which is a 3-year cliff): **138 plans / 96,429 readers**. Irving Materials' "5 yr: 100% … 20 yr: 100%" is not a vesting table at all. Both are below the floor; the second is a one-line label rule, **fix now**.
 - **After-tax yes from the Roth definition, a spelling v224 misses:** "Roth elective deferrals, which are **contributed on** an after-tax basis". `ROTH_DEF_PRE` allows only `made on|as|with`. 4 plans / 57,631 readers (Cargill x2, Richline, Community Health Care), and `aftertax-roth-def` does not count them either. A one-token widening in the next batch.
 - **An employer contribution stated as a % of PAY left unread:** GM Hourly (10% of "base hourly straight time pay" plus $1/hour, and no match) shows the 2K card's "the exact formula lives in the plan document". A cached-text screen finds 3 more in 894 (Aimbridge's 50% of 6% match, Alta Care 5% of wages). Below the floor; it continues 12-26's Delta Pilots case.
+
+## 2026-12-28 — Map shown as a thin strip; zoom looked broken (owner report)
+
+- **What was wrong:** the owner's screenshot shows the map box cut to a strip about 150px
+  tall, showing only the northern US, with the +/− buttons (pinned bottom-left) floating
+  over the middle of the map. The svg carried only a viewBox and CSS `height:auto`; a browser
+  that gives an attribute-less inline SVG the default 150px replaced height (WebKit does)
+  draws exactly that, and every zoom then shows the same strip.
+- **Not reproducible in this sandbox's Chromium** (the box keeps 960:600 at 1850, 925 and
+  390px wide, and +, −, wheel all move the viewBox correctly), and no WebKit is installed here.
+- **Change:** the svg now carries `width="960" height="600"` (its intrinsic shape) and
+  `.map-canvas svg` gets `aspect-ratio: 960 / 600`; CSS still sets the displayed size.
+  Chromium sizes unchanged at all three widths; all 60 site-test suites pass; restamped.
+- **Prevention:** a check that asserts the map canvas's aspect ratio (≈1.6) belongs in the
+  smoke test; it cannot catch a WebKit-only failure here without a WebKit browser.

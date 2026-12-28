@@ -6497,7 +6497,9 @@ const DOUBLED_CLASS_HEAD = /^(?:(?:class(?:es)?|cl)\b[\s.\-]*([a-z]{1,2}\d?|\d{1
     };
     const v0 = viewBox();
     canvas.innerHTML =
-      `<svg id="mapSvg" viewBox="${v0.x.toFixed(1)} ${v0.y.toFixed(1)} ${v0.w.toFixed(1)} ${v0.h.toFixed(1)}" ` +
+      // width/height give the svg an intrinsic SHAPE in every browser; CSS
+      // still sets the displayed size (width:100%, height:auto)
+      `<svg id="mapSvg" width="${MAP_W}" height="${MAP_H}" viewBox="${v0.x.toFixed(1)} ${v0.y.toFixed(1)} ${v0.w.toFixed(1)} ${v0.h.toFixed(1)}" ` +
       `style="--msw:${(1 / z).toFixed(3)};--mfs:${(10 / z).toFixed(2)}px" ` +
       `preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plans by filing location">` +
       `<g class="map-states">${statePaths()}</g><g class="map-dots">${circles}</g></svg>` +
