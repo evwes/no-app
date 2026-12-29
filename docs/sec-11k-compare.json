@@ -1,12 +1,12 @@
 {
- "joined": 605,
+ "joined": 606,
  "how": {
   "einpn": 294,
   "assets": 321
  },
- "unjoined": 172,
+ "unjoined": 173,
  "masterTrust": 142,
- "notFlat": 76,
+ "notFlat": 77,
  "few": 7,
  "usable": 380,
  "sameYear": 366,
@@ -1647,20 +1647,6 @@
    "k11Total": 7977887000,
    "oursTotal": 7610107000,
    "matchedShare": 0.889
-  },
-  {
-   "plan": "760697621|001",
-   "name": "Enbridge Employee Services, Inc.",
-   "ppl": 8793,
-   "state": "published",
-   "ourYear": "2025",
-   "k11Year": "2025",
-   "nK": 29,
-   "nOurs": 29,
-   "url": "https://www.sec.gov/Archives/edgar/data/895728/000119312526287867/d30229d11k.htm",
-   "k11Total": 2050123000,
-   "oursTotal": 2050123000,
-   "matchedShare": 1
   },
   {
    "plan": "750256410|011",
@@ -4292,6 +4278,20 @@
    "matchedShare": 1
   },
   {
+   "plan": "231707341|002",
+   "name": "Sei Investments Company",
+   "ppl": 5622,
+   "state": "published",
+   "ourYear": "2025",
+   "k11Year": "2025",
+   "nK": 28,
+   "nOurs": 27,
+   "url": "https://www.sec.gov/Archives/edgar/data/350894/000035089426000039/seic-20260623.htm",
+   "k11Total": 1021989841,
+   "oursTotal": 1021989841,
+   "matchedShare": 1
+  },
+  {
    "plan": "741488375|002",
    "name": "Service Corporation Intl",
    "ppl": 28075,
@@ -5319,5 +5319,5 @@
    "matchedShare": 1
   }
  ],
- "generated": "2026-12-28T21:43:25.998Z"
+ "generated": "2026-12-29T19:04:30.685Z"
 }
