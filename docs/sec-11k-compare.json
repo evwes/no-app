@@ -1,12 +1,12 @@
 {
- "joined": 606,
+ "joined": 607,
  "how": {
   "einpn": 294,
-  "assets": 321
+  "assets": 322
  },
- "unjoined": 173,
+ "unjoined": 172,
  "masterTrust": 142,
- "notFlat": 77,
+ "notFlat": 78,
  "few": 7,
  "usable": 380,
  "sameYear": 366,
@@ -5319,5 +5319,5 @@
    "matchedShare": 1
   }
  ],
- "generated": "2026-12-31T18:59:52.568Z"
+ "generated": "2027-01-01T19:03:01.817Z"
 }
