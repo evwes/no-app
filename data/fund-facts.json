@@ -421255,6 +421255,32 @@
    "ytd": -1.47,
    "ytdAsOf": "2026-11-30",
    "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=RCBHX"
+  },
+  "AABGX": {
+   "name": "ONE CHOICE BLEND+ IN RETIREMENT PORTFOLIO — R CLASS",
+   "updated": "2027-01-01",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 1.09,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=AABGX",
+   "ytd": 2.76,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=AABGX"
+  },
+  "LUBYX": {
+   "name": "Lord Abbett Ultra Short Bond Fund — Class I",
+   "updated": "2027-01-01",
+   "matchGrade": "exact",
+   "matchWhy": "named on the command line",
+   "filedNames": 1,
+   "er": 0.29,
+   "erAsOf": "2026-11-30",
+   "erSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=LUBYX",
+   "ytd": 3.17,
+   "ytdAsOf": "2026-11-30",
+   "ytdSource": "https://www.schwab.wallst.com/schwab/Prospect/research/mutualfunds/summary.asp?symbol=LUBYX"
   }
  },
  "vehicles": {
@@ -438248,5 +438274,5 @@
    "note": "er is the sheet's \"Total Fee %\" line, stated by Great Gray's own Morningstar-hosted fact sheet as of the fund's most recent calendar quarter-end. Quarter-end returns are not recorded."
   }
  },
- "generated": "2026-12-28"
+ "generated": "2027-01-01"
 }

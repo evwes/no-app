@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "reason": "A MEASUREMENT, NOT A GATE — the gate is per ROW and lives in app.js, which compares shareClassToken(filed name) against the sourced asset's `cls`. This file lists the tickers where at least one published row's filing states a class the symbol is not, so the class can be read and the resolver fixed; nothing reads it to decide what to publish. Withholding these tickers WHOLESALE was the first design and it cost 182,106 correctly-filed rows to protect 6,190.",
  "producedBy": "scripts/fund-facts-class-screen.mjs --emit",
  "tickers": {
   "CDDYX": {
-   "rows": 292,
-   "readers": 262930,
-   "plans": 292,
+   "rows": 293,
+   "readers": 268914,
+   "plans": 293,
    "sourceName": "Columbia Dividend Income Fund Institutional 3 Class",
    "filed": [
     {
@@ -40,13 +40,13 @@
    ]
   },
   "PBFKX": {
-   "rows": 225,
-   "readers": 183068,
-   "plans": 225,
+   "rows": 224,
+   "readers": 181195,
+   "plans": 224,
    "sourceName": "Pioneer Bond Fund: Class K",
    "filed": [
     {
-     "n": 78,
+     "n": 77,
      "cls": "r6",
      "name": "Victory Pioneer Bond R6"
     },
@@ -77,7 +77,7 @@
   },
   "VFIAX": {
    "rows": 47,
-   "readers": 120969,
+   "readers": 120829,
    "plans": 47,
    "sourceName": "Vanguard 500 Index Fund — Admiral Shares",
    "filed": [
@@ -94,13 +94,13 @@
    ]
   },
   "OIEJX": {
-   "rows": 60,
-   "readers": 116399,
-   "plans": 60,
+   "rows": 61,
+   "readers": 117224,
+   "plans": 61,
    "sourceName": "JPMorgan Equity Income Fund — Class R6",
    "filed": [
     {
-     "n": 50,
+     "n": 51,
      "cls": "a",
      "name": "JPMorgan Equity Inc Fd Cla R6"
     },
@@ -112,13 +112,13 @@
    ]
   },
   "COFYX": {
-   "rows": 73,
-   "readers": 84272,
-   "plans": 73,
+   "rows": 71,
+   "readers": 82689,
+   "plans": 71,
    "sourceName": "Columbia Contrarian Core Fund Institutional 3 Class",
    "filed": [
     {
-     "n": 32,
+     "n": 30,
      "cls": "i3",
      "name": "Columbia Contrarian Core I3"
     },
@@ -148,13 +148,13 @@
    ]
   },
   "COSYX": {
-   "rows": 115,
-   "readers": 77757,
-   "plans": 115,
+   "rows": 114,
+   "readers": 77269,
+   "plans": 114,
    "sourceName": "Columbia Overseas Value Fund Institutional 3 Class",
    "filed": [
     {
-     "n": 56,
+     "n": 55,
      "cls": "i3",
      "name": "Columbia Overseas Value I3"
     },
@@ -185,7 +185,7 @@
   },
   "VSMAX": {
    "rows": 48,
-   "readers": 59549,
+   "readers": 59313,
    "plans": 48,
    "sourceName": "Vanguard Small-Cap Index Fund — Admiral Shares",
    "filed": [
@@ -251,13 +251,13 @@
    ]
   },
   "CXXRX": {
-   "rows": 46,
-   "readers": 47093,
-   "plans": 46,
+   "rows": 45,
+   "readers": 46899,
+   "plans": 45,
    "sourceName": "Columbia Small Cap Index Fund Institutional 2 Class",
    "filed": [
     {
-     "n": 24,
+     "n": 23,
      "cls": "i2",
      "name": "Columbia Small Cap Index I2"
     },
@@ -270,12 +270,12 @@
   },
   "CPXRX": {
    "rows": 38,
-   "readers": 46690,
+   "readers": 46718,
    "plans": 38,
    "sourceName": "Columbia Mid Cap Index Fund Institutional 2 Class",
    "filed": [
     {
-     "n": 18,
+     "n": 19,
      "cls": "i2",
      "name": "Columbia Mid Cap Index I2"
     },
@@ -404,7 +404,7 @@
   },
   "CSGYX": {
    "rows": 56,
-   "readers": 30816,
+   "readers": 30843,
    "plans": 56,
    "sourceName": "Columbia Small Cap Growth Fund Institutional 3 Class",
    "filed": [
@@ -457,9 +457,9 @@
    ]
   },
   "VBTLX": {
-   "rows": 20,
-   "readers": 26956,
-   "plans": 20,
+   "rows": 18,
+   "readers": 26039,
+   "plans": 18,
    "sourceName": "Vanguard Total Bond Market Index Fund — Admiral Shares",
    "filed": [
     {
@@ -882,20 +882,20 @@
    ]
   },
   "VTSAX": {
-   "rows": 14,
-   "readers": 11772,
-   "plans": 14,
+   "rows": 15,
+   "readers": 12205,
+   "plans": 15,
    "sourceName": "Vanguard Total Stock Market Index Fund — Admiral Shares",
    "filed": [
     {
      "n": 2,
-     "cls": "signal",
-     "name": "Vanguard Total Stock Market Index Signal"
+     "cls": "inst",
+     "name": "Total Stock Market Index Admiral Institutional"
     },
     {
      "n": 2,
-     "cls": "inst",
-     "name": "Total Stock Market Index Admiral Institutional"
+     "cls": "select",
+     "name": "Vanguard Schwab Total Stock Market Index Select"
     }
    ]
   },
@@ -940,7 +940,7 @@
   },
   "CEKYX": {
    "rows": 25,
-   "readers": 11590,
+   "readers": 11629,
    "plans": 25,
    "sourceName": "Columbia Emerging Markets Fund Institutional 3 Class",
    "filed": [
@@ -1083,9 +1083,9 @@
    ]
   },
   "CHYYX": {
-   "rows": 20,
-   "readers": 9886,
-   "plans": 20,
+   "rows": 21,
+   "readers": 10148,
+   "plans": 21,
    "sourceName": "Columbia High Yield Bond Fund Institutional 3 Class",
    "filed": [
     {
@@ -1481,6 +1481,24 @@
     }
    ]
   },
+  "VVIAX": {
+   "rows": 9,
+   "readers": 5277,
+   "plans": 9,
+   "sourceName": "Vanguard Value Index Fund — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Retirement Fund Class R6 Vanguard Value Index Fund Admiral"
+    },
+    {
+     "n": 1,
+     "cls": "k",
+     "name": "Value Index Adm Fund k"
+    }
+   ]
+  },
   "FFPOX": {
    "rows": 2,
    "readers": 5196,
@@ -1496,24 +1514,6 @@
      "n": 1,
      "cls": "pr",
      "name": "Fidelity Freedom 2070 Fund Class PR f"
-    }
-   ]
-  },
-  "VVIAX": {
-   "rows": 8,
-   "readers": 4943,
-   "plans": 8,
-   "sourceName": "Vanguard Value Index Fund — Admiral Shares",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "r6",
-     "name": "Retirement Fund Class R6 Vanguard Value Index Fund Admiral"
-    },
-    {
-     "n": 1,
-     "cls": "k",
-     "name": "Value Index Adm Fund k"
     }
    ]
   },
@@ -1658,6 +1658,24 @@
      "n": 1,
      "cls": "jp",
      "name": "Class JP Morgan Mid Cap Growth Class R6"
+    }
+   ]
+  },
+  "VWENX": {
+   "rows": 3,
+   "readers": 3893,
+   "plans": 3,
+   "sourceName": "VANGUARD WELLINGTON FUND — Admiral Shares",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "Fund Class R6 Vanguard Wellington Fund Admiral"
+    },
+    {
+     "n": 1,
+     "cls": "k6",
+     "name": "Class K6 Vanguard Wellington Fund"
     }
    ]
   },
@@ -1900,24 +1918,6 @@
      "n": 1,
      "cls": "r6",
      "name": "Victory Pioneer Global Equity Fund Class R6"
-    }
-   ]
-  },
-  "VWENX": {
-   "rows": 2,
-   "readers": 2969,
-   "plans": 2,
-   "sourceName": "VANGUARD WELLINGTON FUND — Admiral Shares",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "k6",
-     "name": "Class K6 Vanguard Wellington Fund"
-    },
-    {
-     "n": 1,
-     "cls": "inst",
-     "name": "Institutional Class Vanguard Wellington Fund"
     }
    ]
   },
@@ -2274,6 +2274,19 @@
      "n": 1,
      "cls": "i2",
      "name": "Columbia Overseas Value Fund I2"
+    }
+   ]
+  },
+  "FOSKX": {
+   "rows": 1,
+   "readers": 1725,
+   "plans": 1,
+   "sourceName": "Fidelity Overseas Fund — Class K",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "k6",
+     "name": "Fund Class K6 Fidelity Overseas Fund Class K"
     }
    ]
   },
@@ -3110,6 +3123,19 @@
     }
    ]
   },
+  "OTCKX": {
+   "rows": 1,
+   "readers": 924,
+   "plans": 1,
+   "sourceName": "MFS Mid Cap Growth Fund — R6",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r5",
+     "name": "Fund R5 Class MFS Mid Cap Growth R6"
+    }
+   ]
+  },
   "ALLIX": {
    "rows": 1,
    "readers": 909,
@@ -3898,6 +3924,24 @@
     }
    ]
   },
+  "DFREX": {
+   "rows": 2,
+   "readers": 389,
+   "plans": 2,
+   "sourceName": "DFA REAL ESTATE SECURITIES PORTFOLIO - INSTITUTIONAL CLASS",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Share DFA Real Estate Securities Portfolio"
+    },
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Admiral Shares DFA Real Estate Securities"
+    }
+   ]
+  },
   "VSTCX": {
    "rows": 2,
    "readers": 387,
@@ -4381,6 +4425,24 @@
     }
    ]
   },
+  "DFIEX": {
+   "rows": 2,
+   "readers": 272,
+   "plans": 2,
+   "sourceName": "International Core Equity 2 Portfolio — Institutional Class",
+   "filed": [
+    {
+     "n": 1,
+     "cls": "r6",
+     "name": "R6 DFA International Core Equity 2"
+    },
+    {
+     "n": 1,
+     "cls": "admiral",
+     "name": "Index Fund Admiral Shares DFA International Core Equity 2"
+    }
+   ]
+  },
   "PDGZX": {
    "rows": 1,
    "readers": 264,
@@ -4495,19 +4557,6 @@
      "n": 1,
      "cls": "r6",
      "name": "Fund Class R-6 JPMorgan SmartRetirement 2045 R5"
-    }
-   ]
-  },
-  "DFREX": {
-   "rows": 1,
-   "readers": 258,
-   "plans": 1,
-   "sourceName": "DFA REAL ESTATE SECURITIES PORTFOLIO - INSTITUTIONAL CLASS",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "admiral",
-     "name": "Admiral Share DFA Real Estate Securities Portfolio"
     }
    ]
   },
@@ -5184,19 +5233,6 @@
      "n": 1,
      "cls": "inst",
      "name": "Class I JPMorgan Mid Cap Value Fund Class R6"
-    }
-   ]
-  },
-  "DFIEX": {
-   "rows": 1,
-   "readers": 141,
-   "plans": 1,
-   "sourceName": "International Core Equity 2 Portfolio — Institutional Class",
-   "filed": [
-    {
-     "n": 1,
-     "cls": "admiral",
-     "name": "Index Fund Admiral Shares DFA International Core Equity 2"
     }
    ]
   },

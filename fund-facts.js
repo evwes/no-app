@@ -5,7 +5,7 @@
  * for each lives in that JSON, by ticker. A figure here is SOURCED, not
  * estimated, which is the whole reason the page may print it without "est.".
  *
- * 18747 funds · 18516 with an expense ratio · 18191 with a YTD return · 16437 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
+ * 18749 funds · 18518 with an expense ratio · 18193 with a YTD return · 16437 with a trailing return (r1y/r3y/r5y/r10y, ANNUALISED, dated by rAsOf or by the horizon's own key)
  */
 const FUND_FACTS = {
  "AAA":{"er":0.19,"erAsOf":"2026-07-31","ytd":2.33,"ytdAsOf":"2026-06-30","ytdSec":1,"r1y":4.81,"r3y":5.86,"r5y":4.88,"rAsOf":"2026-10-31","cls":"o"},
@@ -27,6 +27,7 @@ const FUND_FACTS = {
  "AAAZX":{"er":0.9,"erAsOf":"2026-07-27","ytd":6.22,"ytdAsOf":"2026-11-30","erSec":1,"r1y":6.19,"r3y":9.58,"r5y":4.59,"r10y":7.4,"rAsOf":"2026-11-30","cls":"inst"},
  "AABCX":{"er":1.65,"erAsOf":"2026-01-27","ytd":3.42,"ytdAsOf":"2026-11-30","erSec":1,"r1y":3.96,"r3y":12.39,"r5y":6.25,"r10y":7.56,"rAsOf":"2026-11-30","cls":"c"},
  "AABFX":{"er":0.99,"erAsOf":"2026-02-26","ytd":2.95,"ytdAsOf":"2026-11-30","erSec":1,"r1y":3.29,"r3y":9.27,"r5y":4.24,"r10y":6.21,"rAsOf":"2026-11-30","cls":"a"},
+ "AABGX":{"er":1.09,"erAsOf":"2026-11-30","ytd":2.76,"ytdAsOf":"2026-11-30"},
  "AABHX":{"er":0.24,"erAsOf":"2026-11-24","ytd":3.53,"ytdAsOf":"2026-11-30","erSec":1,"r1y":3.8,"r3y":8.95,"r5y":4.15,"rAsOf":"2026-11-30","cls":"r6"},
  "AABPX":{"er":1.16,"erAsOf":"2026-03-01","ytd":6.66,"ytdAsOf":"2026-11-30","r1y":8,"r3y":11.19,"r5y":6.9,"r10y":7.81,"rAsOf":"2026-11-30","cls":"investor"},
  "AABTX":{"er":0.61,"erAsOf":"2026-01-01","ytd":3.42,"ytdAsOf":"2026-11-30","r1y":3.65,"r3y":9.53,"r5y":4.88,"r10y":6.34,"rAsOf":"2026-11-30","cls":"a"},
@@ -10008,6 +10009,7 @@ const FUND_FACTS = {
  "LUBAX":{"er":0.44,"erAsOf":"2026-04-01","ytd":3.03,"ytdAsOf":"2026-11-30","r1y":3.39,"r3y":4.85,"r5y":3.87,"r10y":2.65,"rAsOf":"2026-11-30","cls":"a"},
  "LUBIX":{"er":0.75,"erAsOf":"2026-02-26","ytd":-1.44,"ytdAsOf":"2026-11-30","erSec":1,"r1y":-1.65,"r3y":4.35,"r5y":-0.03,"r10y":2.63,"rAsOf":"2026-11-30","cls":"a"},
  "LUBWX":{"er":0.24,"erAsOf":"2026-11-30","ytd":3.32,"ytdAsOf":"2026-11-30","r1y":3.7,"r3y":5.07,"r5y":4.1,"r10y":2.86,"rAsOf":"2026-11-30","cls":"r6"},
+ "LUBYX":{"er":0.29,"erAsOf":"2026-11-30","ytd":3.17,"ytdAsOf":"2026-11-30","cls":"inst"},
  "LULG":{"er":0.75,"erAsOf":"2025-10-29","ytd":-81.77,"ytdAsOf":"2026-11-13"},
  "LUMA":{"er":1,"erAsOf":"2026-07-09"},
  "LUNC":{"er":0.75,"erAsOf":"2026-09-15","ytd":1.28,"ytdAsOf":"2026-11-13","erSec":1},
