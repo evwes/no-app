@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T14:15:45.006Z",
+ "generated": "2026-12-31T22:01:21.395Z",
  "count": 511,
  "trusts": [
   {
@@ -9789,6 +9789,18 @@
    ]
   },
   {
+   "ack": "20260819101016NAL0031677026001",
+   "name": "STRYKER CORPORATION MASTER TRUST",
+   "planYear": 2025,
+   "assetsEOY": 1210013413,
+   "cct": [
+    {
+     "n": "NT COLLECTIVE SHORT TERM INV FUND",
+     "v": 6582657
+    }
+   ]
+  },
+  {
    "ack": "20261005164807NAL0028328336001",
    "name": "ITW DEFINED CONTRIBUTION PLANS' INVESTMENT ACCOUNT",
    "planYear": 2025,
@@ -10515,6 +10527,98 @@
    ]
   },
   {
+   "ack": "20261215135759NAL0002805075001",
+   "name": "KBR MASTER TRUST",
+   "planYear": 2025,
+   "assetsEOY": 4538866407,
+   "cct": [
+    {
+     "n": "VANGUARD TARGET 2070",
+     "v": 4228027
+    },
+    {
+     "n": "VANGUARD TARGET 2040",
+     "v": 219650527
+    },
+    {
+     "n": "VANGUARD TARGET 2035",
+     "v": 243507699
+    },
+    {
+     "n": "VANGUARD TARGET 2055",
+     "v": 105664208
+    },
+    {
+     "n": "VANGUARD TARGET 2065",
+     "v": 32076913
+    },
+    {
+     "n": "VANGUARD TARGET 2025",
+     "v": 231094975
+    },
+    {
+     "n": "VANGUARD TARGET 2060",
+     "v": 72847135
+    },
+    {
+     "n": "VG IS TOT BD MKT IDX",
+     "v": 233247572
+    },
+    {
+     "n": "VANGUARD TARGET 2045",
+     "v": 179619218
+    },
+    {
+     "n": "VG INST 500 IDX TR A",
+     "v": 1197484980
+    },
+    {
+     "n": "VG IS EXT MKT IDX A",
+     "v": 374479900
+    },
+    {
+     "n": "VANGUARD TARGET INC",
+     "v": 146865407
+    },
+    {
+     "n": "VANGUARD TARGET 2030",
+     "v": 300317561
+    },
+    {
+     "n": "VANGUARD TARGET 2050",
+     "v": 147953058
+    },
+    {
+     "n": "VG IS TL INTL STK MK",
+     "v": 249358247
+    },
+    {
+     "n": "VANGUARD TARGET 2020",
+     "v": 148370903
+    },
+    {
+     "n": "VANG RET SAV TR III",
+     "v": 663446
+    }
+   ]
+  },
+  {
+   "ack": "20261013171617NAL0005005697002",
+   "name": "KBR EMPLOYEE BENEFIT MASTER TRUST",
+   "planYear": 2025,
+   "assetsEOY": 49035873,
+   "cct": [
+    {
+     "n": "SHORT TERM INVESTMENT FUND",
+     "v": 729
+    },
+    {
+     "n": "STATE STREET MOD STRAT BAL SL SERFD",
+     "v": 49028355
+    }
+   ]
+  },
+  {
    "ack": "20261013155650NAL0004859505001",
    "name": "SUN CHEMICAL CORPORATION MASTER RETIREMENT SAVINGS TRUST",
    "planYear": 2025,
@@ -10757,6 +10861,12 @@
      "v": 7467718
     }
    ]
+  },
+  {
+   "ack": "20261218155047NAL0006942688001",
+   "name": "THE CLEVELAND CLINIC FOUNDATION DC PLANS MASTER TRUST",
+   "planYear": 2025,
+   "assetsEOY": 5028772950
   },
   {
    "ack": "20261015160621NAL0009699056001",
@@ -11543,6 +11653,86 @@
    ]
   },
   {
+   "ack": "20261223152401NAL0014622032001",
+   "name": "NFL PLAYER 401(K) SAVINGS PLAN MASTER TRUST",
+   "planYear": 2025,
+   "assetsEOY": 5605859109,
+   "cct": [
+    {
+     "n": "GARTMORE STABLE VALUE FUND 15 BP FE",
+     "v": 113525353
+    },
+    {
+     "n": "DROPBOX, INC.",
+     "v": 153281
+    },
+    {
+     "n": "INVESCO INTERNATIONAL GROWTH",
+     "v": 40255817
+    },
+    {
+     "n": "NORTHERN TR CO SUB-ADVISED COLLECT",
+     "v": 36369172
+    },
+    {
+     "n": "SSGA 1-10YR US TREAS INFLAT PS TIPS",
+     "v": 5477164
+    },
+    {
+     "n": "SSGA DOW JONES-UBS SELECT COMMODITY",
+     "v": 871922
+    },
+    {
+     "n": "SSGA GLOBAL ALL CAP EQUITY EX INDEX",
+     "v": 97672730
+    },
+    {
+     "n": "SS RUSSELL SMID IND NL-USDA",
+     "v": 443584624
+    },
+    {
+     "n": "SSGA S&P 500(R) INDEX NL SF CLA",
+     "v": 1409792177
+    },
+    {
+     "n": "ST STR EMR MR IND NL SR F-A",
+     "v": 292637918
+    },
+    {
+     "n": "SSGA GLOBAL SM CAP EQ EX-US NL",
+     "v": 221839625
+    },
+    {
+     "n": "STA STR GL RE ES SE IN NL-A",
+     "v": 38540631
+    },
+    {
+     "n": "STAT US BD IND NON LED-A",
+     "v": 78485632
+    },
+    {
+     "n": "SSGA US LONG GOVT BD INDEX NL CLA",
+     "v": 111649434
+    },
+    {
+     "n": "STATE ST US HY BD IX NL FD-A",
+     "v": 5045485
+    },
+    {
+     "n": "STATE STR BK & TR CO INVT FDS",
+     "v": 21805988
+    },
+    {
+     "n": "SSGA WORLD DEV EX US INDEX NL UNIT",
+     "v": 531729625
+    },
+    {
+     "n": "STATE ST US SH-TR GV/CR IX-A",
+     "v": 2290164
+    }
+   ]
+  },
+  {
    "ack": "20261015043146NAL0007807665001",
    "name": "APTIV CORPORATION SAVINGS TRUST",
    "planYear": 2025,
@@ -12035,6 +12225,12 @@
    ]
   },
   {
+   "ack": "20251203145826NAL0000493523001",
+   "name": "G & E HOCKER'S MTIA PLAN",
+   "planYear": 2023,
+   "assetsEOY": 5618517
+  },
+  {
    "ack": "20261012115125NAL0000948179001",
    "name": "TRANSFORM MIDCO LLC SAVINGS PLAN MASTER TRUST",
    "planYear": 2025,
@@ -12187,98 +12383,6 @@
     {
      "n": "NORTHERN TRUST ALL COUNTRY WORLD",
      "v": 64506417
-    }
-   ]
-  },
-  {
-   "ack": "20261015145049NAL0007866321001",
-   "name": "KBR MASTER TRUST",
-   "planYear": 2025,
-   "assetsEOY": 4538866407,
-   "cct": [
-    {
-     "n": "VANGUARD TARGET 2070",
-     "v": 4228027
-    },
-    {
-     "n": "VANGUARD TARGET 2040",
-     "v": 219650527
-    },
-    {
-     "n": "VANGUARD TARGET 2035",
-     "v": 243507699
-    },
-    {
-     "n": "VANGUARD TARGET 2055",
-     "v": 105664208
-    },
-    {
-     "n": "VANGUARD TARGET 2065",
-     "v": 32076913
-    },
-    {
-     "n": "VANGUARD TARGET 2025",
-     "v": 231094975
-    },
-    {
-     "n": "VANGUARD TARGET 2060",
-     "v": 72847135
-    },
-    {
-     "n": "VG IS TOT BD MKT IDX",
-     "v": 233247572
-    },
-    {
-     "n": "VANGUARD TARGET 2045",
-     "v": 179619218
-    },
-    {
-     "n": "VG INST 500 IDX TR A",
-     "v": 1197484980
-    },
-    {
-     "n": "VG IS EXT MKT IDX A",
-     "v": 374479900
-    },
-    {
-     "n": "VANGUARD TARGET INC",
-     "v": 146865407
-    },
-    {
-     "n": "VANGUARD TARGET 2030",
-     "v": 300317561
-    },
-    {
-     "n": "VANGUARD TARGET 2050",
-     "v": 147953058
-    },
-    {
-     "n": "VG IS TL INTL STK MK",
-     "v": 249358247
-    },
-    {
-     "n": "VANGUARD TARGET 2020",
-     "v": 148370903
-    },
-    {
-     "n": "VANG RET SAV TR III",
-     "v": 663446
-    }
-   ]
-  },
-  {
-   "ack": "20261013171617NAL0005005697002",
-   "name": "KBR EMPLOYEE BENEFIT MASTER TRUST",
-   "planYear": 2025,
-   "assetsEOY": 49035873,
-   "cct": [
-    {
-     "n": "SHORT TERM INVESTMENT FUND",
-     "v": 729
-    },
-    {
-     "n": "STATE STREET MOD STRAT BAL SL SERFD",
-     "v": 49028355
     }
    ]
   },
@@ -13037,6 +13141,12 @@
    ]
   },
   {
+   "ack": "20261201105351NAL0008054481001",
+   "name": "MASTER TRUST FOR ALRO STEEL CORPORATION",
+   "planYear": 2025,
+   "assetsEOY": 617913418
+  },
+  {
    "ack": "20261015190908NAL0004527331002",
    "name": "HALLMARK CARDS INCORPORATED MASTER TRUST STANDARD & POOR'S 500 FUND",
    "planYear": 2025,
@@ -13073,10 +13183,10 @@
    ]
   },
   {
-   "ack": "20251015101935NAL0002134723002",
+   "ack": "20261208120147NAL0021956160001",
    "name": "HALLMARK CARDS INCORPORATED MASTER TRUST DOMESTIC LARGE CAP VALUE FUND",
-   "planYear": 2024,
-   "assetsEOY": 91307212
+   "planYear": 2025,
+   "assetsEOY": 96233543
   },
   {
    "ack": "20260819160045NAL0032169346001",
@@ -14033,12 +14143,6 @@
      "v": 69593602
     }
    ]
-  },
-  {
-   "ack": "20261012144337NAL0001102723001",
-   "name": "THE CLEVELAND CLINIC FOUNDATION DC PLANS MASTER TRUST",
-   "planYear": 2025,
-   "assetsEOY": 5028772950
   },
   {
    "ack": "20261012104005NAL0002584674001",
@@ -15511,18 +15615,6 @@
     {
      "n": "S&P 500 INDX NL SF CL A",
      "v": 2581093000
-    }
-   ]
-  },
-  {
-   "ack": "20260819101016NAL0031677026001",
-   "name": "STRYKER CORPORATION MASTER TRUST",
-   "planYear": 2025,
-   "assetsEOY": 1210013413,
-   "cct": [
-    {
-     "n": "NT COLLECTIVE SHORT TERM INV FUND",
-     "v": 6582657
     }
    ]
   },
@@ -18121,12 +18213,6 @@
    "assetsEOY": 556010
   },
   {
-   "ack": "20251121152400NAL0015327874001",
-   "name": "MASTER TRUST FOR ALRO STEEL CORPORATION",
-   "planYear": 2024,
-   "assetsEOY": 519251600
-  },
-  {
    "ack": "20250822143521NAL0002605379001",
    "name": "YELLOW CORPORATION RETIREMENT SAVINGS PLAN TRUST",
    "planYear": 2024,
@@ -18453,86 +18539,6 @@
     {
      "n": "CAPITAL GROUP EUROPACIFIC GROWTH TR",
      "v": 75515443
-    }
-   ]
-  },
-  {
-   "ack": "20251218170324NAL0002684051001",
-   "name": "NFL PLAYER SECOND CAREER SAVINGS PLAN MASTER TRUST",
-   "planYear": 2024,
-   "assetsEOY": 4794841349,
-   "cct": [
-    {
-     "n": "GARTMORE STABLE VALUE FUND 15 BP FE",
-     "v": 122148113
-    },
-    {
-     "n": "DROPBOX, INC.",
-     "v": 153281
-    },
-    {
-     "n": "INVESCO INTERNATIONAL GROWTH",
-     "v": 38156586
-    },
-    {
-     "n": "NORTHERN TR CO SUB-ADVISED COLLECT",
-     "v": 29519851
-    },
-    {
-     "n": "SSGA 1-10YR US TREAS INFLAT PS TIPS",
-     "v": 4624860
-    },
-    {
-     "n": "SSGA DOW JONES-UBS SELECT COMMODITY",
-     "v": 766035
-    },
-    {
-     "n": "SSGA GLOBAL ALL CAP EQUITY EX INDEX",
-     "v": 74064960
-    },
-    {
-     "n": "SS RUSSELL SMID IND NL-USDA",
-     "v": 333185996
-    },
-    {
-     "n": "SSGA S&P 500(R) INDEX NL SF CLA",
-     "v": 1193986308
-    },
-    {
-     "n": "ST STR EMR MR IND NL SR F-A",
-     "v": 256163874
-    },
-    {
-     "n": "SSGA GLOBAL SM CAP EQ EX-US NL",
-     "v": 191015649
-    },
-    {
-     "n": "STA STR GL RE ES SE IN NL-A",
-     "v": 32912065
-    },
-    {
-     "n": "STAT US BD IND NON LED-A",
-     "v": 64709036
-    },
-    {
-     "n": "SSGA US LONG GOVT BD INDEX NL CLA",
-     "v": 90588633
-    },
-    {
-     "n": "STATE ST US HY BD IX NL FD-A",
-     "v": 3391565
-    },
-    {
-     "n": "STATE STR BK & TR CO INVT FDS",
-     "v": 37753777
-    },
-    {
-     "n": "SSGA WORLD DEV EX US INDEX NL UNIT",
-     "v": 446161204
-    },
-    {
-     "n": "STATE ST US SH-TR GV/CR IX-A",
-     "v": 2251840
     }
    ]
   },
@@ -19401,18 +19407,18 @@
    "assetsEOY": 0
   },
   {
-   "ack": "20251215120232NAL0003435506001",
+   "ack": "20261214144608NAL0001649715001",
    "name": "AMERICAN CRYSTAL SUGAR COMPANY MASTER TRUST",
-   "planYear": 2024,
-   "assetsEOY": 139141234,
+   "planYear": 2025,
+   "assetsEOY": 157558660,
    "cct": [
     {
-     "n": "EMERGING MARKETS COLL FD",
-     "v": 2286151
+     "n": "LEGAL & GENERAL S&P COLL INV",
+     "v": 27992053
     },
     {
-     "n": "LEGAL & GENERAL S&P COLL INV",
-     "v": 23930806
+     "n": "EMERGING MARKETS COLL FD",
+     "v": 3503675
     }
    ]
   },
@@ -20543,6 +20549,12 @@
    "assetsEOY": 56886
   },
   {
+   "ack": "20260506075507NAL0001307235001",
+   "name": "INTEGRIS HEALTH, INC. RETIREMENT PLANS MASTER TRUST",
+   "planYear": 2024,
+   "assetsEOY": 444866310
+  },
+  {
    "ack": "20261015221631NAL0010003218001",
    "name": "THE SHERWIN-WILLIAMS COMPANY MASTER TRUST",
    "planYear": 2025,
@@ -20573,6 +20585,18 @@
    "name": "DELTA PILOTS MEDICAL TRUST",
    "planYear": 2024,
    "assetsEOY": 4118516
+  },
+  {
+   "ack": "20261013131718NAL0005093632001",
+   "name": "ALLIED PILOTS ASSOCIATION WELFARE BENEFITS PLAN MASTER TRUST",
+   "planYear": 2025,
+   "assetsEOY": 196907445,
+   "cct": [
+    {
+     "n": "ACWI EX-US SUPERFUND B",
+     "v": 10232796
+    }
+   ]
   },
   {
    "ack": "20250827135028NAL0005058275001",
@@ -20823,12 +20847,6 @@
      "v": 4092223
     }
    ]
-  },
-  {
-   "ack": "20251203145826NAL0000493523001",
-   "name": "G & E HOCKER'S MTIA PLAN",
-   "planYear": 2023,
-   "assetsEOY": 5618517
   },
   {
    "ack": "20251015170152NAL0005201793001",
@@ -21997,28 +22015,10 @@
    "assetsEOY": 62216226
   },
   {
-   "ack": "20261013131718NAL0005093632001",
-   "name": "ALLIED PILOTS ASSOCIATION WELFARE BENEFITS PLAN MASTER TRUST",
-   "planYear": 2025,
-   "assetsEOY": 196907445,
-   "cct": [
-    {
-     "n": "ACWI EX-US SUPERFUND B",
-     "v": 10232796
-    }
-   ]
-  },
-  {
    "ack": "20241015102135NAL0029238497001",
    "name": "GT TECHNOLOGIES INC. MASTER TRUST",
    "planYear": 2023,
    "assetsEOY": 0
-  },
-  {
-   "ack": "20260506075507NAL0001307235001",
-   "name": "INTEGRIS HEALTH, INC. RETIREMENT PLANS MASTER TRUST",
-   "planYear": 2024,
-   "assetsEOY": 444866310
   },
   {
    "ack": "20260715154504NAL0002388515002",
